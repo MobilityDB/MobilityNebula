@@ -1699,9 +1699,16 @@ def run(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--catalog', required=True, help='meos-idl.json of the MEOS the build links')
+    # The catalog tools/refresh.conf's CATALOG_DEST stages, as #main of
+    # check_no_hand_meos_facts.py reads it
+    ap.add_argument('--catalog', default=str(HERE / 'meos-idl.json'),
+                    help='meos-idl.json of the MEOS the build links (default: tools/codegen/meos-idl.json)')
     ap.add_argument('--output-root', required=True, help='the MobilityNebula checkout')
-    run(ap.parse_args())
+    args = ap.parse_args()
+    if not Path(args.catalog).is_file():
+        sys.exit(f'no catalog at {args.catalog}: tools/refresh-from-master.sh stages the '
+                 'meos-idl.json of MEOS_COMMIT there')
+    run(args)
 
 
 if __name__ == '__main__':

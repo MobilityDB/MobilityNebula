@@ -40,13 +40,16 @@ jobs:
           mobilitydb-ref: master
           build-libmeos: "true"
 
+      - name: Stage the catalog
+        # Where tools/refresh.conf's CATALOG_DEST stages it, which the generators read
+        run: cp "${{ steps.meos.outputs.catalog-path }}" tools/codegen/meos-idl.json
+
       - name: Check the generator tables against the catalog
-        run: python3 tools/codegen/check_no_hand_meos_facts.py "${{ steps.meos.outputs.catalog-path }}"
+        run: python3 tools/codegen/check_no_hand_meos_facts.py
 
       - name: Regenerate the MEOS plugin
         run: |
           python3 tools/codegen/codegen_nebula_sql.py \
-            --catalog "${{ steps.meos.outputs.catalog-path }}" \
             --output-root .
           git diff --stat -- nes-plugins/MEOS
 

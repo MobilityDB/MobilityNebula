@@ -3948,7 +3948,7 @@ int8_t* Meos_tsequence_make_8_1(int8_t* a0, int8_t* out)
         v0.count(),
         static_cast<bool>(true),
         static_cast<bool>(true),
-        interptype_from_string("step"),
+        interptype_from_string("linear"),
         true);
     MeosRuntime::raised("tsequence_make");
     if (r == nullptr)

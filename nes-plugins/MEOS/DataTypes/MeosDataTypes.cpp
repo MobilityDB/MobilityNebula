@@ -753,7 +753,7 @@ std::vector<std::byte> FloatspansetFromText(std::string_view text)
 
 constexpr ExtensionType FloatspansetType{.name = "FLOATSPANSET", .fromText = FloatspansetFromText};
 
-/* geography: C type GSERIALIZED, carried as its memory image (geo_copy / geo_mem_size), read and written as its wkb string */
+/* geography: C type GSERIALIZED, carried as its memory image (geo_copy / geo_mem_size), read and written as the hex of its WKB */
 std::string GeographyToText(std::span<const std::byte> bytes)
 {
     if (bytes.empty())
@@ -764,13 +764,13 @@ std::string GeographyToText(std::span<const std::byte> bytes)
     auto* value = static_cast<GSERIALIZED*>(
         fromImage(bytes, [](const void* laid) -> void* { return geo_copy(static_cast<const GSERIALIZED*>(laid)); }));
     size_t size = 0;
-    auto* written = geo_as_hexewkb(value, nullptr, &size);
+    auto* written = geo_as_ewkb(value, 4, &size);
     std::free(value);
     if (written == nullptr)
     {
         cannotWrite("geography");
     }
-    std::string text{written};
+    auto text = hex(std::as_bytes(std::span{written, size}));
     std::free(written);
     return text;
 }
@@ -778,8 +778,8 @@ std::string GeographyToText(std::span<const std::byte> bytes)
 std::vector<std::byte> GeographyFromText(std::string_view text)
 {
     MEOS::Meos::ensureMeosInitialized();
-    const std::string terminated{text};
-    auto value = geog_from_hexewkb(terminated.c_str());
+    const auto wkb = unhex(text);
+    auto value = geog_from_ewkb(wkb.data(), wkb.size());
     if (value == nullptr)
     {
         cannotRead("geography", text);
@@ -828,7 +828,7 @@ std::vector<std::byte> GeogsetFromText(std::string_view text)
 
 constexpr ExtensionType GeogsetType{.name = "GEOGSET", .fromText = GeogsetFromText};
 
-/* geometry: C type GSERIALIZED, carried as its memory image (geo_copy / geo_mem_size), read and written as its wkb string */
+/* geometry: C type GSERIALIZED, carried as its memory image (geo_copy / geo_mem_size), read and written as the hex of its WKB */
 std::string GeometryToText(std::span<const std::byte> bytes)
 {
     if (bytes.empty())
@@ -839,13 +839,13 @@ std::string GeometryToText(std::span<const std::byte> bytes)
     auto* value = static_cast<GSERIALIZED*>(
         fromImage(bytes, [](const void* laid) -> void* { return geo_copy(static_cast<const GSERIALIZED*>(laid)); }));
     size_t size = 0;
-    auto* written = geo_as_hexewkb(value, nullptr, &size);
+    auto* written = geo_as_ewkb(value, 4, &size);
     std::free(value);
     if (written == nullptr)
     {
         cannotWrite("geometry");
     }
-    std::string text{written};
+    auto text = hex(std::as_bytes(std::span{written, size}));
     std::free(written);
     return text;
 }
@@ -853,8 +853,8 @@ std::string GeometryToText(std::span<const std::byte> bytes)
 std::vector<std::byte> GeometryFromText(std::string_view text)
 {
     MEOS::Meos::ensureMeosInitialized();
-    const std::string terminated{text};
-    auto value = geom_from_hexewkb(terminated.c_str());
+    const auto wkb = unhex(text);
+    auto value = geog_from_ewkb(wkb.data(), wkb.size());
     if (value == nullptr)
     {
         cannotRead("geometry", text);

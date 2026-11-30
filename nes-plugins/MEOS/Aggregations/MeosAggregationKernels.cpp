@@ -5592,7 +5592,7 @@ struct MeosAggregate_appendInstantAgg_24Ops
 
     static void* Transition(void* s, Row& row)
     {
-        return temporal_app_tinst_transfn(static_cast<Temporal*>(s), static_cast<TInstant*>(row.a0), STEP, -1.0, nullptr);
+        return temporal_app_tinst_transfn(static_cast<Temporal*>(s), static_cast<TInstant*>(row.a0), LINEAR, -1.0, nullptr);
     }
 
     static void Free(Row& row) { std::free(row.a0); }

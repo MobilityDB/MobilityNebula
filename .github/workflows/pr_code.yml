@@ -39,14 +39,17 @@ jobs:
           mobilitydb-ref: ${{ steps.pin.outputs.commit }}
           build-libmeos: "true"
 
+      - name: Stage the catalog
+        # Where tools/refresh.conf's CATALOG_DEST stages it, which the generators read
+        run: cp "${{ steps.meos.outputs.catalog-path }}" tools/codegen/meos-idl.json
+
       - name: Check the generator tables against the catalog
-        run: python3 tools/codegen/check_no_hand_meos_facts.py "${{ steps.meos.outputs.catalog-path }}"
+        run: python3 tools/codegen/check_no_hand_meos_facts.py
 
       - name: Build the operator descriptor and the coverage ledger
         run: |
           SHAPES=$(python3 -c "import sys; sys.path.insert(0, 'tools/codegen'); import build_descriptor as b; print(','.join(b.SHAPES))")
           python3 tools/codegen/build_descriptor.py \
-            --catalog "${{ steps.meos.outputs.catalog-path }}" \
             --shapes "$SHAPES" \
             --out "$RUNNER_TEMP/descriptor.json" \
             --ledger "$RUNNER_TEMP/coverage-ledger.txt"
@@ -71,7 +74,6 @@ jobs:
       - name: Generate the MEOS plugin and compare it with the committed one
         run: |
           python3 tools/codegen/codegen_nebula_sql.py \
-            --catalog "${{ steps.meos.outputs.catalog-path }}" \
             --output-root .
           if ! git diff --exit-code --stat -- nes-plugins/MEOS; then
             echo "::error::the MEOS plugin generated from the catalog of MEOS_COMMIT differs from the committed one: run tools/codegen/codegen_nebula_sql.py and commit its output"

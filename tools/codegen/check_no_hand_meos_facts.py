@@ -133,7 +133,7 @@ def findings(source_path, names, types):
 def main() -> int:
     catalog = sys.argv[1] if len(sys.argv) > 1 else str(HERE / "meos-idl.json")
     if not Path(catalog).exists():
-        print(f"ERROR: no catalog at {catalog}; pass its path as the first argument.",
+        print(f"ERROR: no catalog at {catalog}: tools/refresh-from-master.sh stages the meos-idl.json of MEOS_COMMIT there, or pass its path as the first argument.",
               file=sys.stderr)
         return 1
     names, types = meos_vocabulary(catalog)

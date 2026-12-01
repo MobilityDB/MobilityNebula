@@ -43,6 +43,7 @@ import collections
 import json
 import re
 import sys
+from pathlib import Path
 
 # The licence preamble #write_ledger opens the ledger with: the hash form, license_text_cmake, of
 # scripts/check_preamble.py, which requires it of every tracked .txt, .py and .sh, and which cannot be
@@ -1336,12 +1337,17 @@ def main():
     ap.add_argument("--shapes", required=True,
                     help="comma-separated SHAPE names to apply (order = match priority)")
     ap.add_argument("--out", help="descriptor JSON output path")
-    ap.add_argument("--catalog", required=True,
+    # The catalog tools/refresh.conf's CATALOG_DEST stages, as #main of
+    # check_no_hand_meos_facts.py reads it
+    ap.add_argument("--catalog", default=str(Path(__file__).resolve().parent / "meos-idl.json"),
                     help="composed meos-idl.json; the single input — signatures "
-                         "and the candidate surface are both read from it")
+                         "and the candidate surface are both read from it "
+                         "(default: tools/codegen/meos-idl.json)")
     ap.add_argument("--ledger", default=None,
                     help="write the complete public-surface partition to this path")
     a = ap.parse_args()
+    if not Path(a.catalog).is_file():
+        sys.exit(f"no catalog at {a.catalog}: tools/refresh-from-master.sh stages the meos-idl.json of MEOS_COMMIT there")
 
     if not a.out and not a.ledger:
         ap.error("nothing to write: pass --out, --ledger, or both")

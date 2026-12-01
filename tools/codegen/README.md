@@ -39,18 +39,15 @@ committed here.
 
 ## Regenerating the IDL
 
-```bash
-# In the MEOS-API repo, against the pinned MEOS headers:
-python3 run.py /usr/local/include/meos.h /usr/local/include/meos_geo.h \
-    > /tmp/meos-idl.json
-```
+`tools/refresh-from-master.sh` derives the catalog of the commit `nes-plugins/MEOS/MEOS_COMMIT`
+names and stages it at `tools/codegen/meos-idl.json` (`CATALOG_DEST` in `tools/refresh.conf`,
+git-ignored), where every generator below reads it; `--catalog` names another one.
 
 ## Running the generator
 
 ```bash
 # 1. Build a descriptor from the IDL (example: trgeometry family)
 python3 tools/codegen/build_descriptor.py \
-    --catalog /tmp/meos-idl.json \
     --shapes trgeometry_geo_predicate,geo_trgeometry_predicate,trgeometry_geo_dwithin,\
 trgeometry_trgeometry_predicate,trgeometry_trgeometry_dwithin,trgeometry_nad \
     --out tools/codegen/trgeo-descriptor.json
@@ -190,7 +187,7 @@ it. A source reads, and a sink writes, the form the codec writes: the upper-case
 for a byte codec, the codec's string otherwise.
 
 ```bash
-python3 tools/codegen/codegen_nebula_sql.py --catalog <meos-idl.json> --output-root .
+python3 tools/codegen/codegen_nebula_sql.py --output-root .
 ```
 
 It writes `nes-plugins/MEOS/DataTypes/MeosDataTypes.cpp` and the `CMakeLists.txt` registering

@@ -34,6 +34,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # GEN_CMD's codegen_nebula_sql.py formats the plugin it writes with clang-format 22, as
+      # pr_code.yml installs it before its own regeneration.
+      - name: Install clang-format 22, which formats the generated plugin as scripts/format.sh does
+        run: |
+          wget -qO llvm.sh https://apt.llvm.org/llvm.sh
+          sudo bash llvm.sh 22
+          sudo apt-get install -y clang-format-22
+          rm llvm.sh
+          clang-format-22 --version
+
       # A pull request opened with the default GITHUB_TOKEN starts no workflow run, so its build and
       # tests would have to be started by hand; the MEOS_AUTOBUMP_TOKEN secret, a token of a user, makes
       # the pull request run its CI, as it does for MobilityDuck and PyMEOS-CFFI.

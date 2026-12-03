@@ -873,7 +873,7 @@ int8_t* Meos_tgeo_rotate_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_tgeo_rotate_geo_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_tgeo_rotate_origin_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -888,9 +888,9 @@ int8_t* Meos_tgeo_rotate_geo_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = tgeo_rotate_geo(
+    auto r = tgeo_rotate_origin(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<GSERIALIZED*>(v2.get()));
-    MeosRuntime::raised("tgeo_rotate_geo");
+    MeosRuntime::raised("tgeo_rotate_origin");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -898,7 +898,7 @@ int8_t* Meos_tgeo_rotate_geo_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_tgeo_rotate_geo_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_tgeo_rotate_origin_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -913,9 +913,9 @@ int8_t* Meos_tgeo_rotate_geo_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = tgeo_rotate_geo(
+    auto r = tgeo_rotate_origin(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<GSERIALIZED*>(v2.get()));
-    MeosRuntime::raised("tgeo_rotate_geo");
+    MeosRuntime::raised("tgeo_rotate_origin");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -6167,12 +6167,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_tgeo_rotate_geo_0",
+            .key = "Meos_tgeo_rotate_origin_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_tgeo_rotate_geo_0},
+                        MeosKernel{&Meos_tgeo_rotate_origin_0},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::VARSIZED},
                         DataType::Type::VARSIZED,
                         false,
@@ -6181,12 +6181,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_tgeo_rotate_geo_1",
+            .key = "Meos_tgeo_rotate_origin_1",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_tgeo_rotate_geo_1},
+                        MeosKernel{&Meos_tgeo_rotate_origin_1},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::VARSIZED},
                         DataType::Type::VARSIZED,
                         false,

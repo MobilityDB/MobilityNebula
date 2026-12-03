@@ -924,7 +924,7 @@ int8_t* Meos_tnumber_extent_transfn_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, size_t{56});
 }
 
-int8_t* Meos_temporal_simplify_dp_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -934,11 +934,11 @@ int8_t* Meos_temporal_simplify_dp_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -946,7 +946,7 @@ int8_t* Meos_temporal_simplify_dp_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_dp_0_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_0_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -956,9 +956,9 @@ int8_t* Meos_temporal_simplify_dp_0_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -966,7 +966,7 @@ int8_t* Meos_temporal_simplify_dp_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_dp_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -976,11 +976,11 @@ int8_t* Meos_temporal_simplify_dp_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -988,7 +988,7 @@ int8_t* Meos_temporal_simplify_dp_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_dp_1_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_1_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -998,9 +998,9 @@ int8_t* Meos_temporal_simplify_dp_1_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1008,7 +1008,7 @@ int8_t* Meos_temporal_simplify_dp_1_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_dp_2(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_2(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1018,11 +1018,11 @@ int8_t* Meos_temporal_simplify_dp_2(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1030,7 +1030,7 @@ int8_t* Meos_temporal_simplify_dp_2(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_dp_2_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_2_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1040,9 +1040,9 @@ int8_t* Meos_temporal_simplify_dp_2_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1050,7 +1050,7 @@ int8_t* Meos_temporal_simplify_dp_2_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_dp_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1060,11 +1060,11 @@ int8_t* Meos_temporal_simplify_dp_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1072,7 +1072,7 @@ int8_t* Meos_temporal_simplify_dp_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_dp_3_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_3_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1082,9 +1082,9 @@ int8_t* Meos_temporal_simplify_dp_3_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1092,7 +1092,7 @@ int8_t* Meos_temporal_simplify_dp_3_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_dp_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1102,11 +1102,11 @@ int8_t* Meos_temporal_simplify_dp_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1114,7 +1114,7 @@ int8_t* Meos_temporal_simplify_dp_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_dp_4_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_4_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1124,9 +1124,9 @@ int8_t* Meos_temporal_simplify_dp_4_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1134,7 +1134,7 @@ int8_t* Meos_temporal_simplify_dp_4_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_dp_5(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_5(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1144,11 +1144,11 @@ int8_t* Meos_temporal_simplify_dp_5(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1156,7 +1156,7 @@ int8_t* Meos_temporal_simplify_dp_5(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_dp_5_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_douglas_peucker_simplify_5_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1166,9 +1166,9 @@ int8_t* Meos_temporal_simplify_dp_5_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_dp(
+    auto r = temporal_douglas_peucker_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_dp");
+    MeosRuntime::raised("temporal_douglas_peucker_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1176,7 +1176,7 @@ int8_t* Meos_temporal_simplify_dp_5_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1186,11 +1186,11 @@ int8_t* Meos_temporal_simplify_max_dist_0(int8_t* a0, int8_t* a1, int8_t* a2, in
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1198,7 +1198,7 @@ int8_t* Meos_temporal_simplify_max_dist_0(int8_t* a0, int8_t* a1, int8_t* a2, in
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_0_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_0_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1208,9 +1208,9 @@ int8_t* Meos_temporal_simplify_max_dist_0_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1218,7 +1218,7 @@ int8_t* Meos_temporal_simplify_max_dist_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1228,11 +1228,11 @@ int8_t* Meos_temporal_simplify_max_dist_1(int8_t* a0, int8_t* a1, int8_t* a2, in
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1240,7 +1240,7 @@ int8_t* Meos_temporal_simplify_max_dist_1(int8_t* a0, int8_t* a1, int8_t* a2, in
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_1_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_1_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1250,9 +1250,9 @@ int8_t* Meos_temporal_simplify_max_dist_1_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1260,7 +1260,7 @@ int8_t* Meos_temporal_simplify_max_dist_1_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_2(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_2(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1270,11 +1270,11 @@ int8_t* Meos_temporal_simplify_max_dist_2(int8_t* a0, int8_t* a1, int8_t* a2, in
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1282,7 +1282,7 @@ int8_t* Meos_temporal_simplify_max_dist_2(int8_t* a0, int8_t* a1, int8_t* a2, in
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_2_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_2_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1292,9 +1292,9 @@ int8_t* Meos_temporal_simplify_max_dist_2_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1302,7 +1302,7 @@ int8_t* Meos_temporal_simplify_max_dist_2_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1312,11 +1312,11 @@ int8_t* Meos_temporal_simplify_max_dist_3(int8_t* a0, int8_t* a1, int8_t* a2, in
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1324,7 +1324,7 @@ int8_t* Meos_temporal_simplify_max_dist_3(int8_t* a0, int8_t* a1, int8_t* a2, in
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_3_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_3_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1334,9 +1334,9 @@ int8_t* Meos_temporal_simplify_max_dist_3_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1344,7 +1344,7 @@ int8_t* Meos_temporal_simplify_max_dist_3_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1354,11 +1354,11 @@ int8_t* Meos_temporal_simplify_max_dist_4(int8_t* a0, int8_t* a1, int8_t* a2, in
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1366,7 +1366,7 @@ int8_t* Meos_temporal_simplify_max_dist_4(int8_t* a0, int8_t* a1, int8_t* a2, in
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_4_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_4_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1376,9 +1376,9 @@ int8_t* Meos_temporal_simplify_max_dist_4_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1386,7 +1386,7 @@ int8_t* Meos_temporal_simplify_max_dist_4_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_5(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_5(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1396,11 +1396,11 @@ int8_t* Meos_temporal_simplify_max_dist_5(int8_t* a0, int8_t* a1, int8_t* a2, in
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1408,7 +1408,7 @@ int8_t* Meos_temporal_simplify_max_dist_5(int8_t* a0, int8_t* a1, int8_t* a2, in
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_max_dist_5_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_max_dist_simplify_5_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1418,9 +1418,9 @@ int8_t* Meos_temporal_simplify_max_dist_5_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_max_dist(
+    auto r = temporal_max_dist_simplify(
         static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_simplify_max_dist");
+    MeosRuntime::raised("temporal_max_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1428,7 +1428,7 @@ int8_t* Meos_temporal_simplify_max_dist_5_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_min_dist_0(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_min_dist_simplify_0(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1438,8 +1438,8 @@ int8_t* Meos_temporal_simplify_min_dist_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_min_dist(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
-    MeosRuntime::raised("temporal_simplify_min_dist");
+    auto r = temporal_min_dist_simplify(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
+    MeosRuntime::raised("temporal_min_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1447,7 +1447,7 @@ int8_t* Meos_temporal_simplify_min_dist_0(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_min_dist_1(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_min_dist_simplify_1(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1457,8 +1457,8 @@ int8_t* Meos_temporal_simplify_min_dist_1(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_min_dist(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
-    MeosRuntime::raised("temporal_simplify_min_dist");
+    auto r = temporal_min_dist_simplify(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
+    MeosRuntime::raised("temporal_min_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1466,7 +1466,7 @@ int8_t* Meos_temporal_simplify_min_dist_1(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_min_dist_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_min_dist_simplify_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1476,8 +1476,8 @@ int8_t* Meos_temporal_simplify_min_dist_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_min_dist(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
-    MeosRuntime::raised("temporal_simplify_min_dist");
+    auto r = temporal_min_dist_simplify(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
+    MeosRuntime::raised("temporal_min_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1485,7 +1485,7 @@ int8_t* Meos_temporal_simplify_min_dist_2(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_min_dist_3(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_min_dist_simplify_3(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1495,8 +1495,8 @@ int8_t* Meos_temporal_simplify_min_dist_3(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_min_dist(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
-    MeosRuntime::raised("temporal_simplify_min_dist");
+    auto r = temporal_min_dist_simplify(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
+    MeosRuntime::raised("temporal_min_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1504,7 +1504,7 @@ int8_t* Meos_temporal_simplify_min_dist_3(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_min_dist_4(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_min_dist_simplify_4(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1514,8 +1514,8 @@ int8_t* Meos_temporal_simplify_min_dist_4(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_min_dist(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
-    MeosRuntime::raised("temporal_simplify_min_dist");
+    auto r = temporal_min_dist_simplify(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
+    MeosRuntime::raised("temporal_min_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1523,7 +1523,7 @@ int8_t* Meos_temporal_simplify_min_dist_4(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_min_dist_5(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_min_dist_simplify_5(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1533,8 +1533,8 @@ int8_t* Meos_temporal_simplify_min_dist_5(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_min_dist(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
-    MeosRuntime::raised("temporal_simplify_min_dist");
+    auto r = temporal_min_dist_simplify(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
+    MeosRuntime::raised("temporal_min_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1542,7 +1542,7 @@ int8_t* Meos_temporal_simplify_min_dist_5(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_min_dist_6(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_min_dist_simplify_6(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1552,8 +1552,8 @@ int8_t* Meos_temporal_simplify_min_dist_6(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_min_dist(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
-    MeosRuntime::raised("temporal_simplify_min_dist");
+    auto r = temporal_min_dist_simplify(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
+    MeosRuntime::raised("temporal_min_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1561,7 +1561,7 @@ int8_t* Meos_temporal_simplify_min_dist_6(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_simplify_min_dist_7(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_min_dist_simplify_7(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -1571,8 +1571,8 @@ int8_t* Meos_temporal_simplify_min_dist_7(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_simplify_min_dist(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
-    MeosRuntime::raised("temporal_simplify_min_dist");
+    auto r = temporal_min_dist_simplify(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
+    MeosRuntime::raised("temporal_min_dist_simplify");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -1580,7 +1580,7 @@ int8_t* Meos_temporal_simplify_min_dist_7(int8_t* a0, int8_t* a1, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_dyntimewarp_distance_0(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_dyn_time_warp_distance_0(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     const MeosRuntime::Value v0{a0};
@@ -1594,8 +1594,8 @@ int8_t* Meos_temporal_dyntimewarp_distance_0(int8_t* a0, int8_t* a1, int8_t* out
         return MeosRuntime::number<double>(out, double{});
     }
     meos_errno_reset();
-    auto r = temporal_dyntimewarp_distance(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()), true);
-    MeosRuntime::raised("temporal_dyntimewarp_distance");
+    auto r = temporal_dyn_time_warp_distance(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()), true);
+    MeosRuntime::raised("temporal_dyn_time_warp_distance");
     if (r == std::numeric_limits<double>::max())
     {
         return MeosRuntime::absent();
@@ -1603,7 +1603,7 @@ int8_t* Meos_temporal_dyntimewarp_distance_0(int8_t* a0, int8_t* a1, int8_t* out
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
-int8_t* Meos_temporal_dyntimewarp_distance_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_temporal_dyn_time_warp_distance_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     const MeosRuntime::Value v0{a0};
@@ -1617,9 +1617,9 @@ int8_t* Meos_temporal_dyntimewarp_distance_1(int8_t* a0, int8_t* a1, int8_t* a2,
         return MeosRuntime::number<double>(out, double{});
     }
     meos_errno_reset();
-    auto r = temporal_dyntimewarp_distance(
+    auto r = temporal_dyn_time_warp_distance(
         static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()), static_cast<bool>(MeosRuntime::number<bool>(a2)));
-    MeosRuntime::raised("temporal_dyntimewarp_distance");
+    MeosRuntime::raised("temporal_dyn_time_warp_distance");
     if (r == std::numeric_limits<double>::max())
     {
         return MeosRuntime::absent();
@@ -1627,7 +1627,7 @@ int8_t* Meos_temporal_dyntimewarp_distance_1(int8_t* a0, int8_t* a1, int8_t* a2,
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
-int8_t* Meos_temporal_dyntimewarp_distance_1_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_dyn_time_warp_distance_1_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     const MeosRuntime::Value v0{a0};
@@ -1641,8 +1641,8 @@ int8_t* Meos_temporal_dyntimewarp_distance_1_2(int8_t* a0, int8_t* a1, int8_t* o
         return MeosRuntime::number<double>(out, double{});
     }
     meos_errno_reset();
-    auto r = temporal_dyntimewarp_distance(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()), static_cast<bool>(true));
-    MeosRuntime::raised("temporal_dyntimewarp_distance");
+    auto r = temporal_dyn_time_warp_distance(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()), static_cast<bool>(true));
+    MeosRuntime::raised("temporal_dyn_time_warp_distance");
     if (r == std::numeric_limits<double>::max())
     {
         return MeosRuntime::absent();
@@ -1650,7 +1650,7 @@ int8_t* Meos_temporal_dyntimewarp_distance_1_2(int8_t* a0, int8_t* a1, int8_t* o
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
-int8_t* Meos_temporal_dyntimewarp_distance_2(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_dyn_time_warp_distance_2(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     const MeosRuntime::Value v0{a0};
@@ -1664,8 +1664,8 @@ int8_t* Meos_temporal_dyntimewarp_distance_2(int8_t* a0, int8_t* a1, int8_t* out
         return MeosRuntime::number<double>(out, double{});
     }
     meos_errno_reset();
-    auto r = temporal_dyntimewarp_distance(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()), true);
-    MeosRuntime::raised("temporal_dyntimewarp_distance");
+    auto r = temporal_dyn_time_warp_distance(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()), true);
+    MeosRuntime::raised("temporal_dyn_time_warp_distance");
     if (r == std::numeric_limits<double>::max())
     {
         return MeosRuntime::absent();
@@ -1673,7 +1673,7 @@ int8_t* Meos_temporal_dyntimewarp_distance_2(int8_t* a0, int8_t* a1, int8_t* out
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
-int8_t* Meos_temporal_dyntimewarp_distance_3(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_dyn_time_warp_distance_3(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     const MeosRuntime::Value v0{a0};
@@ -1687,8 +1687,8 @@ int8_t* Meos_temporal_dyntimewarp_distance_3(int8_t* a0, int8_t* a1, int8_t* out
         return MeosRuntime::number<double>(out, double{});
     }
     meos_errno_reset();
-    auto r = temporal_dyntimewarp_distance(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()), true);
-    MeosRuntime::raised("temporal_dyntimewarp_distance");
+    auto r = temporal_dyn_time_warp_distance(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()), true);
+    MeosRuntime::raised("temporal_dyn_time_warp_distance");
     if (r == std::numeric_limits<double>::max())
     {
         return MeosRuntime::absent();
@@ -1696,7 +1696,7 @@ int8_t* Meos_temporal_dyntimewarp_distance_3(int8_t* a0, int8_t* a1, int8_t* out
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
-int8_t* Meos_temporal_dyntimewarp_distance_4(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_temporal_dyn_time_warp_distance_4(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     const MeosRuntime::Value v0{a0};
@@ -1710,8 +1710,8 @@ int8_t* Meos_temporal_dyntimewarp_distance_4(int8_t* a0, int8_t* a1, int8_t* out
         return MeosRuntime::number<double>(out, double{});
     }
     meos_errno_reset();
-    auto r = temporal_dyntimewarp_distance(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()), true);
-    MeosRuntime::raised("temporal_dyntimewarp_distance");
+    auto r = temporal_dyn_time_warp_distance(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()), true);
+    MeosRuntime::raised("temporal_dyn_time_warp_distance");
     if (r == std::numeric_limits<double>::max())
     {
         return MeosRuntime::absent();
@@ -2287,7 +2287,7 @@ int8_t* Meos_temporal_lcss_distance_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
-int8_t* Meos_temporal_ext_kalman_filter_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* a4, int8_t* out)
+int8_t* Meos_temporal_extended_kalman_filter_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* a4, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -2297,13 +2297,13 @@ int8_t* Meos_temporal_ext_kalman_filter_0(int8_t* a0, int8_t* a1, int8_t* a2, in
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_ext_kalman_filter(
+    auto r = temporal_extended_kalman_filter(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<double>(MeosRuntime::number<double>(a2)),
         static_cast<double>(MeosRuntime::number<double>(a3)),
         static_cast<bool>(MeosRuntime::number<bool>(a4)));
-    MeosRuntime::raised("temporal_ext_kalman_filter");
+    MeosRuntime::raised("temporal_extended_kalman_filter");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -2311,7 +2311,7 @@ int8_t* Meos_temporal_ext_kalman_filter_0(int8_t* a0, int8_t* a1, int8_t* a2, in
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_ext_kalman_filter_0_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
+int8_t* Meos_temporal_extended_kalman_filter_0_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -2321,13 +2321,13 @@ int8_t* Meos_temporal_ext_kalman_filter_0_4(int8_t* a0, int8_t* a1, int8_t* a2, 
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_ext_kalman_filter(
+    auto r = temporal_extended_kalman_filter(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<double>(MeosRuntime::number<double>(a2)),
         static_cast<double>(MeosRuntime::number<double>(a3)),
         static_cast<bool>(true));
-    MeosRuntime::raised("temporal_ext_kalman_filter");
+    MeosRuntime::raised("temporal_extended_kalman_filter");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -2335,7 +2335,7 @@ int8_t* Meos_temporal_ext_kalman_filter_0_4(int8_t* a0, int8_t* a1, int8_t* a2, 
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_ext_kalman_filter_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* a4, int8_t* out)
+int8_t* Meos_temporal_extended_kalman_filter_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* a4, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -2345,13 +2345,13 @@ int8_t* Meos_temporal_ext_kalman_filter_1(int8_t* a0, int8_t* a1, int8_t* a2, in
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_ext_kalman_filter(
+    auto r = temporal_extended_kalman_filter(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<double>(MeosRuntime::number<double>(a2)),
         static_cast<double>(MeosRuntime::number<double>(a3)),
         static_cast<bool>(MeosRuntime::number<bool>(a4)));
-    MeosRuntime::raised("temporal_ext_kalman_filter");
+    MeosRuntime::raised("temporal_extended_kalman_filter");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -2359,7 +2359,7 @@ int8_t* Meos_temporal_ext_kalman_filter_1(int8_t* a0, int8_t* a1, int8_t* a2, in
     return MeosRuntime::image(r, static_cast<size_t>(temporal_mem_size(static_cast<const Temporal*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_temporal_ext_kalman_filter_1_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
+int8_t* Meos_temporal_extended_kalman_filter_1_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -2369,13 +2369,13 @@ int8_t* Meos_temporal_ext_kalman_filter_1_4(int8_t* a0, int8_t* a1, int8_t* a2, 
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = temporal_ext_kalman_filter(
+    auto r = temporal_extended_kalman_filter(
         static_cast<Temporal*>(v0.get()),
         static_cast<double>(MeosRuntime::number<double>(a1)),
         static_cast<double>(MeosRuntime::number<double>(a2)),
         static_cast<double>(MeosRuntime::number<double>(a3)),
         static_cast<bool>(true));
-    MeosRuntime::raised("temporal_ext_kalman_filter");
+    MeosRuntime::raised("temporal_extended_kalman_filter");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -4100,7 +4100,7 @@ int8_t* Meos_geo_rotate_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t
     return MeosRuntime::image(r, static_cast<size_t>(geo_mem_size(static_cast<const GSERIALIZED*>(static_cast<const void*>(r)))));
 }
 
-int8_t* Meos_geo_rotate_geo_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+int8_t* Meos_geo_rotate_origin_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -4115,9 +4115,9 @@ int8_t* Meos_geo_rotate_geo_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = geo_rotate_geo(
+    auto r = geo_rotate_origin(
         static_cast<GSERIALIZED*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)), static_cast<GSERIALIZED*>(v2.get()));
-    MeosRuntime::raised("geo_rotate_geo");
+    MeosRuntime::raised("geo_rotate_origin");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -4771,7 +4771,7 @@ int8_t* Meos_geo_num_points_0(int8_t* a0, int8_t* out)
     return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
 }
 
-int8_t* Meos_geo_num_geos_0(int8_t* a0, int8_t* out)
+int8_t* Meos_geo_num_geometries_0(int8_t* a0, int8_t* out)
 {
     MeosRuntime::initialized();
     const MeosRuntime::Value v0{a0};
@@ -4780,12 +4780,12 @@ int8_t* Meos_geo_num_geos_0(int8_t* a0, int8_t* out)
         return MeosRuntime::number<int32_t>(out, int32_t{});
     }
     meos_errno_reset();
-    auto r = geo_num_geos(static_cast<GSERIALIZED*>(v0.get()));
-    MeosRuntime::raised("geo_num_geos");
+    auto r = geo_num_geometries(static_cast<GSERIALIZED*>(v0.get()));
+    MeosRuntime::raised("geo_num_geometries");
     return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
 }
 
-int8_t* Meos_geo_geo_n_0(int8_t* a0, int8_t* a1, int8_t* out)
+int8_t* Meos_geo_geometry_n_0(int8_t* a0, int8_t* a1, int8_t* out)
 {
     MeosRuntime::initialized();
     static_cast<void>(out);
@@ -4795,8 +4795,8 @@ int8_t* Meos_geo_geo_n_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = geo_geo_n(static_cast<GSERIALIZED*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
-    MeosRuntime::raised("geo_geo_n");
+    auto r = geo_geometry_n(static_cast<GSERIALIZED*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    MeosRuntime::raised("geo_geometry_n");
     if (r == nullptr)
     {
         return MeosRuntime::absent();
@@ -5758,12 +5758,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_0",
+            .key = "Meos_temporal_douglas_peucker_simplify_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_0},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_0},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -5772,12 +5772,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_0_2",
+            .key = "Meos_temporal_douglas_peucker_simplify_0_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_0_2},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_0_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -5786,12 +5786,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_1",
+            .key = "Meos_temporal_douglas_peucker_simplify_1",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_1},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_1},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -5800,12 +5800,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_1_2",
+            .key = "Meos_temporal_douglas_peucker_simplify_1_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_1_2},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_1_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -5814,12 +5814,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_2",
+            .key = "Meos_temporal_douglas_peucker_simplify_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_2},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -5828,12 +5828,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_2_2",
+            .key = "Meos_temporal_douglas_peucker_simplify_2_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_2_2},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_2_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -5842,12 +5842,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_3",
+            .key = "Meos_temporal_douglas_peucker_simplify_3",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_3},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_3},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -5856,12 +5856,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_3_2",
+            .key = "Meos_temporal_douglas_peucker_simplify_3_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_3_2},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_3_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -5870,12 +5870,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_4",
+            .key = "Meos_temporal_douglas_peucker_simplify_4",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_4},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_4},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -5884,12 +5884,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_4_2",
+            .key = "Meos_temporal_douglas_peucker_simplify_4_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_4_2},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_4_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -5898,12 +5898,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_5",
+            .key = "Meos_temporal_douglas_peucker_simplify_5",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_5},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_5},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -5912,12 +5912,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_dp_5_2",
+            .key = "Meos_temporal_douglas_peucker_simplify_5_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_dp_5_2},
+                        MeosKernel{&Meos_temporal_douglas_peucker_simplify_5_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -5926,12 +5926,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_0",
+            .key = "Meos_temporal_max_dist_simplify_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_0},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_0},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -5940,12 +5940,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_0_2",
+            .key = "Meos_temporal_max_dist_simplify_0_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_0_2},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_0_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -5954,12 +5954,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_1",
+            .key = "Meos_temporal_max_dist_simplify_1",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_1},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_1},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -5968,12 +5968,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_1_2",
+            .key = "Meos_temporal_max_dist_simplify_1_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_1_2},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_1_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -5982,12 +5982,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_2",
+            .key = "Meos_temporal_max_dist_simplify_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_2},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -5996,12 +5996,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_2_2",
+            .key = "Meos_temporal_max_dist_simplify_2_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_2_2},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_2_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6010,12 +6010,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_3",
+            .key = "Meos_temporal_max_dist_simplify_3",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_3},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_3},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -6024,12 +6024,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_3_2",
+            .key = "Meos_temporal_max_dist_simplify_3_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_3_2},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_3_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6038,12 +6038,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_4",
+            .key = "Meos_temporal_max_dist_simplify_4",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_4},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_4},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -6052,12 +6052,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_4_2",
+            .key = "Meos_temporal_max_dist_simplify_4_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_4_2},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_4_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6066,12 +6066,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_5",
+            .key = "Meos_temporal_max_dist_simplify_5",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_5},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_5},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::BOOLEAN},
                         DataType::Type::VARSIZED,
                         false,
@@ -6080,12 +6080,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_max_dist_5_2",
+            .key = "Meos_temporal_max_dist_simplify_5_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_max_dist_5_2},
+                        MeosKernel{&Meos_temporal_max_dist_simplify_5_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6094,12 +6094,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_min_dist_0",
+            .key = "Meos_temporal_min_dist_simplify_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_min_dist_0},
+                        MeosKernel{&Meos_temporal_min_dist_simplify_0},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6108,12 +6108,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_min_dist_1",
+            .key = "Meos_temporal_min_dist_simplify_1",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_min_dist_1},
+                        MeosKernel{&Meos_temporal_min_dist_simplify_1},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6122,12 +6122,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_min_dist_2",
+            .key = "Meos_temporal_min_dist_simplify_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_min_dist_2},
+                        MeosKernel{&Meos_temporal_min_dist_simplify_2},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6136,12 +6136,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_min_dist_3",
+            .key = "Meos_temporal_min_dist_simplify_3",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_min_dist_3},
+                        MeosKernel{&Meos_temporal_min_dist_simplify_3},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6150,12 +6150,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_min_dist_4",
+            .key = "Meos_temporal_min_dist_simplify_4",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_min_dist_4},
+                        MeosKernel{&Meos_temporal_min_dist_simplify_4},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6164,12 +6164,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_min_dist_5",
+            .key = "Meos_temporal_min_dist_simplify_5",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_min_dist_5},
+                        MeosKernel{&Meos_temporal_min_dist_simplify_5},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6178,12 +6178,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_min_dist_6",
+            .key = "Meos_temporal_min_dist_simplify_6",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_min_dist_6},
+                        MeosKernel{&Meos_temporal_min_dist_simplify_6},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6192,12 +6192,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_simplify_min_dist_7",
+            .key = "Meos_temporal_min_dist_simplify_7",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_simplify_min_dist_7},
+                        MeosKernel{&Meos_temporal_min_dist_simplify_7},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6206,12 +6206,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_dyntimewarp_distance_0",
+            .key = "Meos_temporal_dyn_time_warp_distance_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_dyntimewarp_distance_0},
+                        MeosKernel{&Meos_temporal_dyn_time_warp_distance_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
                         true,
@@ -6220,12 +6220,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_dyntimewarp_distance_1",
+            .key = "Meos_temporal_dyn_time_warp_distance_1",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_dyntimewarp_distance_1},
+                        MeosKernel{&Meos_temporal_dyn_time_warp_distance_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
                         DataType::Type::FLOAT64,
                         true,
@@ -6234,12 +6234,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_dyntimewarp_distance_1_2",
+            .key = "Meos_temporal_dyn_time_warp_distance_1_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_dyntimewarp_distance_1_2},
+                        MeosKernel{&Meos_temporal_dyn_time_warp_distance_1_2},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
                         true,
@@ -6248,12 +6248,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_dyntimewarp_distance_2",
+            .key = "Meos_temporal_dyn_time_warp_distance_2",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_dyntimewarp_distance_2},
+                        MeosKernel{&Meos_temporal_dyn_time_warp_distance_2},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
                         true,
@@ -6262,12 +6262,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_dyntimewarp_distance_3",
+            .key = "Meos_temporal_dyn_time_warp_distance_3",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_dyntimewarp_distance_3},
+                        MeosKernel{&Meos_temporal_dyn_time_warp_distance_3},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
                         true,
@@ -6276,12 +6276,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_dyntimewarp_distance_4",
+            .key = "Meos_temporal_dyn_time_warp_distance_4",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_dyntimewarp_distance_4},
+                        MeosKernel{&Meos_temporal_dyn_time_warp_distance_4},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
                         true,
@@ -6626,12 +6626,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_ext_kalman_filter_0",
+            .key = "Meos_temporal_extended_kalman_filter_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_ext_kalman_filter_0},
+                        MeosKernel{&Meos_temporal_extended_kalman_filter_0},
                         {DataType::Type::VARSIZED,
                          DataType::Type::FLOAT64,
                          DataType::Type::FLOAT64,
@@ -6644,12 +6644,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_ext_kalman_filter_0_4",
+            .key = "Meos_temporal_extended_kalman_filter_0_4",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_ext_kalman_filter_0_4},
+                        MeosKernel{&Meos_temporal_extended_kalman_filter_0_4},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::FLOAT64, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -6658,12 +6658,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_ext_kalman_filter_1",
+            .key = "Meos_temporal_extended_kalman_filter_1",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_ext_kalman_filter_1},
+                        MeosKernel{&Meos_temporal_extended_kalman_filter_1},
                         {DataType::Type::VARSIZED,
                          DataType::Type::FLOAT64,
                          DataType::Type::FLOAT64,
@@ -6676,12 +6676,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_temporal_ext_kalman_filter_1_4",
+            .key = "Meos_temporal_extended_kalman_filter_1_4",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_temporal_ext_kalman_filter_1_4},
+                        MeosKernel{&Meos_temporal_extended_kalman_filter_1_4},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::FLOAT64, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         false,
@@ -7982,12 +7982,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_geo_rotate_geo_0",
+            .key = "Meos_geo_rotate_origin_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_geo_rotate_geo_0},
+                        MeosKernel{&Meos_geo_rotate_origin_0},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64, DataType::Type::VARSIZED},
                         DataType::Type::VARSIZED,
                         false,
@@ -8448,12 +8448,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_geo_num_geos_0",
+            .key = "Meos_geo_num_geometries_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_geo_num_geos_0},
+                        MeosKernel{&Meos_geo_num_geometries_0},
                         {DataType::Type::VARSIZED},
                         DataType::Type::INT32,
                         false,
@@ -8462,12 +8462,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_geo_geo_n_0",
+            .key = "Meos_geo_geometry_n_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_geo_geo_n_0},
+                        MeosKernel{&Meos_geo_geometry_n_0},
                         {DataType::Type::VARSIZED, DataType::Type::INT32},
                         DataType::Type::VARSIZED,
                         true,

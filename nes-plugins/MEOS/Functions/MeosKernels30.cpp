@@ -1515,7 +1515,7 @@ int8_t* Meos_pcpatch_get_pcid_0(int8_t* a0, int8_t* out)
     return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
 }
 
-int8_t* Meos_pcpatch_npoints_0(int8_t* a0, int8_t* out)
+int8_t* Meos_pcpatch_num_points_0(int8_t* a0, int8_t* out)
 {
     MeosRuntime::initialized();
     const MeosRuntime::Value v0{a0};
@@ -1524,8 +1524,8 @@ int8_t* Meos_pcpatch_npoints_0(int8_t* a0, int8_t* out)
         return MeosRuntime::number<int32_t>(out, int32_t{});
     }
     meos_errno_reset();
-    auto r = pcpatch_npoints(static_cast<Pcpatch*>(v0.get()));
-    MeosRuntime::raised("pcpatch_npoints");
+    auto r = pcpatch_num_points(static_cast<Pcpatch*>(v0.get()));
+    MeosRuntime::raised("pcpatch_num_points");
     return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
 }
 
@@ -6007,12 +6007,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_pcpatch_npoints_0",
+            .key = "Meos_pcpatch_num_points_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
                 {
                     return MeosPhysicalFunction(
-                        MeosKernel{&Meos_pcpatch_npoints_0},
+                        MeosKernel{&Meos_pcpatch_num_points_0},
                         {DataType::Type::VARSIZED},
                         DataType::Type::INT32,
                         false,

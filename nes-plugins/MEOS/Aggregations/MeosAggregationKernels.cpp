@@ -5211,7 +5211,7 @@ constexpr MeosAggregateKernels MeosAggregate_tCount_9Kernels{
     &MeosAggregate_tCount_9::Finish,
     MeosAggregate_tCount_9::StateSize};
 
-struct MeosAggregate_tnpoints_0Ops
+struct MeosAggregate_tNumPoints_0Ops
 {
     struct Row
     {
@@ -5235,7 +5235,7 @@ struct MeosAggregate_tnpoints_0Ops
 
     static void* Transition(void* s, Row& row)
     {
-        return tpcpatch_tnpoints_transfn(static_cast<struct SkipList*>(s), static_cast<Temporal*>(row.a0));
+        return tpcpatch_tnum_points_transfn(static_cast<struct SkipList*>(s), static_cast<Temporal*>(row.a0));
     }
 
     static void Free(Row& row) { std::free(row.a0); }
@@ -5258,14 +5258,14 @@ struct MeosAggregate_tnpoints_0Ops
     static int64_t Order(const Row&) { return 0; }
 };
 
-constexpr std::array<DataType::Type, 0> MeosAggregate_tnpoints_0Literals{};
-using MeosAggregate_tnpoints_0 = MeosRuntime::MeosAggregate<MeosAggregate_tnpoints_0Ops>;
-constexpr MeosAggregateKernels MeosAggregate_tnpoints_0Kernels{
-    &MeosAggregate_tnpoints_0::Initialize,
-    &MeosAggregate_tnpoints_0::Update,
-    &MeosAggregate_tnpoints_0::Combine,
-    &MeosAggregate_tnpoints_0::Finish,
-    MeosAggregate_tnpoints_0::StateSize};
+constexpr std::array<DataType::Type, 0> MeosAggregate_tNumPoints_0Literals{};
+using MeosAggregate_tNumPoints_0 = MeosRuntime::MeosAggregate<MeosAggregate_tNumPoints_0Ops>;
+constexpr MeosAggregateKernels MeosAggregate_tNumPoints_0Kernels{
+    &MeosAggregate_tNumPoints_0::Initialize,
+    &MeosAggregate_tNumPoints_0::Update,
+    &MeosAggregate_tNumPoints_0::Combine,
+    &MeosAggregate_tNumPoints_0::Finish,
+    MeosAggregate_tNumPoints_0::StateSize};
 
 struct MeosAggregate_tdensity_0Ops
 {
@@ -16614,12 +16614,15 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "AggregationPhysicalFunctionRegistry",
-            .key = "MeosAggregate_tnpoints_0",
+            .key = "MeosAggregate_tNumPoints_0",
             .entry = std::any{AggregationPhysicalFunctionRegistry::EntryType{
                 [](AggregationPhysicalFunctionRegistryArguments arguments) -> AggregationPhysicalFunctionRegistryReturnType
                 {
                     return meosAggregation(
-                        std::move(arguments), DataType::Type::VARSIZED, MeosAggregate_tnpoints_0Literals, MeosAggregate_tnpoints_0Kernels);
+                        std::move(arguments),
+                        DataType::Type::VARSIZED,
+                        MeosAggregate_tNumPoints_0Literals,
+                        MeosAggregate_tNumPoints_0Kernels);
                 }}}});
     descriptor.entries.push_back(
         EntryProvision{

@@ -19008,77 +19008,79 @@ constexpr std::array<MeosOverload, 3> overloads1206{
     MeosOverload{arguments1206_2, "FLOATSPAN", "Meos_tnumber_to_span_2", false}};
 constexpr std::array<std::string_view, 1> arguments1207_0{"STBOX"};
 constexpr std::array<MeosOverload, 1> overloads1207{MeosOverload{arguments1207_0, "FLOAT64", "Meos_stbox_volume_0", true}};
-constexpr std::array<std::string_view, 1> arguments1208_0{"TBOOL"};
-constexpr std::array<MeosOverload, 1> overloads1208{MeosOverload{arguments1208_0, "TSTZSPANSET", "Meos_tbool_when_true_0", true}};
-constexpr std::array<std::string_view, 1> arguments1209_0{"BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments1209_1{"BIGINTSPANSET", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1209_2{"BIGINTSPANSET"};
-constexpr std::array<std::string_view, 1> arguments1209_3{"FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments1209_4{"FLOATSPANSET", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1209_5{"FLOATSPANSET"};
-constexpr std::array<std::string_view, 1> arguments1209_6{"INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments1209_7{"INTSPANSET", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1209_8{"INTSPANSET"};
-constexpr std::array<MeosOverload, 9> overloads1209{
-    MeosOverload{arguments1209_0, "INT64", "Meos_bigintspan_width_0", false},
-    MeosOverload{arguments1209_1, "INT64", "Meos_bigintspanset_width_0", false},
-    MeosOverload{arguments1209_2, "INT64", "Meos_bigintspanset_width_0_1", false},
-    MeosOverload{arguments1209_3, "FLOAT64", "Meos_floatspan_width_0", false},
-    MeosOverload{arguments1209_4, "FLOAT64", "Meos_floatspanset_width_0", false},
-    MeosOverload{arguments1209_5, "FLOAT64", "Meos_floatspanset_width_0_1", false},
-    MeosOverload{arguments1209_6, "INT32", "Meos_intspan_width_0", false},
-    MeosOverload{arguments1209_7, "INT32", "Meos_intspanset_width_0", false},
-    MeosOverload{arguments1209_8, "INT32", "Meos_intspanset_width_0_1", false}};
-constexpr std::array<std::string_view, 1> arguments1210_0{"TBOX"};
-constexpr std::array<std::string_view, 1> arguments1210_1{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments1210_2{"TPCBOX"};
-constexpr std::array<MeosOverload, 3> overloads1210{
-    MeosOverload{arguments1210_0, "FLOAT64", "Meos_tbox_xmax_0", true},
-    MeosOverload{arguments1210_1, "FLOAT64", "Meos_stbox_xmax_0", true},
-    MeosOverload{arguments1210_2, "FLOAT64", "Meos_tpcbox_xmax_0", true}};
+constexpr std::array<std::string_view, 2> arguments1208_0{"DATESPAN", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads1208{MeosOverload{arguments1208_0, "DATESET", "Meos_datespan_weekdays_0", true}};
+constexpr std::array<std::string_view, 1> arguments1209_0{"TBOOL"};
+constexpr std::array<MeosOverload, 1> overloads1209{MeosOverload{arguments1209_0, "TSTZSPANSET", "Meos_tbool_when_true_0", true}};
+constexpr std::array<std::string_view, 1> arguments1210_0{"BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments1210_1{"BIGINTSPANSET", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1210_2{"BIGINTSPANSET"};
+constexpr std::array<std::string_view, 1> arguments1210_3{"FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments1210_4{"FLOATSPANSET", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1210_5{"FLOATSPANSET"};
+constexpr std::array<std::string_view, 1> arguments1210_6{"INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments1210_7{"INTSPANSET", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1210_8{"INTSPANSET"};
+constexpr std::array<MeosOverload, 9> overloads1210{
+    MeosOverload{arguments1210_0, "INT64", "Meos_bigintspan_width_0", false},
+    MeosOverload{arguments1210_1, "INT64", "Meos_bigintspanset_width_0", false},
+    MeosOverload{arguments1210_2, "INT64", "Meos_bigintspanset_width_0_1", false},
+    MeosOverload{arguments1210_3, "FLOAT64", "Meos_floatspan_width_0", false},
+    MeosOverload{arguments1210_4, "FLOAT64", "Meos_floatspanset_width_0", false},
+    MeosOverload{arguments1210_5, "FLOAT64", "Meos_floatspanset_width_0_1", false},
+    MeosOverload{arguments1210_6, "INT32", "Meos_intspan_width_0", false},
+    MeosOverload{arguments1210_7, "INT32", "Meos_intspanset_width_0", false},
+    MeosOverload{arguments1210_8, "INT32", "Meos_intspanset_width_0_1", false}};
 constexpr std::array<std::string_view, 1> arguments1211_0{"TBOX"};
-constexpr std::array<MeosOverload, 1> overloads1211{MeosOverload{arguments1211_0, "BOOLEAN", "Meos_tbox_xmax_inc_0", true}};
+constexpr std::array<std::string_view, 1> arguments1211_1{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments1211_2{"TPCBOX"};
+constexpr std::array<MeosOverload, 3> overloads1211{
+    MeosOverload{arguments1211_0, "FLOAT64", "Meos_tbox_xmax_0", true},
+    MeosOverload{arguments1211_1, "FLOAT64", "Meos_stbox_xmax_0", true},
+    MeosOverload{arguments1211_2, "FLOAT64", "Meos_tpcbox_xmax_0", true}};
 constexpr std::array<std::string_view, 1> arguments1212_0{"TBOX"};
-constexpr std::array<std::string_view, 1> arguments1212_1{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments1212_2{"TPCBOX"};
-constexpr std::array<MeosOverload, 3> overloads1212{
-    MeosOverload{arguments1212_0, "FLOAT64", "Meos_tbox_xmin_0", true},
-    MeosOverload{arguments1212_1, "FLOAT64", "Meos_stbox_xmin_0", true},
-    MeosOverload{arguments1212_2, "FLOAT64", "Meos_tpcbox_xmin_0", true}};
+constexpr std::array<MeosOverload, 1> overloads1212{MeosOverload{arguments1212_0, "BOOLEAN", "Meos_tbox_xmax_inc_0", true}};
 constexpr std::array<std::string_view, 1> arguments1213_0{"TBOX"};
-constexpr std::array<MeosOverload, 1> overloads1213{MeosOverload{arguments1213_0, "BOOLEAN", "Meos_tbox_xmin_inc_0", true}};
-constexpr std::array<std::string_view, 1> arguments1214_0{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments1214_1{"TPCBOX"};
-constexpr std::array<MeosOverload, 2> overloads1214{
-    MeosOverload{arguments1214_0, "FLOAT64", "Meos_stbox_ymax_0", true},
-    MeosOverload{arguments1214_1, "FLOAT64", "Meos_tpcbox_ymax_0", true}};
+constexpr std::array<std::string_view, 1> arguments1213_1{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments1213_2{"TPCBOX"};
+constexpr std::array<MeosOverload, 3> overloads1213{
+    MeosOverload{arguments1213_0, "FLOAT64", "Meos_tbox_xmin_0", true},
+    MeosOverload{arguments1213_1, "FLOAT64", "Meos_stbox_xmin_0", true},
+    MeosOverload{arguments1213_2, "FLOAT64", "Meos_tpcbox_xmin_0", true}};
+constexpr std::array<std::string_view, 1> arguments1214_0{"TBOX"};
+constexpr std::array<MeosOverload, 1> overloads1214{MeosOverload{arguments1214_0, "BOOLEAN", "Meos_tbox_xmin_inc_0", true}};
 constexpr std::array<std::string_view, 1> arguments1215_0{"STBOX"};
 constexpr std::array<std::string_view, 1> arguments1215_1{"TPCBOX"};
 constexpr std::array<MeosOverload, 2> overloads1215{
-    MeosOverload{arguments1215_0, "FLOAT64", "Meos_stbox_ymin_0", true},
-    MeosOverload{arguments1215_1, "FLOAT64", "Meos_tpcbox_ymin_0", true}};
-constexpr std::array<std::string_view, 1> arguments1216_0{"POSE"};
-constexpr std::array<std::string_view, 1> arguments1216_1{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments1216_2{"TRGEOMETRY"};
-constexpr std::array<MeosOverload, 3> overloads1216{
-    MeosOverload{arguments1216_0, "FLOAT64", "Meos_pose_yaw_0", true},
-    MeosOverload{arguments1216_1, "TFLOAT", "Meos_tpose_yaw_0", true},
-    MeosOverload{arguments1216_2, "TFLOAT", "Meos_trgeometry_yaw_0", true}};
-constexpr std::array<std::string_view, 1> arguments1217_0{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments1217_1{"TPCBOX"};
-constexpr std::array<MeosOverload, 2> overloads1217{
-    MeosOverload{arguments1217_0, "FLOAT64", "Meos_stbox_zmax_0", true},
-    MeosOverload{arguments1217_1, "FLOAT64", "Meos_tpcbox_zmax_0", true}};
+    MeosOverload{arguments1215_0, "FLOAT64", "Meos_stbox_ymax_0", true},
+    MeosOverload{arguments1215_1, "FLOAT64", "Meos_tpcbox_ymax_0", true}};
+constexpr std::array<std::string_view, 1> arguments1216_0{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments1216_1{"TPCBOX"};
+constexpr std::array<MeosOverload, 2> overloads1216{
+    MeosOverload{arguments1216_0, "FLOAT64", "Meos_stbox_ymin_0", true},
+    MeosOverload{arguments1216_1, "FLOAT64", "Meos_tpcbox_ymin_0", true}};
+constexpr std::array<std::string_view, 1> arguments1217_0{"POSE"};
+constexpr std::array<std::string_view, 1> arguments1217_1{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments1217_2{"TRGEOMETRY"};
+constexpr std::array<MeosOverload, 3> overloads1217{
+    MeosOverload{arguments1217_0, "FLOAT64", "Meos_pose_yaw_0", true},
+    MeosOverload{arguments1217_1, "TFLOAT", "Meos_tpose_yaw_0", true},
+    MeosOverload{arguments1217_2, "TFLOAT", "Meos_trgeometry_yaw_0", true}};
 constexpr std::array<std::string_view, 1> arguments1218_0{"STBOX"};
 constexpr std::array<std::string_view, 1> arguments1218_1{"TPCBOX"};
 constexpr std::array<MeosOverload, 2> overloads1218{
-    MeosOverload{arguments1218_0, "FLOAT64", "Meos_stbox_zmin_0", true},
-    MeosOverload{arguments1218_1, "FLOAT64", "Meos_tpcbox_zmin_0", true}};
+    MeosOverload{arguments1218_0, "FLOAT64", "Meos_stbox_zmax_0", true},
+    MeosOverload{arguments1218_1, "FLOAT64", "Meos_tpcbox_zmax_0", true}};
+constexpr std::array<std::string_view, 1> arguments1219_0{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments1219_1{"TPCBOX"};
+constexpr std::array<MeosOverload, 2> overloads1219{
+    MeosOverload{arguments1219_0, "FLOAT64", "Meos_stbox_zmin_0", true},
+    MeosOverload{arguments1219_1, "FLOAT64", "Meos_tpcbox_zmin_0", true}};
 }
 
 std::span<const MeosFunction> meosFunctions()
 {
-    static constexpr std::array<MeosFunction, 1219> functions{
+    static constexpr std::array<MeosFunction, 1220> functions{
         {MeosFunction{"SRID", overloads0},
          MeosFunction{"aContains", overloads1},
          MeosFunction{"aCovers", overloads2},
@@ -20287,17 +20289,18 @@ std::span<const MeosFunction> meosFunctions()
          MeosFunction{"valueSet", overloads1205},
          MeosFunction{"valueSpan", overloads1206},
          MeosFunction{"volume", overloads1207},
-         MeosFunction{"whenTrue", overloads1208},
-         MeosFunction{"width", overloads1209},
-         MeosFunction{"xMax", overloads1210},
-         MeosFunction{"xMaxInc", overloads1211},
-         MeosFunction{"xMin", overloads1212},
-         MeosFunction{"xMinInc", overloads1213},
-         MeosFunction{"yMax", overloads1214},
-         MeosFunction{"yMin", overloads1215},
-         MeosFunction{"yaw", overloads1216},
-         MeosFunction{"zMax", overloads1217},
-         MeosFunction{"zMin", overloads1218}}};
+         MeosFunction{"weekdays", overloads1208},
+         MeosFunction{"whenTrue", overloads1209},
+         MeosFunction{"width", overloads1210},
+         MeosFunction{"xMax", overloads1211},
+         MeosFunction{"xMaxInc", overloads1212},
+         MeosFunction{"xMin", overloads1213},
+         MeosFunction{"xMinInc", overloads1214},
+         MeosFunction{"yMax", overloads1215},
+         MeosFunction{"yMin", overloads1216},
+         MeosFunction{"yaw", overloads1217},
+         MeosFunction{"zMax", overloads1218},
+         MeosFunction{"zMin", overloads1219}}};
     return functions;
 }
 

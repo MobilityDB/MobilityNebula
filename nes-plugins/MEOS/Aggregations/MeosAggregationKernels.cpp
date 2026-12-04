@@ -5267,7 +5267,7 @@ constexpr MeosAggregateKernels MeosAggregate_tNumPoints_0Kernels{
     &MeosAggregate_tNumPoints_0::Finish,
     MeosAggregate_tNumPoints_0::StateSize};
 
-struct MeosAggregate_tdensity_0Ops
+struct MeosAggregate_tDensity_0Ops
 {
     struct Row
     {
@@ -5314,14 +5314,14 @@ struct MeosAggregate_tdensity_0Ops
     static int64_t Order(const Row&) { return 0; }
 };
 
-constexpr std::array<DataType::Type, 0> MeosAggregate_tdensity_0Literals{};
-using MeosAggregate_tdensity_0 = MeosRuntime::MeosAggregate<MeosAggregate_tdensity_0Ops>;
-constexpr MeosAggregateKernels MeosAggregate_tdensity_0Kernels{
-    &MeosAggregate_tdensity_0::Initialize,
-    &MeosAggregate_tdensity_0::Update,
-    &MeosAggregate_tdensity_0::Combine,
-    &MeosAggregate_tdensity_0::Finish,
-    MeosAggregate_tdensity_0::StateSize};
+constexpr std::array<DataType::Type, 0> MeosAggregate_tDensity_0Literals{};
+using MeosAggregate_tDensity_0 = MeosRuntime::MeosAggregate<MeosAggregate_tDensity_0Ops>;
+constexpr MeosAggregateKernels MeosAggregate_tDensity_0Kernels{
+    &MeosAggregate_tDensity_0::Initialize,
+    &MeosAggregate_tDensity_0::Update,
+    &MeosAggregate_tDensity_0::Combine,
+    &MeosAggregate_tDensity_0::Finish,
+    MeosAggregate_tDensity_0::StateSize};
 
 struct MeosAggregate_wCount_8Ops
 {
@@ -16627,12 +16627,12 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "AggregationPhysicalFunctionRegistry",
-            .key = "MeosAggregate_tdensity_0",
+            .key = "MeosAggregate_tDensity_0",
             .entry = std::any{AggregationPhysicalFunctionRegistry::EntryType{
                 [](AggregationPhysicalFunctionRegistryArguments arguments) -> AggregationPhysicalFunctionRegistryReturnType
                 {
                     return meosAggregation(
-                        std::move(arguments), DataType::Type::VARSIZED, MeosAggregate_tdensity_0Literals, MeosAggregate_tdensity_0Kernels);
+                        std::move(arguments), DataType::Type::VARSIZED, MeosAggregate_tDensity_0Literals, MeosAggregate_tDensity_0Kernels);
                 }}}});
     descriptor.entries.push_back(
         EntryProvision{

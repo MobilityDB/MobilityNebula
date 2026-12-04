@@ -494,38 +494,38 @@ constexpr std::array<MeosAggregateOverload, 24> overloads13{
     MeosAggregateOverload{"TFLOAT", literals13_22, "TINT", "MeosAggregate_tCount_22"},
     MeosAggregateOverload{"TTEXT", literals13_23, "TINT", "MeosAggregate_tCount_23"}};
 constexpr std::array<std::string_view, 0> literals14_0{};
-constexpr std::array<std::string_view, 0> literals14_1{};
-constexpr std::array<std::string_view, 0> literals14_2{};
-constexpr std::array<std::string_view, 0> literals14_3{};
-constexpr std::array<MeosAggregateOverload, 4> overloads14{
-    MeosAggregateOverload{"TINT", literals14_0, "TINT", "MeosAggregate_tMaxAgg_0"},
-    MeosAggregateOverload{"TBIGINT", literals14_1, "TBIGINT", "MeosAggregate_tMaxAgg_1"},
-    MeosAggregateOverload{"TFLOAT", literals14_2, "TFLOAT", "MeosAggregate_tMaxAgg_2"},
-    MeosAggregateOverload{"TTEXT", literals14_3, "TTEXT", "MeosAggregate_tMaxAgg_3"}};
+constexpr std::array<MeosAggregateOverload, 1> overloads14{
+    MeosAggregateOverload{"TPCPATCH", literals14_0, "TFLOAT", "MeosAggregate_tDensity_0"}};
 constexpr std::array<std::string_view, 0> literals15_0{};
 constexpr std::array<std::string_view, 0> literals15_1{};
 constexpr std::array<std::string_view, 0> literals15_2{};
 constexpr std::array<std::string_view, 0> literals15_3{};
 constexpr std::array<MeosAggregateOverload, 4> overloads15{
-    MeosAggregateOverload{"TINT", literals15_0, "TINT", "MeosAggregate_tMinAgg_0"},
-    MeosAggregateOverload{"TBIGINT", literals15_1, "TBIGINT", "MeosAggregate_tMinAgg_1"},
-    MeosAggregateOverload{"TFLOAT", literals15_2, "TFLOAT", "MeosAggregate_tMinAgg_2"},
-    MeosAggregateOverload{"TTEXT", literals15_3, "TTEXT", "MeosAggregate_tMinAgg_3"}};
+    MeosAggregateOverload{"TINT", literals15_0, "TINT", "MeosAggregate_tMaxAgg_0"},
+    MeosAggregateOverload{"TBIGINT", literals15_1, "TBIGINT", "MeosAggregate_tMaxAgg_1"},
+    MeosAggregateOverload{"TFLOAT", literals15_2, "TFLOAT", "MeosAggregate_tMaxAgg_2"},
+    MeosAggregateOverload{"TTEXT", literals15_3, "TTEXT", "MeosAggregate_tMaxAgg_3"}};
 constexpr std::array<std::string_view, 0> literals16_0{};
-constexpr std::array<MeosAggregateOverload, 1> overloads16{
-    MeosAggregateOverload{"TPCPATCH", literals16_0, "TINT", "MeosAggregate_tNumPoints_0"}};
+constexpr std::array<std::string_view, 0> literals16_1{};
+constexpr std::array<std::string_view, 0> literals16_2{};
+constexpr std::array<std::string_view, 0> literals16_3{};
+constexpr std::array<MeosAggregateOverload, 4> overloads16{
+    MeosAggregateOverload{"TINT", literals16_0, "TINT", "MeosAggregate_tMinAgg_0"},
+    MeosAggregateOverload{"TBIGINT", literals16_1, "TBIGINT", "MeosAggregate_tMinAgg_1"},
+    MeosAggregateOverload{"TFLOAT", literals16_2, "TFLOAT", "MeosAggregate_tMinAgg_2"},
+    MeosAggregateOverload{"TTEXT", literals16_3, "TTEXT", "MeosAggregate_tMinAgg_3"}};
 constexpr std::array<std::string_view, 0> literals17_0{};
-constexpr std::array<MeosAggregateOverload, 1> overloads17{MeosAggregateOverload{"TBOOL", literals17_0, "TBOOL", "MeosAggregate_tOrAgg_0"}};
+constexpr std::array<MeosAggregateOverload, 1> overloads17{
+    MeosAggregateOverload{"TPCPATCH", literals17_0, "TINT", "MeosAggregate_tNumPoints_0"}};
 constexpr std::array<std::string_view, 0> literals18_0{};
-constexpr std::array<std::string_view, 0> literals18_1{};
-constexpr std::array<std::string_view, 0> literals18_2{};
-constexpr std::array<MeosAggregateOverload, 3> overloads18{
-    MeosAggregateOverload{"TINT", literals18_0, "TINT", "MeosAggregate_tSum_0"},
-    MeosAggregateOverload{"TBIGINT", literals18_1, "TBIGINT", "MeosAggregate_tSum_1"},
-    MeosAggregateOverload{"TFLOAT", literals18_2, "TFLOAT", "MeosAggregate_tSum_2"}};
+constexpr std::array<MeosAggregateOverload, 1> overloads18{MeosAggregateOverload{"TBOOL", literals18_0, "TBOOL", "MeosAggregate_tOrAgg_0"}};
 constexpr std::array<std::string_view, 0> literals19_0{};
-constexpr std::array<MeosAggregateOverload, 1> overloads19{
-    MeosAggregateOverload{"TPCPATCH", literals19_0, "TFLOAT", "MeosAggregate_tdensity_0"}};
+constexpr std::array<std::string_view, 0> literals19_1{};
+constexpr std::array<std::string_view, 0> literals19_2{};
+constexpr std::array<MeosAggregateOverload, 3> overloads19{
+    MeosAggregateOverload{"TINT", literals19_0, "TINT", "MeosAggregate_tSum_0"},
+    MeosAggregateOverload{"TBIGINT", literals19_1, "TBIGINT", "MeosAggregate_tSum_1"},
+    MeosAggregateOverload{"TFLOAT", literals19_2, "TFLOAT", "MeosAggregate_tSum_2"}};
 constexpr std::array<std::string_view, 1> literals20_0{"VARSIZED"};
 constexpr std::array<std::string_view, 1> literals20_1{"VARSIZED"};
 constexpr std::array<std::string_view, 1> literals20_2{"VARSIZED"};
@@ -610,12 +610,12 @@ std::span<const MeosAggregate> meosAggregates()
          MeosAggregate{"tAvg", overloads11},
          MeosAggregate{"tCentroid", overloads12},
          MeosAggregate{"tCount", overloads13},
-         MeosAggregate{"tMaxAgg", overloads14},
-         MeosAggregate{"tMinAgg", overloads15},
-         MeosAggregate{"tNumPoints", overloads16},
-         MeosAggregate{"tOrAgg", overloads17},
-         MeosAggregate{"tSum", overloads18},
-         MeosAggregate{"tdensity", overloads19},
+         MeosAggregate{"tDensity", overloads14},
+         MeosAggregate{"tMaxAgg", overloads15},
+         MeosAggregate{"tMinAgg", overloads16},
+         MeosAggregate{"tNumPoints", overloads17},
+         MeosAggregate{"tOrAgg", overloads18},
+         MeosAggregate{"tSum", overloads19},
          MeosAggregate{"wAvgAgg", overloads20},
          MeosAggregate{"wCount", overloads21},
          MeosAggregate{"wMax", overloads22},

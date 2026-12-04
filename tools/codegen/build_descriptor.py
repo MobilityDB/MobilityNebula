@@ -1326,7 +1326,7 @@ def write_ledger(path, catalog, shapes):
     with open(path, "w") as fh:
         fh.write(LEDGER_PREAMBLE)
         fh.write("# MobilityNebula coverage ledger — every public MEOS function in exactly\n")
-        fh.write("# one bucket. Regenerate with build_descriptor.py --catalog <idl> --ledger.\n")
+        fh.write("# one bucket. Regenerate with build_descriptor.py --ledger tools/codegen/coverage-ledger.txt.\n")
         for r in rows:
             fh.write(r + "\n")
     return tally, len(rows)
@@ -1334,8 +1334,9 @@ def write_ledger(path, catalog, shapes):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--shapes", required=True,
-                    help="comma-separated SHAPE names to apply (order = match priority)")
+    ap.add_argument("--shapes", default=",".join(SHAPES),
+                    help="comma-separated SHAPE names to apply (order = match priority; "
+                         "default: every shape of SHAPES, in its order)")
     ap.add_argument("--out", help="descriptor JSON output path")
     # The catalog tools/refresh.conf's CATALOG_DEST stages, as #main of
     # check_no_hand_meos_facts.py reads it

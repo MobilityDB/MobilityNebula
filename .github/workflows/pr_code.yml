@@ -46,13 +46,15 @@ jobs:
       - name: Check the generator tables against the catalog
         run: python3 tools/codegen/check_no_hand_meos_facts.py
 
-      - name: Build the operator descriptor and the coverage ledger
+      - name: Build the operator descriptor and the coverage ledger, and compare the ledger with the committed one
         run: |
-          SHAPES=$(python3 -c "import sys; sys.path.insert(0, 'tools/codegen'); import build_descriptor as b; print(','.join(b.SHAPES))")
           python3 tools/codegen/build_descriptor.py \
-            --shapes "$SHAPES" \
             --out "$RUNNER_TEMP/descriptor.json" \
-            --ledger "$RUNNER_TEMP/coverage-ledger.txt"
+            --ledger tools/codegen/coverage-ledger.txt
+          if ! git diff --exit-code --stat -- tools/codegen/coverage-ledger.txt; then
+            echo "::error::the coverage ledger derived from the catalog of MEOS_COMMIT differs from the committed one: run python3 tools/codegen/build_descriptor.py --ledger tools/codegen/coverage-ledger.txt and commit its output"
+            exit 1
+          fi
 
       - name: Emit the operators
         run: |

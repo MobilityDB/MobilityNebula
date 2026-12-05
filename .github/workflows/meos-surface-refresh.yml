@@ -55,9 +55,6 @@ jobs:
           base: main
           title: Advance the MEOS commit and regenerate the MEOS plugin
           body: |
-            The committed MEOS plugin drifted from a fresh derivation of the MEOS catalog at
-            MobilityDB/MobilityDB master; this regenerates `nes-plugins/MEOS`, whose `MEOS_COMMIT` the
-            generator moves to the commit the catalog is derived from, so the plugin and the libmeos it
-            calls stay one commit.
+            The committed MEOS plugin drifted from a fresh derivation of the MEOS catalog at MobilityDB/MobilityDB master; this regenerates `nes-plugins/MEOS`, whose `MEOS_COMMIT` the generator moves to the commit the catalog is derived from, so the plugin and the libmeos it calls stay one commit.
 
             Opened by the `Refresh the MEOS plugin from MobilityDB master` workflow.

@@ -8649,10 +8649,12 @@ constexpr std::array<std::string_view, 2> arguments447_0{"RASTER", "RASTER"};
 constexpr std::array<MeosOverload, 1> overloads447{
     MeosOverload{arguments447_0, "VARSIZED", "Meos_raster_not_same_alignment_reason_0", false}};
 constexpr std::array<std::string_view, 2> arguments448_0{"INT64", "FLOAT64"};
-constexpr std::array<std::string_view, 2> arguments448_1{"GEOMETRY", "FLOAT64"};
-constexpr std::array<MeosOverload, 2> overloads448{
+constexpr std::array<std::string_view, 1> arguments448_1{"GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments448_2{"GEOMETRY", "FLOAT64"};
+constexpr std::array<MeosOverload, 3> overloads448{
     MeosOverload{arguments448_0, "NPOINT", "Meos_npoint_make_0", false},
-    MeosOverload{arguments448_1, "NPOINT", "Meos_geompoint_to_npoint_1", true}};
+    MeosOverload{arguments448_1, "NPOINT", "Meos_geompoint_to_npoint_0", true},
+    MeosOverload{arguments448_2, "NPOINT", "Meos_geompoint_to_npoint_tolerance_0", true}};
 constexpr std::array<std::string_view, 1> arguments449_0{"TNPOINT"};
 constexpr std::array<MeosOverload, 1> overloads449{MeosOverload{arguments449_0, "TFLOAT", "Meos_tnpoint_cumulative_length_0", false}};
 constexpr std::array<std::string_view, 1> arguments450_0{"BYTEA"};

@@ -1246,6 +1246,7 @@ GENERATED:temporal_geom_transform	geometry_tpose_to_trgeometry
 GAP	geompoint_make2d
 GAP	geompoint_make3dz
 DEFERRED:category-conversion	geompoint_to_npoint
+DEFERRED:category-conversion	geompoint_to_npoint_tolerance
 RESIDUE:io	geomset_in
 DEFERRED:category-conversion	geomset_to_geogset
 RESIDUE:out-param-scalar	geomval_arr_free
@@ -1926,6 +1927,8 @@ RESIDUE:io	nsegment_from_hexwkb
 RESIDUE:io	nsegment_from_wkb
 GENERATED:two_static_values	nsegment_ge
 GENERATED:two_static_values	nsegment_gt
+GAP	nsegment_hash
+GAP	nsegment_hash_extended
 RESIDUE:io	nsegment_in
 GENERATED:two_static_values	nsegment_le
 GENERATED:two_static_values	nsegment_lt

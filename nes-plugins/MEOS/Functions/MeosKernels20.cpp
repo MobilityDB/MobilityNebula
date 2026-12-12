@@ -3098,7 +3098,7 @@ int8_t* Meos_nad_tbox_tbox_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tbox_tbox(static_cast<TBox*>(v0.get()), static_cast<TBox*>(v1.get()));
     MeosRuntime::raised("nad_tbox_tbox");
-    if (r == std::numeric_limits<double>::max())
+    if (r < 0)
     {
         return MeosRuntime::absent();
     }
@@ -3192,10 +3192,6 @@ int8_t* Meos_nad_tfloat_float_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tfloat_float(static_cast<Temporal*>(v0.get()), static_cast<double>(MeosRuntime::number<double>(a1)));
     MeosRuntime::raised("nad_tfloat_float");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3210,10 +3206,6 @@ int8_t* Meos_nad_tfloat_float_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tfloat_float(static_cast<Temporal*>(v1.get()), static_cast<double>(MeosRuntime::number<double>(a0)));
     MeosRuntime::raised("nad_tfloat_float");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3233,10 +3225,6 @@ int8_t* Meos_nad_tfloat_floatspan_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tfloat_floatspan(static_cast<Temporal*>(v0.get()), static_cast<Span*>(v1.get()));
     MeosRuntime::raised("nad_tfloat_floatspan");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3256,10 +3244,6 @@ int8_t* Meos_nad_tfloat_floatspan_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tfloat_floatspan(static_cast<Temporal*>(v1.get()), static_cast<Span*>(v0.get()));
     MeosRuntime::raised("nad_tfloat_floatspan");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3279,7 +3263,7 @@ int8_t* Meos_nad_tfloat_tfloat_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tfloat_tfloat(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("nad_tfloat_tfloat");
-    if (r == std::numeric_limits<double>::max())
+    if (r < 0)
     {
         return MeosRuntime::absent();
     }
@@ -3302,6 +3286,10 @@ int8_t* Meos_nad_tfloat_tbox_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tfloat_tbox(static_cast<Temporal*>(v0.get()), static_cast<TBox*>(v1.get()));
     MeosRuntime::raised("nad_tfloat_tbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3321,6 +3309,10 @@ int8_t* Meos_nad_tfloat_tbox_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tfloat_tbox(static_cast<Temporal*>(v1.get()), static_cast<TBox*>(v0.get()));
     MeosRuntime::raised("nad_tfloat_tbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3335,10 +3327,6 @@ int8_t* Meos_nad_tbigint_bigint_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tbigint_bigint(static_cast<Temporal*>(v0.get()), static_cast<int64_t>(MeosRuntime::number<int64_t>(a1)));
     MeosRuntime::raised("nad_tbigint_bigint");
-    if (r == std::numeric_limits<int64_t>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3353,10 +3341,6 @@ int8_t* Meos_nad_tbigint_bigint_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tbigint_bigint(static_cast<Temporal*>(v1.get()), static_cast<int64_t>(MeosRuntime::number<int64_t>(a0)));
     MeosRuntime::raised("nad_tbigint_bigint");
-    if (r == std::numeric_limits<int64_t>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3376,10 +3360,6 @@ int8_t* Meos_nad_tbigint_bigintspan_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tbigint_bigintspan(static_cast<Temporal*>(v0.get()), static_cast<Span*>(v1.get()));
     MeosRuntime::raised("nad_tbigint_bigintspan");
-    if (r == std::numeric_limits<int64_t>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3399,10 +3379,6 @@ int8_t* Meos_nad_tbigint_bigintspan_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tbigint_bigintspan(static_cast<Temporal*>(v1.get()), static_cast<Span*>(v0.get()));
     MeosRuntime::raised("nad_tbigint_bigintspan");
-    if (r == std::numeric_limits<int64_t>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3422,6 +3398,10 @@ int8_t* Meos_nad_tbigint_tbox_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tbigint_tbox(static_cast<Temporal*>(v0.get()), static_cast<TBox*>(v1.get()));
     MeosRuntime::raised("nad_tbigint_tbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3441,6 +3421,10 @@ int8_t* Meos_nad_tbigint_tbox_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tbigint_tbox(static_cast<Temporal*>(v1.get()), static_cast<TBox*>(v0.get()));
     MeosRuntime::raised("nad_tbigint_tbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3460,7 +3444,7 @@ int8_t* Meos_nad_tbigint_tbigint_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tbigint_tbigint(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("nad_tbigint_tbigint");
-    if (r == std::numeric_limits<int64_t>::max())
+    if (r < 0)
     {
         return MeosRuntime::absent();
     }
@@ -3478,10 +3462,6 @@ int8_t* Meos_nad_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("nad_tint_int");
-    if (r == std::numeric_limits<int>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3496,10 +3476,6 @@ int8_t* Meos_nad_tint_int_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tint_int(static_cast<Temporal*>(v1.get()), static_cast<int>(MeosRuntime::number<int32_t>(a0)));
     MeosRuntime::raised("nad_tint_int");
-    if (r == std::numeric_limits<int>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3519,10 +3495,6 @@ int8_t* Meos_nad_tint_intspan_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tint_intspan(static_cast<Temporal*>(v0.get()), static_cast<Span*>(v1.get()));
     MeosRuntime::raised("nad_tint_intspan");
-    if (r == std::numeric_limits<int>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3542,10 +3514,6 @@ int8_t* Meos_nad_tint_intspan_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tint_intspan(static_cast<Temporal*>(v1.get()), static_cast<Span*>(v0.get()));
     MeosRuntime::raised("nad_tint_intspan");
-    if (r == std::numeric_limits<int>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3565,6 +3533,10 @@ int8_t* Meos_nad_tint_tbox_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tint_tbox(static_cast<Temporal*>(v0.get()), static_cast<TBox*>(v1.get()));
     MeosRuntime::raised("nad_tint_tbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3584,6 +3556,10 @@ int8_t* Meos_nad_tint_tbox_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tint_tbox(static_cast<Temporal*>(v1.get()), static_cast<TBox*>(v0.get()));
     MeosRuntime::raised("nad_tint_tbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3603,7 +3579,7 @@ int8_t* Meos_nad_tint_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tint_tint(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("nad_tint_tint");
-    if (r == std::numeric_limits<int>::max())
+    if (r < 0)
     {
         return MeosRuntime::absent();
     }
@@ -7557,7 +7533,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tfloat_float_0},
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7571,7 +7547,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tfloat_float_1},
                         {DataType::Type::FLOAT64, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7585,7 +7561,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tfloat_floatspan_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7599,7 +7575,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tfloat_floatspan_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7627,7 +7603,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tfloat_tbox_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7641,7 +7617,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tfloat_tbox_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7655,7 +7631,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tbigint_bigint_0},
                         {DataType::Type::VARSIZED, DataType::Type::INT64},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7669,7 +7645,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tbigint_bigint_1},
                         {DataType::Type::INT64, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7683,7 +7659,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tbigint_bigintspan_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7697,7 +7673,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tbigint_bigintspan_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7711,7 +7687,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tbigint_tbox_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7725,7 +7701,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tbigint_tbox_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7753,7 +7729,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tint_int_0},
                         {DataType::Type::VARSIZED, DataType::Type::INT32},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7767,7 +7743,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tint_int_1},
                         {DataType::Type::INT32, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7781,7 +7757,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tint_intspan_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7795,7 +7771,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tint_intspan_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7809,7 +7785,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tint_tbox_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7823,7 +7799,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tint_tbox_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(

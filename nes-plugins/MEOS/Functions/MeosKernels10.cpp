@@ -3801,10 +3801,6 @@ int8_t* Meos_tnumber_integral_0(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = tnumber_integral(static_cast<Temporal*>(v0.get()));
     MeosRuntime::raised("tnumber_integral");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3819,10 +3815,6 @@ int8_t* Meos_tnumber_integral_1(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = tnumber_integral(static_cast<Temporal*>(v0.get()));
     MeosRuntime::raised("tnumber_integral");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3837,10 +3829,6 @@ int8_t* Meos_tnumber_integral_2(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = tnumber_integral(static_cast<Temporal*>(v0.get()));
     MeosRuntime::raised("tnumber_integral");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3855,10 +3843,6 @@ int8_t* Meos_tnumber_twavg_0(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = tnumber_twavg(static_cast<Temporal*>(v0.get()));
     MeosRuntime::raised("tnumber_twavg");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3873,10 +3857,6 @@ int8_t* Meos_tnumber_twavg_1(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = tnumber_twavg(static_cast<Temporal*>(v0.get()));
     MeosRuntime::raised("tnumber_twavg");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3891,10 +3871,6 @@ int8_t* Meos_tnumber_twavg_2(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = tnumber_twavg(static_cast<Temporal*>(v0.get()));
     MeosRuntime::raised("tnumber_twavg");
-    if (r == std::numeric_limits<double>::max())
-    {
-        return MeosRuntime::absent();
-    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -7441,7 +7417,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tnumber_integral_0},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7455,7 +7431,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tnumber_integral_1},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7469,7 +7445,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tnumber_integral_2},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7483,7 +7459,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tnumber_twavg_0},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7497,7 +7473,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tnumber_twavg_1},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7511,7 +7487,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tnumber_twavg_2},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        true,
+                        false,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(

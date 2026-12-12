@@ -1542,7 +1542,7 @@ int8_t* Meos_meos_pc_schema_srid_0(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = meos_pc_schema_srid(static_cast<uint32_t>(MeosRuntime::number<int32_t>(a0)));
     MeosRuntime::raised("meos_pc_schema_srid");
-    if (r == SRID_INVALID)
+    if (r == 1000001)
     {
         return MeosRuntime::absent();
     }

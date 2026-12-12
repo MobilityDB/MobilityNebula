@@ -602,9 +602,6 @@ SQL_SCALAR = {
 C_NUMBER = {'bool', 'int', 'int16_t', 'int32_t', 'uint32_t', 'int64_t', 'uint64_t', 'double', 'uint8_t'}
 # The guards of a PG wrapper returning NULL for a null pointer it receives (shape.nullableResult)
 POINTER_NULL = {'if (! result)', 'if (result == NULL)'}
-# The test on the by-value result `r` under which a MEOS function has no answer, by the encoding the catalog
-# states for it (shape.noAnswer), as MobilityDuck's tools/codegen_duck_udfs.py keeps NO_ANSWER_TEST
-NO_ANSWER_TEST = {'negative': 'r < 0', 'zero': 'r == 0', 'invalid': 'r == SRID_INVALID'}
 # The answer of no value, which the MeosPhysicalFunction reads as NULL
 ABSENT = 'MeosRuntime::absent()'
 KERNELS_PER_FILE = 250
@@ -914,15 +911,14 @@ class FunctionLayer:
         return None
 
     def null_guard(self, f, rc):
-        """The test answering no value where MEOS has no answer for a result `r` carried by value, by the encoding
-        the catalog states for it (shape.noAnswer), read off #NO_ANSWER_TEST as MobilityDuck's no_answer_test reads
-        it: a signed number answering a negative one (the three-valued predicates, the measures and distances, -1.0
-        for a nearestApproachDistance of trajectories sharing no time), a cell identifier answering 0, an SRID
-        answering SRID_INVALID"""
-        test = NO_ANSWER_TEST.get((f.get('shape') or {}).get('noAnswer'))
+        """The test answering no value where MEOS has no answer for a result `r` carried by value: the comparison
+        and evaluated value the catalog states in shape.noAnswerTest, as MobilityDuck's no_answer_test reads it (a
+        signed number below 0 for the three-valued predicates, the measures and distances, a cell identifier equal
+        to 0, an SRID equal to the value of SRID_INVALID)"""
+        test = (f.get('shape') or {}).get('noAnswerTest')
         if test is None or rc == 'bool':
             return []
-        return [f'    if ({test})\n' + no_value(ABSENT)]
+        return [f"    if (r {test['op']} {test['value']})\n" + no_value(ABSENT)]
 
     def answers_none(self, f, value_out):
         """Whether the kernel of f may answer no value, which makes its result nullable: the value an out-parameter

@@ -4232,6 +4232,10 @@ int8_t* Meos_nad_tpcbox_tpcbox_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tpcbox_tpcbox(static_cast<TPCBox*>(v0.get()), static_cast<TPCBox*>(v1.get()));
     MeosRuntime::raised("nad_tpcbox_tpcbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4251,6 +4255,10 @@ int8_t* Meos_nad_tpointcloud_tpcbox_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tpointcloud_tpcbox(static_cast<Temporal*>(v0.get()), static_cast<TPCBox*>(v1.get()));
     MeosRuntime::raised("nad_tpointcloud_tpcbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4270,6 +4278,10 @@ int8_t* Meos_nad_tpointcloud_tpcbox_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tpointcloud_tpcbox(static_cast<Temporal*>(v0.get()), static_cast<TPCBox*>(v1.get()));
     MeosRuntime::raised("nad_tpointcloud_tpcbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4289,6 +4301,10 @@ int8_t* Meos_nad_tpointcloud_tpcbox_2(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tpointcloud_tpcbox(static_cast<Temporal*>(v1.get()), static_cast<TPCBox*>(v0.get()));
     MeosRuntime::raised("nad_tpointcloud_tpcbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4308,6 +4324,10 @@ int8_t* Meos_nad_tpointcloud_tpcbox_3(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tpointcloud_tpcbox(static_cast<Temporal*>(v1.get()), static_cast<TPCBox*>(v0.get()));
     MeosRuntime::raised("nad_tpointcloud_tpcbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4327,6 +4347,10 @@ int8_t* Meos_nad_tpointcloud_tpointcloud_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tpointcloud_tpointcloud(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("nad_tpointcloud_tpointcloud");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4346,6 +4370,10 @@ int8_t* Meos_nad_tpointcloud_tpointcloud_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tpointcloud_tpointcloud(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("nad_tpointcloud_tpointcloud");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4480,6 +4508,10 @@ int8_t* Meos_nad_tpcpoint_geo_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tpcpoint_geo(static_cast<Temporal*>(v0.get()), static_cast<GSERIALIZED*>(v1.get()));
     MeosRuntime::raised("nad_tpcpoint_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4499,6 +4531,10 @@ int8_t* Meos_nad_tpcpoint_geo_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tpcpoint_geo(static_cast<Temporal*>(v1.get()), static_cast<GSERIALIZED*>(v0.get()));
     MeosRuntime::raised("nad_tpcpoint_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -7931,7 +7967,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tpcbox_tpcbox_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7945,7 +7981,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tpointcloud_tpcbox_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7959,7 +7995,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tpointcloud_tpcbox_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7973,7 +8009,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tpointcloud_tpcbox_2},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7987,7 +8023,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tpointcloud_tpcbox_3},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -8001,7 +8037,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tpointcloud_tpointcloud_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -8015,7 +8051,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tpointcloud_tpointcloud_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -8099,7 +8135,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tpcpoint_geo_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -8113,7 +8149,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tpcpoint_geo_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(

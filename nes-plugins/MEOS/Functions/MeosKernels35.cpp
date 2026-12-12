@@ -869,6 +869,10 @@ int8_t* Meos_nad_tposechain_geo_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tposechain_geo(static_cast<Temporal*>(v0.get()), static_cast<GSERIALIZED*>(v1.get()));
     MeosRuntime::raised("nad_tposechain_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -888,6 +892,10 @@ int8_t* Meos_nad_tposechain_geo_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tposechain_geo(static_cast<Temporal*>(v0.get()), static_cast<GSERIALIZED*>(v1.get()));
     MeosRuntime::raised("nad_tposechain_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -907,6 +915,10 @@ int8_t* Meos_nad_tposechain_geo_2(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tposechain_geo(static_cast<Temporal*>(v1.get()), static_cast<GSERIALIZED*>(v0.get()));
     MeosRuntime::raised("nad_tposechain_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -926,6 +938,10 @@ int8_t* Meos_nad_tposechain_geo_3(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tposechain_geo(static_cast<Temporal*>(v1.get()), static_cast<GSERIALIZED*>(v0.get()));
     MeosRuntime::raised("nad_tposechain_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -945,6 +961,10 @@ int8_t* Meos_nad_tposechain_posechain_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tposechain_posechain(static_cast<Temporal*>(v0.get()), static_cast<PoseChain*>(v1.get()));
     MeosRuntime::raised("nad_tposechain_posechain");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -964,6 +984,10 @@ int8_t* Meos_nad_tposechain_posechain_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tposechain_posechain(static_cast<Temporal*>(v1.get()), static_cast<PoseChain*>(v0.get()));
     MeosRuntime::raised("nad_tposechain_posechain");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -983,6 +1007,10 @@ int8_t* Meos_nad_tposechain_stbox_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tposechain_stbox(static_cast<Temporal*>(v0.get()), static_cast<STBox*>(v1.get()));
     MeosRuntime::raised("nad_tposechain_stbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -1002,6 +1030,10 @@ int8_t* Meos_nad_tposechain_stbox_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tposechain_stbox(static_cast<Temporal*>(v1.get()), static_cast<STBox*>(v0.get()));
     MeosRuntime::raised("nad_tposechain_stbox");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -1021,6 +1053,10 @@ int8_t* Meos_nad_tposechain_tposechain_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = nad_tposechain_tposechain(static_cast<Temporal*>(v0.get()), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("nad_tposechain_tposechain");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -2348,6 +2384,10 @@ int8_t* Meos_ever_eq_quadbinset_tquadbin_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = ever_eq_quadbinset_tquadbin(static_cast<Set*>(v0.get()), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("ever_eq_quadbinset_tquadbin");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<bool>(out, r == 1);
 }
 
@@ -2367,6 +2407,10 @@ int8_t* Meos_always_eq_quadbinset_tquadbin_0(int8_t* a0, int8_t* a1, int8_t* out
     meos_errno_reset();
     auto r = always_eq_quadbinset_tquadbin(static_cast<Set*>(v0.get()), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("always_eq_quadbinset_tquadbin");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<bool>(out, r == 1);
 }
 
@@ -2386,6 +2430,10 @@ int8_t* Meos_ever_eq_tquadbin_quadbinset_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = ever_eq_tquadbin_quadbinset(static_cast<Temporal*>(v0.get()), static_cast<Set*>(v1.get()));
     MeosRuntime::raised("ever_eq_tquadbin_quadbinset");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<bool>(out, r == 1);
 }
 
@@ -2405,6 +2453,10 @@ int8_t* Meos_always_eq_tquadbin_quadbinset_0(int8_t* a0, int8_t* a1, int8_t* out
     meos_errno_reset();
     auto r = always_eq_tquadbin_quadbinset(static_cast<Temporal*>(v0.get()), static_cast<Set*>(v1.get()));
     MeosRuntime::raised("always_eq_tquadbin_quadbinset");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<bool>(out, r == 1);
 }
 
@@ -5785,7 +5837,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tposechain_geo_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -5799,7 +5851,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tposechain_geo_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -5813,7 +5865,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tposechain_geo_2},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -5827,7 +5879,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tposechain_geo_3},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -5841,7 +5893,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tposechain_posechain_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -5855,7 +5907,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tposechain_posechain_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -5869,7 +5921,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tposechain_stbox_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -5883,7 +5935,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tposechain_stbox_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -5897,7 +5949,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_nad_tposechain_tposechain_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6723,7 +6775,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_quadbin_cell_sibling_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::VARSIZED,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6793,7 +6845,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_ever_eq_quadbinset_tquadbin_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::BOOLEAN,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6807,7 +6859,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_always_eq_quadbinset_tquadbin_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::BOOLEAN,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6821,7 +6873,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_ever_eq_tquadbin_quadbinset_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::BOOLEAN,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6835,7 +6887,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_always_eq_tquadbin_quadbinset_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::BOOLEAN,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(

@@ -2068,6 +2068,10 @@ int8_t* Meos_distance_geoset_geoset_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = distance_geoset_geoset(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()), true);
     MeosRuntime::raised("distance_geoset_geoset");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -2088,6 +2092,10 @@ int8_t* Meos_distance_geoset_geoset_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t
     auto r = distance_geoset_geoset(
         static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()), static_cast<bool>(MeosRuntime::number<bool>(a2)));
     MeosRuntime::raised("distance_geoset_geoset");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -2107,6 +2115,10 @@ int8_t* Meos_distance_geoset_geoset_1_2(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = distance_geoset_geoset(static_cast<Set*>(v0.get()), static_cast<Set*>(v1.get()), static_cast<bool>(true));
     MeosRuntime::raised("distance_geoset_geoset");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -2126,6 +2138,10 @@ int8_t* Meos_distance_set_geo_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = distance_set_geo(static_cast<Set*>(v0.get()), static_cast<GSERIALIZED*>(v1.get()), true);
     MeosRuntime::raised("distance_set_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -2146,6 +2162,10 @@ int8_t* Meos_distance_set_geo_1(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     auto r = distance_set_geo(
         static_cast<Set*>(v0.get()), static_cast<GSERIALIZED*>(v1.get()), static_cast<bool>(MeosRuntime::number<bool>(a2)));
     MeosRuntime::raised("distance_set_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -2165,6 +2185,10 @@ int8_t* Meos_distance_set_geo_1_2(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = distance_set_geo(static_cast<Set*>(v0.get()), static_cast<GSERIALIZED*>(v1.get()), static_cast<bool>(true));
     MeosRuntime::raised("distance_set_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -2184,6 +2208,10 @@ int8_t* Meos_distance_set_geo_2(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = distance_set_geo(static_cast<Set*>(v0.get()), static_cast<GSERIALIZED*>(v1.get()), true);
     MeosRuntime::raised("distance_set_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -2204,6 +2232,10 @@ int8_t* Meos_distance_set_geo_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     auto r = distance_set_geo(
         static_cast<Set*>(v1.get()), static_cast<GSERIALIZED*>(v0.get()), static_cast<bool>(MeosRuntime::number<bool>(a2)));
     MeosRuntime::raised("distance_set_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -2223,6 +2255,10 @@ int8_t* Meos_distance_set_geo_3_2(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = distance_set_geo(static_cast<Set*>(v1.get()), static_cast<GSERIALIZED*>(v0.get()), static_cast<bool>(true));
     MeosRuntime::raised("distance_set_geo");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3899,6 +3935,10 @@ int8_t* Meos_stbox_area_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = stbox_area(static_cast<STBox*>(v0.get()), static_cast<bool>(MeosRuntime::number<bool>(a1)));
     MeosRuntime::raised("stbox_area");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -3913,6 +3953,10 @@ int8_t* Meos_stbox_area_0_1(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = stbox_area(static_cast<STBox*>(v0.get()), static_cast<bool>(true));
     MeosRuntime::raised("stbox_area");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4011,6 +4055,10 @@ int8_t* Meos_stbox_perimeter_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = stbox_perimeter(static_cast<STBox*>(v0.get()), static_cast<bool>(MeosRuntime::number<bool>(a1)));
     MeosRuntime::raised("stbox_perimeter");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4025,6 +4073,10 @@ int8_t* Meos_stbox_perimeter_0_1(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = stbox_perimeter(static_cast<STBox*>(v0.get()), static_cast<bool>(true));
     MeosRuntime::raised("stbox_perimeter");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4119,6 +4171,10 @@ int8_t* Meos_stbox_volume_0(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = stbox_volume(static_cast<STBox*>(v0.get()));
     MeosRuntime::raised("stbox_volume");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -6344,7 +6400,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_distance_geoset_geoset_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6358,7 +6414,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_distance_geoset_geoset_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6372,7 +6428,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_distance_geoset_geoset_1_2},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6386,7 +6442,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_distance_set_geo_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6400,7 +6456,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_distance_set_geo_1},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6414,7 +6470,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_distance_set_geo_1_2},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6428,7 +6484,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_distance_set_geo_2},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6442,7 +6498,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_distance_set_geo_3},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -6456,7 +6512,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_distance_set_geo_3_2},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7679,7 +7735,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_stbox_area_0},
                         {DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7693,7 +7749,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_stbox_area_0_1},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7791,7 +7847,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_stbox_perimeter_0},
                         {DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7805,7 +7861,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_stbox_perimeter_0_1},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7875,7 +7931,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_stbox_volume_0},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(

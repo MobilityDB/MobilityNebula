@@ -914,6 +914,10 @@ int8_t* Meos_ever_eq_s2cellset_ts2cell_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = ever_eq_s2cellset_ts2cell(static_cast<Set*>(v0.get()), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("ever_eq_s2cellset_ts2cell");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<bool>(out, r == 1);
 }
 
@@ -933,6 +937,10 @@ int8_t* Meos_always_eq_s2cellset_ts2cell_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = always_eq_s2cellset_ts2cell(static_cast<Set*>(v0.get()), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("always_eq_s2cellset_ts2cell");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<bool>(out, r == 1);
 }
 
@@ -952,6 +960,10 @@ int8_t* Meos_ever_eq_ts2cell_s2cellset_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = ever_eq_ts2cell_s2cellset(static_cast<Temporal*>(v0.get()), static_cast<Set*>(v1.get()));
     MeosRuntime::raised("ever_eq_ts2cell_s2cellset");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<bool>(out, r == 1);
 }
 
@@ -971,6 +983,10 @@ int8_t* Meos_always_eq_ts2cell_s2cellset_0(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = always_eq_ts2cell_s2cellset(static_cast<Temporal*>(v0.get()), static_cast<Set*>(v1.get()));
     MeosRuntime::raised("always_eq_ts2cell_s2cellset");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<bool>(out, r == 1);
 }
 
@@ -7347,7 +7363,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_ever_eq_s2cellset_ts2cell_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::BOOLEAN,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7361,7 +7377,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_always_eq_s2cellset_ts2cell_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::BOOLEAN,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7375,7 +7391,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_ever_eq_ts2cell_s2cellset_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::BOOLEAN,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -7389,7 +7405,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_always_eq_ts2cell_s2cellset_0},
                         {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
                         DataType::Type::BOOLEAN,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(

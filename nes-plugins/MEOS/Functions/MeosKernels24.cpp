@@ -286,6 +286,10 @@ int8_t* Meos_tpoint_length_0(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = tpoint_length(static_cast<Temporal*>(v0.get()), true);
     MeosRuntime::raised("tpoint_length");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -300,6 +304,10 @@ int8_t* Meos_tpoint_length_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = tpoint_length(static_cast<Temporal*>(v0.get()), static_cast<bool>(MeosRuntime::number<bool>(a1)));
     MeosRuntime::raised("tpoint_length");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -314,6 +322,10 @@ int8_t* Meos_tpoint_length_1_1(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = tpoint_length(static_cast<Temporal*>(v0.get()), static_cast<bool>(true));
     MeosRuntime::raised("tpoint_length");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -5729,7 +5741,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tpoint_length_0},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -5743,7 +5755,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tpoint_length_1},
                         {DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -5757,7 +5769,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tpoint_length_1_1},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(

@@ -4396,6 +4396,10 @@ int8_t* Meos_tgeo_space_time_volume_0(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = tgeo_space_time_volume(static_cast<Temporal*>(v0.get()), true);
     MeosRuntime::raised("tgeo_space_time_volume");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4410,6 +4414,10 @@ int8_t* Meos_tgeo_space_time_volume_1(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = tgeo_space_time_volume(static_cast<Temporal*>(v0.get()), static_cast<bool>(MeosRuntime::number<bool>(a1)));
     MeosRuntime::raised("tgeo_space_time_volume");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -4424,6 +4432,10 @@ int8_t* Meos_tgeo_space_time_volume_1_1(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = tgeo_space_time_volume(static_cast<Temporal*>(v0.get()), static_cast<bool>(true));
     MeosRuntime::raised("tgeo_space_time_volume");
+    if (r < 0)
+    {
+        return MeosRuntime::absent();
+    }
     return MeosRuntime::number<double>(out, static_cast<double>(r));
 }
 
@@ -8070,7 +8082,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tgeo_space_time_volume_0},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -8084,7 +8096,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tgeo_space_time_volume_1},
                         {DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(
@@ -8098,7 +8110,7 @@ void describe(PluginDescriptor& descriptor)
                         MeosKernel{&Meos_tgeo_space_time_volume_1_1},
                         {DataType::Type::VARSIZED},
                         DataType::Type::FLOAT64,
-                        false,
+                        true,
                         std::move(arguments.childFunctions));
                 }}}});
     descriptor.entries.push_back(

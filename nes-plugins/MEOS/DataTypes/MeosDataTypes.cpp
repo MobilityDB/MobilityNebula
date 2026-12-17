@@ -3608,10 +3608,10 @@ std::vector<std::byte> FloatArrayFromText(std::string_view text)
 
 constexpr ExtensionType FloatArrayType{.name = "FLOAT_ARRAY", .fromText = FloatArrayFromText};
 
-/* integer[]: an array of integer, each element carried as its C value (int), read and written by int32_in and int32_out */
+/* integer[]: an array of integer, each element carried as its C value (int32_t), read and written by int32_in and int32_out */
 std::string IntegerElementToText(std::span<const std::byte> bytes)
 {
-    int value{};
+    int32_t value{};
     std::memcpy(&value, bytes.data(), std::min(bytes.size(), sizeof(value)));
     [[maybe_unused]] size_t size = 0;
     char* written = int32_out(value, &size);
@@ -3628,7 +3628,7 @@ std::vector<std::byte> IntegerElementFromText(std::string_view text)
 {
     MEOS::Meos::ensureMeosInitialized();
     const std::string terminated{text};
-    int value = int32_in(terminated.c_str());
+    int32_t value = int32_in(terminated.c_str());
     return image(&value, sizeof(value));
 }
 

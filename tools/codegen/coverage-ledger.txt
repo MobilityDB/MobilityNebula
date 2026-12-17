@@ -4234,7 +4234,7 @@ RESIDUE:io	tspatial_as_hexewkb
 RESIDUE:io	tspatial_as_text
 RESIDUE:aggregate	tspatial_extent_transfn
 GENERATED:temporal_scalar_transform	tspatial_set_srid
-GAP	tspatial_srid
+GENERATED:temporal_unary_scalar	tspatial_srid
 DEFERRED:category-conversion	tspatial_to_stbox
 GENERATED:temporal_scalar_transform	tspatial_transform
 GAP	tspatial_transform_pipeline

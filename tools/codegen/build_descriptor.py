@@ -71,15 +71,20 @@ LEDGER_PREAMBLE = """\
 # IS that C type — `tfloatinst_make` takes a double and `tintinst_make` an int.
 # Reading them retires a table that named two temporal types where the catalog
 # describes thirteen.
-# C width of a by-value operand -> the C++ spelling a stream field carries. This
-# is the binding's marshalling and not a MEOS fact, and it is ONE mapping: every
-# shape reads it through scalar_cpp(), so no two shapes disagree on which widths
-# exist. Its keys are C widths as the catalog's `canonical` states them, so a
-# MEOS `int32` slot (canonical `int32_t`) and an `int` slot reach the same
-# spelling. A width absent here, such as `int16_t` or `float`, has no stream
-# spelling in this binding and the shape declines it.
-SCALAR_CPP = {"double": "double", "int": "int32_t", "int32_t": "int32_t", "bool": "bool",
-              "int64_t": "int64_t", "uint64_t": "uint64_t"}
+# SQL scalar -> the C++ spelling a stream field carries for its value. This is
+# the binding's marshalling and not a MEOS fact; which C type each SQL scalar's
+# value is, is the catalog's (#sql_scalar), so an `int32` slot (canonical
+# `int32_t`, the element of `integer`) and a plain `int` slot reach the same
+# spelling. Every shape reads it through scalar_cpp(), so no two shapes disagree
+# on which operands exist.
+SCALAR_CPP = {"integer": "int32_t", "bigint": "int64_t", "double precision": "double",
+              "float": "double", "boolean": "bool"}
+
+# A width no SQL scalar's value has, carried as itself: `uint64_t`, the width of
+# the cells' own types (H3Index, Quadbin, S2CellId) and of the seed of an
+# extended hash. A width absent from both tables, such as `int16_t` or `float`,
+# has no stream spelling in this binding and the shape declines it.
+UNSIGNED_CPP = {"uint64_t": "uint64_t"}
 
 # Type of its own -> the C width its slots state (H3Index, Quadbin and S2CellId
 # -> uint64_t), collected from every slot carrying `typedef`, filled by
@@ -124,9 +129,50 @@ def scalar_cpp(ctype):
     carries an event time in its own epoch and unit, so an operand taken from a
     raw integer field would be a wrong instant, and every builder reaches a
     TimestampTz through `NES::MeosRuntime::timestamptz`.
-    A width SCALAR_CPP does not hold also answers None, and the shape declines.
+    A type neither SCALAR_CPP nor UNSIGNED_CPP holds also answers None, and the
+    shape declines.
     """
-    return SCALAR_CPP.get(ctype) or SCALAR_CPP.get(_OWN_TYPES.get(ctype, ""))
+    width = _OWN_TYPES.get(ctype, ctype)
+    return SCALAR_CPP.get(sql_scalar(width)) or UNSIGNED_CPP.get(width)
+
+
+# SQL scalar -> the kind a generated operator answers it as. This is the
+# binding's marshalling: the SQL scalars an operator's result is carried in.
+SCALAR_KIND = {"integer": "int", "double precision": "double", "float": "double", "boolean": "bool"}
+
+# By-value C type of a SQL scalar's value -> that SQL scalar, from the catalog's
+# sqlTypes[<scalar>].element (`integer` is the int32_t of int32_in and
+# int32_out), as codegen_nebula_sql.py reads the elements; filled by
+# load_catalog().
+_SQL_SCALAR_OF: dict = {}
+
+# A plain C `int` is a count, an index or a flag rather than the value of a SQL
+# type, so no sqlTypes element states it; the SQL surface passes and answers it
+# as an integer.
+_PLAIN_INT_SQL = "integer"
+
+
+def sql_scalar(ctype):
+    """The SQL scalar whose value the catalog states as the by-value C type
+    `ctype`, a plain `int` being an integer, or None.
+
+    It is the one reading of a scalar's SQL type, shared by #scalar_cpp for an
+    operand, #return_kind for a result, and the arrays of codegen_nebula_sql.py
+    (FunctionLayer.lays).
+    """
+    return _PLAIN_INT_SQL if ctype == "int" else _SQL_SCALAR_OF.get(ctype)
+
+
+def return_kind(ctype):
+    """The kind ("int", "double" or "bool") a by-value result of C type `ctype`
+    answers, or None where this binding carries no such result.
+
+    It is the one reading of a result's kind, shared by every scalar shape,
+    _SCALAR_RET and _EXTRACT_KIND, as #scalar_cpp is the one reading of an
+    operand's spelling: the SQL scalar #sql_scalar reads, carried as SCALAR_KIND
+    says.
+    """
+    return SCALAR_KIND.get(sql_scalar(ctype))
 
 # temporal type -> its catalog facts (base, bbox, number/spatial/linear flags),
 # populated by load_catalog().
@@ -188,6 +234,10 @@ def load_catalog(path: str) -> None:
                 raise SystemExit(f"catalog states {own} as both {_OWN_TYPES[own]} and {width}")
     _TEMPORAL_TYPES.update(data.get("temporalTypes") or {})
     _TYPE_ENCODINGS.update(data.get("typeEncodings") or {})
+    for sql, entry in sorted((data.get("sqlTypes") or {}).items()):
+        element = entry.get("element") or {}
+        if element.get("byValue"):
+            _SQL_SCALAR_OF.setdefault(element["cType"], sql)
     _DERIVED_INPUTS.update(derived_inputs())
 
 
@@ -248,7 +298,7 @@ def cmp_scalar_tempfirst(fn, ret, args):
     parts = fn.split("_")
     if len(parts) < 2 or parts[0] not in ("ever", "always") or parts[1] not in ("eq", "ne", "lt", "le", "gt", "ge"):
         return None
-    if ret != "int" or len(args) != 2 or args[0] != "Temporal*":
+    if return_kind(ret) != "int" or len(args) != 2 or args[0] != "Temporal*":
         return None
     if not scalar_cpp(args[1]):
         return None
@@ -312,7 +362,7 @@ def cmp_scalar_scalarfirst(fn, ret, args):
     parts = fn.split("_")
     if len(parts) < 2 or parts[0] not in ("ever", "always") or parts[1] not in ("eq", "ne", "lt", "le", "gt", "ge"):
         return None
-    if ret != "int" or len(args) != 2 or args[1] != "Temporal*":
+    if return_kind(ret) != "int" or len(args) != 2 or args[1] != "Temporal*":
         return None
     if not scalar_cpp(args[0]):
         return None
@@ -375,7 +425,7 @@ def cmp_two_temporal(fn, ret, args):
     When _CATALOG carries a sqlfn for *fn* the descriptor uses the sqlfn-backed
     canonical name as primary and preserves fn.upper() as alias_sql_token.
     """
-    if ret != "int" or args != ("Temporal*", "Temporal*") or not fn.endswith("_temporal_temporal"):
+    if return_kind(ret) != "int" or args != ("Temporal*", "Temporal*") or not fn.endswith("_temporal_temporal"):
         return None
     resolved = base_input("tfloat")
     if not resolved:
@@ -436,11 +486,12 @@ _A_TWO_TCB  = [("lonA", "double"), ("latA", "double"), ("radiusA", "double"), ("
                ("lonB", "double"), ("latB", "double"), ("radiusB", "double"), ("tsB", "uint64_t")]
 
 
+# result kind (return_kind) -> the C++ type and the Nautilus type it is answered as
 _SCALAR_RET = {"int": ("int", "INT32"), "double": ("double", "FLOAT64"), "bool": ("bool", "BOOLEAN")}
 
 
-def _mk_scalar(fn, flag, argspec, note, ret="int"):
-    rt, nr = _SCALAR_RET[ret]
+def _mk_scalar(fn, flag, argspec, note, rk="int"):
+    rt, nr = _SCALAR_RET[rk]
     return {
         "nebula_name": pascal(fn),
         "sql_token": fn.upper(),
@@ -459,20 +510,21 @@ def sprel_scalar_existing(fn, ret, args):
     physical-cpp template. Routes by arg-shape + type token; returns None for
     shapes needing a new template (tnpoint/tpose native two-temporal, reversed-arg,
     text/bool object args, non-scalar return)."""
-    if ret not in _SCALAR_RET:
+    rk = return_kind(ret)
+    if rk not in _SCALAR_RET:
         return None
     if args == ("Temporal*", "GSERIALIZED*") and ("_tgeo_" in fn or "_tpoint_" in fn or "_tspatial_" in fn):
         return _mk_scalar(fn, "build_temporal_point", _A_TGEO_GEO,
-                          f"Per-event {fn}: single-instant tgeompoint vs a static geometry -> {ret}.", ret)
+                          f"Per-event {fn}: single-instant tgeompoint vs a static geometry -> {rk}.", rk)
     if args == ("Temporal*", "Temporal*") and "tcbuffer" in fn:
         return _mk_scalar(fn, "build_two_tcbuffer_points", _A_TWO_TCB,
-                          f"Per-event {fn} between two single-instant tcbuffers -> {ret}.", ret)
+                          f"Per-event {fn} between two single-instant tcbuffers -> {rk}.", rk)
     if args == ("Temporal*", "Temporal*") and not ("tnpoint" in fn or "tpose" in fn or "tnumber" in fn):
         return _mk_scalar(fn, "build_two_temporal_points", _A_TWO_TGEO,
-                          f"Per-event {fn} between two single-instant tgeompoints -> {ret}.", ret)
+                          f"Per-event {fn} between two single-instant tgeompoints -> {rk}.", rk)
     if args == ("Temporal*", "Cbuffer*"):
         return _mk_scalar(fn, "build_tcbuffer_point_cbuffer", _A_TCB_CB,
-                          f"Per-event {fn}: single-instant tcbuffer vs a static cbuffer -> {ret}.", ret)
+                          f"Per-event {fn}: single-instant tcbuffer vs a static cbuffer -> {rk}.", rk)
     return None
 
 
@@ -654,7 +706,7 @@ def temporal_unary_scalar(fn, ret, args):
     input type inferred from the name token."""
     if args != ("Temporal*",):
         return None
-    rk = {"int": "int", "double": "double", "bool": "bool"}.get(ret)
+    rk = return_kind(ret)
     if not rk:
         return None
     inp = _infer_input(fn)
@@ -674,7 +726,7 @@ def temporal_x_scalar(fn, ret, args):
     """int|double|bool fn(const Temporal*, scalar). Generic shape, one scalar extra."""
     if len(args) != 2 or args[0] != "Temporal*" or not scalar_cpp(args[1]):
         return None
-    rk = {"int": "int", "double": "double", "bool": "bool"}.get(ret)
+    rk = return_kind(ret)
     inp = _infer_input(fn)
     if not rk or not inp:
         return None
@@ -691,7 +743,7 @@ def temporal_x_geom(fn, ret, args):
     geom_first = args == ("GSERIALIZED*", "Temporal*")
     if not geom_first and args != ("Temporal*", "GSERIALIZED*"):
         return None
-    rk = {"int": "int", "double": "double", "bool": "bool"}.get(ret)
+    rk = return_kind(ret)
     inp = _infer_input(fn)
     if not rk or not inp:
         return None
@@ -792,9 +844,10 @@ def _result_temporal_type(fn):
     return cand if cand in _TEMPORAL_TYPES else None
 
 
-# C type of the extracted value -> the marshaller that carries it. The names on
-# the right belong to this emitter, so they are stated here; which MEOS type
-# each corresponds to is read from the catalog.
+# Result kind of the extracted value (return_kind of its C type) -> the
+# marshaller that carries it. The names on the right belong to this emitter, so
+# they are stated here; which MEOS type each corresponds to is read from the
+# catalog.
 _EXTRACT_KIND = {"int": "extract_int", "double": "extract_double", "bool": "extract_bool"}
 
 
@@ -810,7 +863,7 @@ def _result_extract(fn):
     resolved = base_input(result) if result else None
     if not resolved:
         return None
-    kind = _EXTRACT_KIND.get(resolved[1])
+    kind = _EXTRACT_KIND.get(return_kind(resolved[1]))
     accessor = f"{result}_start_value"
     if not kind or accessor not in _CATALOG:
         return None
@@ -879,7 +932,7 @@ def temporal_x_box(fn, ret, args):
     form it is the C arg type (STBox/TBox)."""
     if len(args) != 2:
         return None
-    rk = {"int": "int", "double": "double", "bool": "bool"}.get(ret)
+    rk = return_kind(ret)
     inp = _infer_input(fn)
     if not rk or not inp:
         return None
@@ -930,7 +983,7 @@ def two_static_values(fn, ret, args):
     answered by this one shape."""
     if len(args) != 2 or args[0] != args[1] or not args[0].endswith("*"):
         return None
-    rk = {"bool": "bool", "double": "double", "int": "int"}.get(ret)
+    rk = return_kind(ret)
     if not rk:
         return None
     spec = text_value_input(args[0])
@@ -956,7 +1009,7 @@ def two_temporal_scalar(fn, ret, args):
     wkb_temporal extra arg; both temporal_from_hexwkb-parsed and freed."""
     if len(args) != 2 or args[0] != "Temporal*" or args[1] != "Temporal*":
         return None
-    rk = {"bool": "bool", "int": "int", "double": "double"}.get(ret)
+    rk = return_kind(ret)
     if not rk:
         return None
     # the meos_call's type may live outside meos.h/meos_geo.h; the catalog says where
@@ -1060,7 +1113,7 @@ def trgeometry_geo_predicate(fn, ret, args):
     Routes to build_trgeometry_geo (compact, trgeometryinst_make) for the
     spatial-predicate families (eintersects/adisjoint/ecovers/etouches/…) and
     to build_trgeometry_geo_nad (nad, trgeoinst_make) for ever_eq/always_eq/…"""
-    if ret != "int" or args != ("Temporal*", "GSERIALIZED*"):
+    if return_kind(ret) != "int" or args != ("Temporal*", "GSERIALIZED*"):
         return None
     # Must be a trgeometry function (not a plain tgeo/tpoint that hits "GSERIALIZED*" too)
     if "trgeometry" not in fn:
@@ -1084,7 +1137,7 @@ def geo_trgeometry_predicate(fn, ret, args):
     Routes to build_geo_trgeometry (compact, trgeometryinst_make) for spatial
     predicates (econtains/acontains/ecovers/acovers_geo_trgeometry) and to
     build_geo_trgeometry_eq (nad, trgeoinst_make) for ever_eq/always_eq geo-first."""
-    if ret != "int" or args != ("GSERIALIZED*", "Temporal*"):
+    if return_kind(ret) != "int" or args != ("GSERIALIZED*", "Temporal*"):
         return None
     if "trgeometry" not in fn:
         return None
@@ -1103,7 +1156,7 @@ def geo_trgeometry_predicate(fn, ret, args):
 
 def trgeometry_geo_dwithin(fn, ret, args):
     """int fn(Temporal*, GSERIALIZED*, double) — trgeometry_geo dwithin with distance arg."""
-    if ret != "int" or args != ("Temporal*", "GSERIALIZED*", "double"):
+    if return_kind(ret) != "int" or args != ("Temporal*", "GSERIALIZED*", "double"):
         return None
     if "trgeometry" not in fn:
         return None
@@ -1126,7 +1179,7 @@ def trgeometry_trgeometry_predicate(fn, ret, args):
     to build_trgeometry_trgeometry_nad (nad, trgeoinst_make) for ever_eq/always_eq.
     Also covers nad_trgeometry_trgeometry (double) via the double branch below —
     this classifier handles only int-returning variants."""
-    if ret != "int" or args != ("Temporal*", "Temporal*"):
+    if return_kind(ret) != "int" or args != ("Temporal*", "Temporal*"):
         return None
     if "trgeometry" not in fn:
         return None
@@ -1146,7 +1199,7 @@ def trgeometry_trgeometry_predicate(fn, ret, args):
 
 def trgeometry_trgeometry_dwithin(fn, ret, args):
     """int fn(Temporal*, Temporal*, double) — trgeometry dwithin with distance."""
-    if ret != "int" or args != ("Temporal*", "Temporal*", "double"):
+    if return_kind(ret) != "int" or args != ("Temporal*", "Temporal*", "double"):
         return None
     if "trgeometry" not in fn:
         return None
@@ -1168,7 +1221,7 @@ def trgeometry_nad(fn, ret, args):
     Two sub-shapes: trgeometry_geo (Temporal*, GSERIALIZED*) and trgeometry_trgeometry
     (Temporal*, Temporal*). Both emit double-returning nad layouts. The two-temporal
     branch requires fn.endswith("_trgeometry") to exclude nad_trgeometry_tpoint."""
-    if ret != "double" or "trgeometry" not in fn or not fn.startswith("nad_"):
+    if return_kind(ret) != "double" or "trgeometry" not in fn or not fn.startswith("nad_"):
         return None
     if args == ("Temporal*", "GSERIALIZED*"):
         build_key = "build_nad_trgeometry_geo"

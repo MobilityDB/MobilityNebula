@@ -55,7 +55,9 @@ HERE = Path(__file__).resolve().parent
 # keeps the exemption reviewable: an entry has to be argued for once, in writing.
 OWNED = {
     "_SCALAR_RET": "the Nautilus type enum (FLOAT64/INT32/BOOLEAN) — NebulaStream's own type system, which no upstream catalog describes",
-    "SCALAR_CPP": "C type to C++ spelling for a scalar operand — the binding's marshalling, not a MEOS fact",
+    "SCALAR_CPP": "SQL scalar to the C++ spelling of an operand carrying its value — the binding's marshalling, not a MEOS fact",
+    "UNSIGNED_CPP": "a C width no SQL scalar's value has to its C++ spelling — the binding's marshalling, not a MEOS fact",
+    "SCALAR_KIND": "SQL scalar to the kind a result is answered as — the `bool` it holds is that kind, not the MEOS base type of the same spelling",
     "_A_TGEO_GEO": "the stream event schema for a temporal geo instant — how an instant is decomposed into columns",
     "_A_TWO_TGEO": "the stream event schema for two temporal geo instants",
     "_A_TCB_CB": "the stream event schema for a temporal circular-buffer instant",

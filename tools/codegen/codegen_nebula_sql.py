@@ -636,6 +636,15 @@ class FunctionLayer:
     def leave(self, why):
         self.left[why] = self.left.get(why, 0) + 1
 
+    def lays(self, ctype, el):
+        """Whether a C array over `ctype` holds the elements `el` of a SQL scalar's array, the test
+        #scalar_array_argument and #scalar_array_answer share: its element is the C type the catalog states for
+        them (sqlTypes[<scalar>].element.cType), or a plain int where they are the elements of an integer[], since
+        a plain int, a count, an index or a flag, is passed and answered as an integer, as #sql_scalar of
+        build_descriptor.py reads it."""
+        base = self.cj._base(ctype)
+        return base == self.cj._base(el['cType']) or (base == 'int' and el is self.elements.get('integer'))
+
     def nes_type(self, sql):
         """The NebulaStream data type a SQL type is carried in, and the physical type of its value; an array of
         values carried as their memory image is a type of its own (TypeLayer.array_source)"""
@@ -800,10 +809,11 @@ class FunctionLayer:
         or the texts the reader of the element makes (text **), released after the call, as it passes a text
         array"""
         ctype = c_spelling(p['canonical'])
-        if self.cj._base(p['canonical']) != self.cj._base(el['cType']):
+        if not self.lays(p['canonical'], el):
             return None
         if el['byValue'] and self.cj._single_pointer(p['canonical']):
-            call = f'static_cast<{ctype}>(v{k}.structs(sizeof({el["cType"]})))'
+            # each element is as wide as the C type of the array MEOS reads
+            call = f'static_cast<{ctype}>(v{k}.structs(sizeof({self.cj._base(p["canonical"])})))'
         elif not el['byValue'] and ctype.endswith('**'):
             dec = self.t.fn(el['codec']['decoder'])['name']
             call = (f'static_cast<{ctype}>(static_cast<void*>(v{k}.texts([](const char* s) '
@@ -819,10 +829,11 @@ class FunctionLayer:
         contiguous C values MEOS answers (TimestampTz *), each carried as its C value, or its texts (text **),
         each carried as the string the writer of the element gives it, as JMEOS's #_setret_column reads them"""
         rc = f['returnType']['canonical']
-        if self.cj._base(rc) != self.cj._base(el['cType']):
+        if not self.lays(rc, el):
             return None
         if el['byValue'] and self.cj._single_pointer(rc):
-            return [f'    return MeosRuntime::structs(r, static_cast<int>({length}), sizeof({el["cType"]}));']
+            # each element is as wide as the C type of the array MEOS answers
+            return [f'    return MeosRuntime::structs(r, static_cast<int>({length}), sizeof({self.cj._base(rc)}));']
         if not el['byValue'] and c_spelling(rc).endswith('**'):
             base = self.cj._base(rc)
             call = self.t.encoder_call(el['codec']['encoder'], f'static_cast<const {base}*>(v)', el['codec']['encoderAux'])

@@ -4441,7 +4441,7 @@ int8_t* Meos_intset_make_0(int8_t* a0, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = intset_make(static_cast<const int*>(v0.structs(sizeof(int))), v0.count());
+    auto r = intset_make(static_cast<const int32_t*>(v0.structs(sizeof(int32_t))), v0.count());
     MeosRuntime::raised("intset_make");
     if (r == nullptr)
     {
@@ -4456,8 +4456,8 @@ int8_t* Meos_intspan_make_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8
     static_cast<void>(out);
     meos_errno_reset();
     auto r = intspan_make(
-        static_cast<int>(MeosRuntime::number<int32_t>(a0)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)),
         static_cast<bool>(MeosRuntime::number<bool>(a3)));
     MeosRuntime::raised("intspan_make");
@@ -4474,8 +4474,8 @@ int8_t* Meos_intspan_make_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     static_cast<void>(out);
     meos_errno_reset();
     auto r = intspan_make(
-        static_cast<int>(MeosRuntime::number<int32_t>(a0)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
         static_cast<bool>(MeosRuntime::number<bool>(a2)),
         static_cast<bool>(false));
     MeosRuntime::raised("intspan_make");
@@ -4492,8 +4492,8 @@ int8_t* Meos_intspan_make_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     static_cast<void>(out);
     meos_errno_reset();
     auto r = intspan_make(
-        static_cast<int>(MeosRuntime::number<int32_t>(a0)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
         static_cast<bool>(true),
         static_cast<bool>(false));
     MeosRuntime::raised("intspan_make");

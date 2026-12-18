@@ -73,7 +73,7 @@ int8_t* Meos_distance_set_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<int32_t>(out, int32_t{});
     }
     meos_errno_reset();
-    auto r = distance_set_int(static_cast<Set*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = distance_set_int(static_cast<Set*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("distance_set_int");
     return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
 }
@@ -87,7 +87,7 @@ int8_t* Meos_distance_set_int_1(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<int32_t>(out, int32_t{});
     }
     meos_errno_reset();
-    auto r = distance_set_int(static_cast<Set*>(v1.get()), static_cast<int>(MeosRuntime::number<int32_t>(a0)));
+    auto r = distance_set_int(static_cast<Set*>(v1.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)));
     MeosRuntime::raised("distance_set_int");
     return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
 }
@@ -157,7 +157,7 @@ int8_t* Meos_distance_span_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<int32_t>(out, int32_t{});
     }
     meos_errno_reset();
-    auto r = distance_span_int(static_cast<Span*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = distance_span_int(static_cast<Span*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("distance_span_int");
     return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
 }
@@ -171,7 +171,7 @@ int8_t* Meos_distance_span_int_1(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<int32_t>(out, int32_t{});
     }
     meos_errno_reset();
-    auto r = distance_span_int(static_cast<Span*>(v1.get()), static_cast<int>(MeosRuntime::number<int32_t>(a0)));
+    auto r = distance_span_int(static_cast<Span*>(v1.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)));
     MeosRuntime::raised("distance_span_int");
     return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
 }
@@ -241,7 +241,7 @@ int8_t* Meos_distance_spanset_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<int32_t>(out, int32_t{});
     }
     meos_errno_reset();
-    auto r = distance_spanset_int(static_cast<SpanSet*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = distance_spanset_int(static_cast<SpanSet*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("distance_spanset_int");
     return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
 }
@@ -255,7 +255,7 @@ int8_t* Meos_distance_spanset_int_1(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<int32_t>(out, int32_t{});
     }
     meos_errno_reset();
-    auto r = distance_spanset_int(static_cast<SpanSet*>(v1.get()), static_cast<int>(MeosRuntime::number<int32_t>(a0)));
+    auto r = distance_spanset_int(static_cast<SpanSet*>(v1.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)));
     MeosRuntime::raised("distance_spanset_int");
     return MeosRuntime::number<int32_t>(out, static_cast<int32_t>(r));
 }
@@ -308,7 +308,7 @@ int8_t* Meos_int_extent_transfn_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = int_extent_transfn(static_cast<Span*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = int_extent_transfn(static_cast<Span*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("int_extent_transfn");
     if (r == nullptr)
     {
@@ -1149,8 +1149,8 @@ int8_t* Meos_intspan_bins_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8
     meos_errno_reset();
     auto r = intspan_bins(
         static_cast<Span*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)),
         static_cast<bool>(MeosRuntime::number<bool>(a3)),
         &length0);
     MeosRuntime::raised("intspan_bins");
@@ -1170,8 +1170,8 @@ int8_t* Meos_intspan_bins_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     meos_errno_reset();
     auto r = intspan_bins(
         static_cast<Span*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)),
         static_cast<bool>(true),
         &length0);
     MeosRuntime::raised("intspan_bins");
@@ -1191,8 +1191,8 @@ int8_t* Meos_intspan_bins_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = intspan_bins(
         static_cast<Span*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(0),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(0),
         static_cast<bool>(true),
         &length0);
     MeosRuntime::raised("intspan_bins");
@@ -1205,9 +1205,9 @@ int8_t* Meos_intspan_get_bin_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     static_cast<void>(out);
     meos_errno_reset();
     auto r = intspan_get_bin(
-        static_cast<int>(MeosRuntime::number<int32_t>(a0)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)));
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)));
     MeosRuntime::raised("intspan_get_bin");
     if (r == nullptr)
     {
@@ -1222,7 +1222,9 @@ int8_t* Meos_intspan_get_bin_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     static_cast<void>(out);
     meos_errno_reset();
     auto r = intspan_get_bin(
-        static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<int>(MeosRuntime::number<int32_t>(a1)), static_cast<int>(0));
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(0));
     MeosRuntime::raised("intspan_get_bin");
     if (r == nullptr)
     {
@@ -1244,8 +1246,8 @@ int8_t* Meos_intspanset_bins_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, i
     meos_errno_reset();
     auto r = intspanset_bins(
         static_cast<SpanSet*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)),
         static_cast<bool>(MeosRuntime::number<bool>(a3)),
         &length0);
     MeosRuntime::raised("intspanset_bins");
@@ -1265,8 +1267,8 @@ int8_t* Meos_intspanset_bins_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out
     meos_errno_reset();
     auto r = intspanset_bins(
         static_cast<SpanSet*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)),
         static_cast<bool>(true),
         &length0);
     MeosRuntime::raised("intspanset_bins");
@@ -1286,8 +1288,8 @@ int8_t* Meos_intspanset_bins_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = intspanset_bins(
         static_cast<SpanSet*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(0),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(0),
         static_cast<bool>(true),
         &length0);
     MeosRuntime::raised("intspanset_bins");
@@ -1493,7 +1495,7 @@ int8_t* Meos_int_timestamptz_to_tbox_0(int8_t* a0, int8_t* a1, int8_t* out)
     static_cast<void>(out);
     meos_errno_reset();
     auto r = int_timestamptz_to_tbox(
-        static_cast<int>(MeosRuntime::number<int32_t>(a0)), MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)));
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)));
     MeosRuntime::raised("int_timestamptz_to_tbox");
     if (r == nullptr)
     {
@@ -1527,7 +1529,7 @@ int8_t* Meos_int_tstzspan_to_tbox_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = int_tstzspan_to_tbox(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Span*>(v1.get()));
+    auto r = int_tstzspan_to_tbox(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Span*>(v1.get()));
     MeosRuntime::raised("int_tstzspan_to_tbox");
     if (r == nullptr)
     {
@@ -1703,7 +1705,7 @@ int8_t* Meos_int_to_tbox_0(int8_t* a0, int8_t* out)
     MeosRuntime::initialized();
     static_cast<void>(out);
     meos_errno_reset();
-    auto r = int_to_tbox(static_cast<int>(MeosRuntime::number<int32_t>(a0)));
+    auto r = int_to_tbox(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)));
     MeosRuntime::raised("int_to_tbox");
     if (r == nullptr)
     {

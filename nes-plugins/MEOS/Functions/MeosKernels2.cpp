@@ -860,7 +860,7 @@ int8_t* Meos_intset_scale_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = intset_scale(static_cast<Set*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = intset_scale(static_cast<Set*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("intset_scale");
     if (r == nullptr)
     {
@@ -881,8 +881,8 @@ int8_t* Meos_intset_shift_scale_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* ou
     meos_errno_reset();
     auto r = intset_shift_scale(
         static_cast<Set*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)));
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)));
     MeosRuntime::raised("intset_shift_scale");
     if (r == nullptr)
     {
@@ -901,7 +901,7 @@ int8_t* Meos_intset_shift_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = intset_shift(static_cast<Set*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = intset_shift(static_cast<Set*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("intset_shift");
     if (r == nullptr)
     {
@@ -920,7 +920,7 @@ int8_t* Meos_intspan_scale_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = intspan_scale(static_cast<Span*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = intspan_scale(static_cast<Span*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("intspan_scale");
     if (r == nullptr)
     {
@@ -941,8 +941,8 @@ int8_t* Meos_intspan_shift_scale_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* o
     meos_errno_reset();
     auto r = intspan_shift_scale(
         static_cast<Span*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)));
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)));
     MeosRuntime::raised("intspan_shift_scale");
     if (r == nullptr)
     {
@@ -961,7 +961,7 @@ int8_t* Meos_intspan_shift_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = intspan_shift(static_cast<Span*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = intspan_shift(static_cast<Span*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("intspan_shift");
     if (r == nullptr)
     {
@@ -980,7 +980,7 @@ int8_t* Meos_intspanset_scale_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = intspanset_scale(static_cast<SpanSet*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = intspanset_scale(static_cast<SpanSet*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("intspanset_scale");
     if (r == nullptr)
     {
@@ -1001,8 +1001,8 @@ int8_t* Meos_intspanset_shift_scale_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t
     meos_errno_reset();
     auto r = intspanset_shift_scale(
         static_cast<SpanSet*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)));
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)));
     MeosRuntime::raised("intspanset_shift_scale");
     if (r == nullptr)
     {
@@ -1021,7 +1021,7 @@ int8_t* Meos_intspanset_shift_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = intspanset_shift(static_cast<SpanSet*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = intspanset_shift(static_cast<SpanSet*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("intspanset_shift");
     if (r == nullptr)
     {

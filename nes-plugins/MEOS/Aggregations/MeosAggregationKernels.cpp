@@ -10069,7 +10069,7 @@ struct MeosAggregate_extent_22Ops
 {
     struct Row
     {
-        int a0;
+        int32_t a0;
     };
 
     static constexpr bool GATHERS = false;
@@ -10079,7 +10079,7 @@ struct MeosAggregate_extent_22Ops
     static bool Read(Row& row, int8_t* a0, int8_t* block)
     {
         static_cast<void>(block);
-        row.a0 = static_cast<int>(MeosRuntime::number<int32_t>(a0));
+        row.a0 = static_cast<int32_t>(MeosRuntime::number<int32_t>(a0));
         return true;
     }
 

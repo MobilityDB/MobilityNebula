@@ -59,7 +59,7 @@ int8_t* Meos_always_ge_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = always_ge_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = always_ge_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("always_ge_tint_int");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -132,7 +132,7 @@ int8_t* Meos_always_gt_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = always_gt_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = always_gt_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("always_gt_int_tint");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -269,7 +269,7 @@ int8_t* Meos_always_gt_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = always_gt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = always_gt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("always_gt_tint_int");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -342,7 +342,7 @@ int8_t* Meos_always_le_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = always_le_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = always_le_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("always_le_int_tint");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -479,7 +479,7 @@ int8_t* Meos_always_le_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = always_le_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = always_le_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("always_le_tint_int");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -552,7 +552,7 @@ int8_t* Meos_always_lt_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = always_lt_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = always_lt_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("always_lt_int_tint");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -689,7 +689,7 @@ int8_t* Meos_always_lt_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = always_lt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = always_lt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("always_lt_tint_int");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -776,7 +776,7 @@ int8_t* Meos_always_ne_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = always_ne_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = always_ne_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("always_ne_int_tint");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -950,7 +950,7 @@ int8_t* Meos_always_ne_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = always_ne_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = always_ne_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("always_ne_tint_int");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -1474,7 +1474,7 @@ int8_t* Meos_ever_eq_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_eq_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = ever_eq_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("ever_eq_int_tint");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -1648,7 +1648,7 @@ int8_t* Meos_ever_eq_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_eq_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = ever_eq_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("ever_eq_tint_int");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -1721,7 +1721,7 @@ int8_t* Meos_ever_ge_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_ge_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = ever_ge_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("ever_ge_int_tint");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -1858,7 +1858,7 @@ int8_t* Meos_ever_ge_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_ge_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = ever_ge_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("ever_ge_tint_int");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -1931,7 +1931,7 @@ int8_t* Meos_ever_gt_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_gt_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = ever_gt_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("ever_gt_int_tint");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2068,7 +2068,7 @@ int8_t* Meos_ever_gt_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_gt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = ever_gt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("ever_gt_tint_int");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2141,7 +2141,7 @@ int8_t* Meos_ever_le_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_le_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = ever_le_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("ever_le_int_tint");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2278,7 +2278,7 @@ int8_t* Meos_ever_le_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_le_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = ever_le_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("ever_le_tint_int");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2351,7 +2351,7 @@ int8_t* Meos_ever_lt_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_lt_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = ever_lt_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("ever_lt_int_tint");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2488,7 +2488,7 @@ int8_t* Meos_ever_lt_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_lt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = ever_lt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("ever_lt_tint_int");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2575,7 +2575,7 @@ int8_t* Meos_ever_ne_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_ne_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = ever_ne_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("ever_ne_int_tint");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2749,7 +2749,7 @@ int8_t* Meos_ever_ne_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
-    auto r = ever_ne_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = ever_ne_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("ever_ne_tint_int");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -3303,7 +3303,7 @@ int8_t* Meos_teq_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = teq_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = teq_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("teq_int_tint");
     if (r == nullptr)
     {
@@ -3881,7 +3881,7 @@ int8_t* Meos_teq_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = teq_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = teq_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("teq_tint_int");
     if (r == nullptr)
     {
@@ -3960,7 +3960,7 @@ int8_t* Meos_tge_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = tge_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = tge_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("tge_int_tint");
     if (r == nullptr)
     {
@@ -4135,7 +4135,7 @@ int8_t* Meos_tge_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = tge_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = tge_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("tge_tint_int");
     if (r == nullptr)
     {
@@ -4214,7 +4214,7 @@ int8_t* Meos_tgt_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = tgt_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = tgt_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("tgt_int_tint");
     if (r == nullptr)
     {
@@ -4389,7 +4389,7 @@ int8_t* Meos_tgt_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = tgt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = tgt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("tgt_tint_int");
     if (r == nullptr)
     {
@@ -4468,7 +4468,7 @@ int8_t* Meos_tle_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = tle_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = tle_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("tle_int_tint");
     if (r == nullptr)
     {
@@ -4643,7 +4643,7 @@ int8_t* Meos_tle_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = tle_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = tle_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("tle_tint_int");
     if (r == nullptr)
     {
@@ -4722,7 +4722,7 @@ int8_t* Meos_tlt_int_tint_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = tlt_int_tint(static_cast<int>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
+    auto r = tlt_int_tint(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)), static_cast<Temporal*>(v1.get()));
     MeosRuntime::raised("tlt_int_tint");
     if (r == nullptr)
     {
@@ -4897,7 +4897,7 @@ int8_t* Meos_tlt_tint_int_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::none();
     }
     meos_errno_reset();
-    auto r = tlt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)));
+    auto r = tlt_tint_int(static_cast<Temporal*>(v0.get()), static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)));
     MeosRuntime::raised("tlt_tint_int");
     if (r == nullptr)
     {

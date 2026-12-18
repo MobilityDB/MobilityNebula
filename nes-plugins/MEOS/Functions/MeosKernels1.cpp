@@ -444,7 +444,7 @@ int8_t* Meos_int_to_set_0(int8_t* a0, int8_t* out)
     MeosRuntime::initialized();
     static_cast<void>(out);
     meos_errno_reset();
-    auto r = int_to_set(static_cast<int>(MeosRuntime::number<int32_t>(a0)));
+    auto r = int_to_set(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)));
     MeosRuntime::raised("int_to_set");
     if (r == nullptr)
     {
@@ -458,7 +458,7 @@ int8_t* Meos_int_to_span_0(int8_t* a0, int8_t* out)
     MeosRuntime::initialized();
     static_cast<void>(out);
     meos_errno_reset();
-    auto r = int_to_span(static_cast<int>(MeosRuntime::number<int32_t>(a0)));
+    auto r = int_to_span(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)));
     MeosRuntime::raised("int_to_span");
     if (r == nullptr)
     {
@@ -472,7 +472,7 @@ int8_t* Meos_int_to_spanset_0(int8_t* a0, int8_t* out)
     MeosRuntime::initialized();
     static_cast<void>(out);
     meos_errno_reset();
-    auto r = int_to_spanset(static_cast<int>(MeosRuntime::number<int32_t>(a0)));
+    auto r = int_to_spanset(static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)));
     MeosRuntime::raised("int_to_spanset");
     if (r == nullptr)
     {
@@ -1348,7 +1348,7 @@ int8_t* Meos_intset_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::number<int32_t>(out, int32_t{});
     }
-    int value{};
+    int32_t value{};
     meos_errno_reset();
     const bool found = intset_value_n(static_cast<Set*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
     MeosRuntime::raised("intset_value_n");
@@ -1373,7 +1373,7 @@ int8_t* Meos_intset_values_0(int8_t* a0, int8_t* out)
     meos_errno_reset();
     auto r = intset_values(static_cast<Set*>(v0.get()), &length0);
     MeosRuntime::raised("intset_values");
-    return MeosRuntime::structs(r, static_cast<int>(length0), sizeof(int));
+    return MeosRuntime::structs(r, static_cast<int>(length0), sizeof(int32_t));
 }
 
 int8_t* Meos_intspan_lower_0(int8_t* a0, int8_t* out)

@@ -3695,7 +3695,7 @@ int8_t* Meos_tint_value_at_timestamptz_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::number<int32_t>(out, int32_t{});
     }
-    int value{};
+    int32_t value{};
     meos_errno_reset();
     const bool found = tint_value_at_timestamptz(
         static_cast<Temporal*>(v0.get()), MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)), true, &value);
@@ -3716,7 +3716,7 @@ int8_t* Meos_tint_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::number<int32_t>(out, int32_t{});
     }
-    int value{};
+    int32_t value{};
     meos_errno_reset();
     const bool found = tint_value_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
     MeosRuntime::raised("tint_value_n");
@@ -3738,7 +3738,7 @@ int8_t* Meos_tbigint_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     int64_t value{};
     meos_errno_reset();
-    const bool found = tbigint_value_n(static_cast<Temporal*>(v0.get()), static_cast<int64_t>(MeosRuntime::number<int32_t>(a1)), &value);
+    const bool found = tbigint_value_n(static_cast<Temporal*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), &value);
     MeosRuntime::raised("tbigint_value_n");
     if (!found)
     {

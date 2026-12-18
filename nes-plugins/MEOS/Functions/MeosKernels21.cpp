@@ -1843,8 +1843,8 @@ int8_t* Meos_tint_value_bins_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, i
     meos_errno_reset();
     auto r = tint_value_bins(
         static_cast<Temporal*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)),
         static_cast<bool>(MeosRuntime::number<bool>(a3)),
         &length0);
     MeosRuntime::raised("tint_value_bins");
@@ -1864,8 +1864,8 @@ int8_t* Meos_tint_value_bins_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out
     meos_errno_reset();
     auto r = tint_value_bins(
         static_cast<Temporal*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)),
         static_cast<bool>(true),
         &length0);
     MeosRuntime::raised("tint_value_bins");
@@ -1885,8 +1885,8 @@ int8_t* Meos_tint_value_bins_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = tint_value_bins(
         static_cast<Temporal*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(0),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(0),
         static_cast<bool>(true),
         &length0);
     MeosRuntime::raised("tint_value_bins");
@@ -1906,8 +1906,8 @@ int8_t* Meos_tint_value_boxes_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, 
     meos_errno_reset();
     auto r = tint_value_boxes(
         static_cast<Temporal*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)),
         static_cast<bool>(MeosRuntime::number<bool>(a3)),
         &length0);
     MeosRuntime::raised("tint_value_boxes");
@@ -1927,8 +1927,8 @@ int8_t* Meos_tint_value_boxes_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* ou
     meos_errno_reset();
     auto r = tint_value_boxes(
         static_cast<Temporal*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(MeosRuntime::number<int32_t>(a2)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a2)),
         static_cast<bool>(true),
         &length0);
     MeosRuntime::raised("tint_value_boxes");
@@ -1948,8 +1948,8 @@ int8_t* Meos_tint_value_boxes_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     meos_errno_reset();
     auto r = tint_value_boxes(
         static_cast<Temporal*>(v0.get()),
-        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<int>(0),
+        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<int32_t>(0),
         static_cast<bool>(true),
         &length0);
     MeosRuntime::raised("tint_value_boxes");

@@ -2891,6 +2891,8 @@ GAP	sptree_search_temporal
 GAP	sptree_search_temporal_dedup
 DEFERRED:category-conversion	sptreekind_from_string
 GAP	sptreekind_name
+GAP	srid_srs
+GAP	srs_srid
 GAP	stbox_area
 RESIDUE:io	stbox_as_ewkb
 RESIDUE:io	stbox_as_hexewkb

@@ -1,0 +1,30 @@
+
+/* The functions of @BINDING@ itself by their SQL names, which the MEOS catalog does not state: the
+ * version of @BINDING@, beside meosVersion and meosFullVersion of #meosFunctions, each a function
+ * of no argument answering text, as those of MEOS are. Their kernels are in @BINDING@Kernels.cpp. */
+
+#include <array>
+#include <span>
+#include <string_view>
+#include <Functions/MeosLogicalFunction.hpp>
+
+namespace NES
+{
+
+namespace
+{
+constexpr std::array<std::string_view, 0> noArguments{};
+constexpr std::array<MeosOverload, 1> fullVersion{MeosOverload{noArguments, "VARSIZED", "@Bindinglower@_full_version_0", false}};
+constexpr std::array<MeosOverload, 1> version{MeosOverload{noArguments, "VARSIZED", "@Bindinglower@_version_0", false}};
+}
+
+std::span<const MeosFunction> @bindingCamel@Functions()
+{
+    static constexpr std::array functions{
+        MeosFunction{"@bindinglower@FullVersion", fullVersion},
+        MeosFunction{"@bindinglower@Version", version},
+    };
+    return functions;
+}
+
+}

@@ -38,9 +38,10 @@ function per SQL name with its overloads (`Functions/MeosLogicalFunctions.cpp`),
 
 The plugin's runtime and registration (`MeosLogicalRegistration.cpp`, `MeosPhysicalRegistration.cpp`,
 `include/MeosKernelRuntime.hpp`, `include/MeosAggregateRuntime.hpp`, `include/MeosRegistration.hpp`),
-the logical and physical MEOS functions and aggregations they instantiate, `MEOSWrapper.cpp` and
-MobilityNebula's own version functions (`Functions/MobilityNebulaFunctions.cpp`,
-`Functions/MobilityNebulaKernels.cpp`), which the catalog does not state.
+the logical and physical MEOS functions and aggregations they instantiate, and `MEOSWrapper.cpp`.
+MobilityNebula's own version functions, which the catalog does not state, are generated from the
+binding's name: `codegen_nebula_sql.py` writes `Functions/MobilityNebulaFunctions.cpp` and
+`Functions/MobilityNebulaKernels.cpp` from the templates of `tools/codegen/templates`.
 
 ## What is open
 

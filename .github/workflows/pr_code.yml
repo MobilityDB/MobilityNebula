@@ -46,25 +46,6 @@ jobs:
       - name: Check the generator tables against the catalog
         run: python3 tools/codegen/check_no_hand_meos_facts.py
 
-      - name: Build the operator descriptor and the coverage ledger, and compare the ledger with the committed one
-        run: |
-          python3 tools/codegen/build_descriptor.py \
-            --out "$RUNNER_TEMP/descriptor.json" \
-            --ledger tools/codegen/coverage-ledger.txt
-          if ! git diff --exit-code --stat -- tools/codegen/coverage-ledger.txt; then
-            echo "::error::the coverage ledger derived from the catalog of MEOS_COMMIT differs from the committed one: run python3 tools/codegen/build_descriptor.py --ledger tools/codegen/coverage-ledger.txt and commit its output"
-            exit 1
-          fi
-
-      - name: Emit the operators
-        run: |
-          ROOT="$RUNNER_TEMP/emit"
-          mkdir -p "$ROOT/nes-logical-operators" "$ROOT/nes-physical-operators"
-          python3 tools/codegen/codegen_nebula.py \
-            --input "$RUNNER_TEMP/descriptor.json" \
-            --output-root "$ROOT" \
-            --no-parser-glue --no-cmake-entries
-
       - name: Install clang-format 22, which formats the generated plugin as scripts/format.sh does
         run: |
           wget -qO llvm.sh https://apt.llvm.org/llvm.sh
@@ -73,11 +54,11 @@ jobs:
           rm llvm.sh
           clang-format-22 --version
 
-      - name: Generate the MEOS plugin and compare it with the committed one
+      - name: Generate the MEOS plugin and its coverage ledger and compare them with the committed ones
         run: |
           python3 tools/codegen/codegen_nebula_sql.py \
             --output-root .
-          if ! git diff --exit-code --stat -- nes-plugins/MEOS; then
-            echo "::error::the MEOS plugin generated from the catalog of MEOS_COMMIT differs from the committed one: run tools/codegen/codegen_nebula_sql.py and commit its output"
+          if ! git diff --exit-code --stat -- nes-plugins/MEOS tools/codegen/coverage-ledger.txt; then
+            echo "::error::the MEOS plugin or its coverage ledger generated from the catalog of MEOS_COMMIT differs from the committed one: run tools/codegen/codegen_nebula_sql.py and commit its output"
             exit 1
           fi

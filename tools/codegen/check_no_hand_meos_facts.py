@@ -54,44 +54,14 @@ HERE = Path(__file__).resolve().parent
 # NebulaStream rather than to MEOS. Naming them here rather than pattern-matching
 # keeps the exemption reviewable: an entry has to be argued for once, in writing.
 OWNED = {
-    "_SCALAR_RET": "the Nautilus type enum (FLOAT64/INT32/BOOLEAN) — NebulaStream's own type system, which no upstream catalog describes",
-    "SCALAR_CPP": "SQL scalar to the C++ spelling of an operand carrying its value — the binding's marshalling, not a MEOS fact",
-    "UNSIGNED_CPP": "a C width no SQL scalar's value has to its C++ spelling — the binding's marshalling, not a MEOS fact",
-    "SCALAR_KIND": "SQL scalar to the kind a result is answered as — the `bool` it holds is that kind, not the MEOS base type of the same spelling",
-    "_A_TGEO_GEO": "the stream event schema for a temporal geo instant — how an instant is decomposed into columns",
-    "_A_TWO_TGEO": "the stream event schema for two temporal geo instants",
-    "_A_TCB_CB": "the stream event schema for a temporal circular-buffer instant",
-    "_A_TWO_TCB": "the stream event schema for two temporal circular-buffer instants",
-    "SHAPES": "the classifier registry — names of this file's own functions",
-    "_STREAMABLE_CATEGORIES": "which catalog categories carry a per-event operator — a projection rule over a catalog field, holding no type name",
-    "GENERIC_RETURNS": "C return type to Nautilus marshaller — the `bool` it holds is the C type, not the MEOS base type of the same spelling",
     "SQL_SCALAR": "SQL scalar type to the NebulaStream data type carrying it and the C type of its slot (codegen_nebula_sql.py) — the `bool` it holds is that C type",
     "C_NUMBER": "the C types a number crosses a kernel as (codegen_nebula_sql.py) — the `bool` it holds is the C type, not the MEOS base type",
-    "_EXTRACT_KIND": "C type of an extracted value to the marshaller carrying it — the same C-type vocabulary, resolved against the catalog per operator",
-    "_GENERIC_INPUT_FOR": (
-        "which concrete type represents a CLASS token. The catalog states class "
-        "membership in the number and spatial flags of temporalTypes but not which "
-        "member represents the class, because that is this emitter's choice: "
-        "resolving tspatial to the first buildable member alphabetically gives "
-        "tcbuffer, and 58 operators then parse a circular buffer where a geometry "
-        "point is meant"
-    ),
 }
 
 # A table that SHOULD be derived and is not yet. It is named here rather than
 # excused in OWNED, so the check passes while saying what is outstanding: an
 # entry here is debt with a reason, not a table this generator is entitled to.
-DEBT = {
-    "GENERIC_INPUTS": (
-        "the WKT literal grammar for a COMPOSITE operand -- a geometry, a "
-        "circular buffer, a pose, a network point. The scalar-base half of this "
-        "table is retired: build_descriptor's scalar_base_input reads "
-        "<T>inst_make from the catalog and the operand is constructed rather "
-        "than spelled, which also lifted the ceiling to admit tbigint, th3index "
-        "and tquadbin. What remains needs the BASE value built first, through "
-        "the base type's own catalogued constructor, and that is a second step"
-    ),
-}
+DEBT = {}
 
 
 def meos_vocabulary(catalog_path):

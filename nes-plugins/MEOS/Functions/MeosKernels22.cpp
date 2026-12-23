@@ -293,7 +293,7 @@ int8_t* Meos_spatialset_as_ewkb_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -315,7 +315,7 @@ int8_t* Meos_spatialset_as_ewkb_0_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -338,7 +338,7 @@ int8_t* Meos_spatialset_as_ewkb_1(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -360,7 +360,7 @@ int8_t* Meos_spatialset_as_ewkb_1_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -383,7 +383,7 @@ int8_t* Meos_spatialset_as_ewkb_2(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -405,7 +405,7 @@ int8_t* Meos_spatialset_as_ewkb_2_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -428,7 +428,7 @@ int8_t* Meos_spatialset_as_ewkb_3(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -450,7 +450,7 @@ int8_t* Meos_spatialset_as_ewkb_3_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -473,7 +473,7 @@ int8_t* Meos_spatialset_as_ewkb_4(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -495,7 +495,7 @@ int8_t* Meos_spatialset_as_ewkb_4_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -518,7 +518,7 @@ int8_t* Meos_spatialset_as_ewkb_5(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -540,7 +540,7 @@ int8_t* Meos_spatialset_as_ewkb_5_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -563,7 +563,7 @@ int8_t* Meos_spatialset_as_ewkb_6(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -585,7 +585,7 @@ int8_t* Meos_spatialset_as_ewkb_6_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -608,7 +608,7 @@ int8_t* Meos_spatialset_as_ewkb_7(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -630,7 +630,7 @@ int8_t* Meos_spatialset_as_ewkb_7_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -653,7 +653,7 @@ int8_t* Meos_spatialset_as_ewkb_8(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -675,7 +675,7 @@ int8_t* Meos_spatialset_as_ewkb_8_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -698,7 +698,7 @@ int8_t* Meos_spatialset_as_ewkb_9(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -720,7 +720,7 @@ int8_t* Meos_spatialset_as_ewkb_9_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -743,7 +743,7 @@ int8_t* Meos_spatialset_as_ewkb_10(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -765,7 +765,7 @@ int8_t* Meos_spatialset_as_ewkb_10_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -2898,7 +2898,7 @@ int8_t* Meos_stbox_as_ewkb_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -2920,7 +2920,7 @@ int8_t* Meos_stbox_as_ewkb_0_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -3041,7 +3041,7 @@ int8_t* Meos_stbox_as_wkb_1(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -3063,7 +3063,7 @@ int8_t* Meos_stbox_as_wkb_1_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -3802,7 +3802,7 @@ int8_t* Meos_stbox_to_box3d_0(int8_t* a0, int8_t* out)
     }
     size_t size = 0;
     char* w = box3d_out(r, 15, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 
@@ -3824,7 +3824,7 @@ int8_t* Meos_stbox_to_gbox_0(int8_t* a0, int8_t* out)
     }
     size_t size = 0;
     char* w = gbox_out(r, 15, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 

@@ -649,7 +649,7 @@ int8_t* Meos_tjson_object_field_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* ou
     const std::string s2 = MeosRuntime::text(a2);
     meos_errno_reset();
     auto r = tjson_object_field(static_cast<Temporal*>(v0.get()), t1, nullhandletype_from_string(s2.c_str()));
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tjson_object_field");
     if (r == nullptr)
     {
@@ -671,7 +671,7 @@ int8_t* Meos_tjson_object_field_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = tjson_object_field(static_cast<Temporal*>(v0.get()), t1, nullhandletype_from_string("use_json_null"));
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tjson_object_field");
     if (r == nullptr)
     {
@@ -832,7 +832,7 @@ int8_t* Meos_tjsonb_delete_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = tjsonb_delete(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tjsonb_delete");
     if (r == nullptr)
     {
@@ -927,7 +927,7 @@ int8_t* Meos_tjsonb_exists_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = tjsonb_exists(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tjsonb_exists");
     if (r == nullptr)
     {
@@ -1186,7 +1186,7 @@ int8_t* Meos_tjsonb_object_field_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* o
     const std::string s2 = MeosRuntime::text(a2);
     meos_errno_reset();
     auto r = tjsonb_object_field(static_cast<Temporal*>(v0.get()), t1, nullhandletype_from_string(s2.c_str()));
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tjsonb_object_field");
     if (r == nullptr)
     {
@@ -1208,7 +1208,7 @@ int8_t* Meos_tjsonb_object_field_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = tjsonb_object_field(static_cast<Temporal*>(v0.get()), t1, nullhandletype_from_string("use_json_null"));
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tjsonb_object_field");
     if (r == nullptr)
     {
@@ -1231,7 +1231,7 @@ int8_t* Meos_tjsonb_object_field_text_0(int8_t* a0, int8_t* a1, int8_t* a2, int8
     const std::string s2 = MeosRuntime::text(a2);
     meos_errno_reset();
     auto r = tjsonb_object_field_text(static_cast<Temporal*>(v0.get()), t1, nullhandletype_from_string(s2.c_str()));
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tjsonb_object_field_text");
     if (r == nullptr)
     {
@@ -1253,7 +1253,7 @@ int8_t* Meos_tjsonb_object_field_text_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = tjsonb_object_field_text(static_cast<Temporal*>(v0.get()), t1, nullhandletype_from_string("use_json_null"));
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tjsonb_object_field_text");
     if (r == nullptr)
     {
@@ -1890,7 +1890,7 @@ int8_t* Meos_tjsonb_set_lax_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, in
         static_cast<Jsonb*>(v2.get()),
         static_cast<bool>(MeosRuntime::number<bool>(a3)),
         t4);
-    std::free(t4);
+    meos_free(t4);
     MeosRuntime::raised("tjsonb_set_lax");
     if (r == nullptr)
     {
@@ -1927,7 +1927,7 @@ int8_t* Meos_tjsonb_set_lax_0_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, 
         static_cast<Jsonb*>(v2.get()),
         static_cast<bool>(MeosRuntime::number<bool>(a3)),
         t4);
-    std::free(t4);
+    meos_free(t4);
     MeosRuntime::raised("tjsonb_set_lax");
     if (r == nullptr)
     {
@@ -1964,7 +1964,7 @@ int8_t* Meos_tjsonb_set_lax_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
         static_cast<Jsonb*>(v2.get()),
         static_cast<bool>(true),
         t4);
-    std::free(t4);
+    meos_free(t4);
     MeosRuntime::raised("tjsonb_set_lax");
     if (r == nullptr)
     {
@@ -2894,7 +2894,7 @@ int8_t* Meos_npoint_as_ewkb_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -2916,7 +2916,7 @@ int8_t* Meos_npoint_as_ewkb_0_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -3069,7 +3069,7 @@ int8_t* Meos_npoint_as_wkb_1(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -3091,7 +3091,7 @@ int8_t* Meos_npoint_as_wkb_1_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -3278,7 +3278,7 @@ int8_t* Meos_nsegment_as_wkb_1(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -3300,7 +3300,7 @@ int8_t* Meos_nsegment_as_wkb_1_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -3421,7 +3421,7 @@ int8_t* Meos_nsegment_as_ewkb_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -3443,7 +3443,7 @@ int8_t* Meos_nsegment_as_ewkb_0_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 

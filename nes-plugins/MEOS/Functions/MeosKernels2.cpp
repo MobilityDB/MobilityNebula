@@ -1309,7 +1309,7 @@ int8_t* Meos_textcat_text_textset_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = textcat_text_textset(t0, static_cast<Set*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("textcat_text_textset");
     if (r == nullptr)
     {
@@ -1331,7 +1331,7 @@ int8_t* Meos_textcat_textset_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = textcat_textset_text(static_cast<Set*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("textcat_textset_text");
     if (r == nullptr)
     {

@@ -255,7 +255,7 @@ int8_t* Meos_dateset_origins_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = dateset_origins(static_cast<Set*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("dateset_origins");
     if (r == nullptr)
     {
@@ -831,7 +831,7 @@ int8_t* Meos_text_to_set_0(int8_t* a0, int8_t* out)
     text* t0 = cstring_to_text(s0.c_str());
     meos_errno_reset();
     auto r = text_to_set(t0);
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("text_to_set");
     if (r == nullptr)
     {
@@ -3580,7 +3580,7 @@ int8_t* Meos_textset_end_value_0(int8_t* a0, int8_t* out)
     }
     size_t size = 0;
     char* w = text_out(r, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 
@@ -3602,7 +3602,7 @@ int8_t* Meos_textset_start_value_0(int8_t* a0, int8_t* out)
     }
     size_t size = 0;
     char* w = text_out(r, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 
@@ -3630,7 +3630,7 @@ int8_t* Meos_textset_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     size_t size = 0;
     char* w = text_out(r, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 

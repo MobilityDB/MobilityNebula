@@ -384,7 +384,7 @@ int8_t* Meos_s2cell_as_wkb_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -406,7 +406,7 @@ int8_t* Meos_s2cell_as_wkb_0_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -421,7 +421,7 @@ int8_t* Meos_s2cell_from_hexwkb_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -440,7 +440,7 @@ int8_t* Meos_s2cell_from_wkb_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -455,7 +455,7 @@ int8_t* Meos_s2cell_in_1(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -469,7 +469,7 @@ int8_t* Meos_bigint_to_s2cell_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -691,7 +691,7 @@ int8_t* Meos_s2cell_token_to_cell_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -738,7 +738,7 @@ int8_t* Meos_s2cell_cell_to_parent_0(int8_t* a0, int8_t* a1, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -760,7 +760,7 @@ int8_t* Meos_s2cell_cell_to_child_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -817,7 +817,7 @@ int8_t* Meos_s2cell_range_min_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -836,7 +836,7 @@ int8_t* Meos_s2cell_range_max_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -883,7 +883,7 @@ int8_t* Meos_geo_to_s2cell_cell_0(int8_t* a0, int8_t* a1, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -1279,7 +1279,7 @@ int8_t* Meos_s2cellset_end_value_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -1298,7 +1298,7 @@ int8_t* Meos_s2cellset_start_value_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -1323,7 +1323,7 @@ int8_t* Meos_s2cellset_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -1685,7 +1685,7 @@ int8_t* Meos_ts2cell_start_value_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -1704,7 +1704,7 @@ int8_t* Meos_ts2cell_end_value_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -1723,7 +1723,7 @@ int8_t* Meos_ts2cell_value_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -1748,7 +1748,7 @@ int8_t* Meos_ts2cell_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -1774,7 +1774,7 @@ int8_t* Meos_ts2cell_value_at_timestamptz_0(int8_t* a0, int8_t* a1, int8_t* out)
     size_t size = 0;
     auto* w = s2cell_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -2373,7 +2373,7 @@ int8_t* Meos_composition0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acontains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("acontains_geo_tgeo");
     if (r < 0)
     {
@@ -2402,7 +2402,7 @@ int8_t* Meos_composition1(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acontains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("acontains_geo_tgeo");
     if (r < 0)
     {
@@ -2431,7 +2431,7 @@ int8_t* Meos_composition2(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acontains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("acontains_geo_tgeo");
     if (r < 0)
     {
@@ -2460,7 +2460,7 @@ int8_t* Meos_composition3(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acontains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("acontains_geo_tgeo");
     if (r < 0)
     {
@@ -2494,8 +2494,8 @@ int8_t* Meos_composition4(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acontains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_1);
-    std::free(c1_1);
-    std::free(c1_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
     MeosRuntime::raised("acontains_geo_tgeo");
     if (r < 0)
     {
@@ -2524,7 +2524,7 @@ int8_t* Meos_composition5(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acontains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("acontains_geo_tgeo");
     if (r < 0)
     {
@@ -2549,12 +2549,12 @@ int8_t* Meos_composition6(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = acontains_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("acontains_tgeo_geo");
     if (r < 0)
     {
@@ -2579,19 +2579,19 @@ int8_t* Meos_composition7(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = acontains_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("acontains_tgeo_tgeo");
     if (r < 0)
     {
@@ -2620,7 +2620,7 @@ int8_t* Meos_composition8(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("acovers_geo_tgeo");
     if (r < 0)
     {
@@ -2649,7 +2649,7 @@ int8_t* Meos_composition9(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("acovers_geo_tgeo");
     if (r < 0)
     {
@@ -2678,7 +2678,7 @@ int8_t* Meos_composition10(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("acovers_geo_tgeo");
     if (r < 0)
     {
@@ -2707,7 +2707,7 @@ int8_t* Meos_composition11(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("acovers_geo_tgeo");
     if (r < 0)
     {
@@ -2741,8 +2741,8 @@ int8_t* Meos_composition12(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_1);
-    std::free(c1_1);
-    std::free(c1_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
     MeosRuntime::raised("acovers_geo_tgeo");
     if (r < 0)
     {
@@ -2771,7 +2771,7 @@ int8_t* Meos_composition13(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = acovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("acovers_geo_tgeo");
     if (r < 0)
     {
@@ -2796,12 +2796,12 @@ int8_t* Meos_composition14(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = acovers_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("acovers_tgeo_geo");
     if (r < 0)
     {
@@ -2826,19 +2826,19 @@ int8_t* Meos_composition15(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = acovers_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("acovers_tgeo_tgeo");
     if (r < 0)
     {
@@ -2867,7 +2867,7 @@ int8_t* Meos_composition16(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = adisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -2892,12 +2892,12 @@ int8_t* Meos_composition17(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -2922,19 +2922,19 @@ int8_t* Meos_composition18(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_tgeo");
     if (r < 0)
     {
@@ -2963,7 +2963,7 @@ int8_t* Meos_composition19(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = adisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -2988,12 +2988,12 @@ int8_t* Meos_composition20(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -3018,19 +3018,19 @@ int8_t* Meos_composition21(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tnpoint_to_tgeompoint(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_tgeo");
     if (r < 0)
     {
@@ -3059,7 +3059,7 @@ int8_t* Meos_composition22(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = adisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -3084,12 +3084,12 @@ int8_t* Meos_composition23(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -3114,19 +3114,19 @@ int8_t* Meos_composition24(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tpcpoint_to_tgeompoint(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_tgeo");
     if (r < 0)
     {
@@ -3155,7 +3155,7 @@ int8_t* Meos_composition25(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = adisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -3180,12 +3180,12 @@ int8_t* Meos_composition26(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -3210,19 +3210,19 @@ int8_t* Meos_composition27(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tpcpatch_to_tgeometry(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_tgeo");
     if (r < 0)
     {
@@ -3251,7 +3251,7 @@ int8_t* Meos_composition28(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = adisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -3280,7 +3280,7 @@ int8_t* Meos_composition29(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = adisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -3305,12 +3305,12 @@ int8_t* Meos_composition30(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -3335,12 +3335,12 @@ int8_t* Meos_composition31(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -3365,19 +3365,19 @@ int8_t* Meos_composition32(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tpose_to_tgeompoint(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_tgeo");
     if (r < 0)
     {
@@ -3411,8 +3411,8 @@ int8_t* Meos_composition33(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = adisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_1);
-    std::free(c1_1);
-    std::free(c1_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
     MeosRuntime::raised("adisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -3446,8 +3446,8 @@ int8_t* Meos_composition34(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = adisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_1);
-    std::free(c1_1);
-    std::free(c1_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
     MeosRuntime::raised("adisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -3477,14 +3477,14 @@ int8_t* Meos_composition35(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_geo(c0_1, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_1);
-    std::free(c0_0);
+    meos_free(c0_1);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -3514,14 +3514,14 @@ int8_t* Meos_composition36(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_geo(c0_1, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_1);
-    std::free(c0_0);
+    meos_free(c0_1);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -3551,30 +3551,30 @@ int8_t* Meos_composition37(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tposechain_to_tpose(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_1 = tpose_to_tgeompoint(c1_0);
     if (c1_1 == nullptr)
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_tgeo(c0_1, c1_1);
-    std::free(c1_1);
-    std::free(c1_0);
-    std::free(c0_1);
-    std::free(c0_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
+    meos_free(c0_1);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_tgeo");
     if (r < 0)
     {
@@ -3603,7 +3603,7 @@ int8_t* Meos_composition38(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = adisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -3628,12 +3628,12 @@ int8_t* Meos_composition39(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -3658,19 +3658,19 @@ int8_t* Meos_composition40(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_tgeo");
     if (r < 0)
     {
@@ -3699,7 +3699,7 @@ int8_t* Meos_composition41(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = adisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -3724,12 +3724,12 @@ int8_t* Meos_composition42(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -3754,19 +3754,19 @@ int8_t* Meos_composition43(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adisjoint_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adisjoint_tgeo_tgeo");
     if (r < 0)
     {
@@ -3791,19 +3791,19 @@ int8_t* Meos_composition44(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_tgeo(c0_0, c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_tgeo");
     if (r < 0)
     {
@@ -3832,7 +3832,7 @@ int8_t* Meos_composition45(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     }
     meos_errno_reset();
     auto r = adwithin_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adwithin_geo_tgeo");
     if (r < 0)
     {
@@ -3857,12 +3857,12 @@ int8_t* Meos_composition46(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()), static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_geo");
     if (r < 0)
     {
@@ -3887,19 +3887,19 @@ int8_t* Meos_composition47(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tnpoint_to_tgeompoint(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_tgeo(c0_0, c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_tgeo");
     if (r < 0)
     {
@@ -3928,7 +3928,7 @@ int8_t* Meos_composition48(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     }
     meos_errno_reset();
     auto r = adwithin_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adwithin_geo_tgeo");
     if (r < 0)
     {
@@ -3953,12 +3953,12 @@ int8_t* Meos_composition49(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()), static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_geo");
     if (r < 0)
     {
@@ -3983,19 +3983,19 @@ int8_t* Meos_composition50(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tpcpoint_to_tgeompoint(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_tgeo(c0_0, c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_tgeo");
     if (r < 0)
     {
@@ -4024,7 +4024,7 @@ int8_t* Meos_composition51(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     }
     meos_errno_reset();
     auto r = adwithin_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adwithin_geo_tgeo");
     if (r < 0)
     {
@@ -4049,12 +4049,12 @@ int8_t* Meos_composition52(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()), static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_geo");
     if (r < 0)
     {
@@ -4079,19 +4079,19 @@ int8_t* Meos_composition53(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tpcpatch_to_tgeometry(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_tgeo(c0_0, c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_tgeo");
     if (r < 0)
     {
@@ -4120,7 +4120,7 @@ int8_t* Meos_composition54(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     }
     meos_errno_reset();
     auto r = adwithin_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adwithin_geo_tgeo");
     if (r < 0)
     {
@@ -4145,12 +4145,12 @@ int8_t* Meos_composition55(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()), static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_geo");
     if (r < 0)
     {
@@ -4175,19 +4175,19 @@ int8_t* Meos_composition56(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tpose_to_tgeompoint(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_tgeo(c0_0, c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_tgeo");
     if (r < 0)
     {
@@ -4221,8 +4221,8 @@ int8_t* Meos_composition57(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     }
     meos_errno_reset();
     auto r = adwithin_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_1, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_1);
-    std::free(c1_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
     MeosRuntime::raised("adwithin_geo_tgeo");
     if (r < 0)
     {
@@ -4252,14 +4252,14 @@ int8_t* Meos_composition58(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_geo(c0_1, static_cast<GSERIALIZED*>(v1.get()), static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c0_1);
-    std::free(c0_0);
+    meos_free(c0_1);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_geo");
     if (r < 0)
     {
@@ -4289,30 +4289,30 @@ int8_t* Meos_composition59(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tposechain_to_tpose(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_1 = tpose_to_tgeompoint(c1_0);
     if (c1_1 == nullptr)
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_tgeo(c0_1, c1_1, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_1);
-    std::free(c1_0);
-    std::free(c0_1);
-    std::free(c0_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
+    meos_free(c0_1);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_tgeo");
     if (r < 0)
     {
@@ -4341,7 +4341,7 @@ int8_t* Meos_composition60(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     }
     meos_errno_reset();
     auto r = adwithin_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("adwithin_geo_tgeo");
     if (r < 0)
     {
@@ -4366,12 +4366,12 @@ int8_t* Meos_composition61(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()), static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_geo");
     if (r < 0)
     {
@@ -4396,19 +4396,19 @@ int8_t* Meos_composition62(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_tgeo(c0_0, c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_tgeo");
     if (r < 0)
     {
@@ -4433,19 +4433,19 @@ int8_t* Meos_composition63(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = adwithin_tgeo_tgeo(c0_0, c1_0, static_cast<double>(MeosRuntime::number<double>(a2)), true);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("adwithin_tgeo_tgeo");
     if (r < 0)
     {
@@ -4474,7 +4474,7 @@ int8_t* Meos_composition64(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = aintersects_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("aintersects_geo_tgeo");
     if (r < 0)
     {
@@ -4499,12 +4499,12 @@ int8_t* Meos_composition65(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_geo");
     if (r < 0)
     {
@@ -4529,19 +4529,19 @@ int8_t* Meos_composition66(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_tgeo");
     if (r < 0)
     {
@@ -4570,7 +4570,7 @@ int8_t* Meos_composition67(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = aintersects_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("aintersects_geo_tgeo");
     if (r < 0)
     {
@@ -4595,12 +4595,12 @@ int8_t* Meos_composition68(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_geo");
     if (r < 0)
     {
@@ -4625,19 +4625,19 @@ int8_t* Meos_composition69(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tnpoint_to_tgeompoint(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_tgeo");
     if (r < 0)
     {
@@ -4666,7 +4666,7 @@ int8_t* Meos_composition70(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = aintersects_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("aintersects_geo_tgeo");
     if (r < 0)
     {
@@ -4691,12 +4691,12 @@ int8_t* Meos_composition71(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_geo");
     if (r < 0)
     {
@@ -4721,19 +4721,19 @@ int8_t* Meos_composition72(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tpcpoint_to_tgeompoint(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_tgeo");
     if (r < 0)
     {
@@ -4762,7 +4762,7 @@ int8_t* Meos_composition73(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = aintersects_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("aintersects_geo_tgeo");
     if (r < 0)
     {
@@ -4787,12 +4787,12 @@ int8_t* Meos_composition74(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_geo");
     if (r < 0)
     {
@@ -4817,19 +4817,19 @@ int8_t* Meos_composition75(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tpcpatch_to_tgeometry(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_tgeo");
     if (r < 0)
     {
@@ -4858,7 +4858,7 @@ int8_t* Meos_composition76(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = aintersects_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("aintersects_geo_tgeo");
     if (r < 0)
     {
@@ -4887,7 +4887,7 @@ int8_t* Meos_composition77(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = aintersects_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("aintersects_geo_tgeo");
     if (r < 0)
     {
@@ -4912,12 +4912,12 @@ int8_t* Meos_composition78(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_geo");
     if (r < 0)
     {
@@ -4942,12 +4942,12 @@ int8_t* Meos_composition79(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_geo");
     if (r < 0)
     {
@@ -4972,19 +4972,19 @@ int8_t* Meos_composition80(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tpose_to_tgeompoint(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_tgeo");
     if (r < 0)
     {
@@ -5018,8 +5018,8 @@ int8_t* Meos_composition81(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = aintersects_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_1);
-    std::free(c1_1);
-    std::free(c1_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
     MeosRuntime::raised("aintersects_geo_tgeo");
     if (r < 0)
     {
@@ -5053,8 +5053,8 @@ int8_t* Meos_composition82(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = aintersects_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_1);
-    std::free(c1_1);
-    std::free(c1_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
     MeosRuntime::raised("aintersects_geo_tgeo");
     if (r < 0)
     {
@@ -5084,14 +5084,14 @@ int8_t* Meos_composition83(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_geo(c0_1, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_1);
-    std::free(c0_0);
+    meos_free(c0_1);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_geo");
     if (r < 0)
     {
@@ -5121,14 +5121,14 @@ int8_t* Meos_composition84(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_geo(c0_1, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_1);
-    std::free(c0_0);
+    meos_free(c0_1);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_geo");
     if (r < 0)
     {
@@ -5158,30 +5158,30 @@ int8_t* Meos_composition85(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tposechain_to_tpose(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_1 = tpose_to_tgeompoint(c1_0);
     if (c1_1 == nullptr)
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_tgeo(c0_1, c1_1);
-    std::free(c1_1);
-    std::free(c1_0);
-    std::free(c0_1);
-    std::free(c0_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
+    meos_free(c0_1);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_tgeo");
     if (r < 0)
     {
@@ -5210,7 +5210,7 @@ int8_t* Meos_composition86(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = aintersects_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("aintersects_geo_tgeo");
     if (r < 0)
     {
@@ -5235,12 +5235,12 @@ int8_t* Meos_composition87(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_geo");
     if (r < 0)
     {
@@ -5265,19 +5265,19 @@ int8_t* Meos_composition88(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_tgeo");
     if (r < 0)
     {
@@ -5306,7 +5306,7 @@ int8_t* Meos_composition89(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = aintersects_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("aintersects_geo_tgeo");
     if (r < 0)
     {
@@ -5331,12 +5331,12 @@ int8_t* Meos_composition90(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_geo");
     if (r < 0)
     {
@@ -5361,19 +5361,19 @@ int8_t* Meos_composition91(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = aintersects_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("aintersects_tgeo_tgeo");
     if (r < 0)
     {
@@ -5402,7 +5402,7 @@ int8_t* Meos_composition92(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = atouches_geo_tpoint(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("atouches_geo_tpoint");
     if (r < 0)
     {
@@ -5427,12 +5427,12 @@ int8_t* Meos_composition93(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = atouches_tpoint_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("atouches_tpoint_geo");
     if (r < 0)
     {
@@ -5461,7 +5461,7 @@ int8_t* Meos_composition94(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = atouches_geo_tpoint(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("atouches_geo_tpoint");
     if (r < 0)
     {
@@ -5486,12 +5486,12 @@ int8_t* Meos_composition95(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = atouches_tpoint_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("atouches_tpoint_geo");
     if (r < 0)
     {
@@ -5520,7 +5520,7 @@ int8_t* Meos_composition96(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = atouches_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("atouches_geo_tgeo");
     if (r < 0)
     {
@@ -5545,12 +5545,12 @@ int8_t* Meos_composition97(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = atouches_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("atouches_tgeo_geo");
     if (r < 0)
     {
@@ -5579,7 +5579,7 @@ int8_t* Meos_composition98(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = atouches_geo_tpoint(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("atouches_geo_tpoint");
     if (r < 0)
     {
@@ -5604,12 +5604,12 @@ int8_t* Meos_composition99(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = atouches_tpoint_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("atouches_tpoint_geo");
     if (r < 0)
     {
@@ -5643,8 +5643,8 @@ int8_t* Meos_composition100(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = atouches_geo_tpoint(static_cast<GSERIALIZED*>(v0.get()), c1_1);
-    std::free(c1_1);
-    std::free(c1_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
     MeosRuntime::raised("atouches_geo_tpoint");
     if (r < 0)
     {
@@ -5674,14 +5674,14 @@ int8_t* Meos_composition101(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_1);
-        std::free(c0_0);
+        meos_free(c0_1);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = atouches_tpoint_geo(c0_1, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_1);
-    std::free(c0_0);
+    meos_free(c0_1);
+    meos_free(c0_0);
     MeosRuntime::raised("atouches_tpoint_geo");
     if (r < 0)
     {
@@ -5710,7 +5710,7 @@ int8_t* Meos_composition102(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = atouches_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("atouches_geo_tgeo");
     if (r < 0)
     {
@@ -5735,12 +5735,12 @@ int8_t* Meos_composition103(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = atouches_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("atouches_tgeo_geo");
     if (r < 0)
     {
@@ -5765,19 +5765,19 @@ int8_t* Meos_composition104(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = atouches_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("atouches_tgeo_tgeo");
     if (r < 0)
     {
@@ -5821,7 +5821,7 @@ int8_t* Meos_composition106(int8_t* a0, int8_t* out)
     }
     meos_errno_reset();
     auto r = tgeo_convex_hull(c0_0);
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("tgeo_convex_hull");
     if (r == nullptr)
     {
@@ -5850,7 +5850,7 @@ int8_t* Meos_composition107(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = econtains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("econtains_geo_tgeo");
     if (r < 0)
     {
@@ -5879,7 +5879,7 @@ int8_t* Meos_composition108(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = econtains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("econtains_geo_tgeo");
     if (r < 0)
     {
@@ -5908,7 +5908,7 @@ int8_t* Meos_composition109(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = econtains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("econtains_geo_tgeo");
     if (r < 0)
     {
@@ -5937,7 +5937,7 @@ int8_t* Meos_composition110(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = econtains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("econtains_geo_tgeo");
     if (r < 0)
     {
@@ -5971,8 +5971,8 @@ int8_t* Meos_composition111(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = econtains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_1);
-    std::free(c1_1);
-    std::free(c1_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
     MeosRuntime::raised("econtains_geo_tgeo");
     if (r < 0)
     {
@@ -6001,7 +6001,7 @@ int8_t* Meos_composition112(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = econtains_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("econtains_geo_tgeo");
     if (r < 0)
     {
@@ -6026,12 +6026,12 @@ int8_t* Meos_composition113(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = econtains_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("econtains_tgeo_geo");
     if (r < 0)
     {
@@ -6056,19 +6056,19 @@ int8_t* Meos_composition114(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = econtains_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("econtains_tgeo_tgeo");
     if (r < 0)
     {
@@ -6097,7 +6097,7 @@ int8_t* Meos_composition115(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ecovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("ecovers_geo_tgeo");
     if (r < 0)
     {
@@ -6126,7 +6126,7 @@ int8_t* Meos_composition116(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ecovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("ecovers_geo_tgeo");
     if (r < 0)
     {
@@ -6155,7 +6155,7 @@ int8_t* Meos_composition117(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ecovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("ecovers_geo_tgeo");
     if (r < 0)
     {
@@ -6184,7 +6184,7 @@ int8_t* Meos_composition118(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ecovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("ecovers_geo_tgeo");
     if (r < 0)
     {
@@ -6218,8 +6218,8 @@ int8_t* Meos_composition119(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ecovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_1);
-    std::free(c1_1);
-    std::free(c1_0);
+    meos_free(c1_1);
+    meos_free(c1_0);
     MeosRuntime::raised("ecovers_geo_tgeo");
     if (r < 0)
     {
@@ -6248,7 +6248,7 @@ int8_t* Meos_composition120(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ecovers_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("ecovers_geo_tgeo");
     if (r < 0)
     {
@@ -6273,12 +6273,12 @@ int8_t* Meos_composition121(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = ecovers_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("ecovers_tgeo_geo");
     if (r < 0)
     {
@@ -6303,19 +6303,19 @@ int8_t* Meos_composition122(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = ecovers_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("ecovers_tgeo_tgeo");
     if (r < 0)
     {
@@ -6344,7 +6344,7 @@ int8_t* Meos_composition123(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = edisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("edisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -6369,12 +6369,12 @@ int8_t* Meos_composition124(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = edisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("edisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -6399,19 +6399,19 @@ int8_t* Meos_composition125(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tcellindex_cell_to_boundary(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = edisjoint_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("edisjoint_tgeo_tgeo");
     if (r < 0)
     {
@@ -6440,7 +6440,7 @@ int8_t* Meos_composition126(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = edisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("edisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -6465,12 +6465,12 @@ int8_t* Meos_composition127(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = edisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("edisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -6495,19 +6495,19 @@ int8_t* Meos_composition128(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tnpoint_to_tgeompoint(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = edisjoint_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("edisjoint_tgeo_tgeo");
     if (r < 0)
     {
@@ -6536,7 +6536,7 @@ int8_t* Meos_composition129(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = edisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("edisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -6561,12 +6561,12 @@ int8_t* Meos_composition130(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = edisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("edisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -6591,19 +6591,19 @@ int8_t* Meos_composition131(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tpcpoint_to_tgeompoint(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = edisjoint_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("edisjoint_tgeo_tgeo");
     if (r < 0)
     {
@@ -6632,7 +6632,7 @@ int8_t* Meos_composition132(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = edisjoint_geo_tgeo(static_cast<GSERIALIZED*>(v0.get()), c1_0);
-    std::free(c1_0);
+    meos_free(c1_0);
     MeosRuntime::raised("edisjoint_geo_tgeo");
     if (r < 0)
     {
@@ -6657,12 +6657,12 @@ int8_t* Meos_composition133(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = edisjoint_tgeo_geo(c0_0, static_cast<GSERIALIZED*>(v1.get()));
-    std::free(c0_0);
+    meos_free(c0_0);
     MeosRuntime::raised("edisjoint_tgeo_geo");
     if (r < 0)
     {
@@ -6687,19 +6687,19 @@ int8_t* Meos_composition134(int8_t* a0, int8_t* a1, int8_t* out)
     const MeosRuntime::Value v1{a1};
     if (v1.empty())
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     auto* c1_0 = tpcpatch_to_tgeometry(static_cast<Temporal*>(v1.get()));
     if (c1_0 == nullptr)
     {
-        std::free(c0_0);
+        meos_free(c0_0);
         return MeosRuntime::number<bool>(out, bool{});
     }
     meos_errno_reset();
     auto r = edisjoint_tgeo_tgeo(c0_0, c1_0);
-    std::free(c1_0);
-    std::free(c0_0);
+    meos_free(c1_0);
+    meos_free(c0_0);
     MeosRuntime::raised("edisjoint_tgeo_tgeo");
     if (r < 0)
     {

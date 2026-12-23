@@ -954,7 +954,7 @@ int8_t* Meos_intersection_text_set_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = intersection_text_set(t0, static_cast<Set*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("intersection_text_set");
     if (r == nullptr)
     {
@@ -1933,7 +1933,7 @@ int8_t* Meos_minus_set_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = minus_set_text(static_cast<Set*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("minus_set_text");
     if (r == nullptr)
     {
@@ -2846,7 +2846,7 @@ int8_t* Meos_minus_text_set_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = minus_text_set(t0, static_cast<Set*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("minus_text_set");
     if (r == nullptr)
     {
@@ -3825,7 +3825,7 @@ int8_t* Meos_union_set_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = union_set_text(static_cast<Set*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("union_set_text");
     if (r == nullptr)
     {
@@ -4738,7 +4738,7 @@ int8_t* Meos_union_text_set_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = union_text_set(t0, static_cast<Set*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("union_text_set");
     if (r == nullptr)
     {

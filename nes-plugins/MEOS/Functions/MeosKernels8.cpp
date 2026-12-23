@@ -2593,7 +2593,7 @@ int8_t* Meos_ttextinst_make_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t0 = cstring_to_text(s0.c_str());
     meos_errno_reset();
     auto r = ttextinst_make(t0, MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a1)));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("ttextinst_make");
     if (r == nullptr)
     {
@@ -2615,7 +2615,7 @@ int8_t* Meos_ttextseq_from_base_tstzset_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ttextseq_from_base_tstzset(t0, static_cast<Set*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("ttextseq_from_base_tstzset");
     if (r == nullptr)
     {
@@ -2637,7 +2637,7 @@ int8_t* Meos_ttextseq_from_base_tstzspan_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ttextseq_from_base_tstzspan(t0, static_cast<Span*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("ttextseq_from_base_tstzspan");
     if (r == nullptr)
     {
@@ -2659,7 +2659,7 @@ int8_t* Meos_ttextseqset_from_base_tstzspanset_0(int8_t* a0, int8_t* a1, int8_t*
     }
     meos_errno_reset();
     auto r = ttextseqset_from_base_tstzspanset(t0, static_cast<SpanSet*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("ttextseqset_from_base_tstzspanset");
     if (r == nullptr)
     {

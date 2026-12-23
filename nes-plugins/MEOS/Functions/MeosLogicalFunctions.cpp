@@ -5952,332 +5952,293 @@ constexpr std::array<MeosOverload, 12> overloads224{
     MeosOverload{arguments224_10, "TGEOMETRY", "Meos_tgeo_scale_geo_origin_0", true},
     MeosOverload{arguments224_11, "TGEOMPOINT", "Meos_tgeo_scale_geo_origin_1", true}};
 constexpr std::array<std::string_view, 2> arguments225_0{"GEOMETRY", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads225{MeosOverload{arguments225_0, "H3INDEXSET", "Meos_geo_to_h3index_set_0", true}};
+constexpr std::array<MeosOverload, 1> overloads225{MeosOverload{arguments225_0, "H3INDEX", "Meos_geo_to_h3index_cell_0", true}};
 constexpr std::array<std::string_view, 2> arguments226_0{"GEOMETRY", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads226{MeosOverload{arguments226_0, "QUADBIN", "Meos_geo_to_quadbin_cell_0", false}};
+constexpr std::array<MeosOverload, 1> overloads226{MeosOverload{arguments226_0, "H3INDEXSET", "Meos_geo_to_h3index_set_0", true}};
 constexpr std::array<std::string_view, 2> arguments227_0{"GEOMETRY", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads227{MeosOverload{arguments227_0, "QUADBINSET", "Meos_geo_to_quadbin_set_0", true}};
-constexpr std::array<std::string_view, 2> arguments228_0{"GEOGRAPHY", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads228{MeosOverload{arguments228_0, "S2CELL", "Meos_geo_to_s2cell_cell_0", false}};
+constexpr std::array<MeosOverload, 1> overloads227{MeosOverload{arguments227_0, "QUADBIN", "Meos_geo_to_quadbin_cell_0", false}};
+constexpr std::array<std::string_view, 2> arguments228_0{"GEOMETRY", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads228{MeosOverload{arguments228_0, "QUADBINSET", "Meos_geo_to_quadbin_set_0", true}};
 constexpr std::array<std::string_view, 2> arguments229_0{"GEOGRAPHY", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads229{MeosOverload{arguments229_0, "S2CELLSET", "Meos_geo_to_s2cell_set_0", true}};
-constexpr std::array<std::string_view, 2> arguments230_0{"GEOMETRY", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments230_1{"GEOGRAPHY", "GEOGRAPHY"};
-constexpr std::array<MeosOverload, 2> overloads230{
-    MeosOverload{arguments230_0, "BOOLEAN", "Meos_geo_touches_0", false},
-    MeosOverload{arguments230_1, "BOOLEAN", "Meos_geo_touches_1", false}};
-constexpr std::array<std::string_view, 2> arguments231_0{"GEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 2> arguments231_1{"GEOGRAPHY", "INT32"};
-constexpr std::array<std::string_view, 2> arguments231_2{"GEOMSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments231_3{"GEOGSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments231_4{"TGEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 2> arguments231_5{"TGEOGRAPHY", "INT32"};
-constexpr std::array<std::string_view, 2> arguments231_6{"TGEOMPOINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments231_7{"TGEOGPOINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments231_8{"TRGEOMETRY", "INT32"};
-constexpr std::array<MeosOverload, 9> overloads231{
-    MeosOverload{arguments231_0, "GEOMETRY", "Meos_geo_transform_0", false},
-    MeosOverload{arguments231_1, "GEOGRAPHY", "Meos_geo_transform_1", false},
-    MeosOverload{arguments231_2, "GEOMSET", "Meos_spatialset_transform_1", true},
-    MeosOverload{arguments231_3, "GEOGSET", "Meos_spatialset_transform_2", true},
-    MeosOverload{arguments231_4, "TGEOMETRY", "Meos_tspatial_transform_1", false},
-    MeosOverload{arguments231_5, "TGEOGRAPHY", "Meos_tspatial_transform_2", false},
-    MeosOverload{arguments231_6, "TGEOMPOINT", "Meos_tspatial_transform_3", false},
-    MeosOverload{arguments231_7, "TGEOGPOINT", "Meos_tspatial_transform_4", false},
-    MeosOverload{arguments231_8, "TRGEOMETRY", "Meos_tspatial_transform_7", false}};
-constexpr std::array<std::string_view, 4> arguments232_0{"GEOMETRY", "VARSIZED", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments232_1{"GEOMETRY", "VARSIZED", "INT32"};
-constexpr std::array<std::string_view, 2> arguments232_2{"GEOMETRY", "VARSIZED"};
-constexpr std::array<std::string_view, 4> arguments232_3{"GEOGRAPHY", "VARSIZED", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments232_4{"GEOGRAPHY", "VARSIZED", "INT32"};
-constexpr std::array<std::string_view, 2> arguments232_5{"GEOGRAPHY", "VARSIZED"};
-constexpr std::array<std::string_view, 4> arguments232_6{"GEOMSET", "VARSIZED", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments232_7{"GEOMSET", "VARSIZED", "INT32"};
-constexpr std::array<std::string_view, 2> arguments232_8{"GEOMSET", "VARSIZED"};
-constexpr std::array<std::string_view, 4> arguments232_9{"GEOGSET", "VARSIZED", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments232_10{"GEOGSET", "VARSIZED", "INT32"};
-constexpr std::array<std::string_view, 2> arguments232_11{"GEOGSET", "VARSIZED"};
-constexpr std::array<std::string_view, 4> arguments232_12{"TGEOMETRY", "VARSIZED", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments232_13{"TGEOMETRY", "VARSIZED", "INT32"};
-constexpr std::array<std::string_view, 2> arguments232_14{"TGEOMETRY", "VARSIZED"};
-constexpr std::array<std::string_view, 4> arguments232_15{"TGEOGRAPHY", "VARSIZED", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments232_16{"TGEOGRAPHY", "VARSIZED", "INT32"};
-constexpr std::array<std::string_view, 2> arguments232_17{"TGEOGRAPHY", "VARSIZED"};
-constexpr std::array<std::string_view, 4> arguments232_18{"TGEOMPOINT", "VARSIZED", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments232_19{"TGEOMPOINT", "VARSIZED", "INT32"};
-constexpr std::array<std::string_view, 2> arguments232_20{"TGEOMPOINT", "VARSIZED"};
-constexpr std::array<std::string_view, 4> arguments232_21{"TGEOGPOINT", "VARSIZED", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments232_22{"TGEOGPOINT", "VARSIZED", "INT32"};
-constexpr std::array<std::string_view, 2> arguments232_23{"TGEOGPOINT", "VARSIZED"};
-constexpr std::array<std::string_view, 4> arguments232_24{"TRGEOMETRY", "VARSIZED", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments232_25{"TRGEOMETRY", "VARSIZED", "INT32"};
-constexpr std::array<std::string_view, 2> arguments232_26{"TRGEOMETRY", "VARSIZED"};
-constexpr std::array<MeosOverload, 27> overloads232{
-    MeosOverload{arguments232_0, "GEOMETRY", "Meos_geo_transform_pipeline_0", false},
-    MeosOverload{arguments232_1, "GEOMETRY", "Meos_geo_transform_pipeline_0_3", false},
-    MeosOverload{arguments232_2, "GEOMETRY", "Meos_geo_transform_pipeline_0_2", false},
-    MeosOverload{arguments232_3, "GEOGRAPHY", "Meos_geo_transform_pipeline_1", false},
-    MeosOverload{arguments232_4, "GEOGRAPHY", "Meos_geo_transform_pipeline_1_3", false},
-    MeosOverload{arguments232_5, "GEOGRAPHY", "Meos_geo_transform_pipeline_1_2", false},
-    MeosOverload{arguments232_6, "GEOMSET", "Meos_spatialset_transform_pipeline_1", true},
-    MeosOverload{arguments232_7, "GEOMSET", "Meos_spatialset_transform_pipeline_1_3", true},
-    MeosOverload{arguments232_8, "GEOMSET", "Meos_spatialset_transform_pipeline_1_2", true},
-    MeosOverload{arguments232_9, "GEOGSET", "Meos_spatialset_transform_pipeline_2", true},
-    MeosOverload{arguments232_10, "GEOGSET", "Meos_spatialset_transform_pipeline_2_3", true},
-    MeosOverload{arguments232_11, "GEOGSET", "Meos_spatialset_transform_pipeline_2_2", true},
-    MeosOverload{arguments232_12, "TGEOMETRY", "Meos_tspatial_transform_pipeline_1", false},
-    MeosOverload{arguments232_13, "TGEOMETRY", "Meos_tspatial_transform_pipeline_1_3", false},
-    MeosOverload{arguments232_14, "TGEOMETRY", "Meos_tspatial_transform_pipeline_1_2", false},
-    MeosOverload{arguments232_15, "TGEOGRAPHY", "Meos_tspatial_transform_pipeline_2", false},
-    MeosOverload{arguments232_16, "TGEOGRAPHY", "Meos_tspatial_transform_pipeline_2_3", false},
-    MeosOverload{arguments232_17, "TGEOGRAPHY", "Meos_tspatial_transform_pipeline_2_2", false},
-    MeosOverload{arguments232_18, "TGEOMPOINT", "Meos_tspatial_transform_pipeline_3", false},
-    MeosOverload{arguments232_19, "TGEOMPOINT", "Meos_tspatial_transform_pipeline_3_3", false},
-    MeosOverload{arguments232_20, "TGEOMPOINT", "Meos_tspatial_transform_pipeline_3_2", false},
-    MeosOverload{arguments232_21, "TGEOGPOINT", "Meos_tspatial_transform_pipeline_4", false},
-    MeosOverload{arguments232_22, "TGEOGPOINT", "Meos_tspatial_transform_pipeline_4_3", false},
-    MeosOverload{arguments232_23, "TGEOGPOINT", "Meos_tspatial_transform_pipeline_4_2", false},
-    MeosOverload{arguments232_24, "TRGEOMETRY", "Meos_tspatial_transform_pipeline_7", false},
-    MeosOverload{arguments232_25, "TRGEOMETRY", "Meos_tspatial_transform_pipeline_7_3", false},
-    MeosOverload{arguments232_26, "TRGEOMETRY", "Meos_tspatial_transform_pipeline_7_2", false}};
-constexpr std::array<std::string_view, 4> arguments233_0{"GEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments233_1{"GEOMETRY", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 4> arguments233_2{"TGEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments233_3{"TGEOMETRY", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 4> arguments233_4{"TGEOMPOINT", "FLOAT64", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments233_5{"TGEOMPOINT", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 4> arguments233_6{"TRGEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments233_7{"TRGEOMETRY", "FLOAT64", "FLOAT64"};
-constexpr std::array<MeosOverload, 8> overloads233{
-    MeosOverload{arguments233_0, "GEOMETRY", "Meos_geo_translate_0", false},
-    MeosOverload{arguments233_1, "GEOMETRY", "Meos_geo_translate_1", false},
-    MeosOverload{arguments233_2, "TGEOMETRY", "Meos_tgeo_translate_0", false},
-    MeosOverload{arguments233_3, "TGEOMETRY", "Meos_tgeo_translate_1", false},
-    MeosOverload{arguments233_4, "TGEOMPOINT", "Meos_tgeo_translate_2", false},
-    MeosOverload{arguments233_5, "TGEOMPOINT", "Meos_tgeo_translate_3", false},
-    MeosOverload{arguments233_6, "TRGEOMETRY", "Meos_trgeometry_translate_0", false},
-    MeosOverload{arguments233_7, "TRGEOMETRY", "Meos_trgeometry_translate_0_3", false}};
-constexpr std::array<std::string_view, 5> arguments234_0{"GEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 5> arguments234_1{"TGEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 5> arguments234_2{"TGEOMPOINT", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64"};
-constexpr std::array<MeosOverload, 3> overloads234{
-    MeosOverload{arguments234_0, "GEOMETRY", "Meos_geo_transscale_0", false},
-    MeosOverload{arguments234_1, "TGEOMETRY", "Meos_tgeo_transscale_0", false},
-    MeosOverload{arguments234_2, "TGEOMPOINT", "Meos_tgeo_transscale_1", false}};
-constexpr std::array<std::string_view, 1> arguments235_0{"GEOMETRY_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments235_1{"GEOGRAPHY_ARRAY"};
-constexpr std::array<std::string_view, 2> arguments235_2{"GEOMETRY", "GEOMETRY"};
+constexpr std::array<MeosOverload, 1> overloads229{MeosOverload{arguments229_0, "S2CELL", "Meos_geo_to_s2cell_cell_0", false}};
+constexpr std::array<std::string_view, 2> arguments230_0{"GEOGRAPHY", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads230{MeosOverload{arguments230_0, "S2CELLSET", "Meos_geo_to_s2cell_set_0", true}};
+constexpr std::array<std::string_view, 2> arguments231_0{"GEOMETRY", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments231_1{"GEOGRAPHY", "GEOGRAPHY"};
+constexpr std::array<MeosOverload, 2> overloads231{
+    MeosOverload{arguments231_0, "BOOLEAN", "Meos_geo_touches_0", false},
+    MeosOverload{arguments231_1, "BOOLEAN", "Meos_geo_touches_1", false}};
+constexpr std::array<std::string_view, 2> arguments232_0{"GEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 2> arguments232_1{"GEOGRAPHY", "INT32"};
+constexpr std::array<std::string_view, 2> arguments232_2{"GEOMSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments232_3{"GEOGSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments232_4{"TGEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 2> arguments232_5{"TGEOGRAPHY", "INT32"};
+constexpr std::array<std::string_view, 2> arguments232_6{"TGEOMPOINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments232_7{"TGEOGPOINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments232_8{"TRGEOMETRY", "INT32"};
+constexpr std::array<MeosOverload, 9> overloads232{
+    MeosOverload{arguments232_0, "GEOMETRY", "Meos_geo_transform_0", false},
+    MeosOverload{arguments232_1, "GEOGRAPHY", "Meos_geo_transform_1", false},
+    MeosOverload{arguments232_2, "GEOMSET", "Meos_spatialset_transform_1", true},
+    MeosOverload{arguments232_3, "GEOGSET", "Meos_spatialset_transform_2", true},
+    MeosOverload{arguments232_4, "TGEOMETRY", "Meos_tspatial_transform_1", false},
+    MeosOverload{arguments232_5, "TGEOGRAPHY", "Meos_tspatial_transform_2", false},
+    MeosOverload{arguments232_6, "TGEOMPOINT", "Meos_tspatial_transform_3", false},
+    MeosOverload{arguments232_7, "TGEOGPOINT", "Meos_tspatial_transform_4", false},
+    MeosOverload{arguments232_8, "TRGEOMETRY", "Meos_tspatial_transform_7", false}};
+constexpr std::array<std::string_view, 4> arguments233_0{"GEOMETRY", "VARSIZED", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments233_1{"GEOMETRY", "VARSIZED", "INT32"};
+constexpr std::array<std::string_view, 2> arguments233_2{"GEOMETRY", "VARSIZED"};
+constexpr std::array<std::string_view, 4> arguments233_3{"GEOGRAPHY", "VARSIZED", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments233_4{"GEOGRAPHY", "VARSIZED", "INT32"};
+constexpr std::array<std::string_view, 2> arguments233_5{"GEOGRAPHY", "VARSIZED"};
+constexpr std::array<std::string_view, 4> arguments233_6{"GEOMSET", "VARSIZED", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments233_7{"GEOMSET", "VARSIZED", "INT32"};
+constexpr std::array<std::string_view, 2> arguments233_8{"GEOMSET", "VARSIZED"};
+constexpr std::array<std::string_view, 4> arguments233_9{"GEOGSET", "VARSIZED", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments233_10{"GEOGSET", "VARSIZED", "INT32"};
+constexpr std::array<std::string_view, 2> arguments233_11{"GEOGSET", "VARSIZED"};
+constexpr std::array<std::string_view, 4> arguments233_12{"TGEOMETRY", "VARSIZED", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments233_13{"TGEOMETRY", "VARSIZED", "INT32"};
+constexpr std::array<std::string_view, 2> arguments233_14{"TGEOMETRY", "VARSIZED"};
+constexpr std::array<std::string_view, 4> arguments233_15{"TGEOGRAPHY", "VARSIZED", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments233_16{"TGEOGRAPHY", "VARSIZED", "INT32"};
+constexpr std::array<std::string_view, 2> arguments233_17{"TGEOGRAPHY", "VARSIZED"};
+constexpr std::array<std::string_view, 4> arguments233_18{"TGEOMPOINT", "VARSIZED", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments233_19{"TGEOMPOINT", "VARSIZED", "INT32"};
+constexpr std::array<std::string_view, 2> arguments233_20{"TGEOMPOINT", "VARSIZED"};
+constexpr std::array<std::string_view, 4> arguments233_21{"TGEOGPOINT", "VARSIZED", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments233_22{"TGEOGPOINT", "VARSIZED", "INT32"};
+constexpr std::array<std::string_view, 2> arguments233_23{"TGEOGPOINT", "VARSIZED"};
+constexpr std::array<std::string_view, 4> arguments233_24{"TRGEOMETRY", "VARSIZED", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments233_25{"TRGEOMETRY", "VARSIZED", "INT32"};
+constexpr std::array<std::string_view, 2> arguments233_26{"TRGEOMETRY", "VARSIZED"};
+constexpr std::array<MeosOverload, 27> overloads233{
+    MeosOverload{arguments233_0, "GEOMETRY", "Meos_geo_transform_pipeline_0", false},
+    MeosOverload{arguments233_1, "GEOMETRY", "Meos_geo_transform_pipeline_0_3", false},
+    MeosOverload{arguments233_2, "GEOMETRY", "Meos_geo_transform_pipeline_0_2", false},
+    MeosOverload{arguments233_3, "GEOGRAPHY", "Meos_geo_transform_pipeline_1", false},
+    MeosOverload{arguments233_4, "GEOGRAPHY", "Meos_geo_transform_pipeline_1_3", false},
+    MeosOverload{arguments233_5, "GEOGRAPHY", "Meos_geo_transform_pipeline_1_2", false},
+    MeosOverload{arguments233_6, "GEOMSET", "Meos_spatialset_transform_pipeline_1", true},
+    MeosOverload{arguments233_7, "GEOMSET", "Meos_spatialset_transform_pipeline_1_3", true},
+    MeosOverload{arguments233_8, "GEOMSET", "Meos_spatialset_transform_pipeline_1_2", true},
+    MeosOverload{arguments233_9, "GEOGSET", "Meos_spatialset_transform_pipeline_2", true},
+    MeosOverload{arguments233_10, "GEOGSET", "Meos_spatialset_transform_pipeline_2_3", true},
+    MeosOverload{arguments233_11, "GEOGSET", "Meos_spatialset_transform_pipeline_2_2", true},
+    MeosOverload{arguments233_12, "TGEOMETRY", "Meos_tspatial_transform_pipeline_1", false},
+    MeosOverload{arguments233_13, "TGEOMETRY", "Meos_tspatial_transform_pipeline_1_3", false},
+    MeosOverload{arguments233_14, "TGEOMETRY", "Meos_tspatial_transform_pipeline_1_2", false},
+    MeosOverload{arguments233_15, "TGEOGRAPHY", "Meos_tspatial_transform_pipeline_2", false},
+    MeosOverload{arguments233_16, "TGEOGRAPHY", "Meos_tspatial_transform_pipeline_2_3", false},
+    MeosOverload{arguments233_17, "TGEOGRAPHY", "Meos_tspatial_transform_pipeline_2_2", false},
+    MeosOverload{arguments233_18, "TGEOMPOINT", "Meos_tspatial_transform_pipeline_3", false},
+    MeosOverload{arguments233_19, "TGEOMPOINT", "Meos_tspatial_transform_pipeline_3_3", false},
+    MeosOverload{arguments233_20, "TGEOMPOINT", "Meos_tspatial_transform_pipeline_3_2", false},
+    MeosOverload{arguments233_21, "TGEOGPOINT", "Meos_tspatial_transform_pipeline_4", false},
+    MeosOverload{arguments233_22, "TGEOGPOINT", "Meos_tspatial_transform_pipeline_4_3", false},
+    MeosOverload{arguments233_23, "TGEOGPOINT", "Meos_tspatial_transform_pipeline_4_2", false},
+    MeosOverload{arguments233_24, "TRGEOMETRY", "Meos_tspatial_transform_pipeline_7", false},
+    MeosOverload{arguments233_25, "TRGEOMETRY", "Meos_tspatial_transform_pipeline_7_3", false},
+    MeosOverload{arguments233_26, "TRGEOMETRY", "Meos_tspatial_transform_pipeline_7_2", false}};
+constexpr std::array<std::string_view, 4> arguments234_0{"GEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments234_1{"GEOMETRY", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 4> arguments234_2{"TGEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments234_3{"TGEOMETRY", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 4> arguments234_4{"TGEOMPOINT", "FLOAT64", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments234_5{"TGEOMPOINT", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 4> arguments234_6{"TRGEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments234_7{"TRGEOMETRY", "FLOAT64", "FLOAT64"};
+constexpr std::array<MeosOverload, 8> overloads234{
+    MeosOverload{arguments234_0, "GEOMETRY", "Meos_geo_translate_0", false},
+    MeosOverload{arguments234_1, "GEOMETRY", "Meos_geo_translate_1", false},
+    MeosOverload{arguments234_2, "TGEOMETRY", "Meos_tgeo_translate_0", false},
+    MeosOverload{arguments234_3, "TGEOMETRY", "Meos_tgeo_translate_1", false},
+    MeosOverload{arguments234_4, "TGEOMPOINT", "Meos_tgeo_translate_2", false},
+    MeosOverload{arguments234_5, "TGEOMPOINT", "Meos_tgeo_translate_3", false},
+    MeosOverload{arguments234_6, "TRGEOMETRY", "Meos_trgeometry_translate_0", false},
+    MeosOverload{arguments234_7, "TRGEOMETRY", "Meos_trgeometry_translate_0_3", false}};
+constexpr std::array<std::string_view, 5> arguments235_0{"GEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 5> arguments235_1{"TGEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 5> arguments235_2{"TGEOMPOINT", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64"};
 constexpr std::array<MeosOverload, 3> overloads235{
-    MeosOverload{arguments235_0, "GEOMETRY", "Meos_geom_array_union_0", false},
-    MeosOverload{arguments235_1, "GEOGRAPHY", "Meos_geog_array_union_0", false},
-    MeosOverload{arguments235_2, "GEOMETRY", "Meos_geom_union2d_0", true}};
-constexpr std::array<std::string_view, 2> arguments236_0{"GEOGRAPHY", "FLOAT64"};
-constexpr std::array<std::string_view, 5> arguments236_1{"GEOGRAPHY", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 4> arguments236_2{"GEOGRAPHY", "FLOAT64", "FLOAT64", "FLOAT64"};
+    MeosOverload{arguments235_0, "GEOMETRY", "Meos_geo_transscale_0", false},
+    MeosOverload{arguments235_1, "TGEOMETRY", "Meos_tgeo_transscale_0", false},
+    MeosOverload{arguments235_2, "TGEOMPOINT", "Meos_tgeo_transscale_1", false}};
+constexpr std::array<std::string_view, 1> arguments236_0{"GEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments236_1{"GEOGRAPHY_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments236_2{"GEOMETRY", "GEOMETRY"};
 constexpr std::array<MeosOverload, 3> overloads236{
-    MeosOverload{arguments236_0, "POSE", "Meos_pose_make_point2d_1", false},
-    MeosOverload{arguments236_1, "POSE", "Meos_pose_make_point3d_1", false},
-    MeosOverload{arguments236_2, "POSE", "Meos_pose_make_point3d_ypr_1", false}};
-constexpr std::array<std::string_view, 7> arguments237_0{"FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "INT32"};
-constexpr std::array<std::string_view, 6> arguments237_1{"FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64"};
-constexpr std::array<MeosOverload, 2> overloads237{
-    MeosOverload{arguments237_0, "STBOX", "Meos_stbox_make_5", false}, MeosOverload{arguments237_1, "STBOX", "Meos_stbox_make_5_6", false}};
-constexpr std::array<std::string_view, 8> arguments238_0{
+    MeosOverload{arguments236_0, "GEOMETRY", "Meos_geom_array_union_0", false},
+    MeosOverload{arguments236_1, "GEOGRAPHY", "Meos_geog_array_union_0", false},
+    MeosOverload{arguments236_2, "GEOMETRY", "Meos_geom_union2d_0", true}};
+constexpr std::array<std::string_view, 2> arguments237_0{"GEOGRAPHY", "FLOAT64"};
+constexpr std::array<std::string_view, 5> arguments237_1{"GEOGRAPHY", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 4> arguments237_2{"GEOGRAPHY", "FLOAT64", "FLOAT64", "FLOAT64"};
+constexpr std::array<MeosOverload, 3> overloads237{
+    MeosOverload{arguments237_0, "POSE", "Meos_pose_make_point2d_1", false},
+    MeosOverload{arguments237_1, "POSE", "Meos_pose_make_point3d_1", false},
+    MeosOverload{arguments237_2, "POSE", "Meos_pose_make_point3d_ypr_1", false}};
+constexpr std::array<std::string_view, 7> arguments238_0{"FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "INT32"};
+constexpr std::array<std::string_view, 6> arguments238_1{"FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64"};
+constexpr std::array<MeosOverload, 2> overloads238{
+    MeosOverload{arguments238_0, "STBOX", "Meos_stbox_make_5", false}, MeosOverload{arguments238_1, "STBOX", "Meos_stbox_make_5_6", false}};
+constexpr std::array<std::string_view, 8> arguments239_0{
     "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "TSTZSPAN", "INT32"};
-constexpr std::array<std::string_view, 7> arguments238_1{"FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "TSTZSPAN"};
-constexpr std::array<std::string_view, 8> arguments238_2{
+constexpr std::array<std::string_view, 7> arguments239_1{"FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "TSTZSPAN"};
+constexpr std::array<std::string_view, 8> arguments239_2{
     "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "UINT64", "INT32"};
-constexpr std::array<std::string_view, 7> arguments238_3{"FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "UINT64"};
-constexpr std::array<MeosOverload, 4> overloads238{
-    MeosOverload{arguments238_0, "STBOX", "Meos_stbox_make_6", false},
-    MeosOverload{arguments238_1, "STBOX", "Meos_stbox_make_6_7", false},
-    MeosOverload{arguments238_2, "STBOX", "Meos_composition332", false},
-    MeosOverload{arguments238_3, "STBOX", "Meos_composition332_7", false}};
-constexpr std::array<std::string_view, 1> arguments239_0{"GEOGSET"};
-constexpr std::array<std::string_view, 1> arguments239_1{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments239_2{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments239_3{"TGEOGPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments239_4{"CBUFFER"};
-constexpr std::array<std::string_view, 1> arguments239_5{"NPOINT"};
-constexpr std::array<std::string_view, 1> arguments239_6{"NSEGMENT"};
-constexpr std::array<std::string_view, 1> arguments239_7{"PCPATCH"};
-constexpr std::array<std::string_view, 1> arguments239_8{"POSE"};
-constexpr std::array<std::string_view, 1> arguments239_9{"POSECHAIN"};
-constexpr std::array<MeosOverload, 10> overloads239{
-    MeosOverload{arguments239_0, "GEOGRAPHY", "Meos_geoset_to_geo_1", false},
-    MeosOverload{arguments239_1, "GEOGRAPHY", "Meos_stbox_to_geog_0", false},
-    MeosOverload{arguments239_2, "GEOGRAPHY", "Meos_tpoint_to_geomeas_2", false},
-    MeosOverload{arguments239_3, "GEOGRAPHY", "Meos_tpoint_to_geomeas_3", false},
-    MeosOverload{arguments239_4, "GEOGRAPHY", "Meos_cbuffer_to_geog_0", false},
-    MeosOverload{arguments239_5, "GEOGRAPHY", "Meos_npoint_to_geog_0", false},
-    MeosOverload{arguments239_6, "GEOGRAPHY", "Meos_nsegment_to_geog_0", false},
-    MeosOverload{arguments239_7, "GEOGRAPHY", "Meos_pcpatch_to_geog_0", true},
-    MeosOverload{arguments239_8, "GEOGRAPHY", "Meos_pose_to_geog_0", false},
-    MeosOverload{arguments239_9, "GEOGRAPHY", "Meos_posechain_to_geog_0", false}};
-constexpr std::array<std::string_view, 1> arguments240_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads240{MeosOverload{arguments240_0, "GEOGRAPHY", "Meos_geog_from_ewkb_0", false}};
+constexpr std::array<std::string_view, 7> arguments239_3{"FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64", "UINT64"};
+constexpr std::array<MeosOverload, 4> overloads239{
+    MeosOverload{arguments239_0, "STBOX", "Meos_stbox_make_6", false},
+    MeosOverload{arguments239_1, "STBOX", "Meos_stbox_make_6_7", false},
+    MeosOverload{arguments239_2, "STBOX", "Meos_composition332", false},
+    MeosOverload{arguments239_3, "STBOX", "Meos_composition332_7", false}};
+constexpr std::array<std::string_view, 1> arguments240_0{"GEOGSET"};
+constexpr std::array<std::string_view, 1> arguments240_1{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments240_2{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments240_3{"TGEOGPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments240_4{"CBUFFER"};
+constexpr std::array<std::string_view, 1> arguments240_5{"NPOINT"};
+constexpr std::array<std::string_view, 1> arguments240_6{"NSEGMENT"};
+constexpr std::array<std::string_view, 1> arguments240_7{"PCPATCH"};
+constexpr std::array<std::string_view, 1> arguments240_8{"POSE"};
+constexpr std::array<std::string_view, 1> arguments240_9{"POSECHAIN"};
+constexpr std::array<MeosOverload, 10> overloads240{
+    MeosOverload{arguments240_0, "GEOGRAPHY", "Meos_geoset_to_geo_1", false},
+    MeosOverload{arguments240_1, "GEOGRAPHY", "Meos_stbox_to_geog_0", false},
+    MeosOverload{arguments240_2, "GEOGRAPHY", "Meos_tpoint_to_geomeas_2", false},
+    MeosOverload{arguments240_3, "GEOGRAPHY", "Meos_tpoint_to_geomeas_3", false},
+    MeosOverload{arguments240_4, "GEOGRAPHY", "Meos_cbuffer_to_geog_0", false},
+    MeosOverload{arguments240_5, "GEOGRAPHY", "Meos_npoint_to_geog_0", false},
+    MeosOverload{arguments240_6, "GEOGRAPHY", "Meos_nsegment_to_geog_0", false},
+    MeosOverload{arguments240_7, "GEOGRAPHY", "Meos_pcpatch_to_geog_0", true},
+    MeosOverload{arguments240_8, "GEOGRAPHY", "Meos_pose_to_geog_0", false},
+    MeosOverload{arguments240_9, "GEOGRAPHY", "Meos_posechain_to_geog_0", false}};
 constexpr std::array<std::string_view, 1> arguments241_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads241{MeosOverload{arguments241_0, "GEOGRAPHY", "Meos_geog_from_ewkb_1", false}};
-constexpr std::array<std::string_view, 1> arguments242_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads242{MeosOverload{arguments242_0, "GEOGRAPHY", "Meos_geog_from_ewkt_1", false}};
+constexpr std::array<MeosOverload, 1> overloads241{MeosOverload{arguments241_0, "GEOGRAPHY", "Meos_geog_from_ewkb_0", false}};
+constexpr std::array<std::string_view, 1> arguments242_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads242{MeosOverload{arguments242_0, "GEOGRAPHY", "Meos_geog_from_ewkb_1", false}};
 constexpr std::array<std::string_view, 1> arguments243_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads243{MeosOverload{arguments243_0, "GEOGRAPHY", "Meos_geog_from_geojson_0", false}};
+constexpr std::array<MeosOverload, 1> overloads243{MeosOverload{arguments243_0, "GEOGRAPHY", "Meos_geog_from_ewkt_1", false}};
 constexpr std::array<std::string_view, 1> arguments244_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads244{MeosOverload{arguments244_0, "GEOGRAPHY", "Meos_geog_from_hexewkb_1", false}};
+constexpr std::array<MeosOverload, 1> overloads244{MeosOverload{arguments244_0, "GEOGRAPHY", "Meos_geog_from_geojson_0", false}};
 constexpr std::array<std::string_view, 1> arguments245_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads245{MeosOverload{arguments245_0, "GEOGRAPHY", "Meos_geog_from_hexewkb_0", false}};
+constexpr std::array<MeosOverload, 1> overloads245{MeosOverload{arguments245_0, "GEOGRAPHY", "Meos_geog_from_hexewkb_1", false}};
 constexpr std::array<std::string_view, 1> arguments246_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads246{MeosOverload{arguments246_0, "GEOGRAPHY", "Meos_geog_from_ewkt_0", false}};
-constexpr std::array<std::string_view, 1> arguments247_0{"GEOMSET"};
-constexpr std::array<MeosOverload, 1> overloads247{MeosOverload{arguments247_0, "GEOGSET", "Meos_geomset_to_geogset_0", false}};
-constexpr std::array<std::string_view, 1> arguments248_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads248{MeosOverload{arguments248_0, "GEOGSET", "Meos_set_from_wkb_22", false}};
+constexpr std::array<MeosOverload, 1> overloads246{MeosOverload{arguments246_0, "GEOGRAPHY", "Meos_geog_from_hexewkb_0", false}};
+constexpr std::array<std::string_view, 1> arguments247_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads247{MeosOverload{arguments247_0, "GEOGRAPHY", "Meos_geog_from_ewkt_0", false}};
+constexpr std::array<std::string_view, 1> arguments248_0{"GEOMSET"};
+constexpr std::array<MeosOverload, 1> overloads248{MeosOverload{arguments248_0, "GEOGSET", "Meos_geomset_to_geogset_0", false}};
 constexpr std::array<std::string_view, 1> arguments249_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads249{MeosOverload{arguments249_0, "GEOGSET", "Meos_set_from_wkb_23", false}};
-constexpr std::array<std::string_view, 1> arguments250_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads250{MeosOverload{arguments250_0, "GEOGSET", "Meos_geogset_in_2", false}};
+constexpr std::array<MeosOverload, 1> overloads249{MeosOverload{arguments249_0, "GEOGSET", "Meos_set_from_wkb_22", false}};
+constexpr std::array<std::string_view, 1> arguments250_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads250{MeosOverload{arguments250_0, "GEOGSET", "Meos_set_from_wkb_23", false}};
 constexpr std::array<std::string_view, 1> arguments251_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads251{MeosOverload{arguments251_0, "GEOGSET", "Meos_set_from_hexwkb_5", false}};
+constexpr std::array<MeosOverload, 1> overloads251{MeosOverload{arguments251_0, "GEOGSET", "Meos_geogset_in_2", false}};
 constexpr std::array<std::string_view, 1> arguments252_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads252{MeosOverload{arguments252_0, "GEOGSET", "Meos_set_from_hexwkb_4", false}};
+constexpr std::array<MeosOverload, 1> overloads252{MeosOverload{arguments252_0, "GEOGSET", "Meos_set_from_hexwkb_5", false}};
 constexpr std::array<std::string_view, 1> arguments253_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads253{MeosOverload{arguments253_0, "GEOGSET", "Meos_geogset_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments254_0{"GEOMSET"};
-constexpr std::array<std::string_view, 1> arguments254_1{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments254_2{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments254_3{"TGEOMPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments254_4{"CBUFFER"};
-constexpr std::array<std::string_view, 1> arguments254_5{"NPOINT"};
-constexpr std::array<std::string_view, 1> arguments254_6{"NSEGMENT"};
-constexpr std::array<std::string_view, 1> arguments254_7{"PCPATCH"};
-constexpr std::array<std::string_view, 1> arguments254_8{"POSE"};
-constexpr std::array<std::string_view, 1> arguments254_9{"POSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments254_10{"TRGEOMETRY"};
-constexpr std::array<MeosOverload, 11> overloads254{
-    MeosOverload{arguments254_0, "GEOMETRY", "Meos_geoset_to_geo_0", false},
-    MeosOverload{arguments254_1, "GEOMETRY", "Meos_stbox_to_geom_0", false},
-    MeosOverload{arguments254_2, "GEOMETRY", "Meos_tpoint_to_geomeas_0", false},
-    MeosOverload{arguments254_3, "GEOMETRY", "Meos_tpoint_to_geomeas_1", false},
-    MeosOverload{arguments254_4, "GEOMETRY", "Meos_cbuffer_to_geom_0", false},
-    MeosOverload{arguments254_5, "GEOMETRY", "Meos_npoint_to_geompoint_0", false},
-    MeosOverload{arguments254_6, "GEOMETRY", "Meos_nsegment_to_geom_0", false},
-    MeosOverload{arguments254_7, "GEOMETRY", "Meos_pcpatch_to_geom_0", true},
-    MeosOverload{arguments254_8, "GEOMETRY", "Meos_pose_to_point_0", false},
-    MeosOverload{arguments254_9, "GEOMETRY", "Meos_posechain_to_point_0", false},
-    MeosOverload{arguments254_10, "GEOMETRY", "Meos_trgeometry_geom_0", false}};
-constexpr std::array<std::string_view, 1> arguments255_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads255{MeosOverload{arguments255_0, "GEOMETRY", "Meos_geo_from_ewkb_0", false}};
+constexpr std::array<MeosOverload, 1> overloads253{MeosOverload{arguments253_0, "GEOGSET", "Meos_set_from_hexwkb_4", false}};
+constexpr std::array<std::string_view, 1> arguments254_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads254{MeosOverload{arguments254_0, "GEOGSET", "Meos_geogset_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments255_0{"GEOMSET"};
+constexpr std::array<std::string_view, 1> arguments255_1{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments255_2{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments255_3{"TGEOMPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments255_4{"CBUFFER"};
+constexpr std::array<std::string_view, 1> arguments255_5{"NPOINT"};
+constexpr std::array<std::string_view, 1> arguments255_6{"NSEGMENT"};
+constexpr std::array<std::string_view, 1> arguments255_7{"PCPATCH"};
+constexpr std::array<std::string_view, 1> arguments255_8{"POSE"};
+constexpr std::array<std::string_view, 1> arguments255_9{"POSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments255_10{"TRGEOMETRY"};
+constexpr std::array<MeosOverload, 11> overloads255{
+    MeosOverload{arguments255_0, "GEOMETRY", "Meos_geoset_to_geo_0", false},
+    MeosOverload{arguments255_1, "GEOMETRY", "Meos_stbox_to_geom_0", false},
+    MeosOverload{arguments255_2, "GEOMETRY", "Meos_tpoint_to_geomeas_0", false},
+    MeosOverload{arguments255_3, "GEOMETRY", "Meos_tpoint_to_geomeas_1", false},
+    MeosOverload{arguments255_4, "GEOMETRY", "Meos_cbuffer_to_geom_0", false},
+    MeosOverload{arguments255_5, "GEOMETRY", "Meos_npoint_to_geompoint_0", false},
+    MeosOverload{arguments255_6, "GEOMETRY", "Meos_nsegment_to_geom_0", false},
+    MeosOverload{arguments255_7, "GEOMETRY", "Meos_pcpatch_to_geom_0", true},
+    MeosOverload{arguments255_8, "GEOMETRY", "Meos_pose_to_point_0", false},
+    MeosOverload{arguments255_9, "GEOMETRY", "Meos_posechain_to_point_0", false},
+    MeosOverload{arguments255_10, "GEOMETRY", "Meos_trgeometry_geom_0", false}};
 constexpr std::array<std::string_view, 1> arguments256_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads256{MeosOverload{arguments256_0, "GEOMETRY", "Meos_geo_from_ewkb_1", false}};
-constexpr std::array<std::string_view, 1> arguments257_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads257{MeosOverload{arguments257_0, "GEOMETRY", "Meos_geom_from_ewkt_1", false}};
+constexpr std::array<MeosOverload, 1> overloads256{MeosOverload{arguments256_0, "GEOMETRY", "Meos_geo_from_ewkb_0", false}};
+constexpr std::array<std::string_view, 1> arguments257_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads257{MeosOverload{arguments257_0, "GEOMETRY", "Meos_geo_from_ewkb_1", false}};
 constexpr std::array<std::string_view, 1> arguments258_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads258{MeosOverload{arguments258_0, "GEOMETRY", "Meos_geo_from_geojson_0", false}};
+constexpr std::array<MeosOverload, 1> overloads258{MeosOverload{arguments258_0, "GEOMETRY", "Meos_geom_from_ewkt_1", false}};
 constexpr std::array<std::string_view, 1> arguments259_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads259{MeosOverload{arguments259_0, "GEOMETRY", "Meos_geom_from_hexewkb_1", false}};
+constexpr std::array<MeosOverload, 1> overloads259{MeosOverload{arguments259_0, "GEOMETRY", "Meos_geo_from_geojson_0", false}};
 constexpr std::array<std::string_view, 1> arguments260_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads260{MeosOverload{arguments260_0, "GEOMETRY", "Meos_geom_from_hexewkb_0", false}};
+constexpr std::array<MeosOverload, 1> overloads260{MeosOverload{arguments260_0, "GEOMETRY", "Meos_geom_from_hexewkb_1", false}};
 constexpr std::array<std::string_view, 1> arguments261_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads261{MeosOverload{arguments261_0, "GEOMETRY", "Meos_geom_from_ewkt_0", false}};
-constexpr std::array<std::string_view, 2> arguments262_0{"GEOMETRY", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads262{MeosOverload{arguments262_0, "GEOMETRY", "Meos_geo_geometry_n_0", true}};
-constexpr std::array<std::string_view, 1> arguments263_0{"GEOGSET"};
-constexpr std::array<MeosOverload, 1> overloads263{MeosOverload{arguments263_0, "GEOMSET", "Meos_geogset_to_geomset_0", false}};
-constexpr std::array<std::string_view, 1> arguments264_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads264{MeosOverload{arguments264_0, "GEOMSET", "Meos_set_from_wkb_20", false}};
+constexpr std::array<MeosOverload, 1> overloads261{MeosOverload{arguments261_0, "GEOMETRY", "Meos_geom_from_hexewkb_0", false}};
+constexpr std::array<std::string_view, 1> arguments262_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads262{MeosOverload{arguments262_0, "GEOMETRY", "Meos_geom_from_ewkt_0", false}};
+constexpr std::array<std::string_view, 2> arguments263_0{"GEOMETRY", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads263{MeosOverload{arguments263_0, "GEOMETRY", "Meos_geo_geometry_n_0", true}};
+constexpr std::array<std::string_view, 1> arguments264_0{"GEOGSET"};
+constexpr std::array<MeosOverload, 1> overloads264{MeosOverload{arguments264_0, "GEOMSET", "Meos_geogset_to_geomset_0", false}};
 constexpr std::array<std::string_view, 1> arguments265_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads265{MeosOverload{arguments265_0, "GEOMSET", "Meos_set_from_wkb_21", false}};
-constexpr std::array<std::string_view, 1> arguments266_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads266{MeosOverload{arguments266_0, "GEOMSET", "Meos_geomset_in_2", false}};
+constexpr std::array<MeosOverload, 1> overloads265{MeosOverload{arguments265_0, "GEOMSET", "Meos_set_from_wkb_20", false}};
+constexpr std::array<std::string_view, 1> arguments266_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads266{MeosOverload{arguments266_0, "GEOMSET", "Meos_set_from_wkb_21", false}};
 constexpr std::array<std::string_view, 1> arguments267_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads267{MeosOverload{arguments267_0, "GEOMSET", "Meos_set_from_hexwkb_3", false}};
+constexpr std::array<MeosOverload, 1> overloads267{MeosOverload{arguments267_0, "GEOMSET", "Meos_geomset_in_2", false}};
 constexpr std::array<std::string_view, 1> arguments268_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads268{MeosOverload{arguments268_0, "GEOMSET", "Meos_set_from_hexwkb_2", false}};
+constexpr std::array<MeosOverload, 1> overloads268{MeosOverload{arguments268_0, "GEOMSET", "Meos_set_from_hexwkb_3", false}};
 constexpr std::array<std::string_view, 1> arguments269_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads269{MeosOverload{arguments269_0, "GEOMSET", "Meos_geomset_in_1", false}};
-constexpr std::array<std::string_view, 3> arguments270_0{"INT64", "INT64", "INT64"};
-constexpr std::array<std::string_view, 2> arguments270_1{"INT64", "INT64"};
-constexpr std::array<std::string_view, 3> arguments270_2{"FLOAT64", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 2> arguments270_3{"FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments270_4{"INT32", "INT32", "INT32"};
-constexpr std::array<std::string_view, 2> arguments270_5{"INT32", "INT32"};
-constexpr std::array<MeosOverload, 6> overloads270{
-    MeosOverload{arguments270_0, "BIGINTSPAN", "Meos_bigintspan_get_bin_0", false},
-    MeosOverload{arguments270_1, "BIGINTSPAN", "Meos_bigintspan_get_bin_0_2", false},
-    MeosOverload{arguments270_2, "FLOATSPAN", "Meos_floatspan_get_bin_0", false},
-    MeosOverload{arguments270_3, "FLOATSPAN", "Meos_floatspan_get_bin_0_2", false},
-    MeosOverload{arguments270_4, "INTSPAN", "Meos_intspan_get_bin_0", false},
-    MeosOverload{arguments270_5, "INTSPAN", "Meos_intspan_get_bin_0_2", false}};
-constexpr std::array<std::string_view, 2> arguments271_0{"PCPOINT", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments271_1{"TPCPOINT", "VARSIZED"};
-constexpr std::array<MeosOverload, 2> overloads271{
-    MeosOverload{arguments271_0, "FLOAT64", "Meos_pcpoint_get_dim_0", true},
-    MeosOverload{arguments271_1, "TFLOAT", "Meos_tpcpoint_get_dim_0", true}};
-constexpr std::array<std::string_view, 1> arguments272_0{"NPOINT"};
-constexpr std::array<MeosOverload, 1> overloads272{MeosOverload{arguments272_0, "FLOAT64", "Meos_npoint_position_0", false}};
-constexpr std::array<std::string_view, 1> arguments273_0{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments273_1{"TH3INDEX"};
-constexpr std::array<std::string_view, 1> arguments273_2{"TS2CELL"};
-constexpr std::array<std::string_view, 1> arguments273_3{"H3INDEX"};
-constexpr std::array<std::string_view, 1> arguments273_4{"QUADBIN"};
-constexpr std::array<std::string_view, 1> arguments273_5{"S2CELL"};
-constexpr std::array<MeosOverload, 6> overloads273{
-    MeosOverload{arguments273_0, "TINT", "Meos_tcellindex_get_resolution_0", false},
-    MeosOverload{arguments273_1, "TINT", "Meos_tcellindex_get_resolution_1", false},
-    MeosOverload{arguments273_2, "TINT", "Meos_tcellindex_get_resolution_2", false},
-    MeosOverload{arguments273_3, "INT32", "Meos_h3index_get_resolution_0", false},
-    MeosOverload{arguments273_4, "INT32", "Meos_quadbin_get_resolution_0", false},
-    MeosOverload{arguments273_5, "INT32", "Meos_s2cell_get_resolution_0", false}};
-constexpr std::array<std::string_view, 1> arguments274_0{"STBOX"};
-constexpr std::array<MeosOverload, 1> overloads274{MeosOverload{arguments274_0, "STBOX", "Meos_stbox_get_space_0", false}};
-constexpr std::array<std::string_view, 5> arguments275_0{"GEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64", "GEOMETRY"};
-constexpr std::array<std::string_view, 3> arguments275_1{"GEOMETRY", "FLOAT64", "GEOMETRY"};
-constexpr std::array<std::string_view, 4> arguments275_2{"GEOMETRY", "FLOAT64", "FLOAT64", "GEOMETRY"};
-constexpr std::array<MeosOverload, 3> overloads275{
-    MeosOverload{arguments275_0, "STBOX", "Meos_stbox_get_space_tile_0", true},
-    MeosOverload{arguments275_1, "STBOX", "Meos_stbox_get_space_tile_1", true},
-    MeosOverload{arguments275_2, "STBOX", "Meos_stbox_get_space_tile_2", true}};
-constexpr std::array<std::string_view, 1> arguments276_0{"TCBUFFER"};
-constexpr std::array<std::string_view, 1> arguments276_1{"TGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments276_2{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 1> arguments276_3{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments276_4{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments276_5{"TH3INDEX"};
-constexpr std::array<std::string_view, 1> arguments276_6{"TJSONB"};
-constexpr std::array<std::string_view, 1> arguments276_7{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments276_8{"TPCPOINT"};
-constexpr std::array<std::string_view, 1> arguments276_9{"TPCPATCH"};
-constexpr std::array<std::string_view, 1> arguments276_10{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments276_11{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments276_12{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments276_13{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments276_14{"TS2CELL"};
-constexpr std::array<std::string_view, 1> arguments276_15{"TBOOL"};
-constexpr std::array<std::string_view, 1> arguments276_16{"TINT"};
-constexpr std::array<std::string_view, 1> arguments276_17{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments276_18{"TFLOAT"};
-constexpr std::array<std::string_view, 1> arguments276_19{"TTEXT"};
-constexpr std::array<MeosOverload, 20> overloads276{
-    MeosOverload{arguments276_0, "TSTZSPANSET", "Meos_temporal_time_0", false},
-    MeosOverload{arguments276_1, "TSTZSPANSET", "Meos_temporal_time_1", false},
-    MeosOverload{arguments276_2, "TSTZSPANSET", "Meos_temporal_time_2", false},
-    MeosOverload{arguments276_3, "TSTZSPANSET", "Meos_temporal_time_3", false},
-    MeosOverload{arguments276_4, "TSTZSPANSET", "Meos_temporal_time_4", false},
-    MeosOverload{arguments276_5, "TSTZSPANSET", "Meos_temporal_time_5", false},
-    MeosOverload{arguments276_6, "TSTZSPANSET", "Meos_temporal_time_6", false},
-    MeosOverload{arguments276_7, "TSTZSPANSET", "Meos_temporal_time_7", false},
-    MeosOverload{arguments276_8, "TSTZSPANSET", "Meos_temporal_time_8", false},
-    MeosOverload{arguments276_9, "TSTZSPANSET", "Meos_temporal_time_9", false},
-    MeosOverload{arguments276_10, "TSTZSPANSET", "Meos_temporal_time_10", false},
-    MeosOverload{arguments276_11, "TSTZSPANSET", "Meos_temporal_time_11", false},
-    MeosOverload{arguments276_12, "TSTZSPANSET", "Meos_temporal_time_12", false},
-    MeosOverload{arguments276_13, "TSTZSPANSET", "Meos_temporal_time_13", false},
-    MeosOverload{arguments276_14, "TSTZSPANSET", "Meos_temporal_time_14", false},
-    MeosOverload{arguments276_15, "TSTZSPANSET", "Meos_temporal_time_15", false},
-    MeosOverload{arguments276_16, "TSTZSPANSET", "Meos_temporal_time_16", false},
-    MeosOverload{arguments276_17, "TSTZSPANSET", "Meos_temporal_time_17", false},
-    MeosOverload{arguments276_18, "TSTZSPANSET", "Meos_temporal_time_18", false},
-    MeosOverload{arguments276_19, "TSTZSPANSET", "Meos_temporal_time_19", false}};
+constexpr std::array<MeosOverload, 1> overloads269{MeosOverload{arguments269_0, "GEOMSET", "Meos_set_from_hexwkb_2", false}};
+constexpr std::array<std::string_view, 1> arguments270_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads270{MeosOverload{arguments270_0, "GEOMSET", "Meos_geomset_in_1", false}};
+constexpr std::array<std::string_view, 3> arguments271_0{"INT64", "INT64", "INT64"};
+constexpr std::array<std::string_view, 2> arguments271_1{"INT64", "INT64"};
+constexpr std::array<std::string_view, 3> arguments271_2{"FLOAT64", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 2> arguments271_3{"FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments271_4{"INT32", "INT32", "INT32"};
+constexpr std::array<std::string_view, 2> arguments271_5{"INT32", "INT32"};
+constexpr std::array<MeosOverload, 6> overloads271{
+    MeosOverload{arguments271_0, "BIGINTSPAN", "Meos_bigintspan_get_bin_0", false},
+    MeosOverload{arguments271_1, "BIGINTSPAN", "Meos_bigintspan_get_bin_0_2", false},
+    MeosOverload{arguments271_2, "FLOATSPAN", "Meos_floatspan_get_bin_0", false},
+    MeosOverload{arguments271_3, "FLOATSPAN", "Meos_floatspan_get_bin_0_2", false},
+    MeosOverload{arguments271_4, "INTSPAN", "Meos_intspan_get_bin_0", false},
+    MeosOverload{arguments271_5, "INTSPAN", "Meos_intspan_get_bin_0_2", false}};
+constexpr std::array<std::string_view, 2> arguments272_0{"PCPOINT", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments272_1{"TPCPOINT", "VARSIZED"};
+constexpr std::array<MeosOverload, 2> overloads272{
+    MeosOverload{arguments272_0, "FLOAT64", "Meos_pcpoint_get_dim_0", true},
+    MeosOverload{arguments272_1, "TFLOAT", "Meos_tpcpoint_get_dim_0", true}};
+constexpr std::array<std::string_view, 1> arguments273_0{"NPOINT"};
+constexpr std::array<MeosOverload, 1> overloads273{MeosOverload{arguments273_0, "FLOAT64", "Meos_npoint_position_0", false}};
+constexpr std::array<std::string_view, 1> arguments274_0{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments274_1{"TH3INDEX"};
+constexpr std::array<std::string_view, 1> arguments274_2{"TS2CELL"};
+constexpr std::array<std::string_view, 1> arguments274_3{"H3INDEX"};
+constexpr std::array<std::string_view, 1> arguments274_4{"QUADBIN"};
+constexpr std::array<std::string_view, 1> arguments274_5{"S2CELL"};
+constexpr std::array<MeosOverload, 6> overloads274{
+    MeosOverload{arguments274_0, "TINT", "Meos_tcellindex_get_resolution_0", false},
+    MeosOverload{arguments274_1, "TINT", "Meos_tcellindex_get_resolution_1", false},
+    MeosOverload{arguments274_2, "TINT", "Meos_tcellindex_get_resolution_2", false},
+    MeosOverload{arguments274_3, "INT32", "Meos_h3index_get_resolution_0", false},
+    MeosOverload{arguments274_4, "INT32", "Meos_quadbin_get_resolution_0", false},
+    MeosOverload{arguments274_5, "INT32", "Meos_s2cell_get_resolution_0", false}};
+constexpr std::array<std::string_view, 1> arguments275_0{"STBOX"};
+constexpr std::array<MeosOverload, 1> overloads275{MeosOverload{arguments275_0, "STBOX", "Meos_stbox_get_space_0", false}};
+constexpr std::array<std::string_view, 5> arguments276_0{"GEOMETRY", "FLOAT64", "FLOAT64", "FLOAT64", "GEOMETRY"};
+constexpr std::array<std::string_view, 3> arguments276_1{"GEOMETRY", "FLOAT64", "GEOMETRY"};
+constexpr std::array<std::string_view, 4> arguments276_2{"GEOMETRY", "FLOAT64", "FLOAT64", "GEOMETRY"};
+constexpr std::array<MeosOverload, 3> overloads276{
+    MeosOverload{arguments276_0, "STBOX", "Meos_stbox_get_space_tile_0", true},
+    MeosOverload{arguments276_1, "STBOX", "Meos_stbox_get_space_tile_1", true},
+    MeosOverload{arguments276_2, "STBOX", "Meos_stbox_get_space_tile_2", true}};
 constexpr std::array<std::string_view, 1> arguments277_0{"TCBUFFER"};
 constexpr std::array<std::string_view, 1> arguments277_1{"TGEOMETRY"};
 constexpr std::array<std::string_view, 1> arguments277_2{"TGEOGRAPHY"};
@@ -6299,796 +6260,835 @@ constexpr std::array<std::string_view, 1> arguments277_17{"TBIGINT"};
 constexpr std::array<std::string_view, 1> arguments277_18{"TFLOAT"};
 constexpr std::array<std::string_view, 1> arguments277_19{"TTEXT"};
 constexpr std::array<MeosOverload, 20> overloads277{
-    MeosOverload{arguments277_0, "UINT64", "Meos_tinstant_timestamptz_0", false},
-    MeosOverload{arguments277_1, "UINT64", "Meos_tinstant_timestamptz_1", false},
-    MeosOverload{arguments277_2, "UINT64", "Meos_tinstant_timestamptz_2", false},
-    MeosOverload{arguments277_3, "UINT64", "Meos_tinstant_timestamptz_3", false},
-    MeosOverload{arguments277_4, "UINT64", "Meos_tinstant_timestamptz_4", false},
-    MeosOverload{arguments277_5, "UINT64", "Meos_tinstant_timestamptz_5", false},
-    MeosOverload{arguments277_6, "UINT64", "Meos_tinstant_timestamptz_6", false},
-    MeosOverload{arguments277_7, "UINT64", "Meos_tinstant_timestamptz_7", false},
-    MeosOverload{arguments277_8, "UINT64", "Meos_tinstant_timestamptz_8", false},
-    MeosOverload{arguments277_9, "UINT64", "Meos_tinstant_timestamptz_9", false},
-    MeosOverload{arguments277_10, "UINT64", "Meos_tinstant_timestamptz_10", false},
-    MeosOverload{arguments277_11, "UINT64", "Meos_tinstant_timestamptz_11", false},
-    MeosOverload{arguments277_12, "UINT64", "Meos_tinstant_timestamptz_12", false},
-    MeosOverload{arguments277_13, "UINT64", "Meos_tinstant_timestamptz_13", false},
-    MeosOverload{arguments277_14, "UINT64", "Meos_tinstant_timestamptz_14", false},
-    MeosOverload{arguments277_15, "UINT64", "Meos_tinstant_timestamptz_15", false},
-    MeosOverload{arguments277_16, "UINT64", "Meos_tinstant_timestamptz_16", false},
-    MeosOverload{arguments277_17, "UINT64", "Meos_tinstant_timestamptz_17", false},
-    MeosOverload{arguments277_18, "UINT64", "Meos_tinstant_timestamptz_18", false},
-    MeosOverload{arguments277_19, "UINT64", "Meos_tinstant_timestamptz_19", false}};
-constexpr std::array<std::string_view, 1> arguments278_0{"TBOOL"};
-constexpr std::array<std::string_view, 1> arguments278_1{"TFLOAT"};
-constexpr std::array<std::string_view, 1> arguments278_2{"TINT"};
-constexpr std::array<std::string_view, 1> arguments278_3{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments278_4{"TTEXT"};
-constexpr std::array<std::string_view, 1> arguments278_5{"TGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments278_6{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 1> arguments278_7{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments278_8{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments278_9{"TCBUFFER"};
-constexpr std::array<std::string_view, 1> arguments278_10{"TH3INDEX"};
-constexpr std::array<std::string_view, 1> arguments278_11{"TJSONB"};
-constexpr std::array<std::string_view, 1> arguments278_12{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments278_13{"TPCPOINT"};
-constexpr std::array<std::string_view, 1> arguments278_14{"TPCPATCH"};
-constexpr std::array<std::string_view, 1> arguments278_15{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments278_16{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments278_17{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments278_18{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments278_19{"TS2CELL"};
+    MeosOverload{arguments277_0, "TSTZSPANSET", "Meos_temporal_time_0", false},
+    MeosOverload{arguments277_1, "TSTZSPANSET", "Meos_temporal_time_1", false},
+    MeosOverload{arguments277_2, "TSTZSPANSET", "Meos_temporal_time_2", false},
+    MeosOverload{arguments277_3, "TSTZSPANSET", "Meos_temporal_time_3", false},
+    MeosOverload{arguments277_4, "TSTZSPANSET", "Meos_temporal_time_4", false},
+    MeosOverload{arguments277_5, "TSTZSPANSET", "Meos_temporal_time_5", false},
+    MeosOverload{arguments277_6, "TSTZSPANSET", "Meos_temporal_time_6", false},
+    MeosOverload{arguments277_7, "TSTZSPANSET", "Meos_temporal_time_7", false},
+    MeosOverload{arguments277_8, "TSTZSPANSET", "Meos_temporal_time_8", false},
+    MeosOverload{arguments277_9, "TSTZSPANSET", "Meos_temporal_time_9", false},
+    MeosOverload{arguments277_10, "TSTZSPANSET", "Meos_temporal_time_10", false},
+    MeosOverload{arguments277_11, "TSTZSPANSET", "Meos_temporal_time_11", false},
+    MeosOverload{arguments277_12, "TSTZSPANSET", "Meos_temporal_time_12", false},
+    MeosOverload{arguments277_13, "TSTZSPANSET", "Meos_temporal_time_13", false},
+    MeosOverload{arguments277_14, "TSTZSPANSET", "Meos_temporal_time_14", false},
+    MeosOverload{arguments277_15, "TSTZSPANSET", "Meos_temporal_time_15", false},
+    MeosOverload{arguments277_16, "TSTZSPANSET", "Meos_temporal_time_16", false},
+    MeosOverload{arguments277_17, "TSTZSPANSET", "Meos_temporal_time_17", false},
+    MeosOverload{arguments277_18, "TSTZSPANSET", "Meos_temporal_time_18", false},
+    MeosOverload{arguments277_19, "TSTZSPANSET", "Meos_temporal_time_19", false}};
+constexpr std::array<std::string_view, 1> arguments278_0{"TCBUFFER"};
+constexpr std::array<std::string_view, 1> arguments278_1{"TGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments278_2{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 1> arguments278_3{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments278_4{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments278_5{"TH3INDEX"};
+constexpr std::array<std::string_view, 1> arguments278_6{"TJSONB"};
+constexpr std::array<std::string_view, 1> arguments278_7{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments278_8{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments278_9{"TPCPATCH"};
+constexpr std::array<std::string_view, 1> arguments278_10{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments278_11{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments278_12{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments278_13{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments278_14{"TS2CELL"};
+constexpr std::array<std::string_view, 1> arguments278_15{"TBOOL"};
+constexpr std::array<std::string_view, 1> arguments278_16{"TINT"};
+constexpr std::array<std::string_view, 1> arguments278_17{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments278_18{"TFLOAT"};
+constexpr std::array<std::string_view, 1> arguments278_19{"TTEXT"};
 constexpr std::array<MeosOverload, 20> overloads278{
-    MeosOverload{arguments278_0, "BOOLEAN", "Meos_tbool_value_0", false},
-    MeosOverload{arguments278_1, "FLOAT64", "Meos_tfloat_value_0", false},
-    MeosOverload{arguments278_2, "INT32", "Meos_tint_value_0", false},
-    MeosOverload{arguments278_3, "INT64", "Meos_tbigint_value_0", false},
-    MeosOverload{arguments278_4, "VARSIZED", "Meos_ttext_value_0", false},
-    MeosOverload{arguments278_5, "GEOMETRY", "Meos_tgeo_value_0", false},
-    MeosOverload{arguments278_6, "GEOGRAPHY", "Meos_tgeo_value_1", false},
-    MeosOverload{arguments278_7, "GEOMETRY", "Meos_tgeo_value_2", false},
-    MeosOverload{arguments278_8, "GEOGRAPHY", "Meos_tgeo_value_3", false},
-    MeosOverload{arguments278_9, "CBUFFER", "Meos_tcbuffer_value_0", false},
-    MeosOverload{arguments278_10, "H3INDEX", "Meos_th3index_value_0", false},
-    MeosOverload{arguments278_11, "JSONB", "Meos_tjsonb_value_0", false},
-    MeosOverload{arguments278_12, "NPOINT", "Meos_tnpoint_value_0", false},
-    MeosOverload{arguments278_13, "PCPOINT", "Meos_tpcpoint_value_0", false},
-    MeosOverload{arguments278_14, "PCPATCH", "Meos_tpcpatch_value_0", false},
-    MeosOverload{arguments278_15, "POSE", "Meos_tpose_value_0", false},
-    MeosOverload{arguments278_16, "POSECHAIN", "Meos_tposechain_value_0", false},
-    MeosOverload{arguments278_17, "QUADBIN", "Meos_tquadbin_value_0", false},
-    MeosOverload{arguments278_18, "POSE", "Meos_trgeometry_value_0", false},
-    MeosOverload{arguments278_19, "S2CELL", "Meos_ts2cell_value_0", false}};
-constexpr std::array<std::string_view, 3> arguments279_0{"FLOAT64", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 2> arguments279_1{"FLOAT64", "FLOAT64"};
-constexpr std::array<MeosOverload, 2> overloads279{
-    MeosOverload{arguments279_0, "TBOX", "Meos_tbox_get_value_tile_0", false},
-    MeosOverload{arguments279_1, "TBOX", "Meos_tbox_get_value_tile_0_2", false}};
-constexpr std::array<std::string_view, 1> arguments280_0{"BIGINTSET"};
-constexpr std::array<std::string_view, 1> arguments280_1{"DATESET"};
-constexpr std::array<std::string_view, 1> arguments280_2{"FLOATSET"};
-constexpr std::array<std::string_view, 1> arguments280_3{"INTSET"};
-constexpr std::array<std::string_view, 1> arguments280_4{"TEXTSET"};
-constexpr std::array<std::string_view, 1> arguments280_5{"TSTZSET"};
-constexpr std::array<std::string_view, 1> arguments280_6{"TBOOL"};
-constexpr std::array<std::string_view, 1> arguments280_7{"TCBUFFER"};
-constexpr std::array<std::string_view, 1> arguments280_8{"TGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments280_9{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 1> arguments280_10{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments280_11{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments280_12{"TH3INDEX"};
-constexpr std::array<std::string_view, 1> arguments280_13{"TJSONB"};
-constexpr std::array<std::string_view, 1> arguments280_14{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments280_15{"TPCPOINT"};
-constexpr std::array<std::string_view, 1> arguments280_16{"TPCPATCH"};
-constexpr std::array<std::string_view, 1> arguments280_17{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments280_18{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments280_19{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments280_20{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments280_21{"TS2CELL"};
-constexpr std::array<std::string_view, 1> arguments280_22{"TTEXT"};
-constexpr std::array<std::string_view, 1> arguments280_23{"TINT"};
-constexpr std::array<std::string_view, 1> arguments280_24{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments280_25{"TFLOAT"};
-constexpr std::array<std::string_view, 1> arguments280_26{"GEOMSET"};
-constexpr std::array<std::string_view, 1> arguments280_27{"GEOGSET"};
-constexpr std::array<std::string_view, 1> arguments280_28{"CBUFFERSET"};
-constexpr std::array<std::string_view, 1> arguments280_29{"H3INDEXSET"};
-constexpr std::array<std::string_view, 1> arguments280_30{"JSONBSET"};
-constexpr std::array<std::string_view, 1> arguments280_31{"NPOINTSET"};
-constexpr std::array<std::string_view, 1> arguments280_32{"PCPOINTSET"};
-constexpr std::array<std::string_view, 1> arguments280_33{"PCPATCHSET"};
-constexpr std::array<std::string_view, 1> arguments280_34{"POSESET"};
-constexpr std::array<std::string_view, 1> arguments280_35{"POSECHAINSET"};
-constexpr std::array<std::string_view, 1> arguments280_36{"QUADBINSET"};
-constexpr std::array<std::string_view, 1> arguments280_37{"S2CELLSET"};
-constexpr std::array<MeosOverload, 38> overloads280{
-    MeosOverload{arguments280_0, "BIGINT_ARRAY", "Meos_bigintset_values_0", false},
-    MeosOverload{arguments280_1, "DATE_ARRAY", "Meos_dateset_values_0", false},
-    MeosOverload{arguments280_2, "FLOAT_ARRAY", "Meos_floatset_values_0", false},
-    MeosOverload{arguments280_3, "INTEGER_ARRAY", "Meos_intset_values_0", false},
-    MeosOverload{arguments280_4, "TEXT_ARRAY", "Meos_textset_values_0", false},
-    MeosOverload{arguments280_5, "TIMESTAMPTZ_ARRAY", "Meos_tstzset_values_0", false},
-    MeosOverload{arguments280_6, "BOOLEAN_ARRAY", "Meos_tbool_values_0", false},
-    MeosOverload{arguments280_7, "CBUFFERSET", "Meos_temporal_valueset_0", false},
-    MeosOverload{arguments280_8, "GEOMSET", "Meos_temporal_valueset_1", false},
-    MeosOverload{arguments280_9, "GEOGSET", "Meos_temporal_valueset_2", false},
-    MeosOverload{arguments280_10, "GEOMSET", "Meos_temporal_valueset_3", false},
-    MeosOverload{arguments280_11, "GEOGSET", "Meos_temporal_valueset_4", false},
-    MeosOverload{arguments280_12, "H3INDEXSET", "Meos_temporal_valueset_5", false},
-    MeosOverload{arguments280_13, "JSONBSET", "Meos_temporal_valueset_6", false},
-    MeosOverload{arguments280_14, "NPOINTSET", "Meos_temporal_valueset_7", false},
-    MeosOverload{arguments280_15, "PCPOINTSET", "Meos_temporal_valueset_8", false},
-    MeosOverload{arguments280_16, "PCPATCHSET", "Meos_temporal_valueset_9", false},
-    MeosOverload{arguments280_17, "POSESET", "Meos_temporal_valueset_10", false},
-    MeosOverload{arguments280_18, "POSECHAINSET", "Meos_temporal_valueset_11", false},
-    MeosOverload{arguments280_19, "QUADBINSET", "Meos_temporal_valueset_12", false},
-    MeosOverload{arguments280_20, "POSESET", "Meos_temporal_valueset_13", false},
-    MeosOverload{arguments280_21, "S2CELLSET", "Meos_temporal_valueset_14", false},
-    MeosOverload{arguments280_22, "TEXTSET", "Meos_temporal_valueset_15", false},
-    MeosOverload{arguments280_23, "INTSPANSET", "Meos_tnumber_valuespans_0", false},
-    MeosOverload{arguments280_24, "BIGINTSPANSET", "Meos_tnumber_valuespans_1", false},
-    MeosOverload{arguments280_25, "FLOATSPANSET", "Meos_tnumber_valuespans_2", false},
-    MeosOverload{arguments280_26, "GEOMETRY_ARRAY", "Meos_geoset_values_0", false},
-    MeosOverload{arguments280_27, "GEOGRAPHY_ARRAY", "Meos_geoset_values_1", false},
-    MeosOverload{arguments280_28, "CBUFFER_ARRAY", "Meos_cbufferset_values_0", false},
-    MeosOverload{arguments280_29, "H3INDEX_ARRAY", "Meos_h3indexset_values_0", false},
-    MeosOverload{arguments280_30, "JSONB_ARRAY", "Meos_jsonbset_values_0", false},
-    MeosOverload{arguments280_31, "NPOINT_ARRAY", "Meos_npointset_values_0", false},
-    MeosOverload{arguments280_32, "PCPOINT_ARRAY", "Meos_pcpointset_values_0", false},
-    MeosOverload{arguments280_33, "PCPATCH_ARRAY", "Meos_pcpatchset_values_0", false},
-    MeosOverload{arguments280_34, "POSE_ARRAY", "Meos_poseset_values_0", false},
-    MeosOverload{arguments280_35, "POSECHAIN_ARRAY", "Meos_posechainset_values_0", false},
-    MeosOverload{arguments280_36, "QUADBIN_ARRAY", "Meos_quadbinset_values_0", false},
-    MeosOverload{arguments280_37, "S2CELL_ARRAY", "Meos_s2cellset_values_0", false}};
-constexpr std::array<std::string_view, 1> arguments281_0{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments281_1{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments281_2{"PCPOINT"};
-constexpr std::array<std::string_view, 1> arguments281_3{"TPCPOINT"};
-constexpr std::array<MeosOverload, 4> overloads281{
-    MeosOverload{arguments281_0, "TFLOAT", "Meos_tpoint_get_x_0", false},
-    MeosOverload{arguments281_1, "TFLOAT", "Meos_tpoint_get_x_1", false},
-    MeosOverload{arguments281_2, "FLOAT64", "Meos_pcpoint_get_x_0", true},
-    MeosOverload{arguments281_3, "TFLOAT", "Meos_tpcpoint_get_x_0", true}};
+    MeosOverload{arguments278_0, "UINT64", "Meos_tinstant_timestamptz_0", false},
+    MeosOverload{arguments278_1, "UINT64", "Meos_tinstant_timestamptz_1", false},
+    MeosOverload{arguments278_2, "UINT64", "Meos_tinstant_timestamptz_2", false},
+    MeosOverload{arguments278_3, "UINT64", "Meos_tinstant_timestamptz_3", false},
+    MeosOverload{arguments278_4, "UINT64", "Meos_tinstant_timestamptz_4", false},
+    MeosOverload{arguments278_5, "UINT64", "Meos_tinstant_timestamptz_5", false},
+    MeosOverload{arguments278_6, "UINT64", "Meos_tinstant_timestamptz_6", false},
+    MeosOverload{arguments278_7, "UINT64", "Meos_tinstant_timestamptz_7", false},
+    MeosOverload{arguments278_8, "UINT64", "Meos_tinstant_timestamptz_8", false},
+    MeosOverload{arguments278_9, "UINT64", "Meos_tinstant_timestamptz_9", false},
+    MeosOverload{arguments278_10, "UINT64", "Meos_tinstant_timestamptz_10", false},
+    MeosOverload{arguments278_11, "UINT64", "Meos_tinstant_timestamptz_11", false},
+    MeosOverload{arguments278_12, "UINT64", "Meos_tinstant_timestamptz_12", false},
+    MeosOverload{arguments278_13, "UINT64", "Meos_tinstant_timestamptz_13", false},
+    MeosOverload{arguments278_14, "UINT64", "Meos_tinstant_timestamptz_14", false},
+    MeosOverload{arguments278_15, "UINT64", "Meos_tinstant_timestamptz_15", false},
+    MeosOverload{arguments278_16, "UINT64", "Meos_tinstant_timestamptz_16", false},
+    MeosOverload{arguments278_17, "UINT64", "Meos_tinstant_timestamptz_17", false},
+    MeosOverload{arguments278_18, "UINT64", "Meos_tinstant_timestamptz_18", false},
+    MeosOverload{arguments278_19, "UINT64", "Meos_tinstant_timestamptz_19", false}};
+constexpr std::array<std::string_view, 1> arguments279_0{"TBOOL"};
+constexpr std::array<std::string_view, 1> arguments279_1{"TFLOAT"};
+constexpr std::array<std::string_view, 1> arguments279_2{"TINT"};
+constexpr std::array<std::string_view, 1> arguments279_3{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments279_4{"TTEXT"};
+constexpr std::array<std::string_view, 1> arguments279_5{"TGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments279_6{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 1> arguments279_7{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments279_8{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments279_9{"TCBUFFER"};
+constexpr std::array<std::string_view, 1> arguments279_10{"TH3INDEX"};
+constexpr std::array<std::string_view, 1> arguments279_11{"TJSONB"};
+constexpr std::array<std::string_view, 1> arguments279_12{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments279_13{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments279_14{"TPCPATCH"};
+constexpr std::array<std::string_view, 1> arguments279_15{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments279_16{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments279_17{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments279_18{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments279_19{"TS2CELL"};
+constexpr std::array<MeosOverload, 20> overloads279{
+    MeosOverload{arguments279_0, "BOOLEAN", "Meos_tbool_value_0", false},
+    MeosOverload{arguments279_1, "FLOAT64", "Meos_tfloat_value_0", false},
+    MeosOverload{arguments279_2, "INT32", "Meos_tint_value_0", false},
+    MeosOverload{arguments279_3, "INT64", "Meos_tbigint_value_0", false},
+    MeosOverload{arguments279_4, "VARSIZED", "Meos_ttext_value_0", false},
+    MeosOverload{arguments279_5, "GEOMETRY", "Meos_tgeo_value_0", false},
+    MeosOverload{arguments279_6, "GEOGRAPHY", "Meos_tgeo_value_1", false},
+    MeosOverload{arguments279_7, "GEOMETRY", "Meos_tgeo_value_2", false},
+    MeosOverload{arguments279_8, "GEOGRAPHY", "Meos_tgeo_value_3", false},
+    MeosOverload{arguments279_9, "CBUFFER", "Meos_tcbuffer_value_0", false},
+    MeosOverload{arguments279_10, "H3INDEX", "Meos_th3index_value_0", false},
+    MeosOverload{arguments279_11, "JSONB", "Meos_tjsonb_value_0", false},
+    MeosOverload{arguments279_12, "NPOINT", "Meos_tnpoint_value_0", false},
+    MeosOverload{arguments279_13, "PCPOINT", "Meos_tpcpoint_value_0", false},
+    MeosOverload{arguments279_14, "PCPATCH", "Meos_tpcpatch_value_0", false},
+    MeosOverload{arguments279_15, "POSE", "Meos_tpose_value_0", false},
+    MeosOverload{arguments279_16, "POSECHAIN", "Meos_tposechain_value_0", false},
+    MeosOverload{arguments279_17, "QUADBIN", "Meos_tquadbin_value_0", false},
+    MeosOverload{arguments279_18, "POSE", "Meos_trgeometry_value_0", false},
+    MeosOverload{arguments279_19, "S2CELL", "Meos_ts2cell_value_0", false}};
+constexpr std::array<std::string_view, 3> arguments280_0{"FLOAT64", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 2> arguments280_1{"FLOAT64", "FLOAT64"};
+constexpr std::array<MeosOverload, 2> overloads280{
+    MeosOverload{arguments280_0, "TBOX", "Meos_tbox_get_value_tile_0", false},
+    MeosOverload{arguments280_1, "TBOX", "Meos_tbox_get_value_tile_0_2", false}};
+constexpr std::array<std::string_view, 1> arguments281_0{"BIGINTSET"};
+constexpr std::array<std::string_view, 1> arguments281_1{"DATESET"};
+constexpr std::array<std::string_view, 1> arguments281_2{"FLOATSET"};
+constexpr std::array<std::string_view, 1> arguments281_3{"INTSET"};
+constexpr std::array<std::string_view, 1> arguments281_4{"TEXTSET"};
+constexpr std::array<std::string_view, 1> arguments281_5{"TSTZSET"};
+constexpr std::array<std::string_view, 1> arguments281_6{"TBOOL"};
+constexpr std::array<std::string_view, 1> arguments281_7{"TCBUFFER"};
+constexpr std::array<std::string_view, 1> arguments281_8{"TGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments281_9{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 1> arguments281_10{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments281_11{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments281_12{"TH3INDEX"};
+constexpr std::array<std::string_view, 1> arguments281_13{"TJSONB"};
+constexpr std::array<std::string_view, 1> arguments281_14{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments281_15{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments281_16{"TPCPATCH"};
+constexpr std::array<std::string_view, 1> arguments281_17{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments281_18{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments281_19{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments281_20{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments281_21{"TS2CELL"};
+constexpr std::array<std::string_view, 1> arguments281_22{"TTEXT"};
+constexpr std::array<std::string_view, 1> arguments281_23{"TINT"};
+constexpr std::array<std::string_view, 1> arguments281_24{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments281_25{"TFLOAT"};
+constexpr std::array<std::string_view, 1> arguments281_26{"GEOMSET"};
+constexpr std::array<std::string_view, 1> arguments281_27{"GEOGSET"};
+constexpr std::array<std::string_view, 1> arguments281_28{"CBUFFERSET"};
+constexpr std::array<std::string_view, 1> arguments281_29{"H3INDEXSET"};
+constexpr std::array<std::string_view, 1> arguments281_30{"JSONBSET"};
+constexpr std::array<std::string_view, 1> arguments281_31{"NPOINTSET"};
+constexpr std::array<std::string_view, 1> arguments281_32{"PCPOINTSET"};
+constexpr std::array<std::string_view, 1> arguments281_33{"PCPATCHSET"};
+constexpr std::array<std::string_view, 1> arguments281_34{"POSESET"};
+constexpr std::array<std::string_view, 1> arguments281_35{"POSECHAINSET"};
+constexpr std::array<std::string_view, 1> arguments281_36{"QUADBINSET"};
+constexpr std::array<std::string_view, 1> arguments281_37{"S2CELLSET"};
+constexpr std::array<MeosOverload, 38> overloads281{
+    MeosOverload{arguments281_0, "BIGINT_ARRAY", "Meos_bigintset_values_0", false},
+    MeosOverload{arguments281_1, "DATE_ARRAY", "Meos_dateset_values_0", false},
+    MeosOverload{arguments281_2, "FLOAT_ARRAY", "Meos_floatset_values_0", false},
+    MeosOverload{arguments281_3, "INTEGER_ARRAY", "Meos_intset_values_0", false},
+    MeosOverload{arguments281_4, "TEXT_ARRAY", "Meos_textset_values_0", false},
+    MeosOverload{arguments281_5, "TIMESTAMPTZ_ARRAY", "Meos_tstzset_values_0", false},
+    MeosOverload{arguments281_6, "BOOLEAN_ARRAY", "Meos_tbool_values_0", false},
+    MeosOverload{arguments281_7, "CBUFFERSET", "Meos_temporal_valueset_0", false},
+    MeosOverload{arguments281_8, "GEOMSET", "Meos_temporal_valueset_1", false},
+    MeosOverload{arguments281_9, "GEOGSET", "Meos_temporal_valueset_2", false},
+    MeosOverload{arguments281_10, "GEOMSET", "Meos_temporal_valueset_3", false},
+    MeosOverload{arguments281_11, "GEOGSET", "Meos_temporal_valueset_4", false},
+    MeosOverload{arguments281_12, "H3INDEXSET", "Meos_temporal_valueset_5", false},
+    MeosOverload{arguments281_13, "JSONBSET", "Meos_temporal_valueset_6", false},
+    MeosOverload{arguments281_14, "NPOINTSET", "Meos_temporal_valueset_7", false},
+    MeosOverload{arguments281_15, "PCPOINTSET", "Meos_temporal_valueset_8", false},
+    MeosOverload{arguments281_16, "PCPATCHSET", "Meos_temporal_valueset_9", false},
+    MeosOverload{arguments281_17, "POSESET", "Meos_temporal_valueset_10", false},
+    MeosOverload{arguments281_18, "POSECHAINSET", "Meos_temporal_valueset_11", false},
+    MeosOverload{arguments281_19, "QUADBINSET", "Meos_temporal_valueset_12", false},
+    MeosOverload{arguments281_20, "POSESET", "Meos_temporal_valueset_13", false},
+    MeosOverload{arguments281_21, "S2CELLSET", "Meos_temporal_valueset_14", false},
+    MeosOverload{arguments281_22, "TEXTSET", "Meos_temporal_valueset_15", false},
+    MeosOverload{arguments281_23, "INTSPANSET", "Meos_tnumber_valuespans_0", false},
+    MeosOverload{arguments281_24, "BIGINTSPANSET", "Meos_tnumber_valuespans_1", false},
+    MeosOverload{arguments281_25, "FLOATSPANSET", "Meos_tnumber_valuespans_2", false},
+    MeosOverload{arguments281_26, "GEOMETRY_ARRAY", "Meos_geoset_values_0", false},
+    MeosOverload{arguments281_27, "GEOGRAPHY_ARRAY", "Meos_geoset_values_1", false},
+    MeosOverload{arguments281_28, "CBUFFER_ARRAY", "Meos_cbufferset_values_0", false},
+    MeosOverload{arguments281_29, "H3INDEX_ARRAY", "Meos_h3indexset_values_0", false},
+    MeosOverload{arguments281_30, "JSONB_ARRAY", "Meos_jsonbset_values_0", false},
+    MeosOverload{arguments281_31, "NPOINT_ARRAY", "Meos_npointset_values_0", false},
+    MeosOverload{arguments281_32, "PCPOINT_ARRAY", "Meos_pcpointset_values_0", false},
+    MeosOverload{arguments281_33, "PCPATCH_ARRAY", "Meos_pcpatchset_values_0", false},
+    MeosOverload{arguments281_34, "POSE_ARRAY", "Meos_poseset_values_0", false},
+    MeosOverload{arguments281_35, "POSECHAIN_ARRAY", "Meos_posechainset_values_0", false},
+    MeosOverload{arguments281_36, "QUADBIN_ARRAY", "Meos_quadbinset_values_0", false},
+    MeosOverload{arguments281_37, "S2CELL_ARRAY", "Meos_s2cellset_values_0", false}};
 constexpr std::array<std::string_view, 1> arguments282_0{"TGEOMPOINT"};
 constexpr std::array<std::string_view, 1> arguments282_1{"TGEOGPOINT"};
 constexpr std::array<std::string_view, 1> arguments282_2{"PCPOINT"};
 constexpr std::array<std::string_view, 1> arguments282_3{"TPCPOINT"};
 constexpr std::array<MeosOverload, 4> overloads282{
-    MeosOverload{arguments282_0, "TFLOAT", "Meos_tpoint_get_y_0", false},
-    MeosOverload{arguments282_1, "TFLOAT", "Meos_tpoint_get_y_1", false},
-    MeosOverload{arguments282_2, "FLOAT64", "Meos_pcpoint_get_y_0", true},
-    MeosOverload{arguments282_3, "TFLOAT", "Meos_tpcpoint_get_y_0", true}};
+    MeosOverload{arguments282_0, "TFLOAT", "Meos_tpoint_get_x_0", false},
+    MeosOverload{arguments282_1, "TFLOAT", "Meos_tpoint_get_x_1", false},
+    MeosOverload{arguments282_2, "FLOAT64", "Meos_pcpoint_get_x_0", true},
+    MeosOverload{arguments282_3, "TFLOAT", "Meos_tpcpoint_get_x_0", true}};
 constexpr std::array<std::string_view, 1> arguments283_0{"TGEOMPOINT"};
 constexpr std::array<std::string_view, 1> arguments283_1{"TGEOGPOINT"};
 constexpr std::array<std::string_view, 1> arguments283_2{"PCPOINT"};
 constexpr std::array<std::string_view, 1> arguments283_3{"TPCPOINT"};
 constexpr std::array<MeosOverload, 4> overloads283{
-    MeosOverload{arguments283_0, "TFLOAT", "Meos_tpoint_get_z_0", false},
-    MeosOverload{arguments283_1, "TFLOAT", "Meos_tpoint_get_z_1", false},
-    MeosOverload{arguments283_2, "FLOAT64", "Meos_pcpoint_get_z_0", true},
-    MeosOverload{arguments283_3, "TFLOAT", "Meos_tpcpoint_get_z_0", true}};
-constexpr std::array<std::string_view, 2> arguments284_0{"TGEOGPOINT", "TGEOGPOINT"};
-constexpr std::array<MeosOverload, 1> overloads284{
-    MeosOverload{arguments284_0, "TFLOAT", "Meos_tgeogpoint_great_circle_distance_0", false}};
-constexpr std::array<std::string_view, 2> arguments285_0{"H3INDEX", "INT32"};
-constexpr std::array<std::string_view, 2> arguments285_1{"H3INDEXSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments285_2{"QUADBIN", "INT32"};
-constexpr std::array<std::string_view, 2> arguments285_3{"QUADBINSET", "INT32"};
-constexpr std::array<MeosOverload, 4> overloads285{
-    MeosOverload{arguments285_0, "H3INDEXSET", "Meos_h3_grid_disk_0", true},
-    MeosOverload{arguments285_1, "H3INDEXSET", "Meos_h3indexset_grid_disk_0", true},
-    MeosOverload{arguments285_2, "QUADBINSET", "Meos_quadbin_grid_disk_0", true},
-    MeosOverload{arguments285_3, "QUADBINSET", "Meos_quadbinset_grid_disk_0", true}};
-constexpr std::array<std::string_view, 2> arguments286_0{"CBUFFERSET", "CBUFFERSET"};
-constexpr std::array<std::string_view, 2> arguments286_1{"GEOMSET", "GEOMSET"};
-constexpr std::array<std::string_view, 2> arguments286_2{"GEOGSET", "GEOGSET"};
-constexpr std::array<std::string_view, 2> arguments286_3{"H3INDEXSET", "H3INDEXSET"};
-constexpr std::array<std::string_view, 2> arguments286_4{"JSONBSET", "JSONBSET"};
-constexpr std::array<std::string_view, 2> arguments286_5{"NPOINTSET", "NPOINTSET"};
-constexpr std::array<std::string_view, 2> arguments286_6{"PCPOINTSET", "PCPOINTSET"};
-constexpr std::array<std::string_view, 2> arguments286_7{"PCPATCHSET", "PCPATCHSET"};
-constexpr std::array<std::string_view, 2> arguments286_8{"POSESET", "POSESET"};
-constexpr std::array<std::string_view, 2> arguments286_9{"POSECHAINSET", "POSECHAINSET"};
-constexpr std::array<std::string_view, 2> arguments286_10{"QUADBINSET", "QUADBINSET"};
-constexpr std::array<std::string_view, 2> arguments286_11{"S2CELLSET", "S2CELLSET"};
-constexpr std::array<std::string_view, 2> arguments286_12{"INTSET", "INTSET"};
-constexpr std::array<std::string_view, 2> arguments286_13{"BIGINTSET", "BIGINTSET"};
-constexpr std::array<std::string_view, 2> arguments286_14{"FLOATSET", "FLOATSET"};
-constexpr std::array<std::string_view, 2> arguments286_15{"TEXTSET", "TEXTSET"};
-constexpr std::array<std::string_view, 2> arguments286_16{"DATESET", "DATESET"};
-constexpr std::array<std::string_view, 2> arguments286_17{"TSTZSET", "TSTZSET"};
-constexpr std::array<std::string_view, 2> arguments286_18{"INTSPAN", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments286_19{"BIGINTSPAN", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments286_20{"FLOATSPAN", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments286_21{"DATESPAN", "DATESPAN"};
-constexpr std::array<std::string_view, 2> arguments286_22{"TSTZSPAN", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments286_23{"INTSPANSET", "INTSPANSET"};
-constexpr std::array<std::string_view, 2> arguments286_24{"BIGINTSPANSET", "BIGINTSPANSET"};
-constexpr std::array<std::string_view, 2> arguments286_25{"FLOATSPANSET", "FLOATSPANSET"};
-constexpr std::array<std::string_view, 2> arguments286_26{"DATESPANSET", "DATESPANSET"};
-constexpr std::array<std::string_view, 2> arguments286_27{"TSTZSPANSET", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments286_28{"TBOX", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments286_29{"TCBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments286_30{"TGEOMETRY", "TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments286_31{"TGEOGRAPHY", "TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments286_32{"TGEOMPOINT", "TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments286_33{"TGEOGPOINT", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments286_34{"TH3INDEX", "TH3INDEX"};
-constexpr std::array<std::string_view, 2> arguments286_35{"TJSONB", "TJSONB"};
-constexpr std::array<std::string_view, 2> arguments286_36{"TNPOINT", "TNPOINT"};
-constexpr std::array<std::string_view, 2> arguments286_37{"TPCPOINT", "TPCPOINT"};
-constexpr std::array<std::string_view, 2> arguments286_38{"TPCPATCH", "TPCPATCH"};
-constexpr std::array<std::string_view, 2> arguments286_39{"TPOSE", "TPOSE"};
-constexpr std::array<std::string_view, 2> arguments286_40{"TPOSECHAIN", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments286_41{"TQUADBIN", "TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments286_42{"TRGEOMETRY", "TRGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments286_43{"TS2CELL", "TS2CELL"};
-constexpr std::array<std::string_view, 2> arguments286_44{"TBOOL", "TBOOL"};
-constexpr std::array<std::string_view, 2> arguments286_45{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments286_46{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments286_47{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments286_48{"TTEXT", "TTEXT"};
-constexpr std::array<std::string_view, 2> arguments286_49{"STBOX", "STBOX"};
-constexpr std::array<std::string_view, 2> arguments286_50{"CBUFFER", "CBUFFER"};
-constexpr std::array<std::string_view, 2> arguments286_51{"H3INDEX", "H3INDEX"};
-constexpr std::array<std::string_view, 2> arguments286_52{"JSONB", "JSONB"};
-constexpr std::array<std::string_view, 2> arguments286_53{"NPOINT", "NPOINT"};
-constexpr std::array<std::string_view, 2> arguments286_54{"NSEGMENT", "NSEGMENT"};
-constexpr std::array<std::string_view, 2> arguments286_55{"PCPOINT", "PCPOINT"};
-constexpr std::array<std::string_view, 2> arguments286_56{"PCPATCH", "PCPATCH"};
-constexpr std::array<std::string_view, 2> arguments286_57{"TPCBOX", "TPCBOX"};
-constexpr std::array<std::string_view, 2> arguments286_58{"POSE", "POSE"};
-constexpr std::array<std::string_view, 2> arguments286_59{"POSECHAIN", "POSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments286_60{"QUADBIN", "QUADBIN"};
-constexpr std::array<std::string_view, 2> arguments286_61{"RAQUET", "RAQUET"};
-constexpr std::array<std::string_view, 2> arguments286_62{"S2CELL", "S2CELL"};
-constexpr std::array<MeosOverload, 63> overloads286{
-    MeosOverload{arguments286_0, "BOOLEAN", "Meos_set_gt_0", false},
-    MeosOverload{arguments286_1, "BOOLEAN", "Meos_set_gt_1", false},
-    MeosOverload{arguments286_2, "BOOLEAN", "Meos_set_gt_2", false},
-    MeosOverload{arguments286_3, "BOOLEAN", "Meos_set_gt_3", false},
-    MeosOverload{arguments286_4, "BOOLEAN", "Meos_set_gt_4", false},
-    MeosOverload{arguments286_5, "BOOLEAN", "Meos_set_gt_5", false},
-    MeosOverload{arguments286_6, "BOOLEAN", "Meos_set_gt_6", false},
-    MeosOverload{arguments286_7, "BOOLEAN", "Meos_set_gt_7", false},
-    MeosOverload{arguments286_8, "BOOLEAN", "Meos_set_gt_8", false},
-    MeosOverload{arguments286_9, "BOOLEAN", "Meos_set_gt_9", false},
-    MeosOverload{arguments286_10, "BOOLEAN", "Meos_set_gt_10", false},
-    MeosOverload{arguments286_11, "BOOLEAN", "Meos_set_gt_11", false},
-    MeosOverload{arguments286_12, "BOOLEAN", "Meos_set_gt_12", false},
-    MeosOverload{arguments286_13, "BOOLEAN", "Meos_set_gt_13", false},
-    MeosOverload{arguments286_14, "BOOLEAN", "Meos_set_gt_14", false},
-    MeosOverload{arguments286_15, "BOOLEAN", "Meos_set_gt_15", false},
-    MeosOverload{arguments286_16, "BOOLEAN", "Meos_set_gt_16", false},
-    MeosOverload{arguments286_17, "BOOLEAN", "Meos_set_gt_17", false},
-    MeosOverload{arguments286_18, "BOOLEAN", "Meos_span_gt_0", false},
-    MeosOverload{arguments286_19, "BOOLEAN", "Meos_span_gt_1", false},
-    MeosOverload{arguments286_20, "BOOLEAN", "Meos_span_gt_2", false},
-    MeosOverload{arguments286_21, "BOOLEAN", "Meos_span_gt_3", false},
-    MeosOverload{arguments286_22, "BOOLEAN", "Meos_span_gt_4", false},
-    MeosOverload{arguments286_23, "BOOLEAN", "Meos_spanset_gt_0", false},
-    MeosOverload{arguments286_24, "BOOLEAN", "Meos_spanset_gt_1", false},
-    MeosOverload{arguments286_25, "BOOLEAN", "Meos_spanset_gt_2", false},
-    MeosOverload{arguments286_26, "BOOLEAN", "Meos_spanset_gt_3", false},
-    MeosOverload{arguments286_27, "BOOLEAN", "Meos_spanset_gt_4", false},
-    MeosOverload{arguments286_28, "BOOLEAN", "Meos_tbox_gt_0", false},
-    MeosOverload{arguments286_29, "BOOLEAN", "Meos_temporal_gt_0", false},
-    MeosOverload{arguments286_30, "BOOLEAN", "Meos_temporal_gt_1", false},
-    MeosOverload{arguments286_31, "BOOLEAN", "Meos_temporal_gt_2", false},
-    MeosOverload{arguments286_32, "BOOLEAN", "Meos_temporal_gt_3", false},
-    MeosOverload{arguments286_33, "BOOLEAN", "Meos_temporal_gt_4", false},
-    MeosOverload{arguments286_34, "BOOLEAN", "Meos_temporal_gt_5", false},
-    MeosOverload{arguments286_35, "BOOLEAN", "Meos_temporal_gt_6", false},
-    MeosOverload{arguments286_36, "BOOLEAN", "Meos_temporal_gt_7", false},
-    MeosOverload{arguments286_37, "BOOLEAN", "Meos_temporal_gt_8", false},
-    MeosOverload{arguments286_38, "BOOLEAN", "Meos_temporal_gt_9", false},
-    MeosOverload{arguments286_39, "BOOLEAN", "Meos_temporal_gt_10", false},
-    MeosOverload{arguments286_40, "BOOLEAN", "Meos_temporal_gt_11", false},
-    MeosOverload{arguments286_41, "BOOLEAN", "Meos_temporal_gt_12", false},
-    MeosOverload{arguments286_42, "BOOLEAN", "Meos_temporal_gt_13", false},
-    MeosOverload{arguments286_43, "BOOLEAN", "Meos_temporal_gt_14", false},
-    MeosOverload{arguments286_44, "BOOLEAN", "Meos_temporal_gt_15", false},
-    MeosOverload{arguments286_45, "BOOLEAN", "Meos_temporal_gt_16", false},
-    MeosOverload{arguments286_46, "BOOLEAN", "Meos_temporal_gt_17", false},
-    MeosOverload{arguments286_47, "BOOLEAN", "Meos_temporal_gt_18", false},
-    MeosOverload{arguments286_48, "BOOLEAN", "Meos_temporal_gt_19", false},
-    MeosOverload{arguments286_49, "BOOLEAN", "Meos_stbox_gt_0", false},
-    MeosOverload{arguments286_50, "BOOLEAN", "Meos_cbuffer_gt_0", false},
-    MeosOverload{arguments286_51, "BOOLEAN", "Meos_h3index_gt_0", false},
-    MeosOverload{arguments286_52, "BOOLEAN", "Meos_jsonb_gt_0", false},
-    MeosOverload{arguments286_53, "BOOLEAN", "Meos_npoint_gt_0", false},
-    MeosOverload{arguments286_54, "BOOLEAN", "Meos_nsegment_gt_0", false},
-    MeosOverload{arguments286_55, "BOOLEAN", "Meos_pcpoint_gt_0", false},
-    MeosOverload{arguments286_56, "BOOLEAN", "Meos_pcpatch_gt_0", false},
-    MeosOverload{arguments286_57, "BOOLEAN", "Meos_tpcbox_gt_0", false},
-    MeosOverload{arguments286_58, "BOOLEAN", "Meos_pose_gt_0", false},
-    MeosOverload{arguments286_59, "BOOLEAN", "Meos_posechain_gt_0", false},
-    MeosOverload{arguments286_60, "BOOLEAN", "Meos_quadbin_gt_0", false},
-    MeosOverload{arguments286_61, "BOOLEAN", "Meos_raquet_gt_0", false},
-    MeosOverload{arguments286_62, "BOOLEAN", "Meos_s2cell_gt_0", false}};
-constexpr std::array<std::string_view, 1> arguments287_0{"H3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads287{MeosOverload{arguments287_0, "H3INDEXSET", "Meos_h3_cell_to_vertexes_0", true}};
+    MeosOverload{arguments283_0, "TFLOAT", "Meos_tpoint_get_y_0", false},
+    MeosOverload{arguments283_1, "TFLOAT", "Meos_tpoint_get_y_1", false},
+    MeosOverload{arguments283_2, "FLOAT64", "Meos_pcpoint_get_y_0", true},
+    MeosOverload{arguments283_3, "TFLOAT", "Meos_tpcpoint_get_y_0", true}};
+constexpr std::array<std::string_view, 1> arguments284_0{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments284_1{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments284_2{"PCPOINT"};
+constexpr std::array<std::string_view, 1> arguments284_3{"TPCPOINT"};
+constexpr std::array<MeosOverload, 4> overloads284{
+    MeosOverload{arguments284_0, "TFLOAT", "Meos_tpoint_get_z_0", false},
+    MeosOverload{arguments284_1, "TFLOAT", "Meos_tpoint_get_z_1", false},
+    MeosOverload{arguments284_2, "FLOAT64", "Meos_pcpoint_get_z_0", true},
+    MeosOverload{arguments284_3, "TFLOAT", "Meos_tpcpoint_get_z_0", true}};
+constexpr std::array<std::string_view, 2> arguments285_0{"TGEOGPOINT", "TGEOGPOINT"};
+constexpr std::array<MeosOverload, 1> overloads285{
+    MeosOverload{arguments285_0, "TFLOAT", "Meos_tgeogpoint_great_circle_distance_0", false}};
+constexpr std::array<std::string_view, 2> arguments286_0{"H3INDEX", "INT32"};
+constexpr std::array<std::string_view, 2> arguments286_1{"H3INDEXSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments286_2{"QUADBIN", "INT32"};
+constexpr std::array<std::string_view, 2> arguments286_3{"QUADBINSET", "INT32"};
+constexpr std::array<MeosOverload, 4> overloads286{
+    MeosOverload{arguments286_0, "H3INDEXSET", "Meos_h3_grid_disk_0", true},
+    MeosOverload{arguments286_1, "H3INDEXSET", "Meos_h3indexset_grid_disk_0", true},
+    MeosOverload{arguments286_2, "QUADBINSET", "Meos_quadbin_grid_disk_0", true},
+    MeosOverload{arguments286_3, "QUADBINSET", "Meos_quadbinset_grid_disk_0", true}};
+constexpr std::array<std::string_view, 2> arguments287_0{"CBUFFERSET", "CBUFFERSET"};
+constexpr std::array<std::string_view, 2> arguments287_1{"GEOMSET", "GEOMSET"};
+constexpr std::array<std::string_view, 2> arguments287_2{"GEOGSET", "GEOGSET"};
+constexpr std::array<std::string_view, 2> arguments287_3{"H3INDEXSET", "H3INDEXSET"};
+constexpr std::array<std::string_view, 2> arguments287_4{"JSONBSET", "JSONBSET"};
+constexpr std::array<std::string_view, 2> arguments287_5{"NPOINTSET", "NPOINTSET"};
+constexpr std::array<std::string_view, 2> arguments287_6{"PCPOINTSET", "PCPOINTSET"};
+constexpr std::array<std::string_view, 2> arguments287_7{"PCPATCHSET", "PCPATCHSET"};
+constexpr std::array<std::string_view, 2> arguments287_8{"POSESET", "POSESET"};
+constexpr std::array<std::string_view, 2> arguments287_9{"POSECHAINSET", "POSECHAINSET"};
+constexpr std::array<std::string_view, 2> arguments287_10{"QUADBINSET", "QUADBINSET"};
+constexpr std::array<std::string_view, 2> arguments287_11{"S2CELLSET", "S2CELLSET"};
+constexpr std::array<std::string_view, 2> arguments287_12{"INTSET", "INTSET"};
+constexpr std::array<std::string_view, 2> arguments287_13{"BIGINTSET", "BIGINTSET"};
+constexpr std::array<std::string_view, 2> arguments287_14{"FLOATSET", "FLOATSET"};
+constexpr std::array<std::string_view, 2> arguments287_15{"TEXTSET", "TEXTSET"};
+constexpr std::array<std::string_view, 2> arguments287_16{"DATESET", "DATESET"};
+constexpr std::array<std::string_view, 2> arguments287_17{"TSTZSET", "TSTZSET"};
+constexpr std::array<std::string_view, 2> arguments287_18{"INTSPAN", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments287_19{"BIGINTSPAN", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments287_20{"FLOATSPAN", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments287_21{"DATESPAN", "DATESPAN"};
+constexpr std::array<std::string_view, 2> arguments287_22{"TSTZSPAN", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments287_23{"INTSPANSET", "INTSPANSET"};
+constexpr std::array<std::string_view, 2> arguments287_24{"BIGINTSPANSET", "BIGINTSPANSET"};
+constexpr std::array<std::string_view, 2> arguments287_25{"FLOATSPANSET", "FLOATSPANSET"};
+constexpr std::array<std::string_view, 2> arguments287_26{"DATESPANSET", "DATESPANSET"};
+constexpr std::array<std::string_view, 2> arguments287_27{"TSTZSPANSET", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments287_28{"TBOX", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments287_29{"TCBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments287_30{"TGEOMETRY", "TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments287_31{"TGEOGRAPHY", "TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments287_32{"TGEOMPOINT", "TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments287_33{"TGEOGPOINT", "TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments287_34{"TH3INDEX", "TH3INDEX"};
+constexpr std::array<std::string_view, 2> arguments287_35{"TJSONB", "TJSONB"};
+constexpr std::array<std::string_view, 2> arguments287_36{"TNPOINT", "TNPOINT"};
+constexpr std::array<std::string_view, 2> arguments287_37{"TPCPOINT", "TPCPOINT"};
+constexpr std::array<std::string_view, 2> arguments287_38{"TPCPATCH", "TPCPATCH"};
+constexpr std::array<std::string_view, 2> arguments287_39{"TPOSE", "TPOSE"};
+constexpr std::array<std::string_view, 2> arguments287_40{"TPOSECHAIN", "TPOSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments287_41{"TQUADBIN", "TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments287_42{"TRGEOMETRY", "TRGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments287_43{"TS2CELL", "TS2CELL"};
+constexpr std::array<std::string_view, 2> arguments287_44{"TBOOL", "TBOOL"};
+constexpr std::array<std::string_view, 2> arguments287_45{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments287_46{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments287_47{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments287_48{"TTEXT", "TTEXT"};
+constexpr std::array<std::string_view, 2> arguments287_49{"STBOX", "STBOX"};
+constexpr std::array<std::string_view, 2> arguments287_50{"CBUFFER", "CBUFFER"};
+constexpr std::array<std::string_view, 2> arguments287_51{"H3INDEX", "H3INDEX"};
+constexpr std::array<std::string_view, 2> arguments287_52{"JSONB", "JSONB"};
+constexpr std::array<std::string_view, 2> arguments287_53{"NPOINT", "NPOINT"};
+constexpr std::array<std::string_view, 2> arguments287_54{"NSEGMENT", "NSEGMENT"};
+constexpr std::array<std::string_view, 2> arguments287_55{"PCPOINT", "PCPOINT"};
+constexpr std::array<std::string_view, 2> arguments287_56{"PCPATCH", "PCPATCH"};
+constexpr std::array<std::string_view, 2> arguments287_57{"TPCBOX", "TPCBOX"};
+constexpr std::array<std::string_view, 2> arguments287_58{"POSE", "POSE"};
+constexpr std::array<std::string_view, 2> arguments287_59{"POSECHAIN", "POSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments287_60{"QUADBIN", "QUADBIN"};
+constexpr std::array<std::string_view, 2> arguments287_61{"RAQUET", "RAQUET"};
+constexpr std::array<std::string_view, 2> arguments287_62{"S2CELL", "S2CELL"};
+constexpr std::array<MeosOverload, 63> overloads287{
+    MeosOverload{arguments287_0, "BOOLEAN", "Meos_set_gt_0", false},
+    MeosOverload{arguments287_1, "BOOLEAN", "Meos_set_gt_1", false},
+    MeosOverload{arguments287_2, "BOOLEAN", "Meos_set_gt_2", false},
+    MeosOverload{arguments287_3, "BOOLEAN", "Meos_set_gt_3", false},
+    MeosOverload{arguments287_4, "BOOLEAN", "Meos_set_gt_4", false},
+    MeosOverload{arguments287_5, "BOOLEAN", "Meos_set_gt_5", false},
+    MeosOverload{arguments287_6, "BOOLEAN", "Meos_set_gt_6", false},
+    MeosOverload{arguments287_7, "BOOLEAN", "Meos_set_gt_7", false},
+    MeosOverload{arguments287_8, "BOOLEAN", "Meos_set_gt_8", false},
+    MeosOverload{arguments287_9, "BOOLEAN", "Meos_set_gt_9", false},
+    MeosOverload{arguments287_10, "BOOLEAN", "Meos_set_gt_10", false},
+    MeosOverload{arguments287_11, "BOOLEAN", "Meos_set_gt_11", false},
+    MeosOverload{arguments287_12, "BOOLEAN", "Meos_set_gt_12", false},
+    MeosOverload{arguments287_13, "BOOLEAN", "Meos_set_gt_13", false},
+    MeosOverload{arguments287_14, "BOOLEAN", "Meos_set_gt_14", false},
+    MeosOverload{arguments287_15, "BOOLEAN", "Meos_set_gt_15", false},
+    MeosOverload{arguments287_16, "BOOLEAN", "Meos_set_gt_16", false},
+    MeosOverload{arguments287_17, "BOOLEAN", "Meos_set_gt_17", false},
+    MeosOverload{arguments287_18, "BOOLEAN", "Meos_span_gt_0", false},
+    MeosOverload{arguments287_19, "BOOLEAN", "Meos_span_gt_1", false},
+    MeosOverload{arguments287_20, "BOOLEAN", "Meos_span_gt_2", false},
+    MeosOverload{arguments287_21, "BOOLEAN", "Meos_span_gt_3", false},
+    MeosOverload{arguments287_22, "BOOLEAN", "Meos_span_gt_4", false},
+    MeosOverload{arguments287_23, "BOOLEAN", "Meos_spanset_gt_0", false},
+    MeosOverload{arguments287_24, "BOOLEAN", "Meos_spanset_gt_1", false},
+    MeosOverload{arguments287_25, "BOOLEAN", "Meos_spanset_gt_2", false},
+    MeosOverload{arguments287_26, "BOOLEAN", "Meos_spanset_gt_3", false},
+    MeosOverload{arguments287_27, "BOOLEAN", "Meos_spanset_gt_4", false},
+    MeosOverload{arguments287_28, "BOOLEAN", "Meos_tbox_gt_0", false},
+    MeosOverload{arguments287_29, "BOOLEAN", "Meos_temporal_gt_0", false},
+    MeosOverload{arguments287_30, "BOOLEAN", "Meos_temporal_gt_1", false},
+    MeosOverload{arguments287_31, "BOOLEAN", "Meos_temporal_gt_2", false},
+    MeosOverload{arguments287_32, "BOOLEAN", "Meos_temporal_gt_3", false},
+    MeosOverload{arguments287_33, "BOOLEAN", "Meos_temporal_gt_4", false},
+    MeosOverload{arguments287_34, "BOOLEAN", "Meos_temporal_gt_5", false},
+    MeosOverload{arguments287_35, "BOOLEAN", "Meos_temporal_gt_6", false},
+    MeosOverload{arguments287_36, "BOOLEAN", "Meos_temporal_gt_7", false},
+    MeosOverload{arguments287_37, "BOOLEAN", "Meos_temporal_gt_8", false},
+    MeosOverload{arguments287_38, "BOOLEAN", "Meos_temporal_gt_9", false},
+    MeosOverload{arguments287_39, "BOOLEAN", "Meos_temporal_gt_10", false},
+    MeosOverload{arguments287_40, "BOOLEAN", "Meos_temporal_gt_11", false},
+    MeosOverload{arguments287_41, "BOOLEAN", "Meos_temporal_gt_12", false},
+    MeosOverload{arguments287_42, "BOOLEAN", "Meos_temporal_gt_13", false},
+    MeosOverload{arguments287_43, "BOOLEAN", "Meos_temporal_gt_14", false},
+    MeosOverload{arguments287_44, "BOOLEAN", "Meos_temporal_gt_15", false},
+    MeosOverload{arguments287_45, "BOOLEAN", "Meos_temporal_gt_16", false},
+    MeosOverload{arguments287_46, "BOOLEAN", "Meos_temporal_gt_17", false},
+    MeosOverload{arguments287_47, "BOOLEAN", "Meos_temporal_gt_18", false},
+    MeosOverload{arguments287_48, "BOOLEAN", "Meos_temporal_gt_19", false},
+    MeosOverload{arguments287_49, "BOOLEAN", "Meos_stbox_gt_0", false},
+    MeosOverload{arguments287_50, "BOOLEAN", "Meos_cbuffer_gt_0", false},
+    MeosOverload{arguments287_51, "BOOLEAN", "Meos_h3index_gt_0", false},
+    MeosOverload{arguments287_52, "BOOLEAN", "Meos_jsonb_gt_0", false},
+    MeosOverload{arguments287_53, "BOOLEAN", "Meos_npoint_gt_0", false},
+    MeosOverload{arguments287_54, "BOOLEAN", "Meos_nsegment_gt_0", false},
+    MeosOverload{arguments287_55, "BOOLEAN", "Meos_pcpoint_gt_0", false},
+    MeosOverload{arguments287_56, "BOOLEAN", "Meos_pcpatch_gt_0", false},
+    MeosOverload{arguments287_57, "BOOLEAN", "Meos_tpcbox_gt_0", false},
+    MeosOverload{arguments287_58, "BOOLEAN", "Meos_pose_gt_0", false},
+    MeosOverload{arguments287_59, "BOOLEAN", "Meos_posechain_gt_0", false},
+    MeosOverload{arguments287_60, "BOOLEAN", "Meos_quadbin_gt_0", false},
+    MeosOverload{arguments287_61, "BOOLEAN", "Meos_raquet_gt_0", false},
+    MeosOverload{arguments287_62, "BOOLEAN", "Meos_s2cell_gt_0", false}};
 constexpr std::array<std::string_view, 1> arguments288_0{"H3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads288{MeosOverload{arguments288_0, "INTSET", "Meos_h3_get_icosahedron_faces_0", true}};
-constexpr std::array<std::string_view, 2> arguments289_0{"H3INDEX", "H3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads289{MeosOverload{arguments289_0, "H3INDEXSET", "Meos_h3_grid_path_cells_0", true}};
-constexpr std::array<std::string_view, 2> arguments290_0{"H3INDEX", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads290{MeosOverload{arguments290_0, "H3INDEXSET", "Meos_h3_grid_ring_0", true}};
-constexpr std::array<std::string_view, 1> arguments291_0{"H3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads291{MeosOverload{arguments291_0, "H3INDEXSET", "Meos_h3_origin_to_directed_edges_0", true}};
-constexpr std::array<std::string_view, 1> arguments292_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads292{MeosOverload{arguments292_0, "H3INDEX", "Meos_h3index_from_wkb_0", false}};
-constexpr std::array<std::string_view, 1> arguments293_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads293{MeosOverload{arguments293_0, "H3INDEX", "Meos_h3index_from_hexwkb_0", false}};
+constexpr std::array<MeosOverload, 1> overloads288{MeosOverload{arguments288_0, "H3INDEXSET", "Meos_h3_cell_to_vertexes_0", true}};
+constexpr std::array<std::string_view, 1> arguments289_0{"H3INDEX"};
+constexpr std::array<MeosOverload, 1> overloads289{MeosOverload{arguments289_0, "INTSET", "Meos_h3_get_icosahedron_faces_0", true}};
+constexpr std::array<std::string_view, 2> arguments290_0{"H3INDEX", "H3INDEX"};
+constexpr std::array<MeosOverload, 1> overloads290{MeosOverload{arguments290_0, "H3INDEXSET", "Meos_h3_grid_path_cells_0", true}};
+constexpr std::array<std::string_view, 2> arguments291_0{"H3INDEX", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads291{MeosOverload{arguments291_0, "H3INDEXSET", "Meos_h3_grid_ring_0", true}};
+constexpr std::array<std::string_view, 1> arguments292_0{"H3INDEX"};
+constexpr std::array<MeosOverload, 1> overloads292{MeosOverload{arguments292_0, "H3INDEXSET", "Meos_h3_origin_to_directed_edges_0", true}};
+constexpr std::array<std::string_view, 1> arguments293_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads293{MeosOverload{arguments293_0, "H3INDEX", "Meos_h3index_from_wkb_0", false}};
 constexpr std::array<std::string_view, 1> arguments294_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads294{MeosOverload{arguments294_0, "H3INDEX", "Meos_h3index_in_0", false}};
-constexpr std::array<std::string_view, 1> arguments295_0{"H3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads295{MeosOverload{arguments295_0, "INT32", "Meos_h3index_hash_0", false}};
-constexpr std::array<std::string_view, 2> arguments296_0{"H3INDEX", "INT64"};
-constexpr std::array<MeosOverload, 1> overloads296{MeosOverload{arguments296_0, "INT64", "Meos_h3index_hash_extended_0", false}};
-constexpr std::array<std::string_view, 1> arguments297_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads297{MeosOverload{arguments297_0, "H3INDEXSET", "Meos_set_from_wkb_24", false}};
+constexpr std::array<MeosOverload, 1> overloads294{MeosOverload{arguments294_0, "H3INDEX", "Meos_h3index_from_hexwkb_0", false}};
+constexpr std::array<std::string_view, 1> arguments295_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads295{MeosOverload{arguments295_0, "H3INDEX", "Meos_h3index_in_0", false}};
+constexpr std::array<std::string_view, 1> arguments296_0{"H3INDEX"};
+constexpr std::array<MeosOverload, 1> overloads296{MeosOverload{arguments296_0, "INT32", "Meos_h3index_hash_0", false}};
+constexpr std::array<std::string_view, 2> arguments297_0{"H3INDEX", "INT64"};
+constexpr std::array<MeosOverload, 1> overloads297{MeosOverload{arguments297_0, "INT64", "Meos_h3index_hash_extended_0", false}};
 constexpr std::array<std::string_view, 1> arguments298_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads298{MeosOverload{arguments298_0, "H3INDEXSET", "Meos_set_from_wkb_25", false}};
-constexpr std::array<std::string_view, 1> arguments299_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads299{MeosOverload{arguments299_0, "H3INDEXSET", "Meos_h3indexset_in_2", false}};
+constexpr std::array<MeosOverload, 1> overloads298{MeosOverload{arguments298_0, "H3INDEXSET", "Meos_set_from_wkb_24", false}};
+constexpr std::array<std::string_view, 1> arguments299_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads299{MeosOverload{arguments299_0, "H3INDEXSET", "Meos_set_from_wkb_25", false}};
 constexpr std::array<std::string_view, 1> arguments300_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads300{MeosOverload{arguments300_0, "H3INDEXSET", "Meos_set_from_hexwkb_7", false}};
+constexpr std::array<MeosOverload, 1> overloads300{MeosOverload{arguments300_0, "H3INDEXSET", "Meos_h3indexset_in_2", false}};
 constexpr std::array<std::string_view, 1> arguments301_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads301{MeosOverload{arguments301_0, "H3INDEXSET", "Meos_set_from_hexwkb_6", false}};
+constexpr std::array<MeosOverload, 1> overloads301{MeosOverload{arguments301_0, "H3INDEXSET", "Meos_set_from_hexwkb_7", false}};
 constexpr std::array<std::string_view, 1> arguments302_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads302{MeosOverload{arguments302_0, "H3INDEXSET", "Meos_h3indexset_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments303_0{"TBOX"};
-constexpr std::array<std::string_view, 1> arguments303_1{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments303_2{"TPCBOX"};
-constexpr std::array<MeosOverload, 3> overloads303{
-    MeosOverload{arguments303_0, "BOOLEAN", "Meos_tbox_hast_0", false},
-    MeosOverload{arguments303_1, "BOOLEAN", "Meos_stbox_hast_0", false},
-    MeosOverload{arguments303_2, "BOOLEAN", "Meos_tpcbox_hast_0", false}};
+constexpr std::array<MeosOverload, 1> overloads302{MeosOverload{arguments302_0, "H3INDEXSET", "Meos_set_from_hexwkb_6", false}};
+constexpr std::array<std::string_view, 1> arguments303_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads303{MeosOverload{arguments303_0, "H3INDEXSET", "Meos_h3indexset_in_1", false}};
 constexpr std::array<std::string_view, 1> arguments304_0{"TBOX"};
 constexpr std::array<std::string_view, 1> arguments304_1{"STBOX"};
 constexpr std::array<std::string_view, 1> arguments304_2{"TPCBOX"};
 constexpr std::array<MeosOverload, 3> overloads304{
-    MeosOverload{arguments304_0, "BOOLEAN", "Meos_tbox_hasx_0", false},
-    MeosOverload{arguments304_1, "BOOLEAN", "Meos_stbox_hasx_0", false},
-    MeosOverload{arguments304_2, "BOOLEAN", "Meos_tpcbox_hasx_0", false}};
-constexpr std::array<std::string_view, 1> arguments305_0{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments305_1{"TPCBOX"};
-constexpr std::array<MeosOverload, 2> overloads305{
-    MeosOverload{arguments305_0, "BOOLEAN", "Meos_stbox_hasz_0", false},
-    MeosOverload{arguments305_1, "BOOLEAN", "Meos_tpcbox_hasz_0", false}};
-constexpr std::array<std::string_view, 2> arguments306_0{"TGEOMPOINT", "TGEOMPOINT"};
-constexpr std::array<std::string_view, 3> arguments306_1{"TGEOGPOINT", "TGEOGPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments306_2{"TGEOGPOINT", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments306_3{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments306_4{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments306_5{"TFLOAT", "TFLOAT"};
-constexpr std::array<MeosOverload, 6> overloads306{
-    MeosOverload{arguments306_0, "FLOAT64", "Meos_temporal_hausdorff_distance_0", true},
-    MeosOverload{arguments306_1, "FLOAT64", "Meos_temporal_hausdorff_distance_1", true},
-    MeosOverload{arguments306_2, "FLOAT64", "Meos_temporal_hausdorff_distance_1_2", true},
-    MeosOverload{arguments306_3, "FLOAT64", "Meos_temporal_hausdorff_distance_2", true},
-    MeosOverload{arguments306_4, "FLOAT64", "Meos_temporal_hausdorff_distance_3", true},
-    MeosOverload{arguments306_5, "FLOAT64", "Meos_temporal_hausdorff_distance_4", true}};
-constexpr std::array<std::string_view, 2> arguments307_0{"TCBUFFER", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_1{"TGEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_2{"TGEOGRAPHY", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_3{"TGEOMPOINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_4{"TGEOGPOINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_5{"TH3INDEX", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_6{"TJSONB", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_7{"TNPOINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_8{"TPCPOINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_9{"TPCPATCH", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_10{"TPOSE", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_11{"TPOSECHAIN", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_12{"TQUADBIN", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_13{"TRGEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_14{"TS2CELL", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_15{"TBOOL", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_16{"TINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_17{"TBIGINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_18{"TFLOAT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments307_19{"TTEXT", "INT32"};
-constexpr std::array<MeosOverload, 20> overloads307{
-    MeosOverload{arguments307_0, "TCBUFFER", "Meos_temporal_instant_n_0", true},
-    MeosOverload{arguments307_1, "TGEOMETRY", "Meos_temporal_instant_n_1", true},
-    MeosOverload{arguments307_2, "TGEOGRAPHY", "Meos_temporal_instant_n_2", true},
-    MeosOverload{arguments307_3, "TGEOMPOINT", "Meos_temporal_instant_n_3", true},
-    MeosOverload{arguments307_4, "TGEOGPOINT", "Meos_temporal_instant_n_4", true},
-    MeosOverload{arguments307_5, "TH3INDEX", "Meos_temporal_instant_n_5", true},
-    MeosOverload{arguments307_6, "TJSONB", "Meos_temporal_instant_n_6", true},
-    MeosOverload{arguments307_7, "TNPOINT", "Meos_temporal_instant_n_7", true},
-    MeosOverload{arguments307_8, "TPCPOINT", "Meos_temporal_instant_n_8", true},
-    MeosOverload{arguments307_9, "TPCPATCH", "Meos_temporal_instant_n_9", true},
-    MeosOverload{arguments307_10, "TPOSE", "Meos_temporal_instant_n_10", true},
-    MeosOverload{arguments307_11, "TPOSECHAIN", "Meos_temporal_instant_n_11", true},
-    MeosOverload{arguments307_12, "TQUADBIN", "Meos_temporal_instant_n_12", true},
-    MeosOverload{arguments307_13, "TRGEOMETRY", "Meos_temporal_instant_n_13", true},
-    MeosOverload{arguments307_14, "TS2CELL", "Meos_temporal_instant_n_14", true},
-    MeosOverload{arguments307_15, "TBOOL", "Meos_temporal_instant_n_15", true},
-    MeosOverload{arguments307_16, "TINT", "Meos_temporal_instant_n_16", true},
-    MeosOverload{arguments307_17, "TBIGINT", "Meos_temporal_instant_n_17", true},
-    MeosOverload{arguments307_18, "TFLOAT", "Meos_temporal_instant_n_18", true},
-    MeosOverload{arguments307_19, "TTEXT", "Meos_temporal_instant_n_19", true}};
-constexpr std::array<std::string_view, 1> arguments308_0{"TCBUFFER"};
-constexpr std::array<std::string_view, 1> arguments308_1{"TGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments308_2{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 1> arguments308_3{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments308_4{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments308_5{"TH3INDEX"};
-constexpr std::array<std::string_view, 1> arguments308_6{"TJSONB"};
-constexpr std::array<std::string_view, 1> arguments308_7{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments308_8{"TPCPOINT"};
-constexpr std::array<std::string_view, 1> arguments308_9{"TPCPATCH"};
-constexpr std::array<std::string_view, 1> arguments308_10{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments308_11{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments308_12{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments308_13{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments308_14{"TS2CELL"};
-constexpr std::array<std::string_view, 1> arguments308_15{"TBOOL"};
-constexpr std::array<std::string_view, 1> arguments308_16{"TINT"};
-constexpr std::array<std::string_view, 1> arguments308_17{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments308_18{"TFLOAT"};
-constexpr std::array<std::string_view, 1> arguments308_19{"TTEXT"};
+    MeosOverload{arguments304_0, "BOOLEAN", "Meos_tbox_hast_0", false},
+    MeosOverload{arguments304_1, "BOOLEAN", "Meos_stbox_hast_0", false},
+    MeosOverload{arguments304_2, "BOOLEAN", "Meos_tpcbox_hast_0", false}};
+constexpr std::array<std::string_view, 1> arguments305_0{"TBOX"};
+constexpr std::array<std::string_view, 1> arguments305_1{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments305_2{"TPCBOX"};
+constexpr std::array<MeosOverload, 3> overloads305{
+    MeosOverload{arguments305_0, "BOOLEAN", "Meos_tbox_hasx_0", false},
+    MeosOverload{arguments305_1, "BOOLEAN", "Meos_stbox_hasx_0", false},
+    MeosOverload{arguments305_2, "BOOLEAN", "Meos_tpcbox_hasx_0", false}};
+constexpr std::array<std::string_view, 1> arguments306_0{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments306_1{"TPCBOX"};
+constexpr std::array<MeosOverload, 2> overloads306{
+    MeosOverload{arguments306_0, "BOOLEAN", "Meos_stbox_hasz_0", false},
+    MeosOverload{arguments306_1, "BOOLEAN", "Meos_tpcbox_hasz_0", false}};
+constexpr std::array<std::string_view, 2> arguments307_0{"TGEOMPOINT", "TGEOMPOINT"};
+constexpr std::array<std::string_view, 3> arguments307_1{"TGEOGPOINT", "TGEOGPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments307_2{"TGEOGPOINT", "TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments307_3{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments307_4{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments307_5{"TFLOAT", "TFLOAT"};
+constexpr std::array<MeosOverload, 6> overloads307{
+    MeosOverload{arguments307_0, "FLOAT64", "Meos_temporal_hausdorff_distance_0", true},
+    MeosOverload{arguments307_1, "FLOAT64", "Meos_temporal_hausdorff_distance_1", true},
+    MeosOverload{arguments307_2, "FLOAT64", "Meos_temporal_hausdorff_distance_1_2", true},
+    MeosOverload{arguments307_3, "FLOAT64", "Meos_temporal_hausdorff_distance_2", true},
+    MeosOverload{arguments307_4, "FLOAT64", "Meos_temporal_hausdorff_distance_3", true},
+    MeosOverload{arguments307_5, "FLOAT64", "Meos_temporal_hausdorff_distance_4", true}};
+constexpr std::array<std::string_view, 2> arguments308_0{"TCBUFFER", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_1{"TGEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_2{"TGEOGRAPHY", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_3{"TGEOMPOINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_4{"TGEOGPOINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_5{"TH3INDEX", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_6{"TJSONB", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_7{"TNPOINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_8{"TPCPOINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_9{"TPCPATCH", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_10{"TPOSE", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_11{"TPOSECHAIN", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_12{"TQUADBIN", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_13{"TRGEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_14{"TS2CELL", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_15{"TBOOL", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_16{"TINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_17{"TBIGINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_18{"TFLOAT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments308_19{"TTEXT", "INT32"};
 constexpr std::array<MeosOverload, 20> overloads308{
-    MeosOverload{arguments308_0, "TCBUFFER_ARRAY", "Meos_temporal_instants_0", false},
-    MeosOverload{arguments308_1, "TGEOMETRY_ARRAY", "Meos_temporal_instants_1", false},
-    MeosOverload{arguments308_2, "TGEOGRAPHY_ARRAY", "Meos_temporal_instants_2", false},
-    MeosOverload{arguments308_3, "TGEOMPOINT_ARRAY", "Meos_temporal_instants_3", false},
-    MeosOverload{arguments308_4, "TGEOGPOINT_ARRAY", "Meos_temporal_instants_4", false},
-    MeosOverload{arguments308_5, "TH3INDEX_ARRAY", "Meos_temporal_instants_5", false},
-    MeosOverload{arguments308_6, "TJSONB_ARRAY", "Meos_temporal_instants_6", false},
-    MeosOverload{arguments308_7, "TNPOINT_ARRAY", "Meos_temporal_instants_7", false},
-    MeosOverload{arguments308_8, "TPCPOINT_ARRAY", "Meos_temporal_instants_8", false},
-    MeosOverload{arguments308_9, "TPCPATCH_ARRAY", "Meos_temporal_instants_9", false},
-    MeosOverload{arguments308_10, "TPOSE_ARRAY", "Meos_temporal_instants_10", false},
-    MeosOverload{arguments308_11, "TPOSECHAIN_ARRAY", "Meos_temporal_instants_11", false},
-    MeosOverload{arguments308_12, "TQUADBIN_ARRAY", "Meos_temporal_instants_12", false},
-    MeosOverload{arguments308_13, "TRGEOMETRY_ARRAY", "Meos_temporal_instants_13", false},
-    MeosOverload{arguments308_14, "TS2CELL_ARRAY", "Meos_temporal_instants_14", false},
-    MeosOverload{arguments308_15, "TBOOL_ARRAY", "Meos_temporal_instants_15", false},
-    MeosOverload{arguments308_16, "TINT_ARRAY", "Meos_temporal_instants_16", false},
-    MeosOverload{arguments308_17, "TBIGINT_ARRAY", "Meos_temporal_instants_17", false},
-    MeosOverload{arguments308_18, "TFLOAT_ARRAY", "Meos_temporal_instants_18", false},
-    MeosOverload{arguments308_19, "TTEXT_ARRAY", "Meos_temporal_instants_19", false}};
-constexpr std::array<std::string_view, 1> arguments309_0{"TINT"};
-constexpr std::array<MeosOverload, 1> overloads309{MeosOverload{arguments309_0, "TINT", "Meos_tnumber_abs_1", false}};
+    MeosOverload{arguments308_0, "TCBUFFER", "Meos_temporal_instant_n_0", true},
+    MeosOverload{arguments308_1, "TGEOMETRY", "Meos_temporal_instant_n_1", true},
+    MeosOverload{arguments308_2, "TGEOGRAPHY", "Meos_temporal_instant_n_2", true},
+    MeosOverload{arguments308_3, "TGEOMPOINT", "Meos_temporal_instant_n_3", true},
+    MeosOverload{arguments308_4, "TGEOGPOINT", "Meos_temporal_instant_n_4", true},
+    MeosOverload{arguments308_5, "TH3INDEX", "Meos_temporal_instant_n_5", true},
+    MeosOverload{arguments308_6, "TJSONB", "Meos_temporal_instant_n_6", true},
+    MeosOverload{arguments308_7, "TNPOINT", "Meos_temporal_instant_n_7", true},
+    MeosOverload{arguments308_8, "TPCPOINT", "Meos_temporal_instant_n_8", true},
+    MeosOverload{arguments308_9, "TPCPATCH", "Meos_temporal_instant_n_9", true},
+    MeosOverload{arguments308_10, "TPOSE", "Meos_temporal_instant_n_10", true},
+    MeosOverload{arguments308_11, "TPOSECHAIN", "Meos_temporal_instant_n_11", true},
+    MeosOverload{arguments308_12, "TQUADBIN", "Meos_temporal_instant_n_12", true},
+    MeosOverload{arguments308_13, "TRGEOMETRY", "Meos_temporal_instant_n_13", true},
+    MeosOverload{arguments308_14, "TS2CELL", "Meos_temporal_instant_n_14", true},
+    MeosOverload{arguments308_15, "TBOOL", "Meos_temporal_instant_n_15", true},
+    MeosOverload{arguments308_16, "TINT", "Meos_temporal_instant_n_16", true},
+    MeosOverload{arguments308_17, "TBIGINT", "Meos_temporal_instant_n_17", true},
+    MeosOverload{arguments308_18, "TFLOAT", "Meos_temporal_instant_n_18", true},
+    MeosOverload{arguments308_19, "TTEXT", "Meos_temporal_instant_n_19", true}};
+constexpr std::array<std::string_view, 1> arguments309_0{"TCBUFFER"};
+constexpr std::array<std::string_view, 1> arguments309_1{"TGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments309_2{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 1> arguments309_3{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments309_4{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments309_5{"TH3INDEX"};
+constexpr std::array<std::string_view, 1> arguments309_6{"TJSONB"};
+constexpr std::array<std::string_view, 1> arguments309_7{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments309_8{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments309_9{"TPCPATCH"};
+constexpr std::array<std::string_view, 1> arguments309_10{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments309_11{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments309_12{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments309_13{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments309_14{"TS2CELL"};
+constexpr std::array<std::string_view, 1> arguments309_15{"TBOOL"};
+constexpr std::array<std::string_view, 1> arguments309_16{"TINT"};
+constexpr std::array<std::string_view, 1> arguments309_17{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments309_18{"TFLOAT"};
+constexpr std::array<std::string_view, 1> arguments309_19{"TTEXT"};
+constexpr std::array<MeosOverload, 20> overloads309{
+    MeosOverload{arguments309_0, "TCBUFFER_ARRAY", "Meos_temporal_instants_0", false},
+    MeosOverload{arguments309_1, "TGEOMETRY_ARRAY", "Meos_temporal_instants_1", false},
+    MeosOverload{arguments309_2, "TGEOGRAPHY_ARRAY", "Meos_temporal_instants_2", false},
+    MeosOverload{arguments309_3, "TGEOMPOINT_ARRAY", "Meos_temporal_instants_3", false},
+    MeosOverload{arguments309_4, "TGEOGPOINT_ARRAY", "Meos_temporal_instants_4", false},
+    MeosOverload{arguments309_5, "TH3INDEX_ARRAY", "Meos_temporal_instants_5", false},
+    MeosOverload{arguments309_6, "TJSONB_ARRAY", "Meos_temporal_instants_6", false},
+    MeosOverload{arguments309_7, "TNPOINT_ARRAY", "Meos_temporal_instants_7", false},
+    MeosOverload{arguments309_8, "TPCPOINT_ARRAY", "Meos_temporal_instants_8", false},
+    MeosOverload{arguments309_9, "TPCPATCH_ARRAY", "Meos_temporal_instants_9", false},
+    MeosOverload{arguments309_10, "TPOSE_ARRAY", "Meos_temporal_instants_10", false},
+    MeosOverload{arguments309_11, "TPOSECHAIN_ARRAY", "Meos_temporal_instants_11", false},
+    MeosOverload{arguments309_12, "TQUADBIN_ARRAY", "Meos_temporal_instants_12", false},
+    MeosOverload{arguments309_13, "TRGEOMETRY_ARRAY", "Meos_temporal_instants_13", false},
+    MeosOverload{arguments309_14, "TS2CELL_ARRAY", "Meos_temporal_instants_14", false},
+    MeosOverload{arguments309_15, "TBOOL_ARRAY", "Meos_temporal_instants_15", false},
+    MeosOverload{arguments309_16, "TINT_ARRAY", "Meos_temporal_instants_16", false},
+    MeosOverload{arguments309_17, "TBIGINT_ARRAY", "Meos_temporal_instants_17", false},
+    MeosOverload{arguments309_18, "TFLOAT_ARRAY", "Meos_temporal_instants_18", false},
+    MeosOverload{arguments309_19, "TTEXT_ARRAY", "Meos_temporal_instants_19", false}};
 constexpr std::array<std::string_view, 1> arguments310_0{"TINT"};
-constexpr std::array<std::string_view, 1> arguments310_1{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments310_2{"TFLOAT"};
-constexpr std::array<MeosOverload, 3> overloads310{
-    MeosOverload{arguments310_0, "FLOAT64", "Meos_tnumber_integral_0", false},
-    MeosOverload{arguments310_1, "FLOAT64", "Meos_tnumber_integral_1", false},
-    MeosOverload{arguments310_2, "FLOAT64", "Meos_tnumber_integral_2", false}};
-constexpr std::array<std::string_view, 1> arguments311_0{"TCBUFFER"};
-constexpr std::array<std::string_view, 1> arguments311_1{"TGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments311_2{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 1> arguments311_3{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments311_4{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments311_5{"TH3INDEX"};
-constexpr std::array<std::string_view, 1> arguments311_6{"TJSONB"};
-constexpr std::array<std::string_view, 1> arguments311_7{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments311_8{"TPCPOINT"};
-constexpr std::array<std::string_view, 1> arguments311_9{"TPCPATCH"};
-constexpr std::array<std::string_view, 1> arguments311_10{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments311_11{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments311_12{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments311_13{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments311_14{"TS2CELL"};
-constexpr std::array<std::string_view, 1> arguments311_15{"TBOOL"};
-constexpr std::array<std::string_view, 1> arguments311_16{"TINT"};
-constexpr std::array<std::string_view, 1> arguments311_17{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments311_18{"TFLOAT"};
-constexpr std::array<std::string_view, 1> arguments311_19{"TTEXT"};
-constexpr std::array<MeosOverload, 20> overloads311{
-    MeosOverload{arguments311_0, "VARSIZED", "Meos_temporal_interp_0", false},
-    MeosOverload{arguments311_1, "VARSIZED", "Meos_temporal_interp_1", false},
-    MeosOverload{arguments311_2, "VARSIZED", "Meos_temporal_interp_2", false},
-    MeosOverload{arguments311_3, "VARSIZED", "Meos_temporal_interp_3", false},
-    MeosOverload{arguments311_4, "VARSIZED", "Meos_temporal_interp_4", false},
-    MeosOverload{arguments311_5, "VARSIZED", "Meos_temporal_interp_5", false},
-    MeosOverload{arguments311_6, "VARSIZED", "Meos_temporal_interp_6", false},
-    MeosOverload{arguments311_7, "VARSIZED", "Meos_temporal_interp_7", false},
-    MeosOverload{arguments311_8, "VARSIZED", "Meos_temporal_interp_8", false},
-    MeosOverload{arguments311_9, "VARSIZED", "Meos_temporal_interp_9", false},
-    MeosOverload{arguments311_10, "VARSIZED", "Meos_temporal_interp_10", false},
-    MeosOverload{arguments311_11, "VARSIZED", "Meos_temporal_interp_11", false},
-    MeosOverload{arguments311_12, "VARSIZED", "Meos_temporal_interp_12", false},
-    MeosOverload{arguments311_13, "VARSIZED", "Meos_temporal_interp_13", false},
-    MeosOverload{arguments311_14, "VARSIZED", "Meos_temporal_interp_14", false},
-    MeosOverload{arguments311_15, "VARSIZED", "Meos_temporal_interp_15", false},
-    MeosOverload{arguments311_16, "VARSIZED", "Meos_temporal_interp_16", false},
-    MeosOverload{arguments311_17, "VARSIZED", "Meos_temporal_interp_17", false},
-    MeosOverload{arguments311_18, "VARSIZED", "Meos_temporal_interp_18", false},
-    MeosOverload{arguments311_19, "VARSIZED", "Meos_temporal_interp_19", false}};
-constexpr std::array<std::string_view, 2> arguments312_0{"GEOMETRY", "GEOMETRY"};
-constexpr std::array<MeosOverload, 1> overloads312{MeosOverload{arguments312_0, "GEOMETRY", "Meos_geom_intersection2d_0", true}};
-constexpr std::array<std::string_view, 1> arguments313_0{"FLOATSET"};
-constexpr std::array<std::string_view, 3> arguments313_1{"JSONBSET", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments313_2{"JSONBSET", "VARSIZED"};
-constexpr std::array<MeosOverload, 3> overloads313{
-    MeosOverload{arguments313_0, "INTSET", "Meos_floatset_to_intset_0", false},
-    MeosOverload{arguments313_1, "INTSET", "Meos_jsonbset_to_intset_0", false},
-    MeosOverload{arguments313_2, "INTSET", "Meos_jsonbset_to_intset_0_2", false}};
-constexpr std::array<std::string_view, 1> arguments314_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads314{MeosOverload{arguments314_0, "INTSET", "Meos_set_from_wkb_41", false}};
-constexpr std::array<std::string_view, 1> arguments315_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads315{MeosOverload{arguments315_0, "INTSET", "Meos_set_from_hexwkb_23", false}};
+constexpr std::array<MeosOverload, 1> overloads310{MeosOverload{arguments310_0, "TINT", "Meos_tnumber_abs_1", false}};
+constexpr std::array<std::string_view, 1> arguments311_0{"TINT"};
+constexpr std::array<std::string_view, 1> arguments311_1{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments311_2{"TFLOAT"};
+constexpr std::array<MeosOverload, 3> overloads311{
+    MeosOverload{arguments311_0, "FLOAT64", "Meos_tnumber_integral_0", false},
+    MeosOverload{arguments311_1, "FLOAT64", "Meos_tnumber_integral_1", false},
+    MeosOverload{arguments311_2, "FLOAT64", "Meos_tnumber_integral_2", false}};
+constexpr std::array<std::string_view, 1> arguments312_0{"TCBUFFER"};
+constexpr std::array<std::string_view, 1> arguments312_1{"TGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments312_2{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 1> arguments312_3{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments312_4{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments312_5{"TH3INDEX"};
+constexpr std::array<std::string_view, 1> arguments312_6{"TJSONB"};
+constexpr std::array<std::string_view, 1> arguments312_7{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments312_8{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments312_9{"TPCPATCH"};
+constexpr std::array<std::string_view, 1> arguments312_10{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments312_11{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments312_12{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments312_13{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments312_14{"TS2CELL"};
+constexpr std::array<std::string_view, 1> arguments312_15{"TBOOL"};
+constexpr std::array<std::string_view, 1> arguments312_16{"TINT"};
+constexpr std::array<std::string_view, 1> arguments312_17{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments312_18{"TFLOAT"};
+constexpr std::array<std::string_view, 1> arguments312_19{"TTEXT"};
+constexpr std::array<MeosOverload, 20> overloads312{
+    MeosOverload{arguments312_0, "VARSIZED", "Meos_temporal_interp_0", false},
+    MeosOverload{arguments312_1, "VARSIZED", "Meos_temporal_interp_1", false},
+    MeosOverload{arguments312_2, "VARSIZED", "Meos_temporal_interp_2", false},
+    MeosOverload{arguments312_3, "VARSIZED", "Meos_temporal_interp_3", false},
+    MeosOverload{arguments312_4, "VARSIZED", "Meos_temporal_interp_4", false},
+    MeosOverload{arguments312_5, "VARSIZED", "Meos_temporal_interp_5", false},
+    MeosOverload{arguments312_6, "VARSIZED", "Meos_temporal_interp_6", false},
+    MeosOverload{arguments312_7, "VARSIZED", "Meos_temporal_interp_7", false},
+    MeosOverload{arguments312_8, "VARSIZED", "Meos_temporal_interp_8", false},
+    MeosOverload{arguments312_9, "VARSIZED", "Meos_temporal_interp_9", false},
+    MeosOverload{arguments312_10, "VARSIZED", "Meos_temporal_interp_10", false},
+    MeosOverload{arguments312_11, "VARSIZED", "Meos_temporal_interp_11", false},
+    MeosOverload{arguments312_12, "VARSIZED", "Meos_temporal_interp_12", false},
+    MeosOverload{arguments312_13, "VARSIZED", "Meos_temporal_interp_13", false},
+    MeosOverload{arguments312_14, "VARSIZED", "Meos_temporal_interp_14", false},
+    MeosOverload{arguments312_15, "VARSIZED", "Meos_temporal_interp_15", false},
+    MeosOverload{arguments312_16, "VARSIZED", "Meos_temporal_interp_16", false},
+    MeosOverload{arguments312_17, "VARSIZED", "Meos_temporal_interp_17", false},
+    MeosOverload{arguments312_18, "VARSIZED", "Meos_temporal_interp_18", false},
+    MeosOverload{arguments312_19, "VARSIZED", "Meos_temporal_interp_19", false}};
+constexpr std::array<std::string_view, 2> arguments313_0{"GEOMETRY", "GEOMETRY"};
+constexpr std::array<MeosOverload, 1> overloads313{MeosOverload{arguments313_0, "GEOMETRY", "Meos_geom_intersection2d_0", true}};
+constexpr std::array<std::string_view, 1> arguments314_0{"FLOATSET"};
+constexpr std::array<std::string_view, 3> arguments314_1{"JSONBSET", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments314_2{"JSONBSET", "VARSIZED"};
+constexpr std::array<MeosOverload, 3> overloads314{
+    MeosOverload{arguments314_0, "INTSET", "Meos_floatset_to_intset_0", false},
+    MeosOverload{arguments314_1, "INTSET", "Meos_jsonbset_to_intset_0", false},
+    MeosOverload{arguments314_2, "INTSET", "Meos_jsonbset_to_intset_0_2", false}};
+constexpr std::array<std::string_view, 1> arguments315_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads315{MeosOverload{arguments315_0, "INTSET", "Meos_set_from_wkb_41", false}};
 constexpr std::array<std::string_view, 1> arguments316_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads316{MeosOverload{arguments316_0, "INTSET", "Meos_intset_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments317_0{"FLOATSPAN"};
-constexpr std::array<std::string_view, 1> arguments317_1{"TBOX"};
-constexpr std::array<MeosOverload, 2> overloads317{
-    MeosOverload{arguments317_0, "INTSPAN", "Meos_floatspan_to_intspan_0", false},
-    MeosOverload{arguments317_1, "INTSPAN", "Meos_tbox_to_intspan_0", false}};
-constexpr std::array<std::string_view, 1> arguments318_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads318{MeosOverload{arguments318_0, "INTSPAN", "Meos_span_from_wkb_5", false}};
-constexpr std::array<std::string_view, 1> arguments319_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads319{MeosOverload{arguments319_0, "INTSPAN", "Meos_span_from_hexwkb_0", false}};
+constexpr std::array<MeosOverload, 1> overloads316{MeosOverload{arguments316_0, "INTSET", "Meos_set_from_hexwkb_23", false}};
+constexpr std::array<std::string_view, 1> arguments317_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads317{MeosOverload{arguments317_0, "INTSET", "Meos_intset_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments318_0{"FLOATSPAN"};
+constexpr std::array<std::string_view, 1> arguments318_1{"TBOX"};
+constexpr std::array<MeosOverload, 2> overloads318{
+    MeosOverload{arguments318_0, "INTSPAN", "Meos_floatspan_to_intspan_0", false},
+    MeosOverload{arguments318_1, "INTSPAN", "Meos_tbox_to_intspan_0", false}};
+constexpr std::array<std::string_view, 1> arguments319_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads319{MeosOverload{arguments319_0, "INTSPAN", "Meos_span_from_wkb_5", false}};
 constexpr std::array<std::string_view, 1> arguments320_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads320{MeosOverload{arguments320_0, "INTSPAN", "Meos_intspan_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments321_0{"FLOATSPANSET"};
-constexpr std::array<MeosOverload, 1> overloads321{MeosOverload{arguments321_0, "INTSPANSET", "Meos_floatspanset_to_intspanset_0", false}};
-constexpr std::array<std::string_view, 1> arguments322_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads322{MeosOverload{arguments322_0, "INTSPANSET", "Meos_spanset_from_wkb_5", false}};
-constexpr std::array<std::string_view, 1> arguments323_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads323{MeosOverload{arguments323_0, "INTSPANSET", "Meos_spanset_from_hexwkb_0", false}};
+constexpr std::array<MeosOverload, 1> overloads320{MeosOverload{arguments320_0, "INTSPAN", "Meos_span_from_hexwkb_0", false}};
+constexpr std::array<std::string_view, 1> arguments321_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads321{MeosOverload{arguments321_0, "INTSPAN", "Meos_intspan_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments322_0{"FLOATSPANSET"};
+constexpr std::array<MeosOverload, 1> overloads322{MeosOverload{arguments322_0, "INTSPANSET", "Meos_floatspanset_to_intspanset_0", false}};
+constexpr std::array<std::string_view, 1> arguments323_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads323{MeosOverload{arguments323_0, "INTSPANSET", "Meos_spanset_from_wkb_5", false}};
 constexpr std::array<std::string_view, 1> arguments324_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads324{MeosOverload{arguments324_0, "INTSPANSET", "Meos_intspanset_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments325_0{"GEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments325_1{"GEOGRAPHY"};
-constexpr std::array<MeosOverload, 2> overloads325{
-    MeosOverload{arguments325_0, "BOOLEAN", "Meos_geo_is_empty_0", false},
-    MeosOverload{arguments325_1, "BOOLEAN", "Meos_geo_is_empty_1", false}};
-constexpr std::array<std::string_view, 1> arguments326_0{"STBOX"};
-constexpr std::array<MeosOverload, 1> overloads326{MeosOverload{arguments326_0, "BOOLEAN", "Meos_stbox_isgeodetic_0", false}};
-constexpr std::array<std::string_view, 1> arguments327_0{"GEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments327_1{"TGEOMPOINT"};
-constexpr std::array<MeosOverload, 2> overloads327{
-    MeosOverload{arguments327_0, "BOOLEAN", "Meos_geom_is_simple_0", false},
-    MeosOverload{arguments327_1, "BOOLEAN", "Meos_tpoint_is_simple_0", false}};
-constexpr std::array<std::string_view, 1> arguments328_0{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments328_1{"TH3INDEX"};
-constexpr std::array<std::string_view, 1> arguments328_2{"TS2CELL"};
-constexpr std::array<std::string_view, 1> arguments328_3{"H3INDEX"};
-constexpr std::array<std::string_view, 1> arguments328_4{"QUADBIN"};
-constexpr std::array<std::string_view, 1> arguments328_5{"S2CELL"};
-constexpr std::array<MeosOverload, 6> overloads328{
-    MeosOverload{arguments328_0, "TBOOL", "Meos_tcellindex_is_valid_cell_0", false},
-    MeosOverload{arguments328_1, "TBOOL", "Meos_tcellindex_is_valid_cell_1", false},
-    MeosOverload{arguments328_2, "TBOOL", "Meos_tcellindex_is_valid_cell_2", false},
-    MeosOverload{arguments328_3, "BOOLEAN", "Meos_h3_is_valid_cell_0", false},
-    MeosOverload{arguments328_4, "BOOLEAN", "Meos_quadbin_is_valid_cell_0", false},
-    MeosOverload{arguments328_5, "BOOLEAN", "Meos_s2cell_is_valid_cell_0", false}};
-constexpr std::array<std::string_view, 1> arguments329_0{"H3INDEX"};
+constexpr std::array<MeosOverload, 1> overloads324{MeosOverload{arguments324_0, "INTSPANSET", "Meos_spanset_from_hexwkb_0", false}};
+constexpr std::array<std::string_view, 1> arguments325_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads325{MeosOverload{arguments325_0, "INTSPANSET", "Meos_intspanset_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments326_0{"GEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments326_1{"GEOGRAPHY"};
+constexpr std::array<MeosOverload, 2> overloads326{
+    MeosOverload{arguments326_0, "BOOLEAN", "Meos_geo_is_empty_0", false},
+    MeosOverload{arguments326_1, "BOOLEAN", "Meos_geo_is_empty_1", false}};
+constexpr std::array<std::string_view, 1> arguments327_0{"STBOX"};
+constexpr std::array<MeosOverload, 1> overloads327{MeosOverload{arguments327_0, "BOOLEAN", "Meos_stbox_isgeodetic_0", false}};
+constexpr std::array<std::string_view, 1> arguments328_0{"GEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments328_1{"TGEOMPOINT"};
+constexpr std::array<MeosOverload, 2> overloads328{
+    MeosOverload{arguments328_0, "BOOLEAN", "Meos_geom_is_simple_0", false},
+    MeosOverload{arguments328_1, "BOOLEAN", "Meos_tpoint_is_simple_0", false}};
+constexpr std::array<std::string_view, 1> arguments329_0{"TQUADBIN"};
 constexpr std::array<std::string_view, 1> arguments329_1{"TH3INDEX"};
-constexpr std::array<MeosOverload, 2> overloads329{
-    MeosOverload{arguments329_0, "BOOLEAN", "Meos_h3_is_valid_directed_edge_0", false},
-    MeosOverload{arguments329_1, "TBOOL", "Meos_th3index_is_valid_directed_edge_0", false}};
-constexpr std::array<std::string_view, 1> arguments330_0{"QUADBIN"};
-constexpr std::array<MeosOverload, 1> overloads330{MeosOverload{arguments330_0, "BOOLEAN", "Meos_quadbin_is_valid_index_0", false}};
-constexpr std::array<std::string_view, 1> arguments331_0{"H3INDEX"};
-constexpr std::array<std::string_view, 1> arguments331_1{"TH3INDEX"};
-constexpr std::array<MeosOverload, 2> overloads331{
-    MeosOverload{arguments331_0, "BOOLEAN", "Meos_h3_is_valid_vertex_0", false},
-    MeosOverload{arguments331_1, "TBOOL", "Meos_th3index_is_valid_vertex_0", false}};
-constexpr std::array<std::string_view, 2> arguments332_0{"JSONB", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads332{MeosOverload{arguments332_0, "JSONB", "Meos_jsonb_array_element_0", true}};
+constexpr std::array<std::string_view, 1> arguments329_2{"TS2CELL"};
+constexpr std::array<std::string_view, 1> arguments329_3{"H3INDEX"};
+constexpr std::array<std::string_view, 1> arguments329_4{"QUADBIN"};
+constexpr std::array<std::string_view, 1> arguments329_5{"S2CELL"};
+constexpr std::array<MeosOverload, 6> overloads329{
+    MeosOverload{arguments329_0, "TBOOL", "Meos_tcellindex_is_valid_cell_0", false},
+    MeosOverload{arguments329_1, "TBOOL", "Meos_tcellindex_is_valid_cell_1", false},
+    MeosOverload{arguments329_2, "TBOOL", "Meos_tcellindex_is_valid_cell_2", false},
+    MeosOverload{arguments329_3, "BOOLEAN", "Meos_h3_is_valid_cell_0", false},
+    MeosOverload{arguments329_4, "BOOLEAN", "Meos_quadbin_is_valid_cell_0", false},
+    MeosOverload{arguments329_5, "BOOLEAN", "Meos_s2cell_is_valid_cell_0", false}};
+constexpr std::array<std::string_view, 1> arguments330_0{"H3INDEX"};
+constexpr std::array<std::string_view, 1> arguments330_1{"TH3INDEX"};
+constexpr std::array<MeosOverload, 2> overloads330{
+    MeosOverload{arguments330_0, "BOOLEAN", "Meos_h3_is_valid_directed_edge_0", false},
+    MeosOverload{arguments330_1, "TBOOL", "Meos_th3index_is_valid_directed_edge_0", false}};
+constexpr std::array<std::string_view, 1> arguments331_0{"QUADBIN"};
+constexpr std::array<MeosOverload, 1> overloads331{MeosOverload{arguments331_0, "BOOLEAN", "Meos_quadbin_is_valid_index_0", false}};
+constexpr std::array<std::string_view, 1> arguments332_0{"H3INDEX"};
+constexpr std::array<std::string_view, 1> arguments332_1{"TH3INDEX"};
+constexpr std::array<MeosOverload, 2> overloads332{
+    MeosOverload{arguments332_0, "BOOLEAN", "Meos_h3_is_valid_vertex_0", false},
+    MeosOverload{arguments332_1, "TBOOL", "Meos_th3index_is_valid_vertex_0", false}};
 constexpr std::array<std::string_view, 2> arguments333_0{"JSONB", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads333{MeosOverload{arguments333_0, "VARSIZED", "Meos_jsonb_array_element_text_0", true}};
-constexpr std::array<std::string_view, 1> arguments334_0{"JSONB"};
-constexpr std::array<MeosOverload, 1> overloads334{MeosOverload{arguments334_0, "INT32", "Meos_jsonb_array_length_0", false}};
-constexpr std::array<std::string_view, 2> arguments335_0{"JSONB", "JSONB"};
-constexpr std::array<MeosOverload, 1> overloads335{MeosOverload{arguments335_0, "JSONB", "Meos_jsonb_concat_0", false}};
+constexpr std::array<MeosOverload, 1> overloads333{MeosOverload{arguments333_0, "JSONB", "Meos_jsonb_array_element_0", true}};
+constexpr std::array<std::string_view, 2> arguments334_0{"JSONB", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads334{MeosOverload{arguments334_0, "VARSIZED", "Meos_jsonb_array_element_text_0", true}};
+constexpr std::array<std::string_view, 1> arguments335_0{"JSONB"};
+constexpr std::array<MeosOverload, 1> overloads335{MeosOverload{arguments335_0, "INT32", "Meos_jsonb_array_length_0", false}};
 constexpr std::array<std::string_view, 2> arguments336_0{"JSONB", "JSONB"};
-constexpr std::array<MeosOverload, 1> overloads336{MeosOverload{arguments336_0, "BOOLEAN", "Meos_jsonb_contained_0", false}};
+constexpr std::array<MeosOverload, 1> overloads336{MeosOverload{arguments336_0, "JSONB", "Meos_jsonb_concat_0", false}};
 constexpr std::array<std::string_view, 2> arguments337_0{"JSONB", "JSONB"};
-constexpr std::array<MeosOverload, 1> overloads337{MeosOverload{arguments337_0, "BOOLEAN", "Meos_jsonb_contains_0", false}};
-constexpr std::array<std::string_view, 2> arguments338_0{"JSONB", "VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads338{MeosOverload{arguments338_0, "JSONB", "Meos_jsonb_delete_0", false}};
-constexpr std::array<std::string_view, 2> arguments339_0{"JSONB", "TEXT_ARRAY"};
-constexpr std::array<MeosOverload, 1> overloads339{MeosOverload{arguments339_0, "JSONB", "Meos_jsonb_delete_array_0", false}};
-constexpr std::array<std::string_view, 2> arguments340_0{"JSONB", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads340{MeosOverload{arguments340_0, "JSONB", "Meos_jsonb_delete_index_0", false}};
-constexpr std::array<std::string_view, 2> arguments341_0{"JSONB", "TEXT_ARRAY"};
-constexpr std::array<MeosOverload, 1> overloads341{MeosOverload{arguments341_0, "JSONB", "Meos_jsonb_delete_path_0", false}};
-constexpr std::array<std::string_view, 2> arguments342_0{"JSONB", "VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads342{MeosOverload{arguments342_0, "BOOLEAN", "Meos_jsonb_exists_0", false}};
-constexpr std::array<std::string_view, 2> arguments343_0{"JSONB", "TEXT_ARRAY"};
-constexpr std::array<MeosOverload, 1> overloads343{MeosOverload{arguments343_0, "BOOLEAN", "Meos_jsonb_exists_array_1", false}};
+constexpr std::array<MeosOverload, 1> overloads337{MeosOverload{arguments337_0, "BOOLEAN", "Meos_jsonb_contained_0", false}};
+constexpr std::array<std::string_view, 2> arguments338_0{"JSONB", "JSONB"};
+constexpr std::array<MeosOverload, 1> overloads338{MeosOverload{arguments338_0, "BOOLEAN", "Meos_jsonb_contains_0", false}};
+constexpr std::array<std::string_view, 2> arguments339_0{"JSONB", "VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads339{MeosOverload{arguments339_0, "JSONB", "Meos_jsonb_delete_0", false}};
+constexpr std::array<std::string_view, 2> arguments340_0{"JSONB", "TEXT_ARRAY"};
+constexpr std::array<MeosOverload, 1> overloads340{MeosOverload{arguments340_0, "JSONB", "Meos_jsonb_delete_array_0", false}};
+constexpr std::array<std::string_view, 2> arguments341_0{"JSONB", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads341{MeosOverload{arguments341_0, "JSONB", "Meos_jsonb_delete_index_0", false}};
+constexpr std::array<std::string_view, 2> arguments342_0{"JSONB", "TEXT_ARRAY"};
+constexpr std::array<MeosOverload, 1> overloads342{MeosOverload{arguments342_0, "JSONB", "Meos_jsonb_delete_path_0", false}};
+constexpr std::array<std::string_view, 2> arguments343_0{"JSONB", "VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads343{MeosOverload{arguments343_0, "BOOLEAN", "Meos_jsonb_exists_0", false}};
 constexpr std::array<std::string_view, 2> arguments344_0{"JSONB", "TEXT_ARRAY"};
-constexpr std::array<MeosOverload, 1> overloads344{MeosOverload{arguments344_0, "BOOLEAN", "Meos_jsonb_exists_array_0", false}};
+constexpr std::array<MeosOverload, 1> overloads344{MeosOverload{arguments344_0, "BOOLEAN", "Meos_jsonb_exists_array_1", false}};
 constexpr std::array<std::string_view, 2> arguments345_0{"JSONB", "TEXT_ARRAY"};
-constexpr std::array<MeosOverload, 1> overloads345{MeosOverload{arguments345_0, "JSONB", "Meos_jsonb_extract_path_0", true}};
+constexpr std::array<MeosOverload, 1> overloads345{MeosOverload{arguments345_0, "BOOLEAN", "Meos_jsonb_exists_array_0", false}};
 constexpr std::array<std::string_view, 2> arguments346_0{"JSONB", "TEXT_ARRAY"};
-constexpr std::array<MeosOverload, 1> overloads346{MeosOverload{arguments346_0, "VARSIZED", "Meos_jsonb_extract_path_text_0", true}};
-constexpr std::array<std::string_view, 1> arguments347_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads347{MeosOverload{arguments347_0, "JSONB", "Meos_jsonb_from_text_0", false}};
-constexpr std::array<std::string_view, 1> arguments348_0{"JSONB"};
-constexpr std::array<MeosOverload, 1> overloads348{MeosOverload{arguments348_0, "INT32", "Meos_jsonb_hash_0", false}};
-constexpr std::array<std::string_view, 2> arguments349_0{"JSONB", "INT64"};
-constexpr std::array<MeosOverload, 1> overloads349{MeosOverload{arguments349_0, "INT64", "Meos_jsonb_hash_extended_0", false}};
-constexpr std::array<std::string_view, 4> arguments350_0{"JSONB", "TEXT_ARRAY", "JSONB", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments350_1{"JSONB", "TEXT_ARRAY", "JSONB"};
-constexpr std::array<MeosOverload, 2> overloads350{
-    MeosOverload{arguments350_0, "JSONB", "Meos_jsonb_insert_0", false},
-    MeosOverload{arguments350_1, "JSONB", "Meos_jsonb_insert_0_3", false}};
-constexpr std::array<std::string_view, 2> arguments351_0{"JSONB", "VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads351{MeosOverload{arguments351_0, "JSONB", "Meos_jsonb_object_field_0", true}};
+constexpr std::array<MeosOverload, 1> overloads346{MeosOverload{arguments346_0, "JSONB", "Meos_jsonb_extract_path_0", true}};
+constexpr std::array<std::string_view, 2> arguments347_0{"JSONB", "TEXT_ARRAY"};
+constexpr std::array<MeosOverload, 1> overloads347{MeosOverload{arguments347_0, "VARSIZED", "Meos_jsonb_extract_path_text_0", true}};
+constexpr std::array<std::string_view, 1> arguments348_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads348{MeosOverload{arguments348_0, "JSONB", "Meos_jsonb_from_text_0", false}};
+constexpr std::array<std::string_view, 1> arguments349_0{"JSONB"};
+constexpr std::array<MeosOverload, 1> overloads349{MeosOverload{arguments349_0, "INT32", "Meos_jsonb_hash_0", false}};
+constexpr std::array<std::string_view, 2> arguments350_0{"JSONB", "INT64"};
+constexpr std::array<MeosOverload, 1> overloads350{MeosOverload{arguments350_0, "INT64", "Meos_jsonb_hash_extended_0", false}};
+constexpr std::array<std::string_view, 4> arguments351_0{"JSONB", "TEXT_ARRAY", "JSONB", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments351_1{"JSONB", "TEXT_ARRAY", "JSONB"};
+constexpr std::array<MeosOverload, 2> overloads351{
+    MeosOverload{arguments351_0, "JSONB", "Meos_jsonb_insert_0", false},
+    MeosOverload{arguments351_1, "JSONB", "Meos_jsonb_insert_0_3", false}};
 constexpr std::array<std::string_view, 2> arguments352_0{"JSONB", "VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads352{MeosOverload{arguments352_0, "VARSIZED", "Meos_jsonb_object_field_text_0", true}};
-constexpr std::array<std::string_view, 4> arguments353_0{"JSONB", "JSONPATH", "JSONB", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments353_1{"JSONB", "JSONPATH", "JSONB"};
-constexpr std::array<MeosOverload, 2> overloads353{
-    MeosOverload{arguments353_0, "BOOLEAN", "Meos_jsonb_path_exists_0", true},
-    MeosOverload{arguments353_1, "BOOLEAN", "Meos_jsonb_path_exists_0_3", true}};
+constexpr std::array<MeosOverload, 1> overloads352{MeosOverload{arguments352_0, "JSONB", "Meos_jsonb_object_field_0", true}};
+constexpr std::array<std::string_view, 2> arguments353_0{"JSONB", "VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads353{MeosOverload{arguments353_0, "VARSIZED", "Meos_jsonb_object_field_text_0", true}};
 constexpr std::array<std::string_view, 4> arguments354_0{"JSONB", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments354_1{"JSONB", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads354{
-    MeosOverload{arguments354_0, "BOOLEAN", "Meos_jsonb_path_exists_1", true},
-    MeosOverload{arguments354_1, "BOOLEAN", "Meos_jsonb_path_exists_1_3", true}};
+    MeosOverload{arguments354_0, "BOOLEAN", "Meos_jsonb_path_exists_0", true},
+    MeosOverload{arguments354_1, "BOOLEAN", "Meos_jsonb_path_exists_0_3", true}};
 constexpr std::array<std::string_view, 4> arguments355_0{"JSONB", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments355_1{"JSONB", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads355{
-    MeosOverload{arguments355_0, "BOOLEAN", "Meos_jsonb_path_match_0", true},
-    MeosOverload{arguments355_1, "BOOLEAN", "Meos_jsonb_path_match_0_3", true}};
+    MeosOverload{arguments355_0, "BOOLEAN", "Meos_jsonb_path_exists_1", true},
+    MeosOverload{arguments355_1, "BOOLEAN", "Meos_jsonb_path_exists_1_3", true}};
 constexpr std::array<std::string_view, 4> arguments356_0{"JSONB", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments356_1{"JSONB", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads356{
-    MeosOverload{arguments356_0, "BOOLEAN", "Meos_jsonb_path_match_1", true},
-    MeosOverload{arguments356_1, "BOOLEAN", "Meos_jsonb_path_match_1_3", true}};
+    MeosOverload{arguments356_0, "BOOLEAN", "Meos_jsonb_path_match_0", true},
+    MeosOverload{arguments356_1, "BOOLEAN", "Meos_jsonb_path_match_0_3", true}};
 constexpr std::array<std::string_view, 4> arguments357_0{"JSONB", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments357_1{"JSONB", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads357{
-    MeosOverload{arguments357_0, "JSONB", "Meos_jsonb_path_query_array_0", true},
-    MeosOverload{arguments357_1, "JSONB", "Meos_jsonb_path_query_array_0_3", true}};
+    MeosOverload{arguments357_0, "BOOLEAN", "Meos_jsonb_path_match_1", true},
+    MeosOverload{arguments357_1, "BOOLEAN", "Meos_jsonb_path_match_1_3", true}};
 constexpr std::array<std::string_view, 4> arguments358_0{"JSONB", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments358_1{"JSONB", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads358{
-    MeosOverload{arguments358_0, "JSONB", "Meos_jsonb_path_query_array_1", true},
-    MeosOverload{arguments358_1, "JSONB", "Meos_jsonb_path_query_array_1_3", true}};
+    MeosOverload{arguments358_0, "JSONB", "Meos_jsonb_path_query_array_0", true},
+    MeosOverload{arguments358_1, "JSONB", "Meos_jsonb_path_query_array_0_3", true}};
 constexpr std::array<std::string_view, 4> arguments359_0{"JSONB", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments359_1{"JSONB", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads359{
-    MeosOverload{arguments359_0, "JSONB", "Meos_jsonb_path_query_first_0", true},
-    MeosOverload{arguments359_1, "JSONB", "Meos_jsonb_path_query_first_0_3", true}};
+    MeosOverload{arguments359_0, "JSONB", "Meos_jsonb_path_query_array_1", true},
+    MeosOverload{arguments359_1, "JSONB", "Meos_jsonb_path_query_array_1_3", true}};
 constexpr std::array<std::string_view, 4> arguments360_0{"JSONB", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments360_1{"JSONB", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads360{
-    MeosOverload{arguments360_0, "JSONB", "Meos_jsonb_path_query_first_1", true},
-    MeosOverload{arguments360_1, "JSONB", "Meos_jsonb_path_query_first_1_3", true}};
-constexpr std::array<std::string_view, 1> arguments361_0{"JSONB"};
-constexpr std::array<MeosOverload, 1> overloads361{MeosOverload{arguments361_0, "VARSIZED", "Meos_jsonb_pretty_0", false}};
-constexpr std::array<std::string_view, 2> arguments362_0{"JSONB", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments362_1{"JSONB"};
-constexpr std::array<MeosOverload, 2> overloads362{
-    MeosOverload{arguments362_0, "JSONB", "Meos_jsonb_strip_nulls_0", false},
-    MeosOverload{arguments362_1, "JSONB", "Meos_jsonb_strip_nulls_0_1", false}};
-constexpr std::array<std::string_view, 1> arguments363_0{"TEXTSET"};
-constexpr std::array<MeosOverload, 1> overloads363{MeosOverload{arguments363_0, "JSONBSET", "Meos_textset_to_jsonbset_0", true}};
-constexpr std::array<std::string_view, 3> arguments364_0{"JSONBSET", "INT32", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments364_1{"JSONBSET", "INT32"};
-constexpr std::array<MeosOverload, 2> overloads364{
-    MeosOverload{arguments364_0, "JSONBSET", "Meos_jsonbset_array_element_0", false},
-    MeosOverload{arguments364_1, "JSONBSET", "Meos_jsonbset_array_element_0_2", false}};
+    MeosOverload{arguments360_0, "JSONB", "Meos_jsonb_path_query_first_0", true},
+    MeosOverload{arguments360_1, "JSONB", "Meos_jsonb_path_query_first_0_3", true}};
+constexpr std::array<std::string_view, 4> arguments361_0{"JSONB", "JSONPATH", "JSONB", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments361_1{"JSONB", "JSONPATH", "JSONB"};
+constexpr std::array<MeosOverload, 2> overloads361{
+    MeosOverload{arguments361_0, "JSONB", "Meos_jsonb_path_query_first_1", true},
+    MeosOverload{arguments361_1, "JSONB", "Meos_jsonb_path_query_first_1_3", true}};
+constexpr std::array<std::string_view, 1> arguments362_0{"JSONB"};
+constexpr std::array<MeosOverload, 1> overloads362{MeosOverload{arguments362_0, "VARSIZED", "Meos_jsonb_pretty_0", false}};
+constexpr std::array<std::string_view, 2> arguments363_0{"JSONB", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments363_1{"JSONB"};
+constexpr std::array<MeosOverload, 2> overloads363{
+    MeosOverload{arguments363_0, "JSONB", "Meos_jsonb_strip_nulls_0", false},
+    MeosOverload{arguments363_1, "JSONB", "Meos_jsonb_strip_nulls_0_1", false}};
+constexpr std::array<std::string_view, 1> arguments364_0{"TEXTSET"};
+constexpr std::array<MeosOverload, 1> overloads364{MeosOverload{arguments364_0, "JSONBSET", "Meos_textset_to_jsonbset_0", true}};
 constexpr std::array<std::string_view, 3> arguments365_0{"JSONBSET", "INT32", "VARSIZED"};
 constexpr std::array<std::string_view, 2> arguments365_1{"JSONBSET", "INT32"};
 constexpr std::array<MeosOverload, 2> overloads365{
-    MeosOverload{arguments365_0, "TEXTSET", "Meos_jsonbset_array_element_text_0", false},
-    MeosOverload{arguments365_1, "TEXTSET", "Meos_jsonbset_array_element_text_0_2", false}};
-constexpr std::array<std::string_view, 1> arguments366_0{"JSONBSET"};
-constexpr std::array<MeosOverload, 1> overloads366{MeosOverload{arguments366_0, "INTSET", "Meos_jsonbset_array_length_0", true}};
-constexpr std::array<std::string_view, 2> arguments367_0{"JSONBSET", "VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads367{MeosOverload{arguments367_0, "JSONBSET", "Meos_jsonbset_delete_0", true}};
-constexpr std::array<std::string_view, 2> arguments368_0{"JSONBSET", "TEXT_ARRAY"};
-constexpr std::array<MeosOverload, 1> overloads368{MeosOverload{arguments368_0, "JSONBSET", "Meos_jsonbset_delete_array_0", true}};
-constexpr std::array<std::string_view, 2> arguments369_0{"JSONBSET", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads369{MeosOverload{arguments369_0, "JSONBSET", "Meos_jsonbset_delete_index_0", true}};
-constexpr std::array<std::string_view, 2> arguments370_0{"JSONBSET", "TEXT_ARRAY"};
-constexpr std::array<MeosOverload, 1> overloads370{MeosOverload{arguments370_0, "JSONBSET", "Meos_jsonbset_delete_path_0", true}};
-constexpr std::array<std::string_view, 2> arguments371_0{"JSONBSET", "VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads371{MeosOverload{arguments371_0, "BOOLEAN_ARRAY", "Meos_jsonbset_exists_0", true}};
-constexpr std::array<std::string_view, 2> arguments372_0{"JSONBSET", "TEXT_ARRAY"};
-constexpr std::array<MeosOverload, 1> overloads372{MeosOverload{arguments372_0, "BOOLEAN_ARRAY", "Meos_jsonbset_exists_array_1", true}};
+    MeosOverload{arguments365_0, "JSONBSET", "Meos_jsonbset_array_element_0", false},
+    MeosOverload{arguments365_1, "JSONBSET", "Meos_jsonbset_array_element_0_2", false}};
+constexpr std::array<std::string_view, 3> arguments366_0{"JSONBSET", "INT32", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments366_1{"JSONBSET", "INT32"};
+constexpr std::array<MeosOverload, 2> overloads366{
+    MeosOverload{arguments366_0, "TEXTSET", "Meos_jsonbset_array_element_text_0", false},
+    MeosOverload{arguments366_1, "TEXTSET", "Meos_jsonbset_array_element_text_0_2", false}};
+constexpr std::array<std::string_view, 1> arguments367_0{"JSONBSET"};
+constexpr std::array<MeosOverload, 1> overloads367{MeosOverload{arguments367_0, "INTSET", "Meos_jsonbset_array_length_0", true}};
+constexpr std::array<std::string_view, 2> arguments368_0{"JSONBSET", "VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads368{MeosOverload{arguments368_0, "JSONBSET", "Meos_jsonbset_delete_0", true}};
+constexpr std::array<std::string_view, 2> arguments369_0{"JSONBSET", "TEXT_ARRAY"};
+constexpr std::array<MeosOverload, 1> overloads369{MeosOverload{arguments369_0, "JSONBSET", "Meos_jsonbset_delete_array_0", true}};
+constexpr std::array<std::string_view, 2> arguments370_0{"JSONBSET", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads370{MeosOverload{arguments370_0, "JSONBSET", "Meos_jsonbset_delete_index_0", true}};
+constexpr std::array<std::string_view, 2> arguments371_0{"JSONBSET", "TEXT_ARRAY"};
+constexpr std::array<MeosOverload, 1> overloads371{MeosOverload{arguments371_0, "JSONBSET", "Meos_jsonbset_delete_path_0", true}};
+constexpr std::array<std::string_view, 2> arguments372_0{"JSONBSET", "VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads372{MeosOverload{arguments372_0, "BOOLEAN_ARRAY", "Meos_jsonbset_exists_0", true}};
 constexpr std::array<std::string_view, 2> arguments373_0{"JSONBSET", "TEXT_ARRAY"};
-constexpr std::array<MeosOverload, 1> overloads373{MeosOverload{arguments373_0, "BOOLEAN_ARRAY", "Meos_jsonbset_exists_array_0", true}};
-constexpr std::array<std::string_view, 3> arguments374_0{"JSONBSET", "TEXT_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments374_1{"JSONBSET", "TEXT_ARRAY"};
-constexpr std::array<MeosOverload, 2> overloads374{
-    MeosOverload{arguments374_0, "JSONBSET", "Meos_jsonbset_extract_path_0", false},
-    MeosOverload{arguments374_1, "JSONBSET", "Meos_jsonbset_extract_path_0_2", false}};
+constexpr std::array<MeosOverload, 1> overloads373{MeosOverload{arguments373_0, "BOOLEAN_ARRAY", "Meos_jsonbset_exists_array_1", true}};
+constexpr std::array<std::string_view, 2> arguments374_0{"JSONBSET", "TEXT_ARRAY"};
+constexpr std::array<MeosOverload, 1> overloads374{MeosOverload{arguments374_0, "BOOLEAN_ARRAY", "Meos_jsonbset_exists_array_0", true}};
 constexpr std::array<std::string_view, 3> arguments375_0{"JSONBSET", "TEXT_ARRAY", "VARSIZED"};
 constexpr std::array<std::string_view, 2> arguments375_1{"JSONBSET", "TEXT_ARRAY"};
 constexpr std::array<MeosOverload, 2> overloads375{
-    MeosOverload{arguments375_0, "TEXTSET", "Meos_jsonbset_extract_path_text_0", false},
-    MeosOverload{arguments375_1, "TEXTSET", "Meos_jsonbset_extract_path_text_0_2", false}};
-constexpr std::array<std::string_view, 1> arguments376_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads376{MeosOverload{arguments376_0, "JSONBSET", "Meos_set_from_wkb_26", false}};
-constexpr std::array<std::string_view, 1> arguments377_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads377{MeosOverload{arguments377_0, "JSONBSET", "Meos_set_from_hexwkb_8", false}};
+    MeosOverload{arguments375_0, "JSONBSET", "Meos_jsonbset_extract_path_0", false},
+    MeosOverload{arguments375_1, "JSONBSET", "Meos_jsonbset_extract_path_0_2", false}};
+constexpr std::array<std::string_view, 3> arguments376_0{"JSONBSET", "TEXT_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments376_1{"JSONBSET", "TEXT_ARRAY"};
+constexpr std::array<MeosOverload, 2> overloads376{
+    MeosOverload{arguments376_0, "TEXTSET", "Meos_jsonbset_extract_path_text_0", false},
+    MeosOverload{arguments376_1, "TEXTSET", "Meos_jsonbset_extract_path_text_0_2", false}};
+constexpr std::array<std::string_view, 1> arguments377_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads377{MeosOverload{arguments377_0, "JSONBSET", "Meos_set_from_wkb_26", false}};
 constexpr std::array<std::string_view, 1> arguments378_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads378{MeosOverload{arguments378_0, "JSONBSET", "Meos_jsonbset_in_1", false}};
-constexpr std::array<std::string_view, 4> arguments379_0{"JSONBSET", "TEXT_ARRAY", "JSONB", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments379_1{"JSONBSET", "TEXT_ARRAY", "JSONB"};
-constexpr std::array<MeosOverload, 2> overloads379{
-    MeosOverload{arguments379_0, "JSONBSET", "Meos_jsonbset_insert_0", true},
-    MeosOverload{arguments379_1, "JSONBSET", "Meos_jsonbset_insert_0_3", true}};
-constexpr std::array<std::string_view, 3> arguments380_0{"JSONBSET", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments380_1{"JSONBSET", "VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads378{MeosOverload{arguments378_0, "JSONBSET", "Meos_set_from_hexwkb_8", false}};
+constexpr std::array<std::string_view, 1> arguments379_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads379{MeosOverload{arguments379_0, "JSONBSET", "Meos_jsonbset_in_1", false}};
+constexpr std::array<std::string_view, 4> arguments380_0{"JSONBSET", "TEXT_ARRAY", "JSONB", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments380_1{"JSONBSET", "TEXT_ARRAY", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads380{
-    MeosOverload{arguments380_0, "JSONBSET", "Meos_jsonbset_object_field_0", false},
-    MeosOverload{arguments380_1, "JSONBSET", "Meos_jsonbset_object_field_0_2", false}};
+    MeosOverload{arguments380_0, "JSONBSET", "Meos_jsonbset_insert_0", true},
+    MeosOverload{arguments380_1, "JSONBSET", "Meos_jsonbset_insert_0_3", true}};
 constexpr std::array<std::string_view, 3> arguments381_0{"JSONBSET", "VARSIZED", "VARSIZED"};
 constexpr std::array<std::string_view, 2> arguments381_1{"JSONBSET", "VARSIZED"};
 constexpr std::array<MeosOverload, 2> overloads381{
-    MeosOverload{arguments381_0, "TEXTSET", "Meos_jsonbset_object_field_text_0", false},
-    MeosOverload{arguments381_1, "TEXTSET", "Meos_jsonbset_object_field_text_0_2", false}};
-constexpr std::array<std::string_view, 4> arguments382_0{"JSONBSET", "JSONPATH", "JSONB", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments382_1{"JSONBSET", "JSONPATH", "JSONB"};
+    MeosOverload{arguments381_0, "JSONBSET", "Meos_jsonbset_object_field_0", false},
+    MeosOverload{arguments381_1, "JSONBSET", "Meos_jsonbset_object_field_0_2", false}};
+constexpr std::array<std::string_view, 3> arguments382_0{"JSONBSET", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments382_1{"JSONBSET", "VARSIZED"};
 constexpr std::array<MeosOverload, 2> overloads382{
-    MeosOverload{arguments382_0, "BOOLEAN_ARRAY", "Meos_jsonbset_path_exists_0", true},
-    MeosOverload{arguments382_1, "BOOLEAN_ARRAY", "Meos_jsonbset_path_exists_0_3", true}};
+    MeosOverload{arguments382_0, "TEXTSET", "Meos_jsonbset_object_field_text_0", false},
+    MeosOverload{arguments382_1, "TEXTSET", "Meos_jsonbset_object_field_text_0_2", false}};
 constexpr std::array<std::string_view, 4> arguments383_0{"JSONBSET", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments383_1{"JSONBSET", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads383{
-    MeosOverload{arguments383_0, "BOOLEAN_ARRAY", "Meos_jsonbset_path_exists_1", true},
-    MeosOverload{arguments383_1, "BOOLEAN_ARRAY", "Meos_jsonbset_path_exists_1_3", true}};
+    MeosOverload{arguments383_0, "BOOLEAN_ARRAY", "Meos_jsonbset_path_exists_0", true},
+    MeosOverload{arguments383_1, "BOOLEAN_ARRAY", "Meos_jsonbset_path_exists_0_3", true}};
 constexpr std::array<std::string_view, 4> arguments384_0{"JSONBSET", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments384_1{"JSONBSET", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads384{
-    MeosOverload{arguments384_0, "BOOLEAN_ARRAY", "Meos_jsonbset_path_match_0", true},
-    MeosOverload{arguments384_1, "BOOLEAN_ARRAY", "Meos_jsonbset_path_match_0_3", true}};
+    MeosOverload{arguments384_0, "BOOLEAN_ARRAY", "Meos_jsonbset_path_exists_1", true},
+    MeosOverload{arguments384_1, "BOOLEAN_ARRAY", "Meos_jsonbset_path_exists_1_3", true}};
 constexpr std::array<std::string_view, 4> arguments385_0{"JSONBSET", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments385_1{"JSONBSET", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads385{
-    MeosOverload{arguments385_0, "BOOLEAN_ARRAY", "Meos_jsonbset_path_match_1", true},
-    MeosOverload{arguments385_1, "BOOLEAN_ARRAY", "Meos_jsonbset_path_match_1_3", true}};
+    MeosOverload{arguments385_0, "BOOLEAN_ARRAY", "Meos_jsonbset_path_match_0", true},
+    MeosOverload{arguments385_1, "BOOLEAN_ARRAY", "Meos_jsonbset_path_match_0_3", true}};
 constexpr std::array<std::string_view, 4> arguments386_0{"JSONBSET", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments386_1{"JSONBSET", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads386{
-    MeosOverload{arguments386_0, "JSONBSET", "Meos_jsonbset_path_query_array_0", true},
-    MeosOverload{arguments386_1, "JSONBSET", "Meos_jsonbset_path_query_array_0_3", true}};
+    MeosOverload{arguments386_0, "BOOLEAN_ARRAY", "Meos_jsonbset_path_match_1", true},
+    MeosOverload{arguments386_1, "BOOLEAN_ARRAY", "Meos_jsonbset_path_match_1_3", true}};
 constexpr std::array<std::string_view, 4> arguments387_0{"JSONBSET", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments387_1{"JSONBSET", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads387{
-    MeosOverload{arguments387_0, "JSONBSET", "Meos_jsonbset_path_query_array_1", true},
-    MeosOverload{arguments387_1, "JSONBSET", "Meos_jsonbset_path_query_array_1_3", true}};
+    MeosOverload{arguments387_0, "JSONBSET", "Meos_jsonbset_path_query_array_0", true},
+    MeosOverload{arguments387_1, "JSONBSET", "Meos_jsonbset_path_query_array_0_3", true}};
 constexpr std::array<std::string_view, 4> arguments388_0{"JSONBSET", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments388_1{"JSONBSET", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads388{
-    MeosOverload{arguments388_0, "JSONBSET", "Meos_jsonbset_path_query_first_0", true},
-    MeosOverload{arguments388_1, "JSONBSET", "Meos_jsonbset_path_query_first_0_3", true}};
+    MeosOverload{arguments388_0, "JSONBSET", "Meos_jsonbset_path_query_array_1", true},
+    MeosOverload{arguments388_1, "JSONBSET", "Meos_jsonbset_path_query_array_1_3", true}};
 constexpr std::array<std::string_view, 4> arguments389_0{"JSONBSET", "JSONPATH", "JSONB", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments389_1{"JSONBSET", "JSONPATH", "JSONB"};
 constexpr std::array<MeosOverload, 2> overloads389{
-    MeosOverload{arguments389_0, "JSONBSET", "Meos_jsonbset_path_query_first_1", true},
-    MeosOverload{arguments389_1, "JSONBSET", "Meos_jsonbset_path_query_first_1_3", true}};
-constexpr std::array<std::string_view, 1> arguments390_0{"JSONBSET"};
-constexpr std::array<MeosOverload, 1> overloads390{MeosOverload{arguments390_0, "TEXTSET", "Meos_jsonbset_pretty_0", false}};
-constexpr std::array<std::string_view, 4> arguments391_0{"JSONBSET", "TEXT_ARRAY", "JSONB", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments391_1{"JSONBSET", "TEXT_ARRAY", "JSONB"};
-constexpr std::array<MeosOverload, 2> overloads391{
-    MeosOverload{arguments391_0, "JSONBSET", "Meos_jsonbset_set_0", true},
-    MeosOverload{arguments391_1, "JSONBSET", "Meos_jsonbset_set_0_3", true}};
-constexpr std::array<std::string_view, 5> arguments392_0{"JSONBSET", "TEXT_ARRAY", "JSONB", "BOOLEAN", "VARSIZED"};
-constexpr std::array<std::string_view, 4> arguments392_1{"JSONBSET", "TEXT_ARRAY", "JSONB", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments392_2{"JSONBSET", "TEXT_ARRAY", "JSONB"};
-constexpr std::array<MeosOverload, 3> overloads392{
-    MeosOverload{arguments392_0, "JSONBSET", "Meos_jsonbset_set_lax_0", true},
-    MeosOverload{arguments392_1, "JSONBSET", "Meos_jsonbset_set_lax_0_4", true},
-    MeosOverload{arguments392_2, "JSONBSET", "Meos_jsonbset_set_lax_0_3", true}};
-constexpr std::array<std::string_view, 2> arguments393_0{"JSONBSET", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments393_1{"JSONBSET"};
-constexpr std::array<MeosOverload, 2> overloads393{
-    MeosOverload{arguments393_0, "JSONBSET", "Meos_jsonbset_strip_nulls_0", false},
-    MeosOverload{arguments393_1, "JSONBSET", "Meos_jsonbset_strip_nulls_0_1", false}};
-constexpr std::array<std::string_view, 1> arguments394_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads394{MeosOverload{arguments394_0, "JSONPATH", "Meos_jsonpath_in_0", false}};
-constexpr std::array<std::string_view, 2> arguments395_0{"GEOMETRY", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads395{MeosOverload{arguments395_0, "H3INDEX", "Meos_geo_to_h3index_cell_0", true}};
+    MeosOverload{arguments389_0, "JSONBSET", "Meos_jsonbset_path_query_first_0", true},
+    MeosOverload{arguments389_1, "JSONBSET", "Meos_jsonbset_path_query_first_0_3", true}};
+constexpr std::array<std::string_view, 4> arguments390_0{"JSONBSET", "JSONPATH", "JSONB", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments390_1{"JSONBSET", "JSONPATH", "JSONB"};
+constexpr std::array<MeosOverload, 2> overloads390{
+    MeosOverload{arguments390_0, "JSONBSET", "Meos_jsonbset_path_query_first_1", true},
+    MeosOverload{arguments390_1, "JSONBSET", "Meos_jsonbset_path_query_first_1_3", true}};
+constexpr std::array<std::string_view, 1> arguments391_0{"JSONBSET"};
+constexpr std::array<MeosOverload, 1> overloads391{MeosOverload{arguments391_0, "TEXTSET", "Meos_jsonbset_pretty_0", false}};
+constexpr std::array<std::string_view, 4> arguments392_0{"JSONBSET", "TEXT_ARRAY", "JSONB", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments392_1{"JSONBSET", "TEXT_ARRAY", "JSONB"};
+constexpr std::array<MeosOverload, 2> overloads392{
+    MeosOverload{arguments392_0, "JSONBSET", "Meos_jsonbset_set_0", true},
+    MeosOverload{arguments392_1, "JSONBSET", "Meos_jsonbset_set_0_3", true}};
+constexpr std::array<std::string_view, 5> arguments393_0{"JSONBSET", "TEXT_ARRAY", "JSONB", "BOOLEAN", "VARSIZED"};
+constexpr std::array<std::string_view, 4> arguments393_1{"JSONBSET", "TEXT_ARRAY", "JSONB", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments393_2{"JSONBSET", "TEXT_ARRAY", "JSONB"};
+constexpr std::array<MeosOverload, 3> overloads393{
+    MeosOverload{arguments393_0, "JSONBSET", "Meos_jsonbset_set_lax_0", true},
+    MeosOverload{arguments393_1, "JSONBSET", "Meos_jsonbset_set_lax_0_4", true},
+    MeosOverload{arguments393_2, "JSONBSET", "Meos_jsonbset_set_lax_0_3", true}};
+constexpr std::array<std::string_view, 2> arguments394_0{"JSONBSET", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments394_1{"JSONBSET"};
+constexpr std::array<MeosOverload, 2> overloads394{
+    MeosOverload{arguments394_0, "JSONBSET", "Meos_jsonbset_strip_nulls_0", false},
+    MeosOverload{arguments394_1, "JSONBSET", "Meos_jsonbset_strip_nulls_0_1", false}};
+constexpr std::array<std::string_view, 1> arguments395_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads395{MeosOverload{arguments395_0, "JSONPATH", "Meos_jsonpath_in_0", false}};
 constexpr std::array<std::string_view, 3> arguments396_0{"TGEOMPOINT", "TGEOMPOINT", "FLOAT64"};
 constexpr std::array<std::string_view, 4> arguments396_1{"TGEOGPOINT", "TGEOGPOINT", "FLOAT64", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments396_2{"TGEOGPOINT", "TGEOGPOINT", "FLOAT64"};
@@ -16076,112 +16076,94 @@ constexpr std::array<MeosOverload, 12> overloads827{
     MeosOverload{arguments827_9, "TBOOL", "Meos_tgt_tfloat_float_0", false},
     MeosOverload{arguments827_10, "TBOOL", "Meos_tgt_tint_int_0", false},
     MeosOverload{arguments827_11, "TBOOL", "Meos_tgt_ttext_text_0", false}};
-constexpr std::array<std::string_view, 2> arguments828_0{"GEOMETRY", "TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_1{"GEOGRAPHY", "TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments828_2{"GEOMETRY", "TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments828_3{"GEOGRAPHY", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments828_4{"TGEOMETRY", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_5{"TGEOGRAPHY", "GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments828_6{"TGEOMPOINT", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_7{"TGEOGPOINT", "GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments828_8{"TGEOMETRY", "TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_9{"TGEOGRAPHY", "TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments828_10{"TGEOMPOINT", "TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments828_11{"TGEOGPOINT", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments828_12{"CBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments828_13{"GEOMETRY", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments828_14{"TCBUFFER", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_15{"TCBUFFER", "CBUFFER"};
-constexpr std::array<std::string_view, 2> arguments828_16{"TCBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments828_17{"GEOMETRY", "TRGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_18{"TRGEOMETRY", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_19{"TRGEOMETRY", "TRGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_20{"TH3INDEX", "TH3INDEX"};
-constexpr std::array<std::string_view, 2> arguments828_21{"GEOMETRY", "TNPOINT"};
-constexpr std::array<std::string_view, 2> arguments828_22{"TNPOINT", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_23{"TNPOINT", "TNPOINT"};
-constexpr std::array<std::string_view, 2> arguments828_24{"GEOMETRY", "TPCPOINT"};
-constexpr std::array<std::string_view, 2> arguments828_25{"TPCPOINT", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_26{"TPCPOINT", "TPCPOINT"};
-constexpr std::array<std::string_view, 2> arguments828_27{"GEOMETRY", "TPCPATCH"};
-constexpr std::array<std::string_view, 2> arguments828_28{"TPCPATCH", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_29{"TPCPATCH", "TPCPATCH"};
-constexpr std::array<std::string_view, 2> arguments828_30{"GEOMETRY", "TPOSE"};
-constexpr std::array<std::string_view, 2> arguments828_31{"TPOSE", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_32{"TPOSE", "TPOSE"};
-constexpr std::array<std::string_view, 2> arguments828_33{"GEOMETRY", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments828_34{"TPOSECHAIN", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_35{"TPOSECHAIN", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments828_36{"GEOMETRY", "TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments828_37{"TQUADBIN", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments828_38{"TQUADBIN", "TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments828_39{"TS2CELL", "TS2CELL"};
-constexpr std::array<MeosOverload, 40> overloads828{
-    MeosOverload{arguments828_0, "TBOOL", "Meos_tintersects_geo_tgeo_0", true},
-    MeosOverload{arguments828_1, "TBOOL", "Meos_tintersects_geo_tgeo_1", true},
-    MeosOverload{arguments828_2, "TBOOL", "Meos_tintersects_geo_tgeo_2", true},
-    MeosOverload{arguments828_3, "TBOOL", "Meos_tintersects_geo_tgeo_3", true},
-    MeosOverload{arguments828_4, "TBOOL", "Meos_tintersects_tgeo_geo_0", true},
-    MeosOverload{arguments828_5, "TBOOL", "Meos_tintersects_tgeo_geo_1", true},
-    MeosOverload{arguments828_6, "TBOOL", "Meos_tintersects_tgeo_geo_2", true},
-    MeosOverload{arguments828_7, "TBOOL", "Meos_tintersects_tgeo_geo_3", true},
-    MeosOverload{arguments828_8, "TBOOL", "Meos_tintersects_tgeo_tgeo_0", true},
-    MeosOverload{arguments828_9, "TBOOL", "Meos_tintersects_tgeo_tgeo_1", true},
-    MeosOverload{arguments828_10, "TBOOL", "Meos_tintersects_tgeo_tgeo_2", true},
-    MeosOverload{arguments828_11, "TBOOL", "Meos_tintersects_tgeo_tgeo_3", true},
-    MeosOverload{arguments828_12, "TBOOL", "Meos_tintersects_cbuffer_tcbuffer_0", true},
-    MeosOverload{arguments828_13, "TBOOL", "Meos_tintersects_geo_tcbuffer_0", true},
-    MeosOverload{arguments828_14, "TBOOL", "Meos_tintersects_tcbuffer_geo_0", true},
-    MeosOverload{arguments828_15, "TBOOL", "Meos_tintersects_tcbuffer_cbuffer_0", true},
-    MeosOverload{arguments828_16, "TBOOL", "Meos_tintersects_tcbuffer_tcbuffer_0", true},
-    MeosOverload{arguments828_17, "TBOOL", "Meos_tintersects_geo_trgeometry_0", true},
-    MeosOverload{arguments828_18, "TBOOL", "Meos_tintersects_trgeometry_geo_0", true},
-    MeosOverload{arguments828_19, "TBOOL", "Meos_tintersects_trgeometry_trgeometry_0", true},
-    MeosOverload{arguments828_20, "TBOOL", "Meos_composition292", true},
-    MeosOverload{arguments828_21, "TBOOL", "Meos_composition293", true},
-    MeosOverload{arguments828_22, "TBOOL", "Meos_composition294", true},
-    MeosOverload{arguments828_23, "TBOOL", "Meos_composition295", true},
-    MeosOverload{arguments828_24, "TBOOL", "Meos_composition296", true},
-    MeosOverload{arguments828_25, "TBOOL", "Meos_composition297", true},
-    MeosOverload{arguments828_26, "TBOOL", "Meos_composition298", true},
-    MeosOverload{arguments828_27, "TBOOL", "Meos_composition299", true},
-    MeosOverload{arguments828_28, "TBOOL", "Meos_composition300", true},
-    MeosOverload{arguments828_29, "TBOOL", "Meos_composition301", true},
-    MeosOverload{arguments828_30, "TBOOL", "Meos_composition302", true},
-    MeosOverload{arguments828_31, "TBOOL", "Meos_composition303", true},
-    MeosOverload{arguments828_32, "TBOOL", "Meos_composition304", true},
-    MeosOverload{arguments828_33, "TBOOL", "Meos_composition305", true},
-    MeosOverload{arguments828_34, "TBOOL", "Meos_composition306", true},
-    MeosOverload{arguments828_35, "TBOOL", "Meos_composition307", true},
-    MeosOverload{arguments828_36, "TBOOL", "Meos_composition308", true},
-    MeosOverload{arguments828_37, "TBOOL", "Meos_composition309", true},
-    MeosOverload{arguments828_38, "TBOOL", "Meos_composition310", true},
-    MeosOverload{arguments828_39, "TBOOL", "Meos_composition311", true}};
-constexpr std::array<std::string_view, 2> arguments829_0{"INT64", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments829_1{"FLOAT64", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments829_2{"INT32", "TINT"};
-constexpr std::array<std::string_view, 2> arguments829_3{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments829_4{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments829_5{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments829_6{"TTEXT", "TTEXT"};
-constexpr std::array<std::string_view, 2> arguments829_7{"VARSIZED", "TTEXT"};
-constexpr std::array<std::string_view, 2> arguments829_8{"TBIGINT", "INT64"};
-constexpr std::array<std::string_view, 2> arguments829_9{"TFLOAT", "FLOAT64"};
-constexpr std::array<std::string_view, 2> arguments829_10{"TINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments829_11{"TTEXT", "VARSIZED"};
-constexpr std::array<MeosOverload, 12> overloads829{
-    MeosOverload{arguments829_0, "TBOOL", "Meos_tle_bigint_tbigint_0", false},
-    MeosOverload{arguments829_1, "TBOOL", "Meos_tle_float_tfloat_0", false},
-    MeosOverload{arguments829_2, "TBOOL", "Meos_tle_int_tint_0", false},
-    MeosOverload{arguments829_3, "TBOOL", "Meos_tle_temporal_temporal_0", true},
-    MeosOverload{arguments829_4, "TBOOL", "Meos_tle_temporal_temporal_1", true},
-    MeosOverload{arguments829_5, "TBOOL", "Meos_tle_temporal_temporal_2", true},
-    MeosOverload{arguments829_6, "TBOOL", "Meos_tle_temporal_temporal_3", true},
-    MeosOverload{arguments829_7, "TBOOL", "Meos_tle_text_ttext_0", false},
-    MeosOverload{arguments829_8, "TBOOL", "Meos_tle_tbigint_bigint_0", false},
-    MeosOverload{arguments829_9, "TBOOL", "Meos_tle_tfloat_float_0", false},
-    MeosOverload{arguments829_10, "TBOOL", "Meos_tle_tint_int_0", false},
-    MeosOverload{arguments829_11, "TBOOL", "Meos_tle_ttext_text_0", false}};
+constexpr std::array<std::string_view, 2> arguments828_0{"TH3INDEX", "TH3INDEX"};
+constexpr std::array<std::string_view, 2> arguments828_1{"TQUADBIN", "TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments828_2{"TS2CELL", "TS2CELL"};
+constexpr std::array<MeosOverload, 3> overloads828{
+    MeosOverload{arguments828_0, "TBIGINT", "Meos_th3index_grid_distance_0", false},
+    MeosOverload{arguments828_1, "TBIGINT", "Meos_tquadbin_grid_distance_0", false},
+    MeosOverload{arguments828_2, "TBIGINT", "Meos_ts2cell_grid_distance_0", false}};
+constexpr std::array<std::string_view, 2> arguments829_0{"GEOMETRY", "TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_1{"GEOGRAPHY", "TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments829_2{"GEOMETRY", "TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments829_3{"GEOGRAPHY", "TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments829_4{"TGEOMETRY", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_5{"TGEOGRAPHY", "GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments829_6{"TGEOMPOINT", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_7{"TGEOGPOINT", "GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments829_8{"TGEOMETRY", "TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_9{"TGEOGRAPHY", "TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments829_10{"TGEOMPOINT", "TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments829_11{"TGEOGPOINT", "TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments829_12{"CBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments829_13{"GEOMETRY", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments829_14{"TCBUFFER", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_15{"TCBUFFER", "CBUFFER"};
+constexpr std::array<std::string_view, 2> arguments829_16{"TCBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments829_17{"GEOMETRY", "TRGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_18{"TRGEOMETRY", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_19{"TRGEOMETRY", "TRGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_20{"TH3INDEX", "TH3INDEX"};
+constexpr std::array<std::string_view, 2> arguments829_21{"GEOMETRY", "TNPOINT"};
+constexpr std::array<std::string_view, 2> arguments829_22{"TNPOINT", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_23{"TNPOINT", "TNPOINT"};
+constexpr std::array<std::string_view, 2> arguments829_24{"GEOMETRY", "TPCPOINT"};
+constexpr std::array<std::string_view, 2> arguments829_25{"TPCPOINT", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_26{"TPCPOINT", "TPCPOINT"};
+constexpr std::array<std::string_view, 2> arguments829_27{"GEOMETRY", "TPCPATCH"};
+constexpr std::array<std::string_view, 2> arguments829_28{"TPCPATCH", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_29{"TPCPATCH", "TPCPATCH"};
+constexpr std::array<std::string_view, 2> arguments829_30{"GEOMETRY", "TPOSE"};
+constexpr std::array<std::string_view, 2> arguments829_31{"TPOSE", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_32{"TPOSE", "TPOSE"};
+constexpr std::array<std::string_view, 2> arguments829_33{"GEOMETRY", "TPOSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments829_34{"TPOSECHAIN", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_35{"TPOSECHAIN", "TPOSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments829_36{"GEOMETRY", "TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments829_37{"TQUADBIN", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments829_38{"TQUADBIN", "TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments829_39{"TS2CELL", "TS2CELL"};
+constexpr std::array<MeosOverload, 40> overloads829{
+    MeosOverload{arguments829_0, "TBOOL", "Meos_tintersects_geo_tgeo_0", true},
+    MeosOverload{arguments829_1, "TBOOL", "Meos_tintersects_geo_tgeo_1", true},
+    MeosOverload{arguments829_2, "TBOOL", "Meos_tintersects_geo_tgeo_2", true},
+    MeosOverload{arguments829_3, "TBOOL", "Meos_tintersects_geo_tgeo_3", true},
+    MeosOverload{arguments829_4, "TBOOL", "Meos_tintersects_tgeo_geo_0", true},
+    MeosOverload{arguments829_5, "TBOOL", "Meos_tintersects_tgeo_geo_1", true},
+    MeosOverload{arguments829_6, "TBOOL", "Meos_tintersects_tgeo_geo_2", true},
+    MeosOverload{arguments829_7, "TBOOL", "Meos_tintersects_tgeo_geo_3", true},
+    MeosOverload{arguments829_8, "TBOOL", "Meos_tintersects_tgeo_tgeo_0", true},
+    MeosOverload{arguments829_9, "TBOOL", "Meos_tintersects_tgeo_tgeo_1", true},
+    MeosOverload{arguments829_10, "TBOOL", "Meos_tintersects_tgeo_tgeo_2", true},
+    MeosOverload{arguments829_11, "TBOOL", "Meos_tintersects_tgeo_tgeo_3", true},
+    MeosOverload{arguments829_12, "TBOOL", "Meos_tintersects_cbuffer_tcbuffer_0", true},
+    MeosOverload{arguments829_13, "TBOOL", "Meos_tintersects_geo_tcbuffer_0", true},
+    MeosOverload{arguments829_14, "TBOOL", "Meos_tintersects_tcbuffer_geo_0", true},
+    MeosOverload{arguments829_15, "TBOOL", "Meos_tintersects_tcbuffer_cbuffer_0", true},
+    MeosOverload{arguments829_16, "TBOOL", "Meos_tintersects_tcbuffer_tcbuffer_0", true},
+    MeosOverload{arguments829_17, "TBOOL", "Meos_tintersects_geo_trgeometry_0", true},
+    MeosOverload{arguments829_18, "TBOOL", "Meos_tintersects_trgeometry_geo_0", true},
+    MeosOverload{arguments829_19, "TBOOL", "Meos_tintersects_trgeometry_trgeometry_0", true},
+    MeosOverload{arguments829_20, "TBOOL", "Meos_composition292", true},
+    MeosOverload{arguments829_21, "TBOOL", "Meos_composition293", true},
+    MeosOverload{arguments829_22, "TBOOL", "Meos_composition294", true},
+    MeosOverload{arguments829_23, "TBOOL", "Meos_composition295", true},
+    MeosOverload{arguments829_24, "TBOOL", "Meos_composition296", true},
+    MeosOverload{arguments829_25, "TBOOL", "Meos_composition297", true},
+    MeosOverload{arguments829_26, "TBOOL", "Meos_composition298", true},
+    MeosOverload{arguments829_27, "TBOOL", "Meos_composition299", true},
+    MeosOverload{arguments829_28, "TBOOL", "Meos_composition300", true},
+    MeosOverload{arguments829_29, "TBOOL", "Meos_composition301", true},
+    MeosOverload{arguments829_30, "TBOOL", "Meos_composition302", true},
+    MeosOverload{arguments829_31, "TBOOL", "Meos_composition303", true},
+    MeosOverload{arguments829_32, "TBOOL", "Meos_composition304", true},
+    MeosOverload{arguments829_33, "TBOOL", "Meos_composition305", true},
+    MeosOverload{arguments829_34, "TBOOL", "Meos_composition306", true},
+    MeosOverload{arguments829_35, "TBOOL", "Meos_composition307", true},
+    MeosOverload{arguments829_36, "TBOOL", "Meos_composition308", true},
+    MeosOverload{arguments829_37, "TBOOL", "Meos_composition309", true},
+    MeosOverload{arguments829_38, "TBOOL", "Meos_composition310", true},
+    MeosOverload{arguments829_39, "TBOOL", "Meos_composition311", true}};
 constexpr std::array<std::string_view, 2> arguments830_0{"INT64", "TBIGINT"};
 constexpr std::array<std::string_view, 2> arguments830_1{"FLOAT64", "TFLOAT"};
 constexpr std::array<std::string_view, 2> arguments830_2{"INT32", "TINT"};
@@ -16195,556 +16177,528 @@ constexpr std::array<std::string_view, 2> arguments830_9{"TFLOAT", "FLOAT64"};
 constexpr std::array<std::string_view, 2> arguments830_10{"TINT", "INT32"};
 constexpr std::array<std::string_view, 2> arguments830_11{"TTEXT", "VARSIZED"};
 constexpr std::array<MeosOverload, 12> overloads830{
-    MeosOverload{arguments830_0, "TBOOL", "Meos_tlt_bigint_tbigint_0", false},
-    MeosOverload{arguments830_1, "TBOOL", "Meos_tlt_float_tfloat_0", false},
-    MeosOverload{arguments830_2, "TBOOL", "Meos_tlt_int_tint_0", false},
-    MeosOverload{arguments830_3, "TBOOL", "Meos_tlt_temporal_temporal_0", true},
-    MeosOverload{arguments830_4, "TBOOL", "Meos_tlt_temporal_temporal_1", true},
-    MeosOverload{arguments830_5, "TBOOL", "Meos_tlt_temporal_temporal_2", true},
-    MeosOverload{arguments830_6, "TBOOL", "Meos_tlt_temporal_temporal_3", true},
-    MeosOverload{arguments830_7, "TBOOL", "Meos_tlt_text_ttext_0", false},
-    MeosOverload{arguments830_8, "TBOOL", "Meos_tlt_tbigint_bigint_0", false},
-    MeosOverload{arguments830_9, "TBOOL", "Meos_tlt_tfloat_float_0", false},
-    MeosOverload{arguments830_10, "TBOOL", "Meos_tlt_tint_int_0", false},
-    MeosOverload{arguments830_11, "TBOOL", "Meos_tlt_ttext_text_0", false}};
-constexpr std::array<std::string_view, 1> arguments831_0{"TBOX"};
-constexpr std::array<std::string_view, 1> arguments831_1{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments831_2{"TPCBOX"};
-constexpr std::array<MeosOverload, 3> overloads831{
-    MeosOverload{arguments831_0, "UINT64", "Meos_tbox_tmax_0", true},
-    MeosOverload{arguments831_1, "UINT64", "Meos_stbox_tmax_0", true},
-    MeosOverload{arguments831_2, "UINT64", "Meos_tpcbox_tmax_0", true}};
+    MeosOverload{arguments830_0, "TBOOL", "Meos_tle_bigint_tbigint_0", false},
+    MeosOverload{arguments830_1, "TBOOL", "Meos_tle_float_tfloat_0", false},
+    MeosOverload{arguments830_2, "TBOOL", "Meos_tle_int_tint_0", false},
+    MeosOverload{arguments830_3, "TBOOL", "Meos_tle_temporal_temporal_0", true},
+    MeosOverload{arguments830_4, "TBOOL", "Meos_tle_temporal_temporal_1", true},
+    MeosOverload{arguments830_5, "TBOOL", "Meos_tle_temporal_temporal_2", true},
+    MeosOverload{arguments830_6, "TBOOL", "Meos_tle_temporal_temporal_3", true},
+    MeosOverload{arguments830_7, "TBOOL", "Meos_tle_text_ttext_0", false},
+    MeosOverload{arguments830_8, "TBOOL", "Meos_tle_tbigint_bigint_0", false},
+    MeosOverload{arguments830_9, "TBOOL", "Meos_tle_tfloat_float_0", false},
+    MeosOverload{arguments830_10, "TBOOL", "Meos_tle_tint_int_0", false},
+    MeosOverload{arguments830_11, "TBOOL", "Meos_tle_ttext_text_0", false}};
+constexpr std::array<std::string_view, 2> arguments831_0{"INT64", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments831_1{"FLOAT64", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments831_2{"INT32", "TINT"};
+constexpr std::array<std::string_view, 2> arguments831_3{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments831_4{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments831_5{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments831_6{"TTEXT", "TTEXT"};
+constexpr std::array<std::string_view, 2> arguments831_7{"VARSIZED", "TTEXT"};
+constexpr std::array<std::string_view, 2> arguments831_8{"TBIGINT", "INT64"};
+constexpr std::array<std::string_view, 2> arguments831_9{"TFLOAT", "FLOAT64"};
+constexpr std::array<std::string_view, 2> arguments831_10{"TINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments831_11{"TTEXT", "VARSIZED"};
+constexpr std::array<MeosOverload, 12> overloads831{
+    MeosOverload{arguments831_0, "TBOOL", "Meos_tlt_bigint_tbigint_0", false},
+    MeosOverload{arguments831_1, "TBOOL", "Meos_tlt_float_tfloat_0", false},
+    MeosOverload{arguments831_2, "TBOOL", "Meos_tlt_int_tint_0", false},
+    MeosOverload{arguments831_3, "TBOOL", "Meos_tlt_temporal_temporal_0", true},
+    MeosOverload{arguments831_4, "TBOOL", "Meos_tlt_temporal_temporal_1", true},
+    MeosOverload{arguments831_5, "TBOOL", "Meos_tlt_temporal_temporal_2", true},
+    MeosOverload{arguments831_6, "TBOOL", "Meos_tlt_temporal_temporal_3", true},
+    MeosOverload{arguments831_7, "TBOOL", "Meos_tlt_text_ttext_0", false},
+    MeosOverload{arguments831_8, "TBOOL", "Meos_tlt_tbigint_bigint_0", false},
+    MeosOverload{arguments831_9, "TBOOL", "Meos_tlt_tfloat_float_0", false},
+    MeosOverload{arguments831_10, "TBOOL", "Meos_tlt_tint_int_0", false},
+    MeosOverload{arguments831_11, "TBOOL", "Meos_tlt_ttext_text_0", false}};
 constexpr std::array<std::string_view, 1> arguments832_0{"TBOX"};
 constexpr std::array<std::string_view, 1> arguments832_1{"STBOX"};
 constexpr std::array<std::string_view, 1> arguments832_2{"TPCBOX"};
 constexpr std::array<MeosOverload, 3> overloads832{
-    MeosOverload{arguments832_0, "BOOLEAN", "Meos_tbox_tmax_inc_0", true},
-    MeosOverload{arguments832_1, "BOOLEAN", "Meos_stbox_tmax_inc_0", true},
-    MeosOverload{arguments832_2, "BOOLEAN", "Meos_tpcbox_tmax_inc_0", true}};
+    MeosOverload{arguments832_0, "UINT64", "Meos_tbox_tmax_0", true},
+    MeosOverload{arguments832_1, "UINT64", "Meos_stbox_tmax_0", true},
+    MeosOverload{arguments832_2, "UINT64", "Meos_tpcbox_tmax_0", true}};
 constexpr std::array<std::string_view, 1> arguments833_0{"TBOX"};
 constexpr std::array<std::string_view, 1> arguments833_1{"STBOX"};
 constexpr std::array<std::string_view, 1> arguments833_2{"TPCBOX"};
 constexpr std::array<MeosOverload, 3> overloads833{
-    MeosOverload{arguments833_0, "UINT64", "Meos_tbox_tmin_0", true},
-    MeosOverload{arguments833_1, "UINT64", "Meos_stbox_tmin_0", true},
-    MeosOverload{arguments833_2, "UINT64", "Meos_tpcbox_tmin_0", true}};
+    MeosOverload{arguments833_0, "BOOLEAN", "Meos_tbox_tmax_inc_0", true},
+    MeosOverload{arguments833_1, "BOOLEAN", "Meos_stbox_tmax_inc_0", true},
+    MeosOverload{arguments833_2, "BOOLEAN", "Meos_tpcbox_tmax_inc_0", true}};
 constexpr std::array<std::string_view, 1> arguments834_0{"TBOX"};
 constexpr std::array<std::string_view, 1> arguments834_1{"STBOX"};
 constexpr std::array<std::string_view, 1> arguments834_2{"TPCBOX"};
 constexpr std::array<MeosOverload, 3> overloads834{
-    MeosOverload{arguments834_0, "BOOLEAN", "Meos_tbox_tmin_inc_0", true},
-    MeosOverload{arguments834_1, "BOOLEAN", "Meos_stbox_tmin_inc_0", true},
-    MeosOverload{arguments834_2, "BOOLEAN", "Meos_tpcbox_tmin_inc_0", true}};
-constexpr std::array<std::string_view, 2> arguments835_0{"FLOAT64", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments835_1{"INT32", "TINT"};
-constexpr std::array<std::string_view, 2> arguments835_2{"TFLOAT", "FLOAT64"};
-constexpr std::array<std::string_view, 2> arguments835_3{"TINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments835_4{"INT64", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments835_5{"TBIGINT", "INT64"};
-constexpr std::array<std::string_view, 2> arguments835_6{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments835_7{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments835_8{"TFLOAT", "TFLOAT"};
-constexpr std::array<MeosOverload, 9> overloads835{
-    MeosOverload{arguments835_0, "TFLOAT", "Meos_mul_float_tfloat_0", false},
-    MeosOverload{arguments835_1, "TINT", "Meos_mul_int_tint_0", false},
-    MeosOverload{arguments835_2, "TFLOAT", "Meos_mul_tfloat_float_0", false},
-    MeosOverload{arguments835_3, "TINT", "Meos_mul_tint_int_0", false},
-    MeosOverload{arguments835_4, "TBIGINT", "Meos_mul_bigint_tbigint_0", false},
-    MeosOverload{arguments835_5, "TBIGINT", "Meos_mul_tbigint_bigint_0", false},
-    MeosOverload{arguments835_6, "TBIGINT", "Meos_mul_tnumber_tnumber_0", true},
-    MeosOverload{arguments835_7, "TINT", "Meos_mul_tnumber_tnumber_1", true},
-    MeosOverload{arguments835_8, "TFLOAT", "Meos_mul_tnumber_tnumber_2", true}};
-constexpr std::array<std::string_view, 1> arguments836_0{"TBOOL"};
-constexpr std::array<MeosOverload, 1> overloads836{MeosOverload{arguments836_0, "TBOOL", "Meos_tnot_tbool_0", false}};
-constexpr std::array<std::string_view, 2> arguments837_0{"INT64", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments837_1{"BOOLEAN", "TBOOL"};
-constexpr std::array<std::string_view, 2> arguments837_2{"FLOAT64", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments837_3{"INT32", "TINT"};
-constexpr std::array<std::string_view, 2> arguments837_4{"TBIGINT", "INT64"};
-constexpr std::array<std::string_view, 2> arguments837_5{"TBOOL", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments837_6{"TCBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments837_7{"TGEOMETRY", "TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments837_8{"TGEOGRAPHY", "TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments837_9{"TGEOMPOINT", "TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments837_10{"TGEOGPOINT", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments837_11{"TH3INDEX", "TH3INDEX"};
-constexpr std::array<std::string_view, 2> arguments837_12{"TJSONB", "TJSONB"};
-constexpr std::array<std::string_view, 2> arguments837_13{"TNPOINT", "TNPOINT"};
-constexpr std::array<std::string_view, 2> arguments837_14{"TPCPOINT", "TPCPOINT"};
-constexpr std::array<std::string_view, 2> arguments837_15{"TPCPATCH", "TPCPATCH"};
-constexpr std::array<std::string_view, 2> arguments837_16{"TPOSE", "TPOSE"};
-constexpr std::array<std::string_view, 2> arguments837_17{"TPOSECHAIN", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments837_18{"TQUADBIN", "TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments837_19{"TRGEOMETRY", "TRGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments837_20{"TS2CELL", "TS2CELL"};
-constexpr std::array<std::string_view, 2> arguments837_21{"TBOOL", "TBOOL"};
-constexpr std::array<std::string_view, 2> arguments837_22{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments837_23{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments837_24{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments837_25{"TTEXT", "TTEXT"};
-constexpr std::array<std::string_view, 2> arguments837_26{"VARSIZED", "TTEXT"};
-constexpr std::array<std::string_view, 2> arguments837_27{"TFLOAT", "FLOAT64"};
-constexpr std::array<std::string_view, 2> arguments837_28{"TINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments837_29{"TTEXT", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments837_30{"GEOMETRY", "TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments837_31{"GEOGRAPHY", "TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments837_32{"GEOMETRY", "TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments837_33{"GEOGRAPHY", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments837_34{"TGEOMETRY", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments837_35{"TGEOGRAPHY", "GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments837_36{"TGEOMPOINT", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments837_37{"TGEOGPOINT", "GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments837_38{"CBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments837_39{"TCBUFFER", "CBUFFER"};
-constexpr std::array<std::string_view, 2> arguments837_40{"H3INDEX", "TH3INDEX"};
-constexpr std::array<std::string_view, 2> arguments837_41{"TH3INDEX", "H3INDEX"};
-constexpr std::array<std::string_view, 2> arguments837_42{"JSONB", "TJSONB"};
-constexpr std::array<std::string_view, 2> arguments837_43{"TJSONB", "JSONB"};
-constexpr std::array<std::string_view, 2> arguments837_44{"TNPOINT", "NPOINT"};
-constexpr std::array<std::string_view, 2> arguments837_45{"NPOINT", "TNPOINT"};
-constexpr std::array<std::string_view, 2> arguments837_46{"PCPOINT", "TPCPOINT"};
-constexpr std::array<std::string_view, 2> arguments837_47{"TPCPOINT", "PCPOINT"};
-constexpr std::array<std::string_view, 2> arguments837_48{"PCPATCH", "TPCPATCH"};
-constexpr std::array<std::string_view, 2> arguments837_49{"TPCPATCH", "PCPATCH"};
-constexpr std::array<std::string_view, 2> arguments837_50{"POSE", "TPOSE"};
-constexpr std::array<std::string_view, 2> arguments837_51{"TPOSE", "POSE"};
-constexpr std::array<std::string_view, 2> arguments837_52{"POSECHAIN", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments837_53{"TPOSECHAIN", "POSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments837_54{"QUADBIN", "TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments837_55{"TQUADBIN", "QUADBIN"};
-constexpr std::array<std::string_view, 2> arguments837_56{"GEOMETRY", "TRGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments837_57{"TRGEOMETRY", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments837_58{"S2CELL", "TS2CELL"};
-constexpr std::array<std::string_view, 2> arguments837_59{"TS2CELL", "S2CELL"};
-constexpr std::array<MeosOverload, 60> overloads837{
-    MeosOverload{arguments837_0, "TBOOL", "Meos_tne_bigint_tbigint_0", false},
-    MeosOverload{arguments837_1, "TBOOL", "Meos_tne_bool_tbool_0", false},
-    MeosOverload{arguments837_2, "TBOOL", "Meos_tne_float_tfloat_0", false},
-    MeosOverload{arguments837_3, "TBOOL", "Meos_tne_int_tint_0", false},
-    MeosOverload{arguments837_4, "TBOOL", "Meos_tne_tbigint_bigint_0", false},
-    MeosOverload{arguments837_5, "TBOOL", "Meos_tne_tbool_bool_0", false},
-    MeosOverload{arguments837_6, "TBOOL", "Meos_tne_temporal_temporal_0", true},
-    MeosOverload{arguments837_7, "TBOOL", "Meos_tne_temporal_temporal_1", true},
-    MeosOverload{arguments837_8, "TBOOL", "Meos_tne_temporal_temporal_2", true},
-    MeosOverload{arguments837_9, "TBOOL", "Meos_tne_temporal_temporal_3", true},
-    MeosOverload{arguments837_10, "TBOOL", "Meos_tne_temporal_temporal_4", true},
-    MeosOverload{arguments837_11, "TBOOL", "Meos_tne_temporal_temporal_5", true},
-    MeosOverload{arguments837_12, "TBOOL", "Meos_tne_temporal_temporal_6", true},
-    MeosOverload{arguments837_13, "TBOOL", "Meos_tne_temporal_temporal_7", true},
-    MeosOverload{arguments837_14, "TBOOL", "Meos_tne_temporal_temporal_8", true},
-    MeosOverload{arguments837_15, "TBOOL", "Meos_tne_temporal_temporal_9", true},
-    MeosOverload{arguments837_16, "TBOOL", "Meos_tne_temporal_temporal_10", true},
-    MeosOverload{arguments837_17, "TBOOL", "Meos_tne_temporal_temporal_11", true},
-    MeosOverload{arguments837_18, "TBOOL", "Meos_tne_temporal_temporal_12", true},
-    MeosOverload{arguments837_19, "TBOOL", "Meos_tne_temporal_temporal_13", true},
-    MeosOverload{arguments837_20, "TBOOL", "Meos_tne_temporal_temporal_14", true},
-    MeosOverload{arguments837_21, "TBOOL", "Meos_tne_temporal_temporal_15", true},
-    MeosOverload{arguments837_22, "TBOOL", "Meos_tne_temporal_temporal_16", true},
-    MeosOverload{arguments837_23, "TBOOL", "Meos_tne_temporal_temporal_17", true},
-    MeosOverload{arguments837_24, "TBOOL", "Meos_tne_temporal_temporal_18", true},
-    MeosOverload{arguments837_25, "TBOOL", "Meos_tne_temporal_temporal_19", true},
-    MeosOverload{arguments837_26, "TBOOL", "Meos_tne_text_ttext_0", false},
-    MeosOverload{arguments837_27, "TBOOL", "Meos_tne_tfloat_float_0", false},
-    MeosOverload{arguments837_28, "TBOOL", "Meos_tne_tint_int_0", false},
-    MeosOverload{arguments837_29, "TBOOL", "Meos_tne_ttext_text_0", false},
-    MeosOverload{arguments837_30, "TBOOL", "Meos_tne_geo_tgeo_0", true},
-    MeosOverload{arguments837_31, "TBOOL", "Meos_tne_geo_tgeo_1", true},
-    MeosOverload{arguments837_32, "TBOOL", "Meos_tne_geo_tgeo_2", true},
-    MeosOverload{arguments837_33, "TBOOL", "Meos_tne_geo_tgeo_3", true},
-    MeosOverload{arguments837_34, "TBOOL", "Meos_tne_tgeo_geo_0", true},
-    MeosOverload{arguments837_35, "TBOOL", "Meos_tne_tgeo_geo_1", true},
-    MeosOverload{arguments837_36, "TBOOL", "Meos_tne_tgeo_geo_2", true},
-    MeosOverload{arguments837_37, "TBOOL", "Meos_tne_tgeo_geo_3", true},
-    MeosOverload{arguments837_38, "TBOOL", "Meos_tne_cbuffer_tcbuffer_0", true},
-    MeosOverload{arguments837_39, "TBOOL", "Meos_tne_tcbuffer_cbuffer_0", true},
-    MeosOverload{arguments837_40, "TBOOL", "Meos_tne_h3index_th3index_0", false},
-    MeosOverload{arguments837_41, "TBOOL", "Meos_tne_th3index_h3index_0", false},
-    MeosOverload{arguments837_42, "TBOOL", "Meos_tne_jsonb_tjsonb_0", true},
-    MeosOverload{arguments837_43, "TBOOL", "Meos_tne_tjsonb_jsonb_0", true},
-    MeosOverload{arguments837_44, "TBOOL", "Meos_tne_tnpoint_npoint_0", true},
-    MeosOverload{arguments837_45, "TBOOL", "Meos_tne_tnpoint_npoint_1", true},
-    MeosOverload{arguments837_46, "TBOOL", "Meos_tne_pcpoint_tpcpoint_0", true},
-    MeosOverload{arguments837_47, "TBOOL", "Meos_tne_tpcpoint_pcpoint_0", true},
-    MeosOverload{arguments837_48, "TBOOL", "Meos_tne_pcpatch_tpcpatch_0", true},
-    MeosOverload{arguments837_49, "TBOOL", "Meos_tne_tpcpatch_pcpatch_0", true},
-    MeosOverload{arguments837_50, "TBOOL", "Meos_tne_pose_tpose_0", true},
-    MeosOverload{arguments837_51, "TBOOL", "Meos_tne_tpose_pose_0", true},
-    MeosOverload{arguments837_52, "TBOOL", "Meos_tne_posechain_tposechain_0", true},
-    MeosOverload{arguments837_53, "TBOOL", "Meos_tne_tposechain_posechain_0", true},
-    MeosOverload{arguments837_54, "TBOOL", "Meos_tne_quadbin_tquadbin_0", false},
-    MeosOverload{arguments837_55, "TBOOL", "Meos_tne_tquadbin_quadbin_0", false},
-    MeosOverload{arguments837_56, "TBOOL", "Meos_tne_geo_trgeometry_0", true},
-    MeosOverload{arguments837_57, "TBOOL", "Meos_tne_trgeometry_geo_0", true},
-    MeosOverload{arguments837_58, "TBOOL", "Meos_tne_s2cell_ts2cell_0", false},
-    MeosOverload{arguments837_59, "TBOOL", "Meos_tne_ts2cell_s2cell_0", false}};
-constexpr std::array<std::string_view, 2> arguments838_0{"BOOLEAN", "TBOOL"};
-constexpr std::array<std::string_view, 2> arguments838_1{"TBOOL", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments838_2{"TBOOL", "TBOOL"};
-constexpr std::array<MeosOverload, 3> overloads838{
-    MeosOverload{arguments838_0, "TBOOL", "Meos_tor_bool_tbool_0", false},
-    MeosOverload{arguments838_1, "TBOOL", "Meos_tor_tbool_bool_0", false},
-    MeosOverload{arguments838_2, "TBOOL", "Meos_tor_tbool_tbool_0", true}};
-constexpr std::array<std::string_view, 2> arguments839_0{"FLOAT64", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments839_1{"INT32", "TINT"};
-constexpr std::array<std::string_view, 2> arguments839_2{"TFLOAT", "FLOAT64"};
-constexpr std::array<std::string_view, 2> arguments839_3{"TINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments839_4{"INT64", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments839_5{"TBIGINT", "INT64"};
-constexpr std::array<std::string_view, 2> arguments839_6{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments839_7{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments839_8{"TFLOAT", "TFLOAT"};
-constexpr std::array<MeosOverload, 9> overloads839{
-    MeosOverload{arguments839_0, "TFLOAT", "Meos_sub_float_tfloat_0", false},
-    MeosOverload{arguments839_1, "TINT", "Meos_sub_int_tint_0", false},
-    MeosOverload{arguments839_2, "TFLOAT", "Meos_sub_tfloat_float_0", false},
-    MeosOverload{arguments839_3, "TINT", "Meos_sub_tint_int_0", false},
-    MeosOverload{arguments839_4, "TBIGINT", "Meos_sub_bigint_tbigint_0", false},
-    MeosOverload{arguments839_5, "TBIGINT", "Meos_sub_tbigint_bigint_0", false},
-    MeosOverload{arguments839_6, "TBIGINT", "Meos_sub_tnumber_tnumber_0", true},
-    MeosOverload{arguments839_7, "TINT", "Meos_sub_tnumber_tnumber_1", true},
-    MeosOverload{arguments839_8, "TFLOAT", "Meos_sub_tnumber_tnumber_2", true}};
-constexpr std::array<std::string_view, 2> arguments840_0{"GEOMETRY", "TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_1{"GEOMETRY", "TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments840_2{"GEOGRAPHY", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments840_3{"TGEOMETRY", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_4{"TGEOMPOINT", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_5{"TGEOGPOINT", "GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments840_6{"TGEOMETRY", "TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_7{"GEOMETRY", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments840_8{"TCBUFFER", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_9{"CBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments840_10{"TCBUFFER", "CBUFFER"};
-constexpr std::array<std::string_view, 2> arguments840_11{"TCBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments840_12{"GEOMETRY", "TNPOINT"};
-constexpr std::array<std::string_view, 2> arguments840_13{"TNPOINT", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_14{"GEOMETRY", "TPCPOINT"};
-constexpr std::array<std::string_view, 2> arguments840_15{"TPCPOINT", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_16{"GEOMETRY", "TPCPATCH"};
-constexpr std::array<std::string_view, 2> arguments840_17{"TPCPATCH", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_18{"GEOMETRY", "TPOSE"};
-constexpr std::array<std::string_view, 2> arguments840_19{"TPOSE", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_20{"GEOMETRY", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments840_21{"TPOSECHAIN", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_22{"GEOMETRY", "TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments840_23{"TQUADBIN", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_24{"TQUADBIN", "TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments840_25{"GEOMETRY", "TRGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_26{"TRGEOMETRY", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments840_27{"TRGEOMETRY", "TRGEOMETRY"};
-constexpr std::array<MeosOverload, 28> overloads840{
-    MeosOverload{arguments840_0, "TBOOL", "Meos_ttouches_geo_tgeo_0", true},
-    MeosOverload{arguments840_1, "TBOOL", "Meos_ttouches_geo_tgeo_1", true},
-    MeosOverload{arguments840_2, "TBOOL", "Meos_ttouches_geo_tgeo_2", true},
-    MeosOverload{arguments840_3, "TBOOL", "Meos_ttouches_tgeo_geo_0", true},
-    MeosOverload{arguments840_4, "TBOOL", "Meos_ttouches_tgeo_geo_1", true},
-    MeosOverload{arguments840_5, "TBOOL", "Meos_ttouches_tgeo_geo_2", true},
-    MeosOverload{arguments840_6, "TBOOL", "Meos_ttouches_tgeo_tgeo_0", true},
-    MeosOverload{arguments840_7, "TBOOL", "Meos_ttouches_geo_tcbuffer_0", true},
-    MeosOverload{arguments840_8, "TBOOL", "Meos_ttouches_tcbuffer_geo_0", true},
-    MeosOverload{arguments840_9, "TBOOL", "Meos_ttouches_cbuffer_tcbuffer_0", true},
-    MeosOverload{arguments840_10, "TBOOL", "Meos_ttouches_tcbuffer_cbuffer_0", true},
-    MeosOverload{arguments840_11, "TBOOL", "Meos_ttouches_tcbuffer_tcbuffer_0", true},
-    MeosOverload{arguments840_12, "TBOOL", "Meos_composition313", true},
-    MeosOverload{arguments840_13, "TBOOL", "Meos_composition314", true},
-    MeosOverload{arguments840_14, "TBOOL", "Meos_composition315", true},
-    MeosOverload{arguments840_15, "TBOOL", "Meos_composition316", true},
-    MeosOverload{arguments840_16, "TBOOL", "Meos_composition317", true},
-    MeosOverload{arguments840_17, "TBOOL", "Meos_composition318", true},
-    MeosOverload{arguments840_18, "TBOOL", "Meos_composition319", true},
-    MeosOverload{arguments840_19, "TBOOL", "Meos_composition320", true},
-    MeosOverload{arguments840_20, "TBOOL", "Meos_composition321", true},
-    MeosOverload{arguments840_21, "TBOOL", "Meos_composition322", true},
-    MeosOverload{arguments840_22, "TBOOL", "Meos_composition323", true},
-    MeosOverload{arguments840_23, "TBOOL", "Meos_composition324", true},
-    MeosOverload{arguments840_24, "TBOOL", "Meos_composition325", true},
-    MeosOverload{arguments840_25, "TBOOL", "Meos_composition326", true},
-    MeosOverload{arguments840_26, "TBOOL", "Meos_composition327", true},
-    MeosOverload{arguments840_27, "TBOOL", "Meos_composition328", true}};
-constexpr std::array<std::string_view, 2> arguments841_0{"INT64", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments841_1{"INT64", "TSTZSET"};
-constexpr std::array<std::string_view, 2> arguments841_2{"INT64", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments841_3{"INT64", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 1> arguments841_4{"TFLOAT"};
-constexpr std::array<std::string_view, 1> arguments841_5{"TINT"};
-constexpr std::array<std::string_view, 1> arguments841_6{"TH3INDEX"};
-constexpr std::array<std::string_view, 3> arguments841_7{"TJSONB", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments841_8{"TJSONB", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments841_9{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments841_10{"TS2CELL"};
-constexpr std::array<MeosOverload, 11> overloads841{
-    MeosOverload{arguments841_0, "TBIGINT", "Meos_tbigintinst_make_0", false},
-    MeosOverload{arguments841_1, "TBIGINT", "Meos_tbigintseq_from_base_tstzset_0", false},
-    MeosOverload{arguments841_2, "TBIGINT", "Meos_tbigintseq_from_base_tstzspan_0", false},
-    MeosOverload{arguments841_3, "TBIGINT", "Meos_tbigintseqset_from_base_tstzspanset_0", false},
-    MeosOverload{arguments841_4, "TBIGINT", "Meos_tfloat_to_tbigint_0", false},
-    MeosOverload{arguments841_5, "TBIGINT", "Meos_tint_to_tbigint_0", false},
-    MeosOverload{arguments841_6, "TBIGINT", "Meos_th3index_to_tbigint_0", false},
-    MeosOverload{arguments841_7, "TBIGINT", "Meos_tjsonb_to_tbigint_0", false},
-    MeosOverload{arguments841_8, "TBIGINT", "Meos_tjsonb_to_tbigint_0_2", false},
-    MeosOverload{arguments841_9, "TBIGINT", "Meos_tquadbin_to_tbigint_0", false},
-    MeosOverload{arguments841_10, "TBIGINT", "Meos_ts2cell_to_tbigint_0", false}};
-constexpr std::array<std::string_view, 1> arguments842_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads842{MeosOverload{arguments842_0, "TBIGINT", "Meos_temporal_from_wkb_50", false}};
-constexpr std::array<std::string_view, 1> arguments843_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads843{MeosOverload{arguments843_0, "TBIGINT", "Meos_temporal_from_hexwkb_31", false}};
+    MeosOverload{arguments834_0, "UINT64", "Meos_tbox_tmin_0", true},
+    MeosOverload{arguments834_1, "UINT64", "Meos_stbox_tmin_0", true},
+    MeosOverload{arguments834_2, "UINT64", "Meos_tpcbox_tmin_0", true}};
+constexpr std::array<std::string_view, 1> arguments835_0{"TBOX"};
+constexpr std::array<std::string_view, 1> arguments835_1{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments835_2{"TPCBOX"};
+constexpr std::array<MeosOverload, 3> overloads835{
+    MeosOverload{arguments835_0, "BOOLEAN", "Meos_tbox_tmin_inc_0", true},
+    MeosOverload{arguments835_1, "BOOLEAN", "Meos_stbox_tmin_inc_0", true},
+    MeosOverload{arguments835_2, "BOOLEAN", "Meos_tpcbox_tmin_inc_0", true}};
+constexpr std::array<std::string_view, 2> arguments836_0{"FLOAT64", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments836_1{"INT32", "TINT"};
+constexpr std::array<std::string_view, 2> arguments836_2{"TFLOAT", "FLOAT64"};
+constexpr std::array<std::string_view, 2> arguments836_3{"TINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments836_4{"INT64", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments836_5{"TBIGINT", "INT64"};
+constexpr std::array<std::string_view, 2> arguments836_6{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments836_7{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments836_8{"TFLOAT", "TFLOAT"};
+constexpr std::array<MeosOverload, 9> overloads836{
+    MeosOverload{arguments836_0, "TFLOAT", "Meos_mul_float_tfloat_0", false},
+    MeosOverload{arguments836_1, "TINT", "Meos_mul_int_tint_0", false},
+    MeosOverload{arguments836_2, "TFLOAT", "Meos_mul_tfloat_float_0", false},
+    MeosOverload{arguments836_3, "TINT", "Meos_mul_tint_int_0", false},
+    MeosOverload{arguments836_4, "TBIGINT", "Meos_mul_bigint_tbigint_0", false},
+    MeosOverload{arguments836_5, "TBIGINT", "Meos_mul_tbigint_bigint_0", false},
+    MeosOverload{arguments836_6, "TBIGINT", "Meos_mul_tnumber_tnumber_0", true},
+    MeosOverload{arguments836_7, "TINT", "Meos_mul_tnumber_tnumber_1", true},
+    MeosOverload{arguments836_8, "TFLOAT", "Meos_mul_tnumber_tnumber_2", true}};
+constexpr std::array<std::string_view, 1> arguments837_0{"TBOOL"};
+constexpr std::array<MeosOverload, 1> overloads837{MeosOverload{arguments837_0, "TBOOL", "Meos_tnot_tbool_0", false}};
+constexpr std::array<std::string_view, 2> arguments838_0{"INT64", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments838_1{"BOOLEAN", "TBOOL"};
+constexpr std::array<std::string_view, 2> arguments838_2{"FLOAT64", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments838_3{"INT32", "TINT"};
+constexpr std::array<std::string_view, 2> arguments838_4{"TBIGINT", "INT64"};
+constexpr std::array<std::string_view, 2> arguments838_5{"TBOOL", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments838_6{"TCBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments838_7{"TGEOMETRY", "TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments838_8{"TGEOGRAPHY", "TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments838_9{"TGEOMPOINT", "TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments838_10{"TGEOGPOINT", "TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments838_11{"TH3INDEX", "TH3INDEX"};
+constexpr std::array<std::string_view, 2> arguments838_12{"TJSONB", "TJSONB"};
+constexpr std::array<std::string_view, 2> arguments838_13{"TNPOINT", "TNPOINT"};
+constexpr std::array<std::string_view, 2> arguments838_14{"TPCPOINT", "TPCPOINT"};
+constexpr std::array<std::string_view, 2> arguments838_15{"TPCPATCH", "TPCPATCH"};
+constexpr std::array<std::string_view, 2> arguments838_16{"TPOSE", "TPOSE"};
+constexpr std::array<std::string_view, 2> arguments838_17{"TPOSECHAIN", "TPOSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments838_18{"TQUADBIN", "TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments838_19{"TRGEOMETRY", "TRGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments838_20{"TS2CELL", "TS2CELL"};
+constexpr std::array<std::string_view, 2> arguments838_21{"TBOOL", "TBOOL"};
+constexpr std::array<std::string_view, 2> arguments838_22{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments838_23{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments838_24{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments838_25{"TTEXT", "TTEXT"};
+constexpr std::array<std::string_view, 2> arguments838_26{"VARSIZED", "TTEXT"};
+constexpr std::array<std::string_view, 2> arguments838_27{"TFLOAT", "FLOAT64"};
+constexpr std::array<std::string_view, 2> arguments838_28{"TINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments838_29{"TTEXT", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments838_30{"GEOMETRY", "TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments838_31{"GEOGRAPHY", "TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments838_32{"GEOMETRY", "TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments838_33{"GEOGRAPHY", "TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments838_34{"TGEOMETRY", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments838_35{"TGEOGRAPHY", "GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments838_36{"TGEOMPOINT", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments838_37{"TGEOGPOINT", "GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments838_38{"CBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments838_39{"TCBUFFER", "CBUFFER"};
+constexpr std::array<std::string_view, 2> arguments838_40{"H3INDEX", "TH3INDEX"};
+constexpr std::array<std::string_view, 2> arguments838_41{"TH3INDEX", "H3INDEX"};
+constexpr std::array<std::string_view, 2> arguments838_42{"JSONB", "TJSONB"};
+constexpr std::array<std::string_view, 2> arguments838_43{"TJSONB", "JSONB"};
+constexpr std::array<std::string_view, 2> arguments838_44{"TNPOINT", "NPOINT"};
+constexpr std::array<std::string_view, 2> arguments838_45{"NPOINT", "TNPOINT"};
+constexpr std::array<std::string_view, 2> arguments838_46{"PCPOINT", "TPCPOINT"};
+constexpr std::array<std::string_view, 2> arguments838_47{"TPCPOINT", "PCPOINT"};
+constexpr std::array<std::string_view, 2> arguments838_48{"PCPATCH", "TPCPATCH"};
+constexpr std::array<std::string_view, 2> arguments838_49{"TPCPATCH", "PCPATCH"};
+constexpr std::array<std::string_view, 2> arguments838_50{"POSE", "TPOSE"};
+constexpr std::array<std::string_view, 2> arguments838_51{"TPOSE", "POSE"};
+constexpr std::array<std::string_view, 2> arguments838_52{"POSECHAIN", "TPOSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments838_53{"TPOSECHAIN", "POSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments838_54{"QUADBIN", "TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments838_55{"TQUADBIN", "QUADBIN"};
+constexpr std::array<std::string_view, 2> arguments838_56{"GEOMETRY", "TRGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments838_57{"TRGEOMETRY", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments838_58{"S2CELL", "TS2CELL"};
+constexpr std::array<std::string_view, 2> arguments838_59{"TS2CELL", "S2CELL"};
+constexpr std::array<MeosOverload, 60> overloads838{
+    MeosOverload{arguments838_0, "TBOOL", "Meos_tne_bigint_tbigint_0", false},
+    MeosOverload{arguments838_1, "TBOOL", "Meos_tne_bool_tbool_0", false},
+    MeosOverload{arguments838_2, "TBOOL", "Meos_tne_float_tfloat_0", false},
+    MeosOverload{arguments838_3, "TBOOL", "Meos_tne_int_tint_0", false},
+    MeosOverload{arguments838_4, "TBOOL", "Meos_tne_tbigint_bigint_0", false},
+    MeosOverload{arguments838_5, "TBOOL", "Meos_tne_tbool_bool_0", false},
+    MeosOverload{arguments838_6, "TBOOL", "Meos_tne_temporal_temporal_0", true},
+    MeosOverload{arguments838_7, "TBOOL", "Meos_tne_temporal_temporal_1", true},
+    MeosOverload{arguments838_8, "TBOOL", "Meos_tne_temporal_temporal_2", true},
+    MeosOverload{arguments838_9, "TBOOL", "Meos_tne_temporal_temporal_3", true},
+    MeosOverload{arguments838_10, "TBOOL", "Meos_tne_temporal_temporal_4", true},
+    MeosOverload{arguments838_11, "TBOOL", "Meos_tne_temporal_temporal_5", true},
+    MeosOverload{arguments838_12, "TBOOL", "Meos_tne_temporal_temporal_6", true},
+    MeosOverload{arguments838_13, "TBOOL", "Meos_tne_temporal_temporal_7", true},
+    MeosOverload{arguments838_14, "TBOOL", "Meos_tne_temporal_temporal_8", true},
+    MeosOverload{arguments838_15, "TBOOL", "Meos_tne_temporal_temporal_9", true},
+    MeosOverload{arguments838_16, "TBOOL", "Meos_tne_temporal_temporal_10", true},
+    MeosOverload{arguments838_17, "TBOOL", "Meos_tne_temporal_temporal_11", true},
+    MeosOverload{arguments838_18, "TBOOL", "Meos_tne_temporal_temporal_12", true},
+    MeosOverload{arguments838_19, "TBOOL", "Meos_tne_temporal_temporal_13", true},
+    MeosOverload{arguments838_20, "TBOOL", "Meos_tne_temporal_temporal_14", true},
+    MeosOverload{arguments838_21, "TBOOL", "Meos_tne_temporal_temporal_15", true},
+    MeosOverload{arguments838_22, "TBOOL", "Meos_tne_temporal_temporal_16", true},
+    MeosOverload{arguments838_23, "TBOOL", "Meos_tne_temporal_temporal_17", true},
+    MeosOverload{arguments838_24, "TBOOL", "Meos_tne_temporal_temporal_18", true},
+    MeosOverload{arguments838_25, "TBOOL", "Meos_tne_temporal_temporal_19", true},
+    MeosOverload{arguments838_26, "TBOOL", "Meos_tne_text_ttext_0", false},
+    MeosOverload{arguments838_27, "TBOOL", "Meos_tne_tfloat_float_0", false},
+    MeosOverload{arguments838_28, "TBOOL", "Meos_tne_tint_int_0", false},
+    MeosOverload{arguments838_29, "TBOOL", "Meos_tne_ttext_text_0", false},
+    MeosOverload{arguments838_30, "TBOOL", "Meos_tne_geo_tgeo_0", true},
+    MeosOverload{arguments838_31, "TBOOL", "Meos_tne_geo_tgeo_1", true},
+    MeosOverload{arguments838_32, "TBOOL", "Meos_tne_geo_tgeo_2", true},
+    MeosOverload{arguments838_33, "TBOOL", "Meos_tne_geo_tgeo_3", true},
+    MeosOverload{arguments838_34, "TBOOL", "Meos_tne_tgeo_geo_0", true},
+    MeosOverload{arguments838_35, "TBOOL", "Meos_tne_tgeo_geo_1", true},
+    MeosOverload{arguments838_36, "TBOOL", "Meos_tne_tgeo_geo_2", true},
+    MeosOverload{arguments838_37, "TBOOL", "Meos_tne_tgeo_geo_3", true},
+    MeosOverload{arguments838_38, "TBOOL", "Meos_tne_cbuffer_tcbuffer_0", true},
+    MeosOverload{arguments838_39, "TBOOL", "Meos_tne_tcbuffer_cbuffer_0", true},
+    MeosOverload{arguments838_40, "TBOOL", "Meos_tne_h3index_th3index_0", false},
+    MeosOverload{arguments838_41, "TBOOL", "Meos_tne_th3index_h3index_0", false},
+    MeosOverload{arguments838_42, "TBOOL", "Meos_tne_jsonb_tjsonb_0", true},
+    MeosOverload{arguments838_43, "TBOOL", "Meos_tne_tjsonb_jsonb_0", true},
+    MeosOverload{arguments838_44, "TBOOL", "Meos_tne_tnpoint_npoint_0", true},
+    MeosOverload{arguments838_45, "TBOOL", "Meos_tne_tnpoint_npoint_1", true},
+    MeosOverload{arguments838_46, "TBOOL", "Meos_tne_pcpoint_tpcpoint_0", true},
+    MeosOverload{arguments838_47, "TBOOL", "Meos_tne_tpcpoint_pcpoint_0", true},
+    MeosOverload{arguments838_48, "TBOOL", "Meos_tne_pcpatch_tpcpatch_0", true},
+    MeosOverload{arguments838_49, "TBOOL", "Meos_tne_tpcpatch_pcpatch_0", true},
+    MeosOverload{arguments838_50, "TBOOL", "Meos_tne_pose_tpose_0", true},
+    MeosOverload{arguments838_51, "TBOOL", "Meos_tne_tpose_pose_0", true},
+    MeosOverload{arguments838_52, "TBOOL", "Meos_tne_posechain_tposechain_0", true},
+    MeosOverload{arguments838_53, "TBOOL", "Meos_tne_tposechain_posechain_0", true},
+    MeosOverload{arguments838_54, "TBOOL", "Meos_tne_quadbin_tquadbin_0", false},
+    MeosOverload{arguments838_55, "TBOOL", "Meos_tne_tquadbin_quadbin_0", false},
+    MeosOverload{arguments838_56, "TBOOL", "Meos_tne_geo_trgeometry_0", true},
+    MeosOverload{arguments838_57, "TBOOL", "Meos_tne_trgeometry_geo_0", true},
+    MeosOverload{arguments838_58, "TBOOL", "Meos_tne_s2cell_ts2cell_0", false},
+    MeosOverload{arguments838_59, "TBOOL", "Meos_tne_ts2cell_s2cell_0", false}};
+constexpr std::array<std::string_view, 2> arguments839_0{"BOOLEAN", "TBOOL"};
+constexpr std::array<std::string_view, 2> arguments839_1{"TBOOL", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments839_2{"TBOOL", "TBOOL"};
+constexpr std::array<MeosOverload, 3> overloads839{
+    MeosOverload{arguments839_0, "TBOOL", "Meos_tor_bool_tbool_0", false},
+    MeosOverload{arguments839_1, "TBOOL", "Meos_tor_tbool_bool_0", false},
+    MeosOverload{arguments839_2, "TBOOL", "Meos_tor_tbool_tbool_0", true}};
+constexpr std::array<std::string_view, 2> arguments840_0{"FLOAT64", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments840_1{"INT32", "TINT"};
+constexpr std::array<std::string_view, 2> arguments840_2{"TFLOAT", "FLOAT64"};
+constexpr std::array<std::string_view, 2> arguments840_3{"TINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments840_4{"INT64", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments840_5{"TBIGINT", "INT64"};
+constexpr std::array<std::string_view, 2> arguments840_6{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments840_7{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments840_8{"TFLOAT", "TFLOAT"};
+constexpr std::array<MeosOverload, 9> overloads840{
+    MeosOverload{arguments840_0, "TFLOAT", "Meos_sub_float_tfloat_0", false},
+    MeosOverload{arguments840_1, "TINT", "Meos_sub_int_tint_0", false},
+    MeosOverload{arguments840_2, "TFLOAT", "Meos_sub_tfloat_float_0", false},
+    MeosOverload{arguments840_3, "TINT", "Meos_sub_tint_int_0", false},
+    MeosOverload{arguments840_4, "TBIGINT", "Meos_sub_bigint_tbigint_0", false},
+    MeosOverload{arguments840_5, "TBIGINT", "Meos_sub_tbigint_bigint_0", false},
+    MeosOverload{arguments840_6, "TBIGINT", "Meos_sub_tnumber_tnumber_0", true},
+    MeosOverload{arguments840_7, "TINT", "Meos_sub_tnumber_tnumber_1", true},
+    MeosOverload{arguments840_8, "TFLOAT", "Meos_sub_tnumber_tnumber_2", true}};
+constexpr std::array<std::string_view, 2> arguments841_0{"GEOMETRY", "TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_1{"GEOMETRY", "TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments841_2{"GEOGRAPHY", "TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments841_3{"TGEOMETRY", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_4{"TGEOMPOINT", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_5{"TGEOGPOINT", "GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments841_6{"TGEOMETRY", "TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_7{"GEOMETRY", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments841_8{"TCBUFFER", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_9{"CBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments841_10{"TCBUFFER", "CBUFFER"};
+constexpr std::array<std::string_view, 2> arguments841_11{"TCBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments841_12{"GEOMETRY", "TNPOINT"};
+constexpr std::array<std::string_view, 2> arguments841_13{"TNPOINT", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_14{"GEOMETRY", "TPCPOINT"};
+constexpr std::array<std::string_view, 2> arguments841_15{"TPCPOINT", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_16{"GEOMETRY", "TPCPATCH"};
+constexpr std::array<std::string_view, 2> arguments841_17{"TPCPATCH", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_18{"GEOMETRY", "TPOSE"};
+constexpr std::array<std::string_view, 2> arguments841_19{"TPOSE", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_20{"GEOMETRY", "TPOSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments841_21{"TPOSECHAIN", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_22{"GEOMETRY", "TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments841_23{"TQUADBIN", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_24{"TQUADBIN", "TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments841_25{"GEOMETRY", "TRGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_26{"TRGEOMETRY", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments841_27{"TRGEOMETRY", "TRGEOMETRY"};
+constexpr std::array<MeosOverload, 28> overloads841{
+    MeosOverload{arguments841_0, "TBOOL", "Meos_ttouches_geo_tgeo_0", true},
+    MeosOverload{arguments841_1, "TBOOL", "Meos_ttouches_geo_tgeo_1", true},
+    MeosOverload{arguments841_2, "TBOOL", "Meos_ttouches_geo_tgeo_2", true},
+    MeosOverload{arguments841_3, "TBOOL", "Meos_ttouches_tgeo_geo_0", true},
+    MeosOverload{arguments841_4, "TBOOL", "Meos_ttouches_tgeo_geo_1", true},
+    MeosOverload{arguments841_5, "TBOOL", "Meos_ttouches_tgeo_geo_2", true},
+    MeosOverload{arguments841_6, "TBOOL", "Meos_ttouches_tgeo_tgeo_0", true},
+    MeosOverload{arguments841_7, "TBOOL", "Meos_ttouches_geo_tcbuffer_0", true},
+    MeosOverload{arguments841_8, "TBOOL", "Meos_ttouches_tcbuffer_geo_0", true},
+    MeosOverload{arguments841_9, "TBOOL", "Meos_ttouches_cbuffer_tcbuffer_0", true},
+    MeosOverload{arguments841_10, "TBOOL", "Meos_ttouches_tcbuffer_cbuffer_0", true},
+    MeosOverload{arguments841_11, "TBOOL", "Meos_ttouches_tcbuffer_tcbuffer_0", true},
+    MeosOverload{arguments841_12, "TBOOL", "Meos_composition313", true},
+    MeosOverload{arguments841_13, "TBOOL", "Meos_composition314", true},
+    MeosOverload{arguments841_14, "TBOOL", "Meos_composition315", true},
+    MeosOverload{arguments841_15, "TBOOL", "Meos_composition316", true},
+    MeosOverload{arguments841_16, "TBOOL", "Meos_composition317", true},
+    MeosOverload{arguments841_17, "TBOOL", "Meos_composition318", true},
+    MeosOverload{arguments841_18, "TBOOL", "Meos_composition319", true},
+    MeosOverload{arguments841_19, "TBOOL", "Meos_composition320", true},
+    MeosOverload{arguments841_20, "TBOOL", "Meos_composition321", true},
+    MeosOverload{arguments841_21, "TBOOL", "Meos_composition322", true},
+    MeosOverload{arguments841_22, "TBOOL", "Meos_composition323", true},
+    MeosOverload{arguments841_23, "TBOOL", "Meos_composition324", true},
+    MeosOverload{arguments841_24, "TBOOL", "Meos_composition325", true},
+    MeosOverload{arguments841_25, "TBOOL", "Meos_composition326", true},
+    MeosOverload{arguments841_26, "TBOOL", "Meos_composition327", true},
+    MeosOverload{arguments841_27, "TBOOL", "Meos_composition328", true}};
+constexpr std::array<std::string_view, 2> arguments842_0{"INT64", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments842_1{"INT64", "TSTZSET"};
+constexpr std::array<std::string_view, 2> arguments842_2{"INT64", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments842_3{"INT64", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 1> arguments842_4{"TFLOAT"};
+constexpr std::array<std::string_view, 1> arguments842_5{"TINT"};
+constexpr std::array<std::string_view, 1> arguments842_6{"TH3INDEX"};
+constexpr std::array<std::string_view, 3> arguments842_7{"TJSONB", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments842_8{"TJSONB", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments842_9{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments842_10{"TS2CELL"};
+constexpr std::array<MeosOverload, 11> overloads842{
+    MeosOverload{arguments842_0, "TBIGINT", "Meos_tbigintinst_make_0", false},
+    MeosOverload{arguments842_1, "TBIGINT", "Meos_tbigintseq_from_base_tstzset_0", false},
+    MeosOverload{arguments842_2, "TBIGINT", "Meos_tbigintseq_from_base_tstzspan_0", false},
+    MeosOverload{arguments842_3, "TBIGINT", "Meos_tbigintseqset_from_base_tstzspanset_0", false},
+    MeosOverload{arguments842_4, "TBIGINT", "Meos_tfloat_to_tbigint_0", false},
+    MeosOverload{arguments842_5, "TBIGINT", "Meos_tint_to_tbigint_0", false},
+    MeosOverload{arguments842_6, "TBIGINT", "Meos_th3index_to_tbigint_0", false},
+    MeosOverload{arguments842_7, "TBIGINT", "Meos_tjsonb_to_tbigint_0", false},
+    MeosOverload{arguments842_8, "TBIGINT", "Meos_tjsonb_to_tbigint_0_2", false},
+    MeosOverload{arguments842_9, "TBIGINT", "Meos_tquadbin_to_tbigint_0", false},
+    MeosOverload{arguments842_10, "TBIGINT", "Meos_ts2cell_to_tbigint_0", false}};
+constexpr std::array<std::string_view, 1> arguments843_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads843{MeosOverload{arguments843_0, "TBIGINT", "Meos_temporal_from_wkb_50", false}};
 constexpr std::array<std::string_view, 1> arguments844_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads844{MeosOverload{arguments844_0, "TBIGINT", "Meos_tbigint_from_mfjson_0", false}};
+constexpr std::array<MeosOverload, 1> overloads844{MeosOverload{arguments844_0, "TBIGINT", "Meos_temporal_from_hexwkb_31", false}};
 constexpr std::array<std::string_view, 1> arguments845_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads845{MeosOverload{arguments845_0, "TBIGINT", "Meos_tbigint_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments846_0{"TBIGINT"};
-constexpr std::array<MeosOverload, 1> overloads846{MeosOverload{arguments846_0, "TBIGINT", "Meos_temporal_as_tinstant_16", false}};
-constexpr std::array<std::string_view, 4> arguments847_0{"TBIGINT_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments847_1{"TBIGINT_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments847_2{"TBIGINT_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments847_3{"TBIGINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments847_4{"TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments847_5{"TBIGINT", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads847{
-    MeosOverload{arguments847_0, "TBIGINT", "Meos_tsequence_make_17", false},
-    MeosOverload{arguments847_1, "TBIGINT", "Meos_tsequence_make_17_3", false},
-    MeosOverload{arguments847_2, "TBIGINT", "Meos_tsequence_make_17_2", false},
-    MeosOverload{arguments847_3, "TBIGINT", "Meos_tsequence_make_17_1", false},
-    MeosOverload{arguments847_4, "TBIGINT", "Meos_temporal_as_tsequence_32", false},
-    MeosOverload{arguments847_5, "TBIGINT", "Meos_temporal_as_tsequence_33", false}};
-constexpr std::array<std::string_view, 1> arguments848_0{"TBIGINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments848_1{"TBIGINT"};
-constexpr std::array<MeosOverload, 2> overloads848{
-    MeosOverload{arguments848_0, "TBIGINT", "Meos_tsequenceset_make_17", false},
-    MeosOverload{arguments848_1, "TBIGINT", "Meos_temporal_as_tsequenceset_28", false}};
-constexpr std::array<std::string_view, 2> arguments849_0{"BOOLEAN", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments849_1{"BOOLEAN", "TSTZSET"};
-constexpr std::array<std::string_view, 2> arguments849_2{"BOOLEAN", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments849_3{"BOOLEAN", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 3> arguments849_4{"TJSONB", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments849_5{"TJSONB", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads849{
-    MeosOverload{arguments849_0, "TBOOL", "Meos_tboolinst_make_0", false},
-    MeosOverload{arguments849_1, "TBOOL", "Meos_tboolseq_from_base_tstzset_0", false},
-    MeosOverload{arguments849_2, "TBOOL", "Meos_tboolseq_from_base_tstzspan_0", false},
-    MeosOverload{arguments849_3, "TBOOL", "Meos_tboolseqset_from_base_tstzspanset_0", false},
-    MeosOverload{arguments849_4, "TBOOL", "Meos_tjsonb_to_tbool_0", false},
-    MeosOverload{arguments849_5, "TBOOL", "Meos_tjsonb_to_tbool_0_2", false}};
-constexpr std::array<std::string_view, 1> arguments850_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads850{MeosOverload{arguments850_0, "TBOOL", "Meos_temporal_from_wkb_48", false}};
-constexpr std::array<std::string_view, 1> arguments851_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads851{MeosOverload{arguments851_0, "TBOOL", "Meos_temporal_from_hexwkb_29", false}};
+constexpr std::array<MeosOverload, 1> overloads845{MeosOverload{arguments845_0, "TBIGINT", "Meos_tbigint_from_mfjson_0", false}};
+constexpr std::array<std::string_view, 1> arguments846_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads846{MeosOverload{arguments846_0, "TBIGINT", "Meos_tbigint_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments847_0{"TBIGINT"};
+constexpr std::array<MeosOverload, 1> overloads847{MeosOverload{arguments847_0, "TBIGINT", "Meos_temporal_as_tinstant_16", false}};
+constexpr std::array<std::string_view, 4> arguments848_0{"TBIGINT_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments848_1{"TBIGINT_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments848_2{"TBIGINT_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments848_3{"TBIGINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments848_4{"TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments848_5{"TBIGINT", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads848{
+    MeosOverload{arguments848_0, "TBIGINT", "Meos_tsequence_make_17", false},
+    MeosOverload{arguments848_1, "TBIGINT", "Meos_tsequence_make_17_3", false},
+    MeosOverload{arguments848_2, "TBIGINT", "Meos_tsequence_make_17_2", false},
+    MeosOverload{arguments848_3, "TBIGINT", "Meos_tsequence_make_17_1", false},
+    MeosOverload{arguments848_4, "TBIGINT", "Meos_temporal_as_tsequence_32", false},
+    MeosOverload{arguments848_5, "TBIGINT", "Meos_temporal_as_tsequence_33", false}};
+constexpr std::array<std::string_view, 1> arguments849_0{"TBIGINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments849_1{"TBIGINT"};
+constexpr std::array<MeosOverload, 2> overloads849{
+    MeosOverload{arguments849_0, "TBIGINT", "Meos_tsequenceset_make_17", false},
+    MeosOverload{arguments849_1, "TBIGINT", "Meos_temporal_as_tsequenceset_28", false}};
+constexpr std::array<std::string_view, 2> arguments850_0{"BOOLEAN", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments850_1{"BOOLEAN", "TSTZSET"};
+constexpr std::array<std::string_view, 2> arguments850_2{"BOOLEAN", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments850_3{"BOOLEAN", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 3> arguments850_4{"TJSONB", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments850_5{"TJSONB", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads850{
+    MeosOverload{arguments850_0, "TBOOL", "Meos_tboolinst_make_0", false},
+    MeosOverload{arguments850_1, "TBOOL", "Meos_tboolseq_from_base_tstzset_0", false},
+    MeosOverload{arguments850_2, "TBOOL", "Meos_tboolseq_from_base_tstzspan_0", false},
+    MeosOverload{arguments850_3, "TBOOL", "Meos_tboolseqset_from_base_tstzspanset_0", false},
+    MeosOverload{arguments850_4, "TBOOL", "Meos_tjsonb_to_tbool_0", false},
+    MeosOverload{arguments850_5, "TBOOL", "Meos_tjsonb_to_tbool_0_2", false}};
+constexpr std::array<std::string_view, 1> arguments851_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads851{MeosOverload{arguments851_0, "TBOOL", "Meos_temporal_from_wkb_48", false}};
 constexpr std::array<std::string_view, 1> arguments852_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads852{MeosOverload{arguments852_0, "TBOOL", "Meos_tbool_from_mfjson_0", false}};
+constexpr std::array<MeosOverload, 1> overloads852{MeosOverload{arguments852_0, "TBOOL", "Meos_temporal_from_hexwkb_29", false}};
 constexpr std::array<std::string_view, 1> arguments853_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads853{MeosOverload{arguments853_0, "TBOOL", "Meos_tbool_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments854_0{"TBOOL"};
-constexpr std::array<MeosOverload, 1> overloads854{MeosOverload{arguments854_0, "TBOOL", "Meos_temporal_as_tinstant_14", false}};
-constexpr std::array<std::string_view, 4> arguments855_0{"TBOOL_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments855_1{"TBOOL_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments855_2{"TBOOL_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments855_3{"TBOOL_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments855_4{"TBOOL"};
-constexpr std::array<std::string_view, 2> arguments855_5{"TBOOL", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads855{
-    MeosOverload{arguments855_0, "TBOOL", "Meos_tsequence_make_15", false},
-    MeosOverload{arguments855_1, "TBOOL", "Meos_tsequence_make_15_3", false},
-    MeosOverload{arguments855_2, "TBOOL", "Meos_tsequence_make_15_2", false},
-    MeosOverload{arguments855_3, "TBOOL", "Meos_tsequence_make_15_1", false},
-    MeosOverload{arguments855_4, "TBOOL", "Meos_temporal_as_tsequence_28", false},
-    MeosOverload{arguments855_5, "TBOOL", "Meos_temporal_as_tsequence_29", false}};
-constexpr std::array<std::string_view, 1> arguments856_0{"TBOOL_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments856_1{"TBOOL"};
-constexpr std::array<MeosOverload, 2> overloads856{
-    MeosOverload{arguments856_0, "TBOOL", "Meos_tsequenceset_make_15", false},
-    MeosOverload{arguments856_1, "TBOOL", "Meos_temporal_as_tsequenceset_26", false}};
-constexpr std::array<std::string_view, 2> arguments857_0{"FLOAT64", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments857_1{"FLOAT64", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments857_2{"INT32", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments857_3{"INT64", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments857_4{"INT32", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments857_5{"INT64", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments857_6{"BIGINTSPAN", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments857_7{"INTSPAN", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments857_8{"FLOATSPAN", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments857_9{"BIGINTSPAN", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments857_10{"INTSPAN", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments857_11{"FLOATSPAN", "UINT64"};
-constexpr std::array<std::string_view, 1> arguments857_12{"FLOAT64"};
-constexpr std::array<std::string_view, 1> arguments857_13{"INT32"};
-constexpr std::array<std::string_view, 1> arguments857_14{"INT64"};
-constexpr std::array<std::string_view, 1> arguments857_15{"BIGINTSET"};
-constexpr std::array<std::string_view, 1> arguments857_16{"INTSET"};
-constexpr std::array<std::string_view, 1> arguments857_17{"FLOATSET"};
-constexpr std::array<std::string_view, 1> arguments857_18{"TSTZSET"};
-constexpr std::array<std::string_view, 1> arguments857_19{"BIGINTSPAN"};
-constexpr std::array<std::string_view, 1> arguments857_20{"INTSPAN"};
-constexpr std::array<std::string_view, 1> arguments857_21{"FLOATSPAN"};
-constexpr std::array<std::string_view, 1> arguments857_22{"TSTZSPAN"};
-constexpr std::array<std::string_view, 1> arguments857_23{"BIGINTSPANSET"};
-constexpr std::array<std::string_view, 1> arguments857_24{"INTSPANSET"};
-constexpr std::array<std::string_view, 1> arguments857_25{"FLOATSPANSET"};
-constexpr std::array<std::string_view, 1> arguments857_26{"TSTZSPANSET"};
-constexpr std::array<std::string_view, 1> arguments857_27{"UINT64"};
-constexpr std::array<std::string_view, 1> arguments857_28{"TINT"};
-constexpr std::array<std::string_view, 1> arguments857_29{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments857_30{"TFLOAT"};
-constexpr std::array<MeosOverload, 31> overloads857{
-    MeosOverload{arguments857_0, "TBOX", "Meos_float_timestamptz_to_tbox_0", false},
-    MeosOverload{arguments857_1, "TBOX", "Meos_float_tstzspan_to_tbox_0", false},
-    MeosOverload{arguments857_2, "TBOX", "Meos_int_timestamptz_to_tbox_0", false},
-    MeosOverload{arguments857_3, "TBOX", "Meos_bigint_timestamptz_to_tbox_0", false},
-    MeosOverload{arguments857_4, "TBOX", "Meos_int_tstzspan_to_tbox_0", false},
-    MeosOverload{arguments857_5, "TBOX", "Meos_bigint_tstzspan_to_tbox_0", false},
-    MeosOverload{arguments857_6, "TBOX", "Meos_numspan_tstzspan_to_tbox_0", false},
-    MeosOverload{arguments857_7, "TBOX", "Meos_numspan_tstzspan_to_tbox_1", false},
-    MeosOverload{arguments857_8, "TBOX", "Meos_numspan_tstzspan_to_tbox_2", false},
-    MeosOverload{arguments857_9, "TBOX", "Meos_numspan_timestamptz_to_tbox_0", false},
-    MeosOverload{arguments857_10, "TBOX", "Meos_numspan_timestamptz_to_tbox_1", false},
-    MeosOverload{arguments857_11, "TBOX", "Meos_numspan_timestamptz_to_tbox_2", false},
-    MeosOverload{arguments857_12, "TBOX", "Meos_float_to_tbox_0", false},
-    MeosOverload{arguments857_13, "TBOX", "Meos_int_to_tbox_0", false},
-    MeosOverload{arguments857_14, "TBOX", "Meos_bigint_to_tbox_0", false},
-    MeosOverload{arguments857_15, "TBOX", "Meos_set_to_tbox_0", false},
-    MeosOverload{arguments857_16, "TBOX", "Meos_set_to_tbox_1", false},
-    MeosOverload{arguments857_17, "TBOX", "Meos_set_to_tbox_2", false},
-    MeosOverload{arguments857_18, "TBOX", "Meos_set_to_tbox_3", false},
-    MeosOverload{arguments857_19, "TBOX", "Meos_span_to_tbox_0", false},
-    MeosOverload{arguments857_20, "TBOX", "Meos_span_to_tbox_1", false},
-    MeosOverload{arguments857_21, "TBOX", "Meos_span_to_tbox_2", false},
-    MeosOverload{arguments857_22, "TBOX", "Meos_span_to_tbox_3", false},
-    MeosOverload{arguments857_23, "TBOX", "Meos_spanset_to_tbox_0", false},
-    MeosOverload{arguments857_24, "TBOX", "Meos_spanset_to_tbox_1", false},
-    MeosOverload{arguments857_25, "TBOX", "Meos_spanset_to_tbox_2", false},
-    MeosOverload{arguments857_26, "TBOX", "Meos_spanset_to_tbox_3", false},
-    MeosOverload{arguments857_27, "TBOX", "Meos_timestamptz_to_tbox_0", false},
-    MeosOverload{arguments857_28, "TBOX", "Meos_tnumber_to_tbox_0", false},
-    MeosOverload{arguments857_29, "TBOX", "Meos_tnumber_to_tbox_1", false},
-    MeosOverload{arguments857_30, "TBOX", "Meos_tnumber_to_tbox_2", false}};
-constexpr std::array<std::string_view, 2> arguments858_0{"TBOX", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments858_1{"INTSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments858_2{"BIGINTSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments858_3{"FLOATSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments858_4{"TBOX", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments858_5{"TBOX", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments858_6{"TBOX", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments858_7{"TBOX", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments858_8{"TSTZSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments858_9{"TBOX", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments858_10{"TSTZSPANSET", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments858_11{"INTSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments858_12{"BIGINTSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments858_13{"FLOATSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments858_14{"TBOX", "TINT"};
-constexpr std::array<std::string_view, 2> arguments858_15{"TBOX", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments858_16{"TBOX", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments858_17{"TINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments858_18{"TBIGINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments858_19{"TFLOAT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments858_20{"TINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments858_21{"TBIGINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments858_22{"TFLOAT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments858_23{"TINT", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments858_24{"TBIGINT", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments858_25{"TFLOAT", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments858_26{"TINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments858_27{"TBIGINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments858_28{"TFLOAT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments858_29{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments858_30{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments858_31{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments858_32{"TSTZSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments858_33{"TSTZSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments858_34{"TSTZSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments858_35{"TSTZSPANSET", "TINT"};
-constexpr std::array<std::string_view, 2> arguments858_36{"TSTZSPANSET", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments858_37{"TSTZSPANSET", "TFLOAT"};
-constexpr std::array<MeosOverload, 38> overloads858{
-    MeosOverload{arguments858_0, "BOOLEAN", "Meos_adjacent_tbox_tbox_0", false},
-    MeosOverload{arguments858_1, "BOOLEAN", "Meos_adjacent_numspan_tbox_0", false},
-    MeosOverload{arguments858_2, "BOOLEAN", "Meos_adjacent_numspan_tbox_1", false},
-    MeosOverload{arguments858_3, "BOOLEAN", "Meos_adjacent_numspan_tbox_2", false},
-    MeosOverload{arguments858_4, "BOOLEAN", "Meos_adjacent_tbox_numspan_0", false},
-    MeosOverload{arguments858_5, "BOOLEAN", "Meos_adjacent_tbox_numspan_1", false},
-    MeosOverload{arguments858_6, "BOOLEAN", "Meos_adjacent_tbox_numspan_2", false},
-    MeosOverload{arguments858_7, "BOOLEAN", "Meos_adjacent_tbox_tstzspan_0", false},
-    MeosOverload{arguments858_8, "BOOLEAN", "Meos_adjacent_tstzspan_tbox_0", false},
-    MeosOverload{arguments858_9, "BOOLEAN", "Meos_adjacent_tbox_tstzspanset_0", false},
-    MeosOverload{arguments858_10, "BOOLEAN", "Meos_adjacent_tstzspanset_tbox_0", false},
-    MeosOverload{arguments858_11, "BOOLEAN", "Meos_adjacent_numspan_tnumber_0", false},
-    MeosOverload{arguments858_12, "BOOLEAN", "Meos_adjacent_numspan_tnumber_1", false},
-    MeosOverload{arguments858_13, "BOOLEAN", "Meos_adjacent_numspan_tnumber_2", false},
-    MeosOverload{arguments858_14, "BOOLEAN", "Meos_adjacent_tbox_tnumber_0", false},
-    MeosOverload{arguments858_15, "BOOLEAN", "Meos_adjacent_tbox_tnumber_1", false},
-    MeosOverload{arguments858_16, "BOOLEAN", "Meos_adjacent_tbox_tnumber_2", false},
-    MeosOverload{arguments858_17, "BOOLEAN", "Meos_adjacent_temporal_tstzspan_17", false},
-    MeosOverload{arguments858_18, "BOOLEAN", "Meos_adjacent_temporal_tstzspan_18", false},
-    MeosOverload{arguments858_19, "BOOLEAN", "Meos_adjacent_temporal_tstzspan_19", false},
-    MeosOverload{arguments858_20, "BOOLEAN", "Meos_adjacent_temporal_tstzspanset_17", false},
-    MeosOverload{arguments858_21, "BOOLEAN", "Meos_adjacent_temporal_tstzspanset_18", false},
-    MeosOverload{arguments858_22, "BOOLEAN", "Meos_adjacent_temporal_tstzspanset_19", false},
-    MeosOverload{arguments858_23, "BOOLEAN", "Meos_adjacent_tnumber_numspan_0", false},
-    MeosOverload{arguments858_24, "BOOLEAN", "Meos_adjacent_tnumber_numspan_1", false},
-    MeosOverload{arguments858_25, "BOOLEAN", "Meos_adjacent_tnumber_numspan_2", false},
-    MeosOverload{arguments858_26, "BOOLEAN", "Meos_adjacent_tnumber_tbox_0", false},
-    MeosOverload{arguments858_27, "BOOLEAN", "Meos_adjacent_tnumber_tbox_1", false},
-    MeosOverload{arguments858_28, "BOOLEAN", "Meos_adjacent_tnumber_tbox_2", false},
-    MeosOverload{arguments858_29, "BOOLEAN", "Meos_adjacent_tnumber_tnumber_0", false},
-    MeosOverload{arguments858_30, "BOOLEAN", "Meos_adjacent_tnumber_tnumber_1", false},
-    MeosOverload{arguments858_31, "BOOLEAN", "Meos_adjacent_tnumber_tnumber_2", false},
-    MeosOverload{arguments858_32, "BOOLEAN", "Meos_adjacent_tstzspan_temporal_17", false},
-    MeosOverload{arguments858_33, "BOOLEAN", "Meos_adjacent_tstzspan_temporal_18", false},
-    MeosOverload{arguments858_34, "BOOLEAN", "Meos_adjacent_tstzspan_temporal_19", false},
-    MeosOverload{arguments858_35, "BOOLEAN", "Meos_adjacent_tstzspanset_temporal_17", false},
-    MeosOverload{arguments858_36, "BOOLEAN", "Meos_adjacent_tstzspanset_temporal_18", false},
-    MeosOverload{arguments858_37, "BOOLEAN", "Meos_adjacent_tstzspanset_temporal_19", false}};
+constexpr std::array<MeosOverload, 1> overloads853{MeosOverload{arguments853_0, "TBOOL", "Meos_tbool_from_mfjson_0", false}};
+constexpr std::array<std::string_view, 1> arguments854_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads854{MeosOverload{arguments854_0, "TBOOL", "Meos_tbool_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments855_0{"TBOOL"};
+constexpr std::array<MeosOverload, 1> overloads855{MeosOverload{arguments855_0, "TBOOL", "Meos_temporal_as_tinstant_14", false}};
+constexpr std::array<std::string_view, 4> arguments856_0{"TBOOL_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments856_1{"TBOOL_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments856_2{"TBOOL_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments856_3{"TBOOL_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments856_4{"TBOOL"};
+constexpr std::array<std::string_view, 2> arguments856_5{"TBOOL", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads856{
+    MeosOverload{arguments856_0, "TBOOL", "Meos_tsequence_make_15", false},
+    MeosOverload{arguments856_1, "TBOOL", "Meos_tsequence_make_15_3", false},
+    MeosOverload{arguments856_2, "TBOOL", "Meos_tsequence_make_15_2", false},
+    MeosOverload{arguments856_3, "TBOOL", "Meos_tsequence_make_15_1", false},
+    MeosOverload{arguments856_4, "TBOOL", "Meos_temporal_as_tsequence_28", false},
+    MeosOverload{arguments856_5, "TBOOL", "Meos_temporal_as_tsequence_29", false}};
+constexpr std::array<std::string_view, 1> arguments857_0{"TBOOL_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments857_1{"TBOOL"};
+constexpr std::array<MeosOverload, 2> overloads857{
+    MeosOverload{arguments857_0, "TBOOL", "Meos_tsequenceset_make_15", false},
+    MeosOverload{arguments857_1, "TBOOL", "Meos_temporal_as_tsequenceset_26", false}};
+constexpr std::array<std::string_view, 2> arguments858_0{"FLOAT64", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments858_1{"FLOAT64", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments858_2{"INT32", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments858_3{"INT64", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments858_4{"INT32", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments858_5{"INT64", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments858_6{"BIGINTSPAN", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments858_7{"INTSPAN", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments858_8{"FLOATSPAN", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments858_9{"BIGINTSPAN", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments858_10{"INTSPAN", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments858_11{"FLOATSPAN", "UINT64"};
+constexpr std::array<std::string_view, 1> arguments858_12{"FLOAT64"};
+constexpr std::array<std::string_view, 1> arguments858_13{"INT32"};
+constexpr std::array<std::string_view, 1> arguments858_14{"INT64"};
+constexpr std::array<std::string_view, 1> arguments858_15{"BIGINTSET"};
+constexpr std::array<std::string_view, 1> arguments858_16{"INTSET"};
+constexpr std::array<std::string_view, 1> arguments858_17{"FLOATSET"};
+constexpr std::array<std::string_view, 1> arguments858_18{"TSTZSET"};
+constexpr std::array<std::string_view, 1> arguments858_19{"BIGINTSPAN"};
+constexpr std::array<std::string_view, 1> arguments858_20{"INTSPAN"};
+constexpr std::array<std::string_view, 1> arguments858_21{"FLOATSPAN"};
+constexpr std::array<std::string_view, 1> arguments858_22{"TSTZSPAN"};
+constexpr std::array<std::string_view, 1> arguments858_23{"BIGINTSPANSET"};
+constexpr std::array<std::string_view, 1> arguments858_24{"INTSPANSET"};
+constexpr std::array<std::string_view, 1> arguments858_25{"FLOATSPANSET"};
+constexpr std::array<std::string_view, 1> arguments858_26{"TSTZSPANSET"};
+constexpr std::array<std::string_view, 1> arguments858_27{"UINT64"};
+constexpr std::array<std::string_view, 1> arguments858_28{"TINT"};
+constexpr std::array<std::string_view, 1> arguments858_29{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments858_30{"TFLOAT"};
+constexpr std::array<MeosOverload, 31> overloads858{
+    MeosOverload{arguments858_0, "TBOX", "Meos_float_timestamptz_to_tbox_0", false},
+    MeosOverload{arguments858_1, "TBOX", "Meos_float_tstzspan_to_tbox_0", false},
+    MeosOverload{arguments858_2, "TBOX", "Meos_int_timestamptz_to_tbox_0", false},
+    MeosOverload{arguments858_3, "TBOX", "Meos_bigint_timestamptz_to_tbox_0", false},
+    MeosOverload{arguments858_4, "TBOX", "Meos_int_tstzspan_to_tbox_0", false},
+    MeosOverload{arguments858_5, "TBOX", "Meos_bigint_tstzspan_to_tbox_0", false},
+    MeosOverload{arguments858_6, "TBOX", "Meos_numspan_tstzspan_to_tbox_0", false},
+    MeosOverload{arguments858_7, "TBOX", "Meos_numspan_tstzspan_to_tbox_1", false},
+    MeosOverload{arguments858_8, "TBOX", "Meos_numspan_tstzspan_to_tbox_2", false},
+    MeosOverload{arguments858_9, "TBOX", "Meos_numspan_timestamptz_to_tbox_0", false},
+    MeosOverload{arguments858_10, "TBOX", "Meos_numspan_timestamptz_to_tbox_1", false},
+    MeosOverload{arguments858_11, "TBOX", "Meos_numspan_timestamptz_to_tbox_2", false},
+    MeosOverload{arguments858_12, "TBOX", "Meos_float_to_tbox_0", false},
+    MeosOverload{arguments858_13, "TBOX", "Meos_int_to_tbox_0", false},
+    MeosOverload{arguments858_14, "TBOX", "Meos_bigint_to_tbox_0", false},
+    MeosOverload{arguments858_15, "TBOX", "Meos_set_to_tbox_0", false},
+    MeosOverload{arguments858_16, "TBOX", "Meos_set_to_tbox_1", false},
+    MeosOverload{arguments858_17, "TBOX", "Meos_set_to_tbox_2", false},
+    MeosOverload{arguments858_18, "TBOX", "Meos_set_to_tbox_3", false},
+    MeosOverload{arguments858_19, "TBOX", "Meos_span_to_tbox_0", false},
+    MeosOverload{arguments858_20, "TBOX", "Meos_span_to_tbox_1", false},
+    MeosOverload{arguments858_21, "TBOX", "Meos_span_to_tbox_2", false},
+    MeosOverload{arguments858_22, "TBOX", "Meos_span_to_tbox_3", false},
+    MeosOverload{arguments858_23, "TBOX", "Meos_spanset_to_tbox_0", false},
+    MeosOverload{arguments858_24, "TBOX", "Meos_spanset_to_tbox_1", false},
+    MeosOverload{arguments858_25, "TBOX", "Meos_spanset_to_tbox_2", false},
+    MeosOverload{arguments858_26, "TBOX", "Meos_spanset_to_tbox_3", false},
+    MeosOverload{arguments858_27, "TBOX", "Meos_timestamptz_to_tbox_0", false},
+    MeosOverload{arguments858_28, "TBOX", "Meos_tnumber_to_tbox_0", false},
+    MeosOverload{arguments858_29, "TBOX", "Meos_tnumber_to_tbox_1", false},
+    MeosOverload{arguments858_30, "TBOX", "Meos_tnumber_to_tbox_2", false}};
 constexpr std::array<std::string_view, 2> arguments859_0{"TBOX", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments859_1{"TBOX", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments859_2{"TSTZSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments859_3{"TBOX", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments859_4{"TSTZSPANSET", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments859_5{"TBOX", "TINT"};
-constexpr std::array<std::string_view, 2> arguments859_6{"TBOX", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments859_7{"TBOX", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments859_8{"TINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments859_9{"TBIGINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments859_10{"TFLOAT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments859_11{"TINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments859_12{"TBIGINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments859_13{"TFLOAT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments859_14{"TINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments859_15{"TBIGINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments859_16{"TFLOAT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments859_17{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments859_18{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments859_19{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments859_20{"TSTZSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments859_21{"TSTZSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments859_22{"TSTZSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments859_23{"TSTZSPANSET", "TINT"};
-constexpr std::array<std::string_view, 2> arguments859_24{"TSTZSPANSET", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments859_25{"TSTZSPANSET", "TFLOAT"};
-constexpr std::array<MeosOverload, 26> overloads859{
-    MeosOverload{arguments859_0, "BOOLEAN", "Meos_after_tbox_tbox_0", false},
-    MeosOverload{arguments859_1, "BOOLEAN", "Meos_after_tbox_tstzspan_0", false},
-    MeosOverload{arguments859_2, "BOOLEAN", "Meos_after_tstzspan_tbox_0", false},
-    MeosOverload{arguments859_3, "BOOLEAN", "Meos_after_tbox_tstzspanset_0", false},
-    MeosOverload{arguments859_4, "BOOLEAN", "Meos_after_tstzspanset_tbox_0", false},
-    MeosOverload{arguments859_5, "BOOLEAN", "Meos_after_tbox_tnumber_0", false},
-    MeosOverload{arguments859_6, "BOOLEAN", "Meos_after_tbox_tnumber_1", false},
-    MeosOverload{arguments859_7, "BOOLEAN", "Meos_after_tbox_tnumber_2", false},
-    MeosOverload{arguments859_8, "BOOLEAN", "Meos_after_temporal_tstzspan_17", false},
-    MeosOverload{arguments859_9, "BOOLEAN", "Meos_after_temporal_tstzspan_18", false},
-    MeosOverload{arguments859_10, "BOOLEAN", "Meos_after_temporal_tstzspan_19", false},
-    MeosOverload{arguments859_11, "BOOLEAN", "Meos_after_temporal_tstzspanset_17", false},
-    MeosOverload{arguments859_12, "BOOLEAN", "Meos_after_temporal_tstzspanset_18", false},
-    MeosOverload{arguments859_13, "BOOLEAN", "Meos_after_temporal_tstzspanset_19", false},
-    MeosOverload{arguments859_14, "BOOLEAN", "Meos_after_tnumber_tbox_0", false},
-    MeosOverload{arguments859_15, "BOOLEAN", "Meos_after_tnumber_tbox_1", false},
-    MeosOverload{arguments859_16, "BOOLEAN", "Meos_after_tnumber_tbox_2", false},
-    MeosOverload{arguments859_17, "BOOLEAN", "Meos_after_tnumber_tnumber_0", false},
-    MeosOverload{arguments859_18, "BOOLEAN", "Meos_after_tnumber_tnumber_1", false},
-    MeosOverload{arguments859_19, "BOOLEAN", "Meos_after_tnumber_tnumber_2", false},
-    MeosOverload{arguments859_20, "BOOLEAN", "Meos_after_tstzspan_temporal_17", false},
-    MeosOverload{arguments859_21, "BOOLEAN", "Meos_after_tstzspan_temporal_18", false},
-    MeosOverload{arguments859_22, "BOOLEAN", "Meos_after_tstzspan_temporal_19", false},
-    MeosOverload{arguments859_23, "BOOLEAN", "Meos_after_tstzspanset_temporal_17", false},
-    MeosOverload{arguments859_24, "BOOLEAN", "Meos_after_tstzspanset_temporal_18", false},
-    MeosOverload{arguments859_25, "BOOLEAN", "Meos_after_tstzspanset_temporal_19", false}};
+constexpr std::array<std::string_view, 2> arguments859_1{"INTSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments859_2{"BIGINTSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments859_3{"FLOATSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments859_4{"TBOX", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments859_5{"TBOX", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments859_6{"TBOX", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments859_7{"TBOX", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments859_8{"TSTZSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments859_9{"TBOX", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments859_10{"TSTZSPANSET", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments859_11{"INTSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments859_12{"BIGINTSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments859_13{"FLOATSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments859_14{"TBOX", "TINT"};
+constexpr std::array<std::string_view, 2> arguments859_15{"TBOX", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments859_16{"TBOX", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments859_17{"TINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments859_18{"TBIGINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments859_19{"TFLOAT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments859_20{"TINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments859_21{"TBIGINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments859_22{"TFLOAT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments859_23{"TINT", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments859_24{"TBIGINT", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments859_25{"TFLOAT", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments859_26{"TINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments859_27{"TBIGINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments859_28{"TFLOAT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments859_29{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments859_30{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments859_31{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments859_32{"TSTZSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments859_33{"TSTZSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments859_34{"TSTZSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments859_35{"TSTZSPANSET", "TINT"};
+constexpr std::array<std::string_view, 2> arguments859_36{"TSTZSPANSET", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments859_37{"TSTZSPANSET", "TFLOAT"};
+constexpr std::array<MeosOverload, 38> overloads859{
+    MeosOverload{arguments859_0, "BOOLEAN", "Meos_adjacent_tbox_tbox_0", false},
+    MeosOverload{arguments859_1, "BOOLEAN", "Meos_adjacent_numspan_tbox_0", false},
+    MeosOverload{arguments859_2, "BOOLEAN", "Meos_adjacent_numspan_tbox_1", false},
+    MeosOverload{arguments859_3, "BOOLEAN", "Meos_adjacent_numspan_tbox_2", false},
+    MeosOverload{arguments859_4, "BOOLEAN", "Meos_adjacent_tbox_numspan_0", false},
+    MeosOverload{arguments859_5, "BOOLEAN", "Meos_adjacent_tbox_numspan_1", false},
+    MeosOverload{arguments859_6, "BOOLEAN", "Meos_adjacent_tbox_numspan_2", false},
+    MeosOverload{arguments859_7, "BOOLEAN", "Meos_adjacent_tbox_tstzspan_0", false},
+    MeosOverload{arguments859_8, "BOOLEAN", "Meos_adjacent_tstzspan_tbox_0", false},
+    MeosOverload{arguments859_9, "BOOLEAN", "Meos_adjacent_tbox_tstzspanset_0", false},
+    MeosOverload{arguments859_10, "BOOLEAN", "Meos_adjacent_tstzspanset_tbox_0", false},
+    MeosOverload{arguments859_11, "BOOLEAN", "Meos_adjacent_numspan_tnumber_0", false},
+    MeosOverload{arguments859_12, "BOOLEAN", "Meos_adjacent_numspan_tnumber_1", false},
+    MeosOverload{arguments859_13, "BOOLEAN", "Meos_adjacent_numspan_tnumber_2", false},
+    MeosOverload{arguments859_14, "BOOLEAN", "Meos_adjacent_tbox_tnumber_0", false},
+    MeosOverload{arguments859_15, "BOOLEAN", "Meos_adjacent_tbox_tnumber_1", false},
+    MeosOverload{arguments859_16, "BOOLEAN", "Meos_adjacent_tbox_tnumber_2", false},
+    MeosOverload{arguments859_17, "BOOLEAN", "Meos_adjacent_temporal_tstzspan_17", false},
+    MeosOverload{arguments859_18, "BOOLEAN", "Meos_adjacent_temporal_tstzspan_18", false},
+    MeosOverload{arguments859_19, "BOOLEAN", "Meos_adjacent_temporal_tstzspan_19", false},
+    MeosOverload{arguments859_20, "BOOLEAN", "Meos_adjacent_temporal_tstzspanset_17", false},
+    MeosOverload{arguments859_21, "BOOLEAN", "Meos_adjacent_temporal_tstzspanset_18", false},
+    MeosOverload{arguments859_22, "BOOLEAN", "Meos_adjacent_temporal_tstzspanset_19", false},
+    MeosOverload{arguments859_23, "BOOLEAN", "Meos_adjacent_tnumber_numspan_0", false},
+    MeosOverload{arguments859_24, "BOOLEAN", "Meos_adjacent_tnumber_numspan_1", false},
+    MeosOverload{arguments859_25, "BOOLEAN", "Meos_adjacent_tnumber_numspan_2", false},
+    MeosOverload{arguments859_26, "BOOLEAN", "Meos_adjacent_tnumber_tbox_0", false},
+    MeosOverload{arguments859_27, "BOOLEAN", "Meos_adjacent_tnumber_tbox_1", false},
+    MeosOverload{arguments859_28, "BOOLEAN", "Meos_adjacent_tnumber_tbox_2", false},
+    MeosOverload{arguments859_29, "BOOLEAN", "Meos_adjacent_tnumber_tnumber_0", false},
+    MeosOverload{arguments859_30, "BOOLEAN", "Meos_adjacent_tnumber_tnumber_1", false},
+    MeosOverload{arguments859_31, "BOOLEAN", "Meos_adjacent_tnumber_tnumber_2", false},
+    MeosOverload{arguments859_32, "BOOLEAN", "Meos_adjacent_tstzspan_temporal_17", false},
+    MeosOverload{arguments859_33, "BOOLEAN", "Meos_adjacent_tstzspan_temporal_18", false},
+    MeosOverload{arguments859_34, "BOOLEAN", "Meos_adjacent_tstzspan_temporal_19", false},
+    MeosOverload{arguments859_35, "BOOLEAN", "Meos_adjacent_tstzspanset_temporal_17", false},
+    MeosOverload{arguments859_36, "BOOLEAN", "Meos_adjacent_tstzspanset_temporal_18", false},
+    MeosOverload{arguments859_37, "BOOLEAN", "Meos_adjacent_tstzspanset_temporal_19", false}};
 constexpr std::array<std::string_view, 2> arguments860_0{"TBOX", "TBOX"};
 constexpr std::array<std::string_view, 2> arguments860_1{"TBOX", "TSTZSPAN"};
 constexpr std::array<std::string_view, 2> arguments860_2{"TSTZSPAN", "TBOX"};
@@ -16772,109 +16726,85 @@ constexpr std::array<std::string_view, 2> arguments860_23{"TSTZSPANSET", "TINT"}
 constexpr std::array<std::string_view, 2> arguments860_24{"TSTZSPANSET", "TBIGINT"};
 constexpr std::array<std::string_view, 2> arguments860_25{"TSTZSPANSET", "TFLOAT"};
 constexpr std::array<MeosOverload, 26> overloads860{
-    MeosOverload{arguments860_0, "BOOLEAN", "Meos_before_tbox_tbox_0", false},
-    MeosOverload{arguments860_1, "BOOLEAN", "Meos_before_tbox_tstzspan_0", false},
-    MeosOverload{arguments860_2, "BOOLEAN", "Meos_before_tstzspan_tbox_0", false},
-    MeosOverload{arguments860_3, "BOOLEAN", "Meos_before_tbox_tstzspanset_0", false},
-    MeosOverload{arguments860_4, "BOOLEAN", "Meos_before_tstzspanset_tbox_0", false},
-    MeosOverload{arguments860_5, "BOOLEAN", "Meos_before_tbox_tnumber_0", false},
-    MeosOverload{arguments860_6, "BOOLEAN", "Meos_before_tbox_tnumber_1", false},
-    MeosOverload{arguments860_7, "BOOLEAN", "Meos_before_tbox_tnumber_2", false},
-    MeosOverload{arguments860_8, "BOOLEAN", "Meos_before_temporal_tstzspan_17", false},
-    MeosOverload{arguments860_9, "BOOLEAN", "Meos_before_temporal_tstzspan_18", false},
-    MeosOverload{arguments860_10, "BOOLEAN", "Meos_before_temporal_tstzspan_19", false},
-    MeosOverload{arguments860_11, "BOOLEAN", "Meos_before_temporal_tstzspanset_17", false},
-    MeosOverload{arguments860_12, "BOOLEAN", "Meos_before_temporal_tstzspanset_18", false},
-    MeosOverload{arguments860_13, "BOOLEAN", "Meos_before_temporal_tstzspanset_19", false},
-    MeosOverload{arguments860_14, "BOOLEAN", "Meos_before_tnumber_tbox_0", false},
-    MeosOverload{arguments860_15, "BOOLEAN", "Meos_before_tnumber_tbox_1", false},
-    MeosOverload{arguments860_16, "BOOLEAN", "Meos_before_tnumber_tbox_2", false},
-    MeosOverload{arguments860_17, "BOOLEAN", "Meos_before_tnumber_tnumber_0", false},
-    MeosOverload{arguments860_18, "BOOLEAN", "Meos_before_tnumber_tnumber_1", false},
-    MeosOverload{arguments860_19, "BOOLEAN", "Meos_before_tnumber_tnumber_2", false},
-    MeosOverload{arguments860_20, "BOOLEAN", "Meos_before_tstzspan_temporal_17", false},
-    MeosOverload{arguments860_21, "BOOLEAN", "Meos_before_tstzspan_temporal_18", false},
-    MeosOverload{arguments860_22, "BOOLEAN", "Meos_before_tstzspan_temporal_19", false},
-    MeosOverload{arguments860_23, "BOOLEAN", "Meos_before_tstzspanset_temporal_17", false},
-    MeosOverload{arguments860_24, "BOOLEAN", "Meos_before_tstzspanset_temporal_18", false},
-    MeosOverload{arguments860_25, "BOOLEAN", "Meos_before_tstzspanset_temporal_19", false}};
+    MeosOverload{arguments860_0, "BOOLEAN", "Meos_after_tbox_tbox_0", false},
+    MeosOverload{arguments860_1, "BOOLEAN", "Meos_after_tbox_tstzspan_0", false},
+    MeosOverload{arguments860_2, "BOOLEAN", "Meos_after_tstzspan_tbox_0", false},
+    MeosOverload{arguments860_3, "BOOLEAN", "Meos_after_tbox_tstzspanset_0", false},
+    MeosOverload{arguments860_4, "BOOLEAN", "Meos_after_tstzspanset_tbox_0", false},
+    MeosOverload{arguments860_5, "BOOLEAN", "Meos_after_tbox_tnumber_0", false},
+    MeosOverload{arguments860_6, "BOOLEAN", "Meos_after_tbox_tnumber_1", false},
+    MeosOverload{arguments860_7, "BOOLEAN", "Meos_after_tbox_tnumber_2", false},
+    MeosOverload{arguments860_8, "BOOLEAN", "Meos_after_temporal_tstzspan_17", false},
+    MeosOverload{arguments860_9, "BOOLEAN", "Meos_after_temporal_tstzspan_18", false},
+    MeosOverload{arguments860_10, "BOOLEAN", "Meos_after_temporal_tstzspan_19", false},
+    MeosOverload{arguments860_11, "BOOLEAN", "Meos_after_temporal_tstzspanset_17", false},
+    MeosOverload{arguments860_12, "BOOLEAN", "Meos_after_temporal_tstzspanset_18", false},
+    MeosOverload{arguments860_13, "BOOLEAN", "Meos_after_temporal_tstzspanset_19", false},
+    MeosOverload{arguments860_14, "BOOLEAN", "Meos_after_tnumber_tbox_0", false},
+    MeosOverload{arguments860_15, "BOOLEAN", "Meos_after_tnumber_tbox_1", false},
+    MeosOverload{arguments860_16, "BOOLEAN", "Meos_after_tnumber_tbox_2", false},
+    MeosOverload{arguments860_17, "BOOLEAN", "Meos_after_tnumber_tnumber_0", false},
+    MeosOverload{arguments860_18, "BOOLEAN", "Meos_after_tnumber_tnumber_1", false},
+    MeosOverload{arguments860_19, "BOOLEAN", "Meos_after_tnumber_tnumber_2", false},
+    MeosOverload{arguments860_20, "BOOLEAN", "Meos_after_tstzspan_temporal_17", false},
+    MeosOverload{arguments860_21, "BOOLEAN", "Meos_after_tstzspan_temporal_18", false},
+    MeosOverload{arguments860_22, "BOOLEAN", "Meos_after_tstzspan_temporal_19", false},
+    MeosOverload{arguments860_23, "BOOLEAN", "Meos_after_tstzspanset_temporal_17", false},
+    MeosOverload{arguments860_24, "BOOLEAN", "Meos_after_tstzspanset_temporal_18", false},
+    MeosOverload{arguments860_25, "BOOLEAN", "Meos_after_tstzspanset_temporal_19", false}};
 constexpr std::array<std::string_view, 2> arguments861_0{"TBOX", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments861_1{"INTSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments861_2{"BIGINTSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments861_3{"FLOATSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments861_4{"TBOX", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments861_5{"TBOX", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments861_6{"TBOX", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments861_7{"TBOX", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments861_8{"TSTZSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments861_9{"TBOX", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments861_10{"TSTZSPANSET", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments861_11{"INTSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments861_12{"BIGINTSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments861_13{"FLOATSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments861_14{"TBOX", "TINT"};
-constexpr std::array<std::string_view, 2> arguments861_15{"TBOX", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments861_16{"TBOX", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments861_17{"TINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments861_18{"TBIGINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments861_19{"TFLOAT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments861_20{"TINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments861_21{"TBIGINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments861_22{"TFLOAT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments861_23{"TINT", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments861_24{"TBIGINT", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments861_25{"TFLOAT", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments861_26{"TINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments861_27{"TBIGINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments861_28{"TFLOAT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments861_29{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments861_30{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments861_31{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments861_32{"TSTZSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments861_33{"TSTZSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments861_34{"TSTZSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments861_35{"TSTZSPANSET", "TINT"};
-constexpr std::array<std::string_view, 2> arguments861_36{"TSTZSPANSET", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments861_37{"TSTZSPANSET", "TFLOAT"};
-constexpr std::array<MeosOverload, 38> overloads861{
-    MeosOverload{arguments861_0, "BOOLEAN", "Meos_contained_tbox_tbox_0", false},
-    MeosOverload{arguments861_1, "BOOLEAN", "Meos_contained_numspan_tbox_0", false},
-    MeosOverload{arguments861_2, "BOOLEAN", "Meos_contained_numspan_tbox_1", false},
-    MeosOverload{arguments861_3, "BOOLEAN", "Meos_contained_numspan_tbox_2", false},
-    MeosOverload{arguments861_4, "BOOLEAN", "Meos_contained_tbox_numspan_0", false},
-    MeosOverload{arguments861_5, "BOOLEAN", "Meos_contained_tbox_numspan_1", false},
-    MeosOverload{arguments861_6, "BOOLEAN", "Meos_contained_tbox_numspan_2", false},
-    MeosOverload{arguments861_7, "BOOLEAN", "Meos_contained_tbox_tstzspan_0", false},
-    MeosOverload{arguments861_8, "BOOLEAN", "Meos_contained_tstzspan_tbox_0", false},
-    MeosOverload{arguments861_9, "BOOLEAN", "Meos_contained_tbox_tstzspanset_0", false},
-    MeosOverload{arguments861_10, "BOOLEAN", "Meos_contained_tstzspanset_tbox_0", false},
-    MeosOverload{arguments861_11, "BOOLEAN", "Meos_contained_numspan_tnumber_0", false},
-    MeosOverload{arguments861_12, "BOOLEAN", "Meos_contained_numspan_tnumber_1", false},
-    MeosOverload{arguments861_13, "BOOLEAN", "Meos_contained_numspan_tnumber_2", false},
-    MeosOverload{arguments861_14, "BOOLEAN", "Meos_contained_tbox_tnumber_0", false},
-    MeosOverload{arguments861_15, "BOOLEAN", "Meos_contained_tbox_tnumber_1", false},
-    MeosOverload{arguments861_16, "BOOLEAN", "Meos_contained_tbox_tnumber_2", false},
-    MeosOverload{arguments861_17, "BOOLEAN", "Meos_contained_temporal_tstzspan_17", false},
-    MeosOverload{arguments861_18, "BOOLEAN", "Meos_contained_temporal_tstzspan_18", false},
-    MeosOverload{arguments861_19, "BOOLEAN", "Meos_contained_temporal_tstzspan_19", false},
-    MeosOverload{arguments861_20, "BOOLEAN", "Meos_contained_temporal_tstzspanset_17", false},
-    MeosOverload{arguments861_21, "BOOLEAN", "Meos_contained_temporal_tstzspanset_18", false},
-    MeosOverload{arguments861_22, "BOOLEAN", "Meos_contained_temporal_tstzspanset_19", false},
-    MeosOverload{arguments861_23, "BOOLEAN", "Meos_contained_tnumber_numspan_0", false},
-    MeosOverload{arguments861_24, "BOOLEAN", "Meos_contained_tnumber_numspan_1", false},
-    MeosOverload{arguments861_25, "BOOLEAN", "Meos_contained_tnumber_numspan_2", false},
-    MeosOverload{arguments861_26, "BOOLEAN", "Meos_contained_tnumber_tbox_0", false},
-    MeosOverload{arguments861_27, "BOOLEAN", "Meos_contained_tnumber_tbox_1", false},
-    MeosOverload{arguments861_28, "BOOLEAN", "Meos_contained_tnumber_tbox_2", false},
-    MeosOverload{arguments861_29, "BOOLEAN", "Meos_contained_tnumber_tnumber_0", false},
-    MeosOverload{arguments861_30, "BOOLEAN", "Meos_contained_tnumber_tnumber_1", false},
-    MeosOverload{arguments861_31, "BOOLEAN", "Meos_contained_tnumber_tnumber_2", false},
-    MeosOverload{arguments861_32, "BOOLEAN", "Meos_contained_tstzspan_temporal_17", false},
-    MeosOverload{arguments861_33, "BOOLEAN", "Meos_contained_tstzspan_temporal_18", false},
-    MeosOverload{arguments861_34, "BOOLEAN", "Meos_contained_tstzspan_temporal_19", false},
-    MeosOverload{arguments861_35, "BOOLEAN", "Meos_contained_tstzspanset_temporal_17", false},
-    MeosOverload{arguments861_36, "BOOLEAN", "Meos_contained_tstzspanset_temporal_18", false},
-    MeosOverload{arguments861_37, "BOOLEAN", "Meos_contained_tstzspanset_temporal_19", false}};
+constexpr std::array<std::string_view, 2> arguments861_1{"TBOX", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments861_2{"TSTZSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments861_3{"TBOX", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments861_4{"TSTZSPANSET", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments861_5{"TBOX", "TINT"};
+constexpr std::array<std::string_view, 2> arguments861_6{"TBOX", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments861_7{"TBOX", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments861_8{"TINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments861_9{"TBIGINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments861_10{"TFLOAT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments861_11{"TINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments861_12{"TBIGINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments861_13{"TFLOAT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments861_14{"TINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments861_15{"TBIGINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments861_16{"TFLOAT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments861_17{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments861_18{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments861_19{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments861_20{"TSTZSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments861_21{"TSTZSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments861_22{"TSTZSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments861_23{"TSTZSPANSET", "TINT"};
+constexpr std::array<std::string_view, 2> arguments861_24{"TSTZSPANSET", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments861_25{"TSTZSPANSET", "TFLOAT"};
+constexpr std::array<MeosOverload, 26> overloads861{
+    MeosOverload{arguments861_0, "BOOLEAN", "Meos_before_tbox_tbox_0", false},
+    MeosOverload{arguments861_1, "BOOLEAN", "Meos_before_tbox_tstzspan_0", false},
+    MeosOverload{arguments861_2, "BOOLEAN", "Meos_before_tstzspan_tbox_0", false},
+    MeosOverload{arguments861_3, "BOOLEAN", "Meos_before_tbox_tstzspanset_0", false},
+    MeosOverload{arguments861_4, "BOOLEAN", "Meos_before_tstzspanset_tbox_0", false},
+    MeosOverload{arguments861_5, "BOOLEAN", "Meos_before_tbox_tnumber_0", false},
+    MeosOverload{arguments861_6, "BOOLEAN", "Meos_before_tbox_tnumber_1", false},
+    MeosOverload{arguments861_7, "BOOLEAN", "Meos_before_tbox_tnumber_2", false},
+    MeosOverload{arguments861_8, "BOOLEAN", "Meos_before_temporal_tstzspan_17", false},
+    MeosOverload{arguments861_9, "BOOLEAN", "Meos_before_temporal_tstzspan_18", false},
+    MeosOverload{arguments861_10, "BOOLEAN", "Meos_before_temporal_tstzspan_19", false},
+    MeosOverload{arguments861_11, "BOOLEAN", "Meos_before_temporal_tstzspanset_17", false},
+    MeosOverload{arguments861_12, "BOOLEAN", "Meos_before_temporal_tstzspanset_18", false},
+    MeosOverload{arguments861_13, "BOOLEAN", "Meos_before_temporal_tstzspanset_19", false},
+    MeosOverload{arguments861_14, "BOOLEAN", "Meos_before_tnumber_tbox_0", false},
+    MeosOverload{arguments861_15, "BOOLEAN", "Meos_before_tnumber_tbox_1", false},
+    MeosOverload{arguments861_16, "BOOLEAN", "Meos_before_tnumber_tbox_2", false},
+    MeosOverload{arguments861_17, "BOOLEAN", "Meos_before_tnumber_tnumber_0", false},
+    MeosOverload{arguments861_18, "BOOLEAN", "Meos_before_tnumber_tnumber_1", false},
+    MeosOverload{arguments861_19, "BOOLEAN", "Meos_before_tnumber_tnumber_2", false},
+    MeosOverload{arguments861_20, "BOOLEAN", "Meos_before_tstzspan_temporal_17", false},
+    MeosOverload{arguments861_21, "BOOLEAN", "Meos_before_tstzspan_temporal_18", false},
+    MeosOverload{arguments861_22, "BOOLEAN", "Meos_before_tstzspan_temporal_19", false},
+    MeosOverload{arguments861_23, "BOOLEAN", "Meos_before_tstzspanset_temporal_17", false},
+    MeosOverload{arguments861_24, "BOOLEAN", "Meos_before_tstzspanset_temporal_18", false},
+    MeosOverload{arguments861_25, "BOOLEAN", "Meos_before_tstzspanset_temporal_19", false}};
 constexpr std::array<std::string_view, 2> arguments862_0{"TBOX", "TBOX"};
 constexpr std::array<std::string_view, 2> arguments862_1{"INTSPAN", "TBOX"};
 constexpr std::array<std::string_view, 2> arguments862_2{"BIGINTSPAN", "TBOX"};
@@ -16914,154 +16844,178 @@ constexpr std::array<std::string_view, 2> arguments862_35{"TSTZSPANSET", "TINT"}
 constexpr std::array<std::string_view, 2> arguments862_36{"TSTZSPANSET", "TBIGINT"};
 constexpr std::array<std::string_view, 2> arguments862_37{"TSTZSPANSET", "TFLOAT"};
 constexpr std::array<MeosOverload, 38> overloads862{
-    MeosOverload{arguments862_0, "BOOLEAN", "Meos_contains_tbox_tbox_0", false},
-    MeosOverload{arguments862_1, "BOOLEAN", "Meos_contains_numspan_tbox_0", false},
-    MeosOverload{arguments862_2, "BOOLEAN", "Meos_contains_numspan_tbox_1", false},
-    MeosOverload{arguments862_3, "BOOLEAN", "Meos_contains_numspan_tbox_2", false},
-    MeosOverload{arguments862_4, "BOOLEAN", "Meos_contains_tbox_numspan_0", false},
-    MeosOverload{arguments862_5, "BOOLEAN", "Meos_contains_tbox_numspan_1", false},
-    MeosOverload{arguments862_6, "BOOLEAN", "Meos_contains_tbox_numspan_2", false},
-    MeosOverload{arguments862_7, "BOOLEAN", "Meos_contains_tbox_tstzspan_0", false},
-    MeosOverload{arguments862_8, "BOOLEAN", "Meos_contains_tstzspan_tbox_0", false},
-    MeosOverload{arguments862_9, "BOOLEAN", "Meos_contains_tbox_tstzspanset_0", false},
-    MeosOverload{arguments862_10, "BOOLEAN", "Meos_contains_tstzspanset_tbox_0", false},
-    MeosOverload{arguments862_11, "BOOLEAN", "Meos_contains_numspan_tnumber_0", false},
-    MeosOverload{arguments862_12, "BOOLEAN", "Meos_contains_numspan_tnumber_1", false},
-    MeosOverload{arguments862_13, "BOOLEAN", "Meos_contains_numspan_tnumber_2", false},
-    MeosOverload{arguments862_14, "BOOLEAN", "Meos_contains_tbox_tnumber_0", false},
-    MeosOverload{arguments862_15, "BOOLEAN", "Meos_contains_tbox_tnumber_1", false},
-    MeosOverload{arguments862_16, "BOOLEAN", "Meos_contains_tbox_tnumber_2", false},
-    MeosOverload{arguments862_17, "BOOLEAN", "Meos_contains_temporal_tstzspan_17", false},
-    MeosOverload{arguments862_18, "BOOLEAN", "Meos_contains_temporal_tstzspan_18", false},
-    MeosOverload{arguments862_19, "BOOLEAN", "Meos_contains_temporal_tstzspan_19", false},
-    MeosOverload{arguments862_20, "BOOLEAN", "Meos_contains_temporal_tstzspanset_17", false},
-    MeosOverload{arguments862_21, "BOOLEAN", "Meos_contains_temporal_tstzspanset_18", false},
-    MeosOverload{arguments862_22, "BOOLEAN", "Meos_contains_temporal_tstzspanset_19", false},
-    MeosOverload{arguments862_23, "BOOLEAN", "Meos_contains_tnumber_numspan_0", false},
-    MeosOverload{arguments862_24, "BOOLEAN", "Meos_contains_tnumber_numspan_1", false},
-    MeosOverload{arguments862_25, "BOOLEAN", "Meos_contains_tnumber_numspan_2", false},
-    MeosOverload{arguments862_26, "BOOLEAN", "Meos_contains_tnumber_tbox_0", false},
-    MeosOverload{arguments862_27, "BOOLEAN", "Meos_contains_tnumber_tbox_1", false},
-    MeosOverload{arguments862_28, "BOOLEAN", "Meos_contains_tnumber_tbox_2", false},
-    MeosOverload{arguments862_29, "BOOLEAN", "Meos_contains_tnumber_tnumber_0", false},
-    MeosOverload{arguments862_30, "BOOLEAN", "Meos_contains_tnumber_tnumber_1", false},
-    MeosOverload{arguments862_31, "BOOLEAN", "Meos_contains_tnumber_tnumber_2", false},
-    MeosOverload{arguments862_32, "BOOLEAN", "Meos_contains_tstzspan_temporal_17", false},
-    MeosOverload{arguments862_33, "BOOLEAN", "Meos_contains_tstzspan_temporal_18", false},
-    MeosOverload{arguments862_34, "BOOLEAN", "Meos_contains_tstzspan_temporal_19", false},
-    MeosOverload{arguments862_35, "BOOLEAN", "Meos_contains_tstzspanset_temporal_17", false},
-    MeosOverload{arguments862_36, "BOOLEAN", "Meos_contains_tstzspanset_temporal_18", false},
-    MeosOverload{arguments862_37, "BOOLEAN", "Meos_contains_tstzspanset_temporal_19", false}};
-constexpr std::array<std::string_view, 1> arguments863_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads863{MeosOverload{arguments863_0, "TBOX", "Meos_tbox_from_wkb_1", false}};
-constexpr std::array<std::string_view, 1> arguments864_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads864{MeosOverload{arguments864_0, "TBOX", "Meos_tbox_from_hexwkb_0", false}};
+    MeosOverload{arguments862_0, "BOOLEAN", "Meos_contained_tbox_tbox_0", false},
+    MeosOverload{arguments862_1, "BOOLEAN", "Meos_contained_numspan_tbox_0", false},
+    MeosOverload{arguments862_2, "BOOLEAN", "Meos_contained_numspan_tbox_1", false},
+    MeosOverload{arguments862_3, "BOOLEAN", "Meos_contained_numspan_tbox_2", false},
+    MeosOverload{arguments862_4, "BOOLEAN", "Meos_contained_tbox_numspan_0", false},
+    MeosOverload{arguments862_5, "BOOLEAN", "Meos_contained_tbox_numspan_1", false},
+    MeosOverload{arguments862_6, "BOOLEAN", "Meos_contained_tbox_numspan_2", false},
+    MeosOverload{arguments862_7, "BOOLEAN", "Meos_contained_tbox_tstzspan_0", false},
+    MeosOverload{arguments862_8, "BOOLEAN", "Meos_contained_tstzspan_tbox_0", false},
+    MeosOverload{arguments862_9, "BOOLEAN", "Meos_contained_tbox_tstzspanset_0", false},
+    MeosOverload{arguments862_10, "BOOLEAN", "Meos_contained_tstzspanset_tbox_0", false},
+    MeosOverload{arguments862_11, "BOOLEAN", "Meos_contained_numspan_tnumber_0", false},
+    MeosOverload{arguments862_12, "BOOLEAN", "Meos_contained_numspan_tnumber_1", false},
+    MeosOverload{arguments862_13, "BOOLEAN", "Meos_contained_numspan_tnumber_2", false},
+    MeosOverload{arguments862_14, "BOOLEAN", "Meos_contained_tbox_tnumber_0", false},
+    MeosOverload{arguments862_15, "BOOLEAN", "Meos_contained_tbox_tnumber_1", false},
+    MeosOverload{arguments862_16, "BOOLEAN", "Meos_contained_tbox_tnumber_2", false},
+    MeosOverload{arguments862_17, "BOOLEAN", "Meos_contained_temporal_tstzspan_17", false},
+    MeosOverload{arguments862_18, "BOOLEAN", "Meos_contained_temporal_tstzspan_18", false},
+    MeosOverload{arguments862_19, "BOOLEAN", "Meos_contained_temporal_tstzspan_19", false},
+    MeosOverload{arguments862_20, "BOOLEAN", "Meos_contained_temporal_tstzspanset_17", false},
+    MeosOverload{arguments862_21, "BOOLEAN", "Meos_contained_temporal_tstzspanset_18", false},
+    MeosOverload{arguments862_22, "BOOLEAN", "Meos_contained_temporal_tstzspanset_19", false},
+    MeosOverload{arguments862_23, "BOOLEAN", "Meos_contained_tnumber_numspan_0", false},
+    MeosOverload{arguments862_24, "BOOLEAN", "Meos_contained_tnumber_numspan_1", false},
+    MeosOverload{arguments862_25, "BOOLEAN", "Meos_contained_tnumber_numspan_2", false},
+    MeosOverload{arguments862_26, "BOOLEAN", "Meos_contained_tnumber_tbox_0", false},
+    MeosOverload{arguments862_27, "BOOLEAN", "Meos_contained_tnumber_tbox_1", false},
+    MeosOverload{arguments862_28, "BOOLEAN", "Meos_contained_tnumber_tbox_2", false},
+    MeosOverload{arguments862_29, "BOOLEAN", "Meos_contained_tnumber_tnumber_0", false},
+    MeosOverload{arguments862_30, "BOOLEAN", "Meos_contained_tnumber_tnumber_1", false},
+    MeosOverload{arguments862_31, "BOOLEAN", "Meos_contained_tnumber_tnumber_2", false},
+    MeosOverload{arguments862_32, "BOOLEAN", "Meos_contained_tstzspan_temporal_17", false},
+    MeosOverload{arguments862_33, "BOOLEAN", "Meos_contained_tstzspan_temporal_18", false},
+    MeosOverload{arguments862_34, "BOOLEAN", "Meos_contained_tstzspan_temporal_19", false},
+    MeosOverload{arguments862_35, "BOOLEAN", "Meos_contained_tstzspanset_temporal_17", false},
+    MeosOverload{arguments862_36, "BOOLEAN", "Meos_contained_tstzspanset_temporal_18", false},
+    MeosOverload{arguments862_37, "BOOLEAN", "Meos_contained_tstzspanset_temporal_19", false}};
+constexpr std::array<std::string_view, 2> arguments863_0{"TBOX", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments863_1{"INTSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments863_2{"BIGINTSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments863_3{"FLOATSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments863_4{"TBOX", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments863_5{"TBOX", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments863_6{"TBOX", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments863_7{"TBOX", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments863_8{"TSTZSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments863_9{"TBOX", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments863_10{"TSTZSPANSET", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments863_11{"INTSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments863_12{"BIGINTSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments863_13{"FLOATSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments863_14{"TBOX", "TINT"};
+constexpr std::array<std::string_view, 2> arguments863_15{"TBOX", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments863_16{"TBOX", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments863_17{"TINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments863_18{"TBIGINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments863_19{"TFLOAT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments863_20{"TINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments863_21{"TBIGINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments863_22{"TFLOAT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments863_23{"TINT", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments863_24{"TBIGINT", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments863_25{"TFLOAT", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments863_26{"TINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments863_27{"TBIGINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments863_28{"TFLOAT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments863_29{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments863_30{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments863_31{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments863_32{"TSTZSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments863_33{"TSTZSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments863_34{"TSTZSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments863_35{"TSTZSPANSET", "TINT"};
+constexpr std::array<std::string_view, 2> arguments863_36{"TSTZSPANSET", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments863_37{"TSTZSPANSET", "TFLOAT"};
+constexpr std::array<MeosOverload, 38> overloads863{
+    MeosOverload{arguments863_0, "BOOLEAN", "Meos_contains_tbox_tbox_0", false},
+    MeosOverload{arguments863_1, "BOOLEAN", "Meos_contains_numspan_tbox_0", false},
+    MeosOverload{arguments863_2, "BOOLEAN", "Meos_contains_numspan_tbox_1", false},
+    MeosOverload{arguments863_3, "BOOLEAN", "Meos_contains_numspan_tbox_2", false},
+    MeosOverload{arguments863_4, "BOOLEAN", "Meos_contains_tbox_numspan_0", false},
+    MeosOverload{arguments863_5, "BOOLEAN", "Meos_contains_tbox_numspan_1", false},
+    MeosOverload{arguments863_6, "BOOLEAN", "Meos_contains_tbox_numspan_2", false},
+    MeosOverload{arguments863_7, "BOOLEAN", "Meos_contains_tbox_tstzspan_0", false},
+    MeosOverload{arguments863_8, "BOOLEAN", "Meos_contains_tstzspan_tbox_0", false},
+    MeosOverload{arguments863_9, "BOOLEAN", "Meos_contains_tbox_tstzspanset_0", false},
+    MeosOverload{arguments863_10, "BOOLEAN", "Meos_contains_tstzspanset_tbox_0", false},
+    MeosOverload{arguments863_11, "BOOLEAN", "Meos_contains_numspan_tnumber_0", false},
+    MeosOverload{arguments863_12, "BOOLEAN", "Meos_contains_numspan_tnumber_1", false},
+    MeosOverload{arguments863_13, "BOOLEAN", "Meos_contains_numspan_tnumber_2", false},
+    MeosOverload{arguments863_14, "BOOLEAN", "Meos_contains_tbox_tnumber_0", false},
+    MeosOverload{arguments863_15, "BOOLEAN", "Meos_contains_tbox_tnumber_1", false},
+    MeosOverload{arguments863_16, "BOOLEAN", "Meos_contains_tbox_tnumber_2", false},
+    MeosOverload{arguments863_17, "BOOLEAN", "Meos_contains_temporal_tstzspan_17", false},
+    MeosOverload{arguments863_18, "BOOLEAN", "Meos_contains_temporal_tstzspan_18", false},
+    MeosOverload{arguments863_19, "BOOLEAN", "Meos_contains_temporal_tstzspan_19", false},
+    MeosOverload{arguments863_20, "BOOLEAN", "Meos_contains_temporal_tstzspanset_17", false},
+    MeosOverload{arguments863_21, "BOOLEAN", "Meos_contains_temporal_tstzspanset_18", false},
+    MeosOverload{arguments863_22, "BOOLEAN", "Meos_contains_temporal_tstzspanset_19", false},
+    MeosOverload{arguments863_23, "BOOLEAN", "Meos_contains_tnumber_numspan_0", false},
+    MeosOverload{arguments863_24, "BOOLEAN", "Meos_contains_tnumber_numspan_1", false},
+    MeosOverload{arguments863_25, "BOOLEAN", "Meos_contains_tnumber_numspan_2", false},
+    MeosOverload{arguments863_26, "BOOLEAN", "Meos_contains_tnumber_tbox_0", false},
+    MeosOverload{arguments863_27, "BOOLEAN", "Meos_contains_tnumber_tbox_1", false},
+    MeosOverload{arguments863_28, "BOOLEAN", "Meos_contains_tnumber_tbox_2", false},
+    MeosOverload{arguments863_29, "BOOLEAN", "Meos_contains_tnumber_tnumber_0", false},
+    MeosOverload{arguments863_30, "BOOLEAN", "Meos_contains_tnumber_tnumber_1", false},
+    MeosOverload{arguments863_31, "BOOLEAN", "Meos_contains_tnumber_tnumber_2", false},
+    MeosOverload{arguments863_32, "BOOLEAN", "Meos_contains_tstzspan_temporal_17", false},
+    MeosOverload{arguments863_33, "BOOLEAN", "Meos_contains_tstzspan_temporal_18", false},
+    MeosOverload{arguments863_34, "BOOLEAN", "Meos_contains_tstzspan_temporal_19", false},
+    MeosOverload{arguments863_35, "BOOLEAN", "Meos_contains_tstzspanset_temporal_17", false},
+    MeosOverload{arguments863_36, "BOOLEAN", "Meos_contains_tstzspanset_temporal_18", false},
+    MeosOverload{arguments863_37, "BOOLEAN", "Meos_contains_tstzspanset_temporal_19", false}};
+constexpr std::array<std::string_view, 1> arguments864_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads864{MeosOverload{arguments864_0, "TBOX", "Meos_tbox_from_wkb_1", false}};
 constexpr std::array<std::string_view, 1> arguments865_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads865{MeosOverload{arguments865_0, "TBOX", "Meos_tbox_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments866_0{"TBOX"};
-constexpr std::array<MeosOverload, 1> overloads866{MeosOverload{arguments866_0, "INT32", "Meos_tbox_hash_0", false}};
-constexpr std::array<std::string_view, 2> arguments867_0{"TBOX", "INT64"};
-constexpr std::array<MeosOverload, 1> overloads867{MeosOverload{arguments867_0, "INT64", "Meos_tbox_hash_extended_0", false}};
-constexpr std::array<std::string_view, 2> arguments868_0{"TBOX", "TBOX"};
-constexpr std::array<MeosOverload, 1> overloads868{MeosOverload{arguments868_0, "TBOX", "Meos_intersection_tbox_tbox_0", true}};
+constexpr std::array<MeosOverload, 1> overloads865{MeosOverload{arguments865_0, "TBOX", "Meos_tbox_from_hexwkb_0", false}};
+constexpr std::array<std::string_view, 1> arguments866_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads866{MeosOverload{arguments866_0, "TBOX", "Meos_tbox_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments867_0{"TBOX"};
+constexpr std::array<MeosOverload, 1> overloads867{MeosOverload{arguments867_0, "INT32", "Meos_tbox_hash_0", false}};
+constexpr std::array<std::string_view, 2> arguments868_0{"TBOX", "INT64"};
+constexpr std::array<MeosOverload, 1> overloads868{MeosOverload{arguments868_0, "INT64", "Meos_tbox_hash_extended_0", false}};
 constexpr std::array<std::string_view, 2> arguments869_0{"TBOX", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments869_1{"INTSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments869_2{"BIGINTSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments869_3{"FLOATSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments869_4{"TBOX", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments869_5{"TBOX", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments869_6{"TBOX", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments869_7{"TBOX", "TINT"};
-constexpr std::array<std::string_view, 2> arguments869_8{"TBOX", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments869_9{"TBOX", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments869_10{"INTSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments869_11{"BIGINTSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments869_12{"FLOATSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments869_13{"TINT", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments869_14{"TBIGINT", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments869_15{"TFLOAT", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments869_16{"TINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments869_17{"TBIGINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments869_18{"TFLOAT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments869_19{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments869_20{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments869_21{"TFLOAT", "TFLOAT"};
-constexpr std::array<MeosOverload, 22> overloads869{
-    MeosOverload{arguments869_0, "BOOLEAN", "Meos_left_tbox_tbox_0", false},
-    MeosOverload{arguments869_1, "BOOLEAN", "Meos_left_numspan_tbox_0", false},
-    MeosOverload{arguments869_2, "BOOLEAN", "Meos_left_numspan_tbox_1", false},
-    MeosOverload{arguments869_3, "BOOLEAN", "Meos_left_numspan_tbox_2", false},
-    MeosOverload{arguments869_4, "BOOLEAN", "Meos_left_tbox_numspan_0", false},
-    MeosOverload{arguments869_5, "BOOLEAN", "Meos_left_tbox_numspan_1", false},
-    MeosOverload{arguments869_6, "BOOLEAN", "Meos_left_tbox_numspan_2", false},
-    MeosOverload{arguments869_7, "BOOLEAN", "Meos_left_tbox_tnumber_0", false},
-    MeosOverload{arguments869_8, "BOOLEAN", "Meos_left_tbox_tnumber_1", false},
-    MeosOverload{arguments869_9, "BOOLEAN", "Meos_left_tbox_tnumber_2", false},
-    MeosOverload{arguments869_10, "BOOLEAN", "Meos_left_numspan_tnumber_0", false},
-    MeosOverload{arguments869_11, "BOOLEAN", "Meos_left_numspan_tnumber_1", false},
-    MeosOverload{arguments869_12, "BOOLEAN", "Meos_left_numspan_tnumber_2", false},
-    MeosOverload{arguments869_13, "BOOLEAN", "Meos_left_tnumber_numspan_0", false},
-    MeosOverload{arguments869_14, "BOOLEAN", "Meos_left_tnumber_numspan_1", false},
-    MeosOverload{arguments869_15, "BOOLEAN", "Meos_left_tnumber_numspan_2", false},
-    MeosOverload{arguments869_16, "BOOLEAN", "Meos_left_tnumber_tbox_0", false},
-    MeosOverload{arguments869_17, "BOOLEAN", "Meos_left_tnumber_tbox_1", false},
-    MeosOverload{arguments869_18, "BOOLEAN", "Meos_left_tnumber_tbox_2", false},
-    MeosOverload{arguments869_19, "BOOLEAN", "Meos_left_tnumber_tnumber_0", false},
-    MeosOverload{arguments869_20, "BOOLEAN", "Meos_left_tnumber_tnumber_1", false},
-    MeosOverload{arguments869_21, "BOOLEAN", "Meos_left_tnumber_tnumber_2", false}};
+constexpr std::array<MeosOverload, 1> overloads869{MeosOverload{arguments869_0, "TBOX", "Meos_intersection_tbox_tbox_0", true}};
 constexpr std::array<std::string_view, 2> arguments870_0{"TBOX", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments870_1{"TBOX", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments870_2{"TSTZSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments870_3{"TBOX", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments870_4{"TSTZSPANSET", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments870_5{"TBOX", "TINT"};
-constexpr std::array<std::string_view, 2> arguments870_6{"TBOX", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments870_7{"TBOX", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments870_8{"TINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments870_9{"TBIGINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments870_10{"TFLOAT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments870_11{"TINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments870_12{"TBIGINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments870_13{"TFLOAT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments870_14{"TINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments870_15{"TBIGINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments870_16{"TFLOAT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments870_17{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments870_18{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments870_19{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments870_20{"TSTZSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments870_21{"TSTZSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments870_22{"TSTZSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments870_23{"TSTZSPANSET", "TINT"};
-constexpr std::array<std::string_view, 2> arguments870_24{"TSTZSPANSET", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments870_25{"TSTZSPANSET", "TFLOAT"};
-constexpr std::array<MeosOverload, 26> overloads870{
-    MeosOverload{arguments870_0, "BOOLEAN", "Meos_overafter_tbox_tbox_0", false},
-    MeosOverload{arguments870_1, "BOOLEAN", "Meos_overafter_tbox_tstzspan_0", false},
-    MeosOverload{arguments870_2, "BOOLEAN", "Meos_overafter_tstzspan_tbox_0", false},
-    MeosOverload{arguments870_3, "BOOLEAN", "Meos_overafter_tbox_tstzspanset_0", false},
-    MeosOverload{arguments870_4, "BOOLEAN", "Meos_overafter_tstzspanset_tbox_0", false},
-    MeosOverload{arguments870_5, "BOOLEAN", "Meos_overafter_tbox_tnumber_0", false},
-    MeosOverload{arguments870_6, "BOOLEAN", "Meos_overafter_tbox_tnumber_1", false},
-    MeosOverload{arguments870_7, "BOOLEAN", "Meos_overafter_tbox_tnumber_2", false},
-    MeosOverload{arguments870_8, "BOOLEAN", "Meos_overafter_temporal_tstzspan_17", false},
-    MeosOverload{arguments870_9, "BOOLEAN", "Meos_overafter_temporal_tstzspan_18", false},
-    MeosOverload{arguments870_10, "BOOLEAN", "Meos_overafter_temporal_tstzspan_19", false},
-    MeosOverload{arguments870_11, "BOOLEAN", "Meos_overafter_temporal_tstzspanset_17", false},
-    MeosOverload{arguments870_12, "BOOLEAN", "Meos_overafter_temporal_tstzspanset_18", false},
-    MeosOverload{arguments870_13, "BOOLEAN", "Meos_overafter_temporal_tstzspanset_19", false},
-    MeosOverload{arguments870_14, "BOOLEAN", "Meos_overafter_tnumber_tbox_0", false},
-    MeosOverload{arguments870_15, "BOOLEAN", "Meos_overafter_tnumber_tbox_1", false},
-    MeosOverload{arguments870_16, "BOOLEAN", "Meos_overafter_tnumber_tbox_2", false},
-    MeosOverload{arguments870_17, "BOOLEAN", "Meos_overafter_tnumber_tnumber_0", false},
-    MeosOverload{arguments870_18, "BOOLEAN", "Meos_overafter_tnumber_tnumber_1", false},
-    MeosOverload{arguments870_19, "BOOLEAN", "Meos_overafter_tnumber_tnumber_2", false},
-    MeosOverload{arguments870_20, "BOOLEAN", "Meos_overafter_tstzspan_temporal_17", false},
-    MeosOverload{arguments870_21, "BOOLEAN", "Meos_overafter_tstzspan_temporal_18", false},
-    MeosOverload{arguments870_22, "BOOLEAN", "Meos_overafter_tstzspan_temporal_19", false},
-    MeosOverload{arguments870_23, "BOOLEAN", "Meos_overafter_tstzspanset_temporal_17", false},
-    MeosOverload{arguments870_24, "BOOLEAN", "Meos_overafter_tstzspanset_temporal_18", false},
-    MeosOverload{arguments870_25, "BOOLEAN", "Meos_overafter_tstzspanset_temporal_19", false}};
+constexpr std::array<std::string_view, 2> arguments870_1{"INTSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments870_2{"BIGINTSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments870_3{"FLOATSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments870_4{"TBOX", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments870_5{"TBOX", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments870_6{"TBOX", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments870_7{"TBOX", "TINT"};
+constexpr std::array<std::string_view, 2> arguments870_8{"TBOX", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments870_9{"TBOX", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments870_10{"INTSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments870_11{"BIGINTSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments870_12{"FLOATSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments870_13{"TINT", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments870_14{"TBIGINT", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments870_15{"TFLOAT", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments870_16{"TINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments870_17{"TBIGINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments870_18{"TFLOAT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments870_19{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments870_20{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments870_21{"TFLOAT", "TFLOAT"};
+constexpr std::array<MeosOverload, 22> overloads870{
+    MeosOverload{arguments870_0, "BOOLEAN", "Meos_left_tbox_tbox_0", false},
+    MeosOverload{arguments870_1, "BOOLEAN", "Meos_left_numspan_tbox_0", false},
+    MeosOverload{arguments870_2, "BOOLEAN", "Meos_left_numspan_tbox_1", false},
+    MeosOverload{arguments870_3, "BOOLEAN", "Meos_left_numspan_tbox_2", false},
+    MeosOverload{arguments870_4, "BOOLEAN", "Meos_left_tbox_numspan_0", false},
+    MeosOverload{arguments870_5, "BOOLEAN", "Meos_left_tbox_numspan_1", false},
+    MeosOverload{arguments870_6, "BOOLEAN", "Meos_left_tbox_numspan_2", false},
+    MeosOverload{arguments870_7, "BOOLEAN", "Meos_left_tbox_tnumber_0", false},
+    MeosOverload{arguments870_8, "BOOLEAN", "Meos_left_tbox_tnumber_1", false},
+    MeosOverload{arguments870_9, "BOOLEAN", "Meos_left_tbox_tnumber_2", false},
+    MeosOverload{arguments870_10, "BOOLEAN", "Meos_left_numspan_tnumber_0", false},
+    MeosOverload{arguments870_11, "BOOLEAN", "Meos_left_numspan_tnumber_1", false},
+    MeosOverload{arguments870_12, "BOOLEAN", "Meos_left_numspan_tnumber_2", false},
+    MeosOverload{arguments870_13, "BOOLEAN", "Meos_left_tnumber_numspan_0", false},
+    MeosOverload{arguments870_14, "BOOLEAN", "Meos_left_tnumber_numspan_1", false},
+    MeosOverload{arguments870_15, "BOOLEAN", "Meos_left_tnumber_numspan_2", false},
+    MeosOverload{arguments870_16, "BOOLEAN", "Meos_left_tnumber_tbox_0", false},
+    MeosOverload{arguments870_17, "BOOLEAN", "Meos_left_tnumber_tbox_1", false},
+    MeosOverload{arguments870_18, "BOOLEAN", "Meos_left_tnumber_tbox_2", false},
+    MeosOverload{arguments870_19, "BOOLEAN", "Meos_left_tnumber_tnumber_0", false},
+    MeosOverload{arguments870_20, "BOOLEAN", "Meos_left_tnumber_tnumber_1", false},
+    MeosOverload{arguments870_21, "BOOLEAN", "Meos_left_tnumber_tnumber_2", false}};
 constexpr std::array<std::string_view, 2> arguments871_0{"TBOX", "TBOX"};
 constexpr std::array<std::string_view, 2> arguments871_1{"TBOX", "TSTZSPAN"};
 constexpr std::array<std::string_view, 2> arguments871_2{"TSTZSPAN", "TBOX"};
@@ -17089,109 +17043,85 @@ constexpr std::array<std::string_view, 2> arguments871_23{"TSTZSPANSET", "TINT"}
 constexpr std::array<std::string_view, 2> arguments871_24{"TSTZSPANSET", "TBIGINT"};
 constexpr std::array<std::string_view, 2> arguments871_25{"TSTZSPANSET", "TFLOAT"};
 constexpr std::array<MeosOverload, 26> overloads871{
-    MeosOverload{arguments871_0, "BOOLEAN", "Meos_overbefore_tbox_tbox_0", false},
-    MeosOverload{arguments871_1, "BOOLEAN", "Meos_overbefore_tbox_tstzspan_0", false},
-    MeosOverload{arguments871_2, "BOOLEAN", "Meos_overbefore_tstzspan_tbox_0", false},
-    MeosOverload{arguments871_3, "BOOLEAN", "Meos_overbefore_tbox_tstzspanset_0", false},
-    MeosOverload{arguments871_4, "BOOLEAN", "Meos_overbefore_tstzspanset_tbox_0", false},
-    MeosOverload{arguments871_5, "BOOLEAN", "Meos_overbefore_tbox_tnumber_0", false},
-    MeosOverload{arguments871_6, "BOOLEAN", "Meos_overbefore_tbox_tnumber_1", false},
-    MeosOverload{arguments871_7, "BOOLEAN", "Meos_overbefore_tbox_tnumber_2", false},
-    MeosOverload{arguments871_8, "BOOLEAN", "Meos_overbefore_temporal_tstzspan_17", false},
-    MeosOverload{arguments871_9, "BOOLEAN", "Meos_overbefore_temporal_tstzspan_18", false},
-    MeosOverload{arguments871_10, "BOOLEAN", "Meos_overbefore_temporal_tstzspan_19", false},
-    MeosOverload{arguments871_11, "BOOLEAN", "Meos_overbefore_temporal_tstzspanset_17", false},
-    MeosOverload{arguments871_12, "BOOLEAN", "Meos_overbefore_temporal_tstzspanset_18", false},
-    MeosOverload{arguments871_13, "BOOLEAN", "Meos_overbefore_temporal_tstzspanset_19", false},
-    MeosOverload{arguments871_14, "BOOLEAN", "Meos_overbefore_tnumber_tbox_0", false},
-    MeosOverload{arguments871_15, "BOOLEAN", "Meos_overbefore_tnumber_tbox_1", false},
-    MeosOverload{arguments871_16, "BOOLEAN", "Meos_overbefore_tnumber_tbox_2", false},
-    MeosOverload{arguments871_17, "BOOLEAN", "Meos_overbefore_tnumber_tnumber_0", false},
-    MeosOverload{arguments871_18, "BOOLEAN", "Meos_overbefore_tnumber_tnumber_1", false},
-    MeosOverload{arguments871_19, "BOOLEAN", "Meos_overbefore_tnumber_tnumber_2", false},
-    MeosOverload{arguments871_20, "BOOLEAN", "Meos_overbefore_tstzspan_temporal_17", false},
-    MeosOverload{arguments871_21, "BOOLEAN", "Meos_overbefore_tstzspan_temporal_18", false},
-    MeosOverload{arguments871_22, "BOOLEAN", "Meos_overbefore_tstzspan_temporal_19", false},
-    MeosOverload{arguments871_23, "BOOLEAN", "Meos_overbefore_tstzspanset_temporal_17", false},
-    MeosOverload{arguments871_24, "BOOLEAN", "Meos_overbefore_tstzspanset_temporal_18", false},
-    MeosOverload{arguments871_25, "BOOLEAN", "Meos_overbefore_tstzspanset_temporal_19", false}};
+    MeosOverload{arguments871_0, "BOOLEAN", "Meos_overafter_tbox_tbox_0", false},
+    MeosOverload{arguments871_1, "BOOLEAN", "Meos_overafter_tbox_tstzspan_0", false},
+    MeosOverload{arguments871_2, "BOOLEAN", "Meos_overafter_tstzspan_tbox_0", false},
+    MeosOverload{arguments871_3, "BOOLEAN", "Meos_overafter_tbox_tstzspanset_0", false},
+    MeosOverload{arguments871_4, "BOOLEAN", "Meos_overafter_tstzspanset_tbox_0", false},
+    MeosOverload{arguments871_5, "BOOLEAN", "Meos_overafter_tbox_tnumber_0", false},
+    MeosOverload{arguments871_6, "BOOLEAN", "Meos_overafter_tbox_tnumber_1", false},
+    MeosOverload{arguments871_7, "BOOLEAN", "Meos_overafter_tbox_tnumber_2", false},
+    MeosOverload{arguments871_8, "BOOLEAN", "Meos_overafter_temporal_tstzspan_17", false},
+    MeosOverload{arguments871_9, "BOOLEAN", "Meos_overafter_temporal_tstzspan_18", false},
+    MeosOverload{arguments871_10, "BOOLEAN", "Meos_overafter_temporal_tstzspan_19", false},
+    MeosOverload{arguments871_11, "BOOLEAN", "Meos_overafter_temporal_tstzspanset_17", false},
+    MeosOverload{arguments871_12, "BOOLEAN", "Meos_overafter_temporal_tstzspanset_18", false},
+    MeosOverload{arguments871_13, "BOOLEAN", "Meos_overafter_temporal_tstzspanset_19", false},
+    MeosOverload{arguments871_14, "BOOLEAN", "Meos_overafter_tnumber_tbox_0", false},
+    MeosOverload{arguments871_15, "BOOLEAN", "Meos_overafter_tnumber_tbox_1", false},
+    MeosOverload{arguments871_16, "BOOLEAN", "Meos_overafter_tnumber_tbox_2", false},
+    MeosOverload{arguments871_17, "BOOLEAN", "Meos_overafter_tnumber_tnumber_0", false},
+    MeosOverload{arguments871_18, "BOOLEAN", "Meos_overafter_tnumber_tnumber_1", false},
+    MeosOverload{arguments871_19, "BOOLEAN", "Meos_overafter_tnumber_tnumber_2", false},
+    MeosOverload{arguments871_20, "BOOLEAN", "Meos_overafter_tstzspan_temporal_17", false},
+    MeosOverload{arguments871_21, "BOOLEAN", "Meos_overafter_tstzspan_temporal_18", false},
+    MeosOverload{arguments871_22, "BOOLEAN", "Meos_overafter_tstzspan_temporal_19", false},
+    MeosOverload{arguments871_23, "BOOLEAN", "Meos_overafter_tstzspanset_temporal_17", false},
+    MeosOverload{arguments871_24, "BOOLEAN", "Meos_overafter_tstzspanset_temporal_18", false},
+    MeosOverload{arguments871_25, "BOOLEAN", "Meos_overafter_tstzspanset_temporal_19", false}};
 constexpr std::array<std::string_view, 2> arguments872_0{"TBOX", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments872_1{"INTSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments872_2{"BIGINTSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments872_3{"FLOATSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments872_4{"TBOX", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments872_5{"TBOX", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments872_6{"TBOX", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments872_7{"TBOX", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments872_8{"TSTZSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments872_9{"TBOX", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments872_10{"TSTZSPANSET", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments872_11{"INTSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments872_12{"BIGINTSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments872_13{"FLOATSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments872_14{"TBOX", "TINT"};
-constexpr std::array<std::string_view, 2> arguments872_15{"TBOX", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments872_16{"TBOX", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments872_17{"TINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments872_18{"TBIGINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments872_19{"TFLOAT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments872_20{"TINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments872_21{"TBIGINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments872_22{"TFLOAT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments872_23{"TINT", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments872_24{"TBIGINT", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments872_25{"TFLOAT", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments872_26{"TINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments872_27{"TBIGINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments872_28{"TFLOAT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments872_29{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments872_30{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments872_31{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments872_32{"TSTZSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments872_33{"TSTZSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments872_34{"TSTZSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments872_35{"TSTZSPANSET", "TINT"};
-constexpr std::array<std::string_view, 2> arguments872_36{"TSTZSPANSET", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments872_37{"TSTZSPANSET", "TFLOAT"};
-constexpr std::array<MeosOverload, 38> overloads872{
-    MeosOverload{arguments872_0, "BOOLEAN", "Meos_overlaps_tbox_tbox_0", false},
-    MeosOverload{arguments872_1, "BOOLEAN", "Meos_overlaps_numspan_tbox_0", false},
-    MeosOverload{arguments872_2, "BOOLEAN", "Meos_overlaps_numspan_tbox_1", false},
-    MeosOverload{arguments872_3, "BOOLEAN", "Meos_overlaps_numspan_tbox_2", false},
-    MeosOverload{arguments872_4, "BOOLEAN", "Meos_overlaps_tbox_numspan_0", false},
-    MeosOverload{arguments872_5, "BOOLEAN", "Meos_overlaps_tbox_numspan_1", false},
-    MeosOverload{arguments872_6, "BOOLEAN", "Meos_overlaps_tbox_numspan_2", false},
-    MeosOverload{arguments872_7, "BOOLEAN", "Meos_overlaps_tbox_tstzspan_0", false},
-    MeosOverload{arguments872_8, "BOOLEAN", "Meos_overlaps_tstzspan_tbox_0", false},
-    MeosOverload{arguments872_9, "BOOLEAN", "Meos_overlaps_tbox_tstzspanset_0", false},
-    MeosOverload{arguments872_10, "BOOLEAN", "Meos_overlaps_tstzspanset_tbox_0", false},
-    MeosOverload{arguments872_11, "BOOLEAN", "Meos_overlaps_numspan_tnumber_0", false},
-    MeosOverload{arguments872_12, "BOOLEAN", "Meos_overlaps_numspan_tnumber_1", false},
-    MeosOverload{arguments872_13, "BOOLEAN", "Meos_overlaps_numspan_tnumber_2", false},
-    MeosOverload{arguments872_14, "BOOLEAN", "Meos_overlaps_tbox_tnumber_0", false},
-    MeosOverload{arguments872_15, "BOOLEAN", "Meos_overlaps_tbox_tnumber_1", false},
-    MeosOverload{arguments872_16, "BOOLEAN", "Meos_overlaps_tbox_tnumber_2", false},
-    MeosOverload{arguments872_17, "BOOLEAN", "Meos_overlaps_temporal_tstzspan_17", false},
-    MeosOverload{arguments872_18, "BOOLEAN", "Meos_overlaps_temporal_tstzspan_18", false},
-    MeosOverload{arguments872_19, "BOOLEAN", "Meos_overlaps_temporal_tstzspan_19", false},
-    MeosOverload{arguments872_20, "BOOLEAN", "Meos_overlaps_temporal_tstzspanset_17", false},
-    MeosOverload{arguments872_21, "BOOLEAN", "Meos_overlaps_temporal_tstzspanset_18", false},
-    MeosOverload{arguments872_22, "BOOLEAN", "Meos_overlaps_temporal_tstzspanset_19", false},
-    MeosOverload{arguments872_23, "BOOLEAN", "Meos_overlaps_tnumber_numspan_0", false},
-    MeosOverload{arguments872_24, "BOOLEAN", "Meos_overlaps_tnumber_numspan_1", false},
-    MeosOverload{arguments872_25, "BOOLEAN", "Meos_overlaps_tnumber_numspan_2", false},
-    MeosOverload{arguments872_26, "BOOLEAN", "Meos_overlaps_tnumber_tbox_0", false},
-    MeosOverload{arguments872_27, "BOOLEAN", "Meos_overlaps_tnumber_tbox_1", false},
-    MeosOverload{arguments872_28, "BOOLEAN", "Meos_overlaps_tnumber_tbox_2", false},
-    MeosOverload{arguments872_29, "BOOLEAN", "Meos_overlaps_tnumber_tnumber_0", false},
-    MeosOverload{arguments872_30, "BOOLEAN", "Meos_overlaps_tnumber_tnumber_1", false},
-    MeosOverload{arguments872_31, "BOOLEAN", "Meos_overlaps_tnumber_tnumber_2", false},
-    MeosOverload{arguments872_32, "BOOLEAN", "Meos_overlaps_tstzspan_temporal_17", false},
-    MeosOverload{arguments872_33, "BOOLEAN", "Meos_overlaps_tstzspan_temporal_18", false},
-    MeosOverload{arguments872_34, "BOOLEAN", "Meos_overlaps_tstzspan_temporal_19", false},
-    MeosOverload{arguments872_35, "BOOLEAN", "Meos_overlaps_tstzspanset_temporal_17", false},
-    MeosOverload{arguments872_36, "BOOLEAN", "Meos_overlaps_tstzspanset_temporal_18", false},
-    MeosOverload{arguments872_37, "BOOLEAN", "Meos_overlaps_tstzspanset_temporal_19", false}};
+constexpr std::array<std::string_view, 2> arguments872_1{"TBOX", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments872_2{"TSTZSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments872_3{"TBOX", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments872_4{"TSTZSPANSET", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments872_5{"TBOX", "TINT"};
+constexpr std::array<std::string_view, 2> arguments872_6{"TBOX", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments872_7{"TBOX", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments872_8{"TINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments872_9{"TBIGINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments872_10{"TFLOAT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments872_11{"TINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments872_12{"TBIGINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments872_13{"TFLOAT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments872_14{"TINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments872_15{"TBIGINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments872_16{"TFLOAT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments872_17{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments872_18{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments872_19{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments872_20{"TSTZSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments872_21{"TSTZSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments872_22{"TSTZSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments872_23{"TSTZSPANSET", "TINT"};
+constexpr std::array<std::string_view, 2> arguments872_24{"TSTZSPANSET", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments872_25{"TSTZSPANSET", "TFLOAT"};
+constexpr std::array<MeosOverload, 26> overloads872{
+    MeosOverload{arguments872_0, "BOOLEAN", "Meos_overbefore_tbox_tbox_0", false},
+    MeosOverload{arguments872_1, "BOOLEAN", "Meos_overbefore_tbox_tstzspan_0", false},
+    MeosOverload{arguments872_2, "BOOLEAN", "Meos_overbefore_tstzspan_tbox_0", false},
+    MeosOverload{arguments872_3, "BOOLEAN", "Meos_overbefore_tbox_tstzspanset_0", false},
+    MeosOverload{arguments872_4, "BOOLEAN", "Meos_overbefore_tstzspanset_tbox_0", false},
+    MeosOverload{arguments872_5, "BOOLEAN", "Meos_overbefore_tbox_tnumber_0", false},
+    MeosOverload{arguments872_6, "BOOLEAN", "Meos_overbefore_tbox_tnumber_1", false},
+    MeosOverload{arguments872_7, "BOOLEAN", "Meos_overbefore_tbox_tnumber_2", false},
+    MeosOverload{arguments872_8, "BOOLEAN", "Meos_overbefore_temporal_tstzspan_17", false},
+    MeosOverload{arguments872_9, "BOOLEAN", "Meos_overbefore_temporal_tstzspan_18", false},
+    MeosOverload{arguments872_10, "BOOLEAN", "Meos_overbefore_temporal_tstzspan_19", false},
+    MeosOverload{arguments872_11, "BOOLEAN", "Meos_overbefore_temporal_tstzspanset_17", false},
+    MeosOverload{arguments872_12, "BOOLEAN", "Meos_overbefore_temporal_tstzspanset_18", false},
+    MeosOverload{arguments872_13, "BOOLEAN", "Meos_overbefore_temporal_tstzspanset_19", false},
+    MeosOverload{arguments872_14, "BOOLEAN", "Meos_overbefore_tnumber_tbox_0", false},
+    MeosOverload{arguments872_15, "BOOLEAN", "Meos_overbefore_tnumber_tbox_1", false},
+    MeosOverload{arguments872_16, "BOOLEAN", "Meos_overbefore_tnumber_tbox_2", false},
+    MeosOverload{arguments872_17, "BOOLEAN", "Meos_overbefore_tnumber_tnumber_0", false},
+    MeosOverload{arguments872_18, "BOOLEAN", "Meos_overbefore_tnumber_tnumber_1", false},
+    MeosOverload{arguments872_19, "BOOLEAN", "Meos_overbefore_tnumber_tnumber_2", false},
+    MeosOverload{arguments872_20, "BOOLEAN", "Meos_overbefore_tstzspan_temporal_17", false},
+    MeosOverload{arguments872_21, "BOOLEAN", "Meos_overbefore_tstzspan_temporal_18", false},
+    MeosOverload{arguments872_22, "BOOLEAN", "Meos_overbefore_tstzspan_temporal_19", false},
+    MeosOverload{arguments872_23, "BOOLEAN", "Meos_overbefore_tstzspanset_temporal_17", false},
+    MeosOverload{arguments872_24, "BOOLEAN", "Meos_overbefore_tstzspanset_temporal_18", false},
+    MeosOverload{arguments872_25, "BOOLEAN", "Meos_overbefore_tstzspanset_temporal_19", false}};
 constexpr std::array<std::string_view, 2> arguments873_0{"TBOX", "TBOX"};
 constexpr std::array<std::string_view, 2> arguments873_1{"INTSPAN", "TBOX"};
 constexpr std::array<std::string_view, 2> arguments873_2{"BIGINTSPAN", "TBOX"};
@@ -17199,44 +17129,76 @@ constexpr std::array<std::string_view, 2> arguments873_3{"FLOATSPAN", "TBOX"};
 constexpr std::array<std::string_view, 2> arguments873_4{"TBOX", "INTSPAN"};
 constexpr std::array<std::string_view, 2> arguments873_5{"TBOX", "BIGINTSPAN"};
 constexpr std::array<std::string_view, 2> arguments873_6{"TBOX", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments873_7{"INTSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments873_8{"BIGINTSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments873_9{"FLOATSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments873_10{"TBOX", "TINT"};
-constexpr std::array<std::string_view, 2> arguments873_11{"TBOX", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments873_12{"TBOX", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments873_13{"TINT", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments873_14{"TBIGINT", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments873_15{"TFLOAT", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments873_16{"TINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments873_17{"TBIGINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments873_18{"TFLOAT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments873_19{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments873_20{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments873_21{"TFLOAT", "TFLOAT"};
-constexpr std::array<MeosOverload, 22> overloads873{
-    MeosOverload{arguments873_0, "BOOLEAN", "Meos_overleft_tbox_tbox_0", false},
-    MeosOverload{arguments873_1, "BOOLEAN", "Meos_overleft_numspan_tbox_0", false},
-    MeosOverload{arguments873_2, "BOOLEAN", "Meos_overleft_numspan_tbox_1", false},
-    MeosOverload{arguments873_3, "BOOLEAN", "Meos_overleft_numspan_tbox_2", false},
-    MeosOverload{arguments873_4, "BOOLEAN", "Meos_overleft_tbox_numspan_0", false},
-    MeosOverload{arguments873_5, "BOOLEAN", "Meos_overleft_tbox_numspan_1", false},
-    MeosOverload{arguments873_6, "BOOLEAN", "Meos_overleft_tbox_numspan_2", false},
-    MeosOverload{arguments873_7, "BOOLEAN", "Meos_overleft_numspan_tnumber_0", false},
-    MeosOverload{arguments873_8, "BOOLEAN", "Meos_overleft_numspan_tnumber_1", false},
-    MeosOverload{arguments873_9, "BOOLEAN", "Meos_overleft_numspan_tnumber_2", false},
-    MeosOverload{arguments873_10, "BOOLEAN", "Meos_overleft_tbox_tnumber_0", false},
-    MeosOverload{arguments873_11, "BOOLEAN", "Meos_overleft_tbox_tnumber_1", false},
-    MeosOverload{arguments873_12, "BOOLEAN", "Meos_overleft_tbox_tnumber_2", false},
-    MeosOverload{arguments873_13, "BOOLEAN", "Meos_overleft_tnumber_numspan_0", false},
-    MeosOverload{arguments873_14, "BOOLEAN", "Meos_overleft_tnumber_numspan_1", false},
-    MeosOverload{arguments873_15, "BOOLEAN", "Meos_overleft_tnumber_numspan_2", false},
-    MeosOverload{arguments873_16, "BOOLEAN", "Meos_overleft_tnumber_tbox_0", false},
-    MeosOverload{arguments873_17, "BOOLEAN", "Meos_overleft_tnumber_tbox_1", false},
-    MeosOverload{arguments873_18, "BOOLEAN", "Meos_overleft_tnumber_tbox_2", false},
-    MeosOverload{arguments873_19, "BOOLEAN", "Meos_overleft_tnumber_tnumber_0", false},
-    MeosOverload{arguments873_20, "BOOLEAN", "Meos_overleft_tnumber_tnumber_1", false},
-    MeosOverload{arguments873_21, "BOOLEAN", "Meos_overleft_tnumber_tnumber_2", false}};
+constexpr std::array<std::string_view, 2> arguments873_7{"TBOX", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments873_8{"TSTZSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments873_9{"TBOX", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments873_10{"TSTZSPANSET", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments873_11{"INTSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments873_12{"BIGINTSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments873_13{"FLOATSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments873_14{"TBOX", "TINT"};
+constexpr std::array<std::string_view, 2> arguments873_15{"TBOX", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments873_16{"TBOX", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments873_17{"TINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments873_18{"TBIGINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments873_19{"TFLOAT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments873_20{"TINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments873_21{"TBIGINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments873_22{"TFLOAT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments873_23{"TINT", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments873_24{"TBIGINT", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments873_25{"TFLOAT", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments873_26{"TINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments873_27{"TBIGINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments873_28{"TFLOAT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments873_29{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments873_30{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments873_31{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments873_32{"TSTZSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments873_33{"TSTZSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments873_34{"TSTZSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments873_35{"TSTZSPANSET", "TINT"};
+constexpr std::array<std::string_view, 2> arguments873_36{"TSTZSPANSET", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments873_37{"TSTZSPANSET", "TFLOAT"};
+constexpr std::array<MeosOverload, 38> overloads873{
+    MeosOverload{arguments873_0, "BOOLEAN", "Meos_overlaps_tbox_tbox_0", false},
+    MeosOverload{arguments873_1, "BOOLEAN", "Meos_overlaps_numspan_tbox_0", false},
+    MeosOverload{arguments873_2, "BOOLEAN", "Meos_overlaps_numspan_tbox_1", false},
+    MeosOverload{arguments873_3, "BOOLEAN", "Meos_overlaps_numspan_tbox_2", false},
+    MeosOverload{arguments873_4, "BOOLEAN", "Meos_overlaps_tbox_numspan_0", false},
+    MeosOverload{arguments873_5, "BOOLEAN", "Meos_overlaps_tbox_numspan_1", false},
+    MeosOverload{arguments873_6, "BOOLEAN", "Meos_overlaps_tbox_numspan_2", false},
+    MeosOverload{arguments873_7, "BOOLEAN", "Meos_overlaps_tbox_tstzspan_0", false},
+    MeosOverload{arguments873_8, "BOOLEAN", "Meos_overlaps_tstzspan_tbox_0", false},
+    MeosOverload{arguments873_9, "BOOLEAN", "Meos_overlaps_tbox_tstzspanset_0", false},
+    MeosOverload{arguments873_10, "BOOLEAN", "Meos_overlaps_tstzspanset_tbox_0", false},
+    MeosOverload{arguments873_11, "BOOLEAN", "Meos_overlaps_numspan_tnumber_0", false},
+    MeosOverload{arguments873_12, "BOOLEAN", "Meos_overlaps_numspan_tnumber_1", false},
+    MeosOverload{arguments873_13, "BOOLEAN", "Meos_overlaps_numspan_tnumber_2", false},
+    MeosOverload{arguments873_14, "BOOLEAN", "Meos_overlaps_tbox_tnumber_0", false},
+    MeosOverload{arguments873_15, "BOOLEAN", "Meos_overlaps_tbox_tnumber_1", false},
+    MeosOverload{arguments873_16, "BOOLEAN", "Meos_overlaps_tbox_tnumber_2", false},
+    MeosOverload{arguments873_17, "BOOLEAN", "Meos_overlaps_temporal_tstzspan_17", false},
+    MeosOverload{arguments873_18, "BOOLEAN", "Meos_overlaps_temporal_tstzspan_18", false},
+    MeosOverload{arguments873_19, "BOOLEAN", "Meos_overlaps_temporal_tstzspan_19", false},
+    MeosOverload{arguments873_20, "BOOLEAN", "Meos_overlaps_temporal_tstzspanset_17", false},
+    MeosOverload{arguments873_21, "BOOLEAN", "Meos_overlaps_temporal_tstzspanset_18", false},
+    MeosOverload{arguments873_22, "BOOLEAN", "Meos_overlaps_temporal_tstzspanset_19", false},
+    MeosOverload{arguments873_23, "BOOLEAN", "Meos_overlaps_tnumber_numspan_0", false},
+    MeosOverload{arguments873_24, "BOOLEAN", "Meos_overlaps_tnumber_numspan_1", false},
+    MeosOverload{arguments873_25, "BOOLEAN", "Meos_overlaps_tnumber_numspan_2", false},
+    MeosOverload{arguments873_26, "BOOLEAN", "Meos_overlaps_tnumber_tbox_0", false},
+    MeosOverload{arguments873_27, "BOOLEAN", "Meos_overlaps_tnumber_tbox_1", false},
+    MeosOverload{arguments873_28, "BOOLEAN", "Meos_overlaps_tnumber_tbox_2", false},
+    MeosOverload{arguments873_29, "BOOLEAN", "Meos_overlaps_tnumber_tnumber_0", false},
+    MeosOverload{arguments873_30, "BOOLEAN", "Meos_overlaps_tnumber_tnumber_1", false},
+    MeosOverload{arguments873_31, "BOOLEAN", "Meos_overlaps_tnumber_tnumber_2", false},
+    MeosOverload{arguments873_32, "BOOLEAN", "Meos_overlaps_tstzspan_temporal_17", false},
+    MeosOverload{arguments873_33, "BOOLEAN", "Meos_overlaps_tstzspan_temporal_18", false},
+    MeosOverload{arguments873_34, "BOOLEAN", "Meos_overlaps_tstzspan_temporal_19", false},
+    MeosOverload{arguments873_35, "BOOLEAN", "Meos_overlaps_tstzspanset_temporal_17", false},
+    MeosOverload{arguments873_36, "BOOLEAN", "Meos_overlaps_tstzspanset_temporal_18", false},
+    MeosOverload{arguments873_37, "BOOLEAN", "Meos_overlaps_tstzspanset_temporal_19", false}};
 constexpr std::array<std::string_view, 2> arguments874_0{"TBOX", "TBOX"};
 constexpr std::array<std::string_view, 2> arguments874_1{"INTSPAN", "TBOX"};
 constexpr std::array<std::string_view, 2> arguments874_2{"BIGINTSPAN", "TBOX"};
@@ -17260,28 +17222,28 @@ constexpr std::array<std::string_view, 2> arguments874_19{"TINT", "TINT"};
 constexpr std::array<std::string_view, 2> arguments874_20{"TBIGINT", "TBIGINT"};
 constexpr std::array<std::string_view, 2> arguments874_21{"TFLOAT", "TFLOAT"};
 constexpr std::array<MeosOverload, 22> overloads874{
-    MeosOverload{arguments874_0, "BOOLEAN", "Meos_overright_tbox_tbox_0", false},
-    MeosOverload{arguments874_1, "BOOLEAN", "Meos_overright_numspan_tbox_0", false},
-    MeosOverload{arguments874_2, "BOOLEAN", "Meos_overright_numspan_tbox_1", false},
-    MeosOverload{arguments874_3, "BOOLEAN", "Meos_overright_numspan_tbox_2", false},
-    MeosOverload{arguments874_4, "BOOLEAN", "Meos_overright_tbox_numspan_0", false},
-    MeosOverload{arguments874_5, "BOOLEAN", "Meos_overright_tbox_numspan_1", false},
-    MeosOverload{arguments874_6, "BOOLEAN", "Meos_overright_tbox_numspan_2", false},
-    MeosOverload{arguments874_7, "BOOLEAN", "Meos_overright_numspan_tnumber_0", false},
-    MeosOverload{arguments874_8, "BOOLEAN", "Meos_overright_numspan_tnumber_1", false},
-    MeosOverload{arguments874_9, "BOOLEAN", "Meos_overright_numspan_tnumber_2", false},
-    MeosOverload{arguments874_10, "BOOLEAN", "Meos_overright_tbox_tnumber_0", false},
-    MeosOverload{arguments874_11, "BOOLEAN", "Meos_overright_tbox_tnumber_1", false},
-    MeosOverload{arguments874_12, "BOOLEAN", "Meos_overright_tbox_tnumber_2", false},
-    MeosOverload{arguments874_13, "BOOLEAN", "Meos_overright_tnumber_numspan_0", false},
-    MeosOverload{arguments874_14, "BOOLEAN", "Meos_overright_tnumber_numspan_1", false},
-    MeosOverload{arguments874_15, "BOOLEAN", "Meos_overright_tnumber_numspan_2", false},
-    MeosOverload{arguments874_16, "BOOLEAN", "Meos_overright_tnumber_tbox_0", false},
-    MeosOverload{arguments874_17, "BOOLEAN", "Meos_overright_tnumber_tbox_1", false},
-    MeosOverload{arguments874_18, "BOOLEAN", "Meos_overright_tnumber_tbox_2", false},
-    MeosOverload{arguments874_19, "BOOLEAN", "Meos_overright_tnumber_tnumber_0", false},
-    MeosOverload{arguments874_20, "BOOLEAN", "Meos_overright_tnumber_tnumber_1", false},
-    MeosOverload{arguments874_21, "BOOLEAN", "Meos_overright_tnumber_tnumber_2", false}};
+    MeosOverload{arguments874_0, "BOOLEAN", "Meos_overleft_tbox_tbox_0", false},
+    MeosOverload{arguments874_1, "BOOLEAN", "Meos_overleft_numspan_tbox_0", false},
+    MeosOverload{arguments874_2, "BOOLEAN", "Meos_overleft_numspan_tbox_1", false},
+    MeosOverload{arguments874_3, "BOOLEAN", "Meos_overleft_numspan_tbox_2", false},
+    MeosOverload{arguments874_4, "BOOLEAN", "Meos_overleft_tbox_numspan_0", false},
+    MeosOverload{arguments874_5, "BOOLEAN", "Meos_overleft_tbox_numspan_1", false},
+    MeosOverload{arguments874_6, "BOOLEAN", "Meos_overleft_tbox_numspan_2", false},
+    MeosOverload{arguments874_7, "BOOLEAN", "Meos_overleft_numspan_tnumber_0", false},
+    MeosOverload{arguments874_8, "BOOLEAN", "Meos_overleft_numspan_tnumber_1", false},
+    MeosOverload{arguments874_9, "BOOLEAN", "Meos_overleft_numspan_tnumber_2", false},
+    MeosOverload{arguments874_10, "BOOLEAN", "Meos_overleft_tbox_tnumber_0", false},
+    MeosOverload{arguments874_11, "BOOLEAN", "Meos_overleft_tbox_tnumber_1", false},
+    MeosOverload{arguments874_12, "BOOLEAN", "Meos_overleft_tbox_tnumber_2", false},
+    MeosOverload{arguments874_13, "BOOLEAN", "Meos_overleft_tnumber_numspan_0", false},
+    MeosOverload{arguments874_14, "BOOLEAN", "Meos_overleft_tnumber_numspan_1", false},
+    MeosOverload{arguments874_15, "BOOLEAN", "Meos_overleft_tnumber_numspan_2", false},
+    MeosOverload{arguments874_16, "BOOLEAN", "Meos_overleft_tnumber_tbox_0", false},
+    MeosOverload{arguments874_17, "BOOLEAN", "Meos_overleft_tnumber_tbox_1", false},
+    MeosOverload{arguments874_18, "BOOLEAN", "Meos_overleft_tnumber_tbox_2", false},
+    MeosOverload{arguments874_19, "BOOLEAN", "Meos_overleft_tnumber_tnumber_0", false},
+    MeosOverload{arguments874_20, "BOOLEAN", "Meos_overleft_tnumber_tnumber_1", false},
+    MeosOverload{arguments874_21, "BOOLEAN", "Meos_overleft_tnumber_tnumber_2", false}};
 constexpr std::array<std::string_view, 2> arguments875_0{"TBOX", "TBOX"};
 constexpr std::array<std::string_view, 2> arguments875_1{"INTSPAN", "TBOX"};
 constexpr std::array<std::string_view, 2> arguments875_2{"BIGINTSPAN", "TBOX"};
@@ -17305,214 +17267,218 @@ constexpr std::array<std::string_view, 2> arguments875_19{"TINT", "TINT"};
 constexpr std::array<std::string_view, 2> arguments875_20{"TBIGINT", "TBIGINT"};
 constexpr std::array<std::string_view, 2> arguments875_21{"TFLOAT", "TFLOAT"};
 constexpr std::array<MeosOverload, 22> overloads875{
-    MeosOverload{arguments875_0, "BOOLEAN", "Meos_right_tbox_tbox_0", false},
-    MeosOverload{arguments875_1, "BOOLEAN", "Meos_right_numspan_tbox_0", false},
-    MeosOverload{arguments875_2, "BOOLEAN", "Meos_right_numspan_tbox_1", false},
-    MeosOverload{arguments875_3, "BOOLEAN", "Meos_right_numspan_tbox_2", false},
-    MeosOverload{arguments875_4, "BOOLEAN", "Meos_right_tbox_numspan_0", false},
-    MeosOverload{arguments875_5, "BOOLEAN", "Meos_right_tbox_numspan_1", false},
-    MeosOverload{arguments875_6, "BOOLEAN", "Meos_right_tbox_numspan_2", false},
-    MeosOverload{arguments875_7, "BOOLEAN", "Meos_right_numspan_tnumber_0", false},
-    MeosOverload{arguments875_8, "BOOLEAN", "Meos_right_numspan_tnumber_1", false},
-    MeosOverload{arguments875_9, "BOOLEAN", "Meos_right_numspan_tnumber_2", false},
-    MeosOverload{arguments875_10, "BOOLEAN", "Meos_right_tbox_tnumber_0", false},
-    MeosOverload{arguments875_11, "BOOLEAN", "Meos_right_tbox_tnumber_1", false},
-    MeosOverload{arguments875_12, "BOOLEAN", "Meos_right_tbox_tnumber_2", false},
-    MeosOverload{arguments875_13, "BOOLEAN", "Meos_right_tnumber_numspan_0", false},
-    MeosOverload{arguments875_14, "BOOLEAN", "Meos_right_tnumber_numspan_1", false},
-    MeosOverload{arguments875_15, "BOOLEAN", "Meos_right_tnumber_numspan_2", false},
-    MeosOverload{arguments875_16, "BOOLEAN", "Meos_right_tnumber_tbox_0", false},
-    MeosOverload{arguments875_17, "BOOLEAN", "Meos_right_tnumber_tbox_1", false},
-    MeosOverload{arguments875_18, "BOOLEAN", "Meos_right_tnumber_tbox_2", false},
-    MeosOverload{arguments875_19, "BOOLEAN", "Meos_right_tnumber_tnumber_0", false},
-    MeosOverload{arguments875_20, "BOOLEAN", "Meos_right_tnumber_tnumber_1", false},
-    MeosOverload{arguments875_21, "BOOLEAN", "Meos_right_tnumber_tnumber_2", false}};
-constexpr std::array<std::string_view, 2> arguments876_0{"TBOX", "INT32"};
-constexpr std::array<std::string_view, 1> arguments876_1{"TBOX"};
-constexpr std::array<MeosOverload, 2> overloads876{
-    MeosOverload{arguments876_0, "TBOX", "Meos_tbox_round_0", false}, MeosOverload{arguments876_1, "TBOX", "Meos_tbox_round_0_1", false}};
-constexpr std::array<std::string_view, 2> arguments877_0{"TBOX", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments877_1{"INTSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments877_2{"BIGINTSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments877_3{"FLOATSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments877_4{"TBOX", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments877_5{"TBOX", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments877_6{"TBOX", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments877_7{"TBOX", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments877_8{"TSTZSPAN", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments877_9{"TBOX", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments877_10{"TSTZSPANSET", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments877_11{"INTSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments877_12{"BIGINTSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments877_13{"FLOATSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments877_14{"TBOX", "TINT"};
-constexpr std::array<std::string_view, 2> arguments877_15{"TBOX", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments877_16{"TBOX", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments877_17{"TINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments877_18{"TBIGINT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments877_19{"TFLOAT", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments877_20{"TINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments877_21{"TBIGINT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments877_22{"TFLOAT", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 2> arguments877_23{"TINT", "INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments877_24{"TBIGINT", "BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments877_25{"TFLOAT", "FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments877_26{"TINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments877_27{"TBIGINT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments877_28{"TFLOAT", "TBOX"};
-constexpr std::array<std::string_view, 2> arguments877_29{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments877_30{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments877_31{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments877_32{"TSTZSPAN", "TINT"};
-constexpr std::array<std::string_view, 2> arguments877_33{"TSTZSPAN", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments877_34{"TSTZSPAN", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments877_35{"TSTZSPANSET", "TINT"};
-constexpr std::array<std::string_view, 2> arguments877_36{"TSTZSPANSET", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments877_37{"TSTZSPANSET", "TFLOAT"};
-constexpr std::array<MeosOverload, 38> overloads877{
-    MeosOverload{arguments877_0, "BOOLEAN", "Meos_same_tbox_tbox_0", false},
-    MeosOverload{arguments877_1, "BOOLEAN", "Meos_same_numspan_tbox_0", false},
-    MeosOverload{arguments877_2, "BOOLEAN", "Meos_same_numspan_tbox_1", false},
-    MeosOverload{arguments877_3, "BOOLEAN", "Meos_same_numspan_tbox_2", false},
-    MeosOverload{arguments877_4, "BOOLEAN", "Meos_same_tbox_numspan_0", false},
-    MeosOverload{arguments877_5, "BOOLEAN", "Meos_same_tbox_numspan_1", false},
-    MeosOverload{arguments877_6, "BOOLEAN", "Meos_same_tbox_numspan_2", false},
-    MeosOverload{arguments877_7, "BOOLEAN", "Meos_same_tbox_tstzspan_0", false},
-    MeosOverload{arguments877_8, "BOOLEAN", "Meos_same_tstzspan_tbox_0", false},
-    MeosOverload{arguments877_9, "BOOLEAN", "Meos_same_tbox_tstzspanset_0", false},
-    MeosOverload{arguments877_10, "BOOLEAN", "Meos_same_tstzspanset_tbox_0", false},
-    MeosOverload{arguments877_11, "BOOLEAN", "Meos_same_numspan_tnumber_0", false},
-    MeosOverload{arguments877_12, "BOOLEAN", "Meos_same_numspan_tnumber_1", false},
-    MeosOverload{arguments877_13, "BOOLEAN", "Meos_same_numspan_tnumber_2", false},
-    MeosOverload{arguments877_14, "BOOLEAN", "Meos_same_tbox_tnumber_0", false},
-    MeosOverload{arguments877_15, "BOOLEAN", "Meos_same_tbox_tnumber_1", false},
-    MeosOverload{arguments877_16, "BOOLEAN", "Meos_same_tbox_tnumber_2", false},
-    MeosOverload{arguments877_17, "BOOLEAN", "Meos_same_temporal_tstzspan_17", false},
-    MeosOverload{arguments877_18, "BOOLEAN", "Meos_same_temporal_tstzspan_18", false},
-    MeosOverload{arguments877_19, "BOOLEAN", "Meos_same_temporal_tstzspan_19", false},
-    MeosOverload{arguments877_20, "BOOLEAN", "Meos_same_temporal_tstzspanset_17", false},
-    MeosOverload{arguments877_21, "BOOLEAN", "Meos_same_temporal_tstzspanset_18", false},
-    MeosOverload{arguments877_22, "BOOLEAN", "Meos_same_temporal_tstzspanset_19", false},
-    MeosOverload{arguments877_23, "BOOLEAN", "Meos_same_tnumber_numspan_0", false},
-    MeosOverload{arguments877_24, "BOOLEAN", "Meos_same_tnumber_numspan_1", false},
-    MeosOverload{arguments877_25, "BOOLEAN", "Meos_same_tnumber_numspan_2", false},
-    MeosOverload{arguments877_26, "BOOLEAN", "Meos_same_tnumber_tbox_0", false},
-    MeosOverload{arguments877_27, "BOOLEAN", "Meos_same_tnumber_tbox_1", false},
-    MeosOverload{arguments877_28, "BOOLEAN", "Meos_same_tnumber_tbox_2", false},
-    MeosOverload{arguments877_29, "BOOLEAN", "Meos_same_tnumber_tnumber_0", false},
-    MeosOverload{arguments877_30, "BOOLEAN", "Meos_same_tnumber_tnumber_1", false},
-    MeosOverload{arguments877_31, "BOOLEAN", "Meos_same_tnumber_tnumber_2", false},
-    MeosOverload{arguments877_32, "BOOLEAN", "Meos_same_tstzspan_temporal_17", false},
-    MeosOverload{arguments877_33, "BOOLEAN", "Meos_same_tstzspan_temporal_18", false},
-    MeosOverload{arguments877_34, "BOOLEAN", "Meos_same_tstzspan_temporal_19", false},
-    MeosOverload{arguments877_35, "BOOLEAN", "Meos_same_tstzspanset_temporal_17", false},
-    MeosOverload{arguments877_36, "BOOLEAN", "Meos_same_tstzspanset_temporal_18", false},
-    MeosOverload{arguments877_37, "BOOLEAN", "Meos_same_tstzspanset_temporal_19", false}};
+    MeosOverload{arguments875_0, "BOOLEAN", "Meos_overright_tbox_tbox_0", false},
+    MeosOverload{arguments875_1, "BOOLEAN", "Meos_overright_numspan_tbox_0", false},
+    MeosOverload{arguments875_2, "BOOLEAN", "Meos_overright_numspan_tbox_1", false},
+    MeosOverload{arguments875_3, "BOOLEAN", "Meos_overright_numspan_tbox_2", false},
+    MeosOverload{arguments875_4, "BOOLEAN", "Meos_overright_tbox_numspan_0", false},
+    MeosOverload{arguments875_5, "BOOLEAN", "Meos_overright_tbox_numspan_1", false},
+    MeosOverload{arguments875_6, "BOOLEAN", "Meos_overright_tbox_numspan_2", false},
+    MeosOverload{arguments875_7, "BOOLEAN", "Meos_overright_numspan_tnumber_0", false},
+    MeosOverload{arguments875_8, "BOOLEAN", "Meos_overright_numspan_tnumber_1", false},
+    MeosOverload{arguments875_9, "BOOLEAN", "Meos_overright_numspan_tnumber_2", false},
+    MeosOverload{arguments875_10, "BOOLEAN", "Meos_overright_tbox_tnumber_0", false},
+    MeosOverload{arguments875_11, "BOOLEAN", "Meos_overright_tbox_tnumber_1", false},
+    MeosOverload{arguments875_12, "BOOLEAN", "Meos_overright_tbox_tnumber_2", false},
+    MeosOverload{arguments875_13, "BOOLEAN", "Meos_overright_tnumber_numspan_0", false},
+    MeosOverload{arguments875_14, "BOOLEAN", "Meos_overright_tnumber_numspan_1", false},
+    MeosOverload{arguments875_15, "BOOLEAN", "Meos_overright_tnumber_numspan_2", false},
+    MeosOverload{arguments875_16, "BOOLEAN", "Meos_overright_tnumber_tbox_0", false},
+    MeosOverload{arguments875_17, "BOOLEAN", "Meos_overright_tnumber_tbox_1", false},
+    MeosOverload{arguments875_18, "BOOLEAN", "Meos_overright_tnumber_tbox_2", false},
+    MeosOverload{arguments875_19, "BOOLEAN", "Meos_overright_tnumber_tnumber_0", false},
+    MeosOverload{arguments875_20, "BOOLEAN", "Meos_overright_tnumber_tnumber_1", false},
+    MeosOverload{arguments875_21, "BOOLEAN", "Meos_overright_tnumber_tnumber_2", false}};
+constexpr std::array<std::string_view, 2> arguments876_0{"TBOX", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments876_1{"INTSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments876_2{"BIGINTSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments876_3{"FLOATSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments876_4{"TBOX", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments876_5{"TBOX", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments876_6{"TBOX", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments876_7{"INTSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments876_8{"BIGINTSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments876_9{"FLOATSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments876_10{"TBOX", "TINT"};
+constexpr std::array<std::string_view, 2> arguments876_11{"TBOX", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments876_12{"TBOX", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments876_13{"TINT", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments876_14{"TBIGINT", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments876_15{"TFLOAT", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments876_16{"TINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments876_17{"TBIGINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments876_18{"TFLOAT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments876_19{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments876_20{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments876_21{"TFLOAT", "TFLOAT"};
+constexpr std::array<MeosOverload, 22> overloads876{
+    MeosOverload{arguments876_0, "BOOLEAN", "Meos_right_tbox_tbox_0", false},
+    MeosOverload{arguments876_1, "BOOLEAN", "Meos_right_numspan_tbox_0", false},
+    MeosOverload{arguments876_2, "BOOLEAN", "Meos_right_numspan_tbox_1", false},
+    MeosOverload{arguments876_3, "BOOLEAN", "Meos_right_numspan_tbox_2", false},
+    MeosOverload{arguments876_4, "BOOLEAN", "Meos_right_tbox_numspan_0", false},
+    MeosOverload{arguments876_5, "BOOLEAN", "Meos_right_tbox_numspan_1", false},
+    MeosOverload{arguments876_6, "BOOLEAN", "Meos_right_tbox_numspan_2", false},
+    MeosOverload{arguments876_7, "BOOLEAN", "Meos_right_numspan_tnumber_0", false},
+    MeosOverload{arguments876_8, "BOOLEAN", "Meos_right_numspan_tnumber_1", false},
+    MeosOverload{arguments876_9, "BOOLEAN", "Meos_right_numspan_tnumber_2", false},
+    MeosOverload{arguments876_10, "BOOLEAN", "Meos_right_tbox_tnumber_0", false},
+    MeosOverload{arguments876_11, "BOOLEAN", "Meos_right_tbox_tnumber_1", false},
+    MeosOverload{arguments876_12, "BOOLEAN", "Meos_right_tbox_tnumber_2", false},
+    MeosOverload{arguments876_13, "BOOLEAN", "Meos_right_tnumber_numspan_0", false},
+    MeosOverload{arguments876_14, "BOOLEAN", "Meos_right_tnumber_numspan_1", false},
+    MeosOverload{arguments876_15, "BOOLEAN", "Meos_right_tnumber_numspan_2", false},
+    MeosOverload{arguments876_16, "BOOLEAN", "Meos_right_tnumber_tbox_0", false},
+    MeosOverload{arguments876_17, "BOOLEAN", "Meos_right_tnumber_tbox_1", false},
+    MeosOverload{arguments876_18, "BOOLEAN", "Meos_right_tnumber_tbox_2", false},
+    MeosOverload{arguments876_19, "BOOLEAN", "Meos_right_tnumber_tnumber_0", false},
+    MeosOverload{arguments876_20, "BOOLEAN", "Meos_right_tnumber_tnumber_1", false},
+    MeosOverload{arguments876_21, "BOOLEAN", "Meos_right_tnumber_tnumber_2", false}};
+constexpr std::array<std::string_view, 2> arguments877_0{"TBOX", "INT32"};
+constexpr std::array<std::string_view, 1> arguments877_1{"TBOX"};
+constexpr std::array<MeosOverload, 2> overloads877{
+    MeosOverload{arguments877_0, "TBOX", "Meos_tbox_round_0", false}, MeosOverload{arguments877_1, "TBOX", "Meos_tbox_round_0_1", false}};
 constexpr std::array<std::string_view, 2> arguments878_0{"TBOX", "TBOX"};
-constexpr std::array<MeosOverload, 1> overloads878{MeosOverload{arguments878_0, "TBOX", "Meos_union_tbox_tbox_0", false}};
-constexpr std::array<std::string_view, 1> arguments879_0{"TINT"};
-constexpr std::array<std::string_view, 1> arguments879_1{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments879_2{"TFLOAT"};
-constexpr std::array<MeosOverload, 3> overloads879{
-    MeosOverload{arguments879_0, "TBOX_ARRAY", "Meos_tnumber_tboxes_0", false},
-    MeosOverload{arguments879_1, "TBOX_ARRAY", "Meos_tnumber_tboxes_1", false},
-    MeosOverload{arguments879_2, "TBOX_ARRAY", "Meos_tnumber_tboxes_2", false}};
-constexpr std::array<std::string_view, 2> arguments880_0{"CBUFFER", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments880_1{"TGEOMPOINT", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments880_2{"CBUFFER", "TSTZSET"};
-constexpr std::array<std::string_view, 3> arguments880_3{"CBUFFER", "TSTZSPAN", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments880_4{"CBUFFER", "TSTZSPAN"};
-constexpr std::array<std::string_view, 3> arguments880_5{"CBUFFER", "TSTZSPANSET", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments880_6{"CBUFFER", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 1> arguments880_7{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments880_8{"TGEOMETRY"};
-constexpr std::array<MeosOverload, 9> overloads880{
-    MeosOverload{arguments880_0, "TCBUFFER", "Meos_tcbufferinst_make_0", false},
-    MeosOverload{arguments880_1, "TCBUFFER", "Meos_tcbuffer_make_0", true},
-    MeosOverload{arguments880_2, "TCBUFFER", "Meos_tcbufferseq_from_base_tstzset_0", false},
-    MeosOverload{arguments880_3, "TCBUFFER", "Meos_tcbufferseq_from_base_tstzspan_0", false},
-    MeosOverload{arguments880_4, "TCBUFFER", "Meos_tcbufferseq_from_base_tstzspan_0_2", false},
-    MeosOverload{arguments880_5, "TCBUFFER", "Meos_tcbufferseqset_from_base_tstzspanset_0", false},
-    MeosOverload{arguments880_6, "TCBUFFER", "Meos_tcbufferseqset_from_base_tstzspanset_0_2", false},
-    MeosOverload{arguments880_7, "TCBUFFER", "Meos_tgeometry_to_tcbuffer_0", false},
-    MeosOverload{arguments880_8, "TCBUFFER", "Meos_tgeometry_to_tcbuffer_1", false}};
-constexpr std::array<std::string_view, 1> arguments881_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads881{MeosOverload{arguments881_0, "TCBUFFER", "Meos_temporal_from_wkb_19", false}};
+constexpr std::array<std::string_view, 2> arguments878_1{"INTSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments878_2{"BIGINTSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments878_3{"FLOATSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments878_4{"TBOX", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments878_5{"TBOX", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments878_6{"TBOX", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments878_7{"TBOX", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments878_8{"TSTZSPAN", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments878_9{"TBOX", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments878_10{"TSTZSPANSET", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments878_11{"INTSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments878_12{"BIGINTSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments878_13{"FLOATSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments878_14{"TBOX", "TINT"};
+constexpr std::array<std::string_view, 2> arguments878_15{"TBOX", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments878_16{"TBOX", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments878_17{"TINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments878_18{"TBIGINT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments878_19{"TFLOAT", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments878_20{"TINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments878_21{"TBIGINT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments878_22{"TFLOAT", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 2> arguments878_23{"TINT", "INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments878_24{"TBIGINT", "BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments878_25{"TFLOAT", "FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments878_26{"TINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments878_27{"TBIGINT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments878_28{"TFLOAT", "TBOX"};
+constexpr std::array<std::string_view, 2> arguments878_29{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments878_30{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments878_31{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments878_32{"TSTZSPAN", "TINT"};
+constexpr std::array<std::string_view, 2> arguments878_33{"TSTZSPAN", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments878_34{"TSTZSPAN", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments878_35{"TSTZSPANSET", "TINT"};
+constexpr std::array<std::string_view, 2> arguments878_36{"TSTZSPANSET", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments878_37{"TSTZSPANSET", "TFLOAT"};
+constexpr std::array<MeosOverload, 38> overloads878{
+    MeosOverload{arguments878_0, "BOOLEAN", "Meos_same_tbox_tbox_0", false},
+    MeosOverload{arguments878_1, "BOOLEAN", "Meos_same_numspan_tbox_0", false},
+    MeosOverload{arguments878_2, "BOOLEAN", "Meos_same_numspan_tbox_1", false},
+    MeosOverload{arguments878_3, "BOOLEAN", "Meos_same_numspan_tbox_2", false},
+    MeosOverload{arguments878_4, "BOOLEAN", "Meos_same_tbox_numspan_0", false},
+    MeosOverload{arguments878_5, "BOOLEAN", "Meos_same_tbox_numspan_1", false},
+    MeosOverload{arguments878_6, "BOOLEAN", "Meos_same_tbox_numspan_2", false},
+    MeosOverload{arguments878_7, "BOOLEAN", "Meos_same_tbox_tstzspan_0", false},
+    MeosOverload{arguments878_8, "BOOLEAN", "Meos_same_tstzspan_tbox_0", false},
+    MeosOverload{arguments878_9, "BOOLEAN", "Meos_same_tbox_tstzspanset_0", false},
+    MeosOverload{arguments878_10, "BOOLEAN", "Meos_same_tstzspanset_tbox_0", false},
+    MeosOverload{arguments878_11, "BOOLEAN", "Meos_same_numspan_tnumber_0", false},
+    MeosOverload{arguments878_12, "BOOLEAN", "Meos_same_numspan_tnumber_1", false},
+    MeosOverload{arguments878_13, "BOOLEAN", "Meos_same_numspan_tnumber_2", false},
+    MeosOverload{arguments878_14, "BOOLEAN", "Meos_same_tbox_tnumber_0", false},
+    MeosOverload{arguments878_15, "BOOLEAN", "Meos_same_tbox_tnumber_1", false},
+    MeosOverload{arguments878_16, "BOOLEAN", "Meos_same_tbox_tnumber_2", false},
+    MeosOverload{arguments878_17, "BOOLEAN", "Meos_same_temporal_tstzspan_17", false},
+    MeosOverload{arguments878_18, "BOOLEAN", "Meos_same_temporal_tstzspan_18", false},
+    MeosOverload{arguments878_19, "BOOLEAN", "Meos_same_temporal_tstzspan_19", false},
+    MeosOverload{arguments878_20, "BOOLEAN", "Meos_same_temporal_tstzspanset_17", false},
+    MeosOverload{arguments878_21, "BOOLEAN", "Meos_same_temporal_tstzspanset_18", false},
+    MeosOverload{arguments878_22, "BOOLEAN", "Meos_same_temporal_tstzspanset_19", false},
+    MeosOverload{arguments878_23, "BOOLEAN", "Meos_same_tnumber_numspan_0", false},
+    MeosOverload{arguments878_24, "BOOLEAN", "Meos_same_tnumber_numspan_1", false},
+    MeosOverload{arguments878_25, "BOOLEAN", "Meos_same_tnumber_numspan_2", false},
+    MeosOverload{arguments878_26, "BOOLEAN", "Meos_same_tnumber_tbox_0", false},
+    MeosOverload{arguments878_27, "BOOLEAN", "Meos_same_tnumber_tbox_1", false},
+    MeosOverload{arguments878_28, "BOOLEAN", "Meos_same_tnumber_tbox_2", false},
+    MeosOverload{arguments878_29, "BOOLEAN", "Meos_same_tnumber_tnumber_0", false},
+    MeosOverload{arguments878_30, "BOOLEAN", "Meos_same_tnumber_tnumber_1", false},
+    MeosOverload{arguments878_31, "BOOLEAN", "Meos_same_tnumber_tnumber_2", false},
+    MeosOverload{arguments878_32, "BOOLEAN", "Meos_same_tstzspan_temporal_17", false},
+    MeosOverload{arguments878_33, "BOOLEAN", "Meos_same_tstzspan_temporal_18", false},
+    MeosOverload{arguments878_34, "BOOLEAN", "Meos_same_tstzspan_temporal_19", false},
+    MeosOverload{arguments878_35, "BOOLEAN", "Meos_same_tstzspanset_temporal_17", false},
+    MeosOverload{arguments878_36, "BOOLEAN", "Meos_same_tstzspanset_temporal_18", false},
+    MeosOverload{arguments878_37, "BOOLEAN", "Meos_same_tstzspanset_temporal_19", false}};
+constexpr std::array<std::string_view, 2> arguments879_0{"TBOX", "TBOX"};
+constexpr std::array<MeosOverload, 1> overloads879{MeosOverload{arguments879_0, "TBOX", "Meos_union_tbox_tbox_0", false}};
+constexpr std::array<std::string_view, 1> arguments880_0{"TINT"};
+constexpr std::array<std::string_view, 1> arguments880_1{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments880_2{"TFLOAT"};
+constexpr std::array<MeosOverload, 3> overloads880{
+    MeosOverload{arguments880_0, "TBOX_ARRAY", "Meos_tnumber_tboxes_0", false},
+    MeosOverload{arguments880_1, "TBOX_ARRAY", "Meos_tnumber_tboxes_1", false},
+    MeosOverload{arguments880_2, "TBOX_ARRAY", "Meos_tnumber_tboxes_2", false}};
+constexpr std::array<std::string_view, 2> arguments881_0{"CBUFFER", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments881_1{"TGEOMPOINT", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments881_2{"CBUFFER", "TSTZSET"};
+constexpr std::array<std::string_view, 3> arguments881_3{"CBUFFER", "TSTZSPAN", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments881_4{"CBUFFER", "TSTZSPAN"};
+constexpr std::array<std::string_view, 3> arguments881_5{"CBUFFER", "TSTZSPANSET", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments881_6{"CBUFFER", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 1> arguments881_7{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments881_8{"TGEOMETRY"};
+constexpr std::array<MeosOverload, 9> overloads881{
+    MeosOverload{arguments881_0, "TCBUFFER", "Meos_tcbufferinst_make_0", false},
+    MeosOverload{arguments881_1, "TCBUFFER", "Meos_tcbuffer_make_0", true},
+    MeosOverload{arguments881_2, "TCBUFFER", "Meos_tcbufferseq_from_base_tstzset_0", false},
+    MeosOverload{arguments881_3, "TCBUFFER", "Meos_tcbufferseq_from_base_tstzspan_0", false},
+    MeosOverload{arguments881_4, "TCBUFFER", "Meos_tcbufferseq_from_base_tstzspan_0_2", false},
+    MeosOverload{arguments881_5, "TCBUFFER", "Meos_tcbufferseqset_from_base_tstzspanset_0", false},
+    MeosOverload{arguments881_6, "TCBUFFER", "Meos_tcbufferseqset_from_base_tstzspanset_0_2", false},
+    MeosOverload{arguments881_7, "TCBUFFER", "Meos_tgeometry_to_tcbuffer_0", false},
+    MeosOverload{arguments881_8, "TCBUFFER", "Meos_tgeometry_to_tcbuffer_1", false}};
 constexpr std::array<std::string_view, 1> arguments882_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads882{MeosOverload{arguments882_0, "TCBUFFER", "Meos_temporal_from_wkb_20", false}};
-constexpr std::array<std::string_view, 1> arguments883_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads883{MeosOverload{arguments883_0, "TCBUFFER", "Meos_tcbuffer_in_2", false}};
+constexpr std::array<MeosOverload, 1> overloads882{MeosOverload{arguments882_0, "TCBUFFER", "Meos_temporal_from_wkb_19", false}};
+constexpr std::array<std::string_view, 1> arguments883_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads883{MeosOverload{arguments883_0, "TCBUFFER", "Meos_temporal_from_wkb_20", false}};
 constexpr std::array<std::string_view, 1> arguments884_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads884{MeosOverload{arguments884_0, "TCBUFFER", "Meos_temporal_from_hexwkb_1", false}};
+constexpr std::array<MeosOverload, 1> overloads884{MeosOverload{arguments884_0, "TCBUFFER", "Meos_tcbuffer_in_2", false}};
 constexpr std::array<std::string_view, 1> arguments885_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads885{MeosOverload{arguments885_0, "TCBUFFER", "Meos_temporal_from_hexwkb_0", false}};
+constexpr std::array<MeosOverload, 1> overloads885{MeosOverload{arguments885_0, "TCBUFFER", "Meos_temporal_from_hexwkb_1", false}};
 constexpr std::array<std::string_view, 1> arguments886_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads886{MeosOverload{arguments886_0, "TCBUFFER", "Meos_tcbuffer_from_mfjson_0", false}};
+constexpr std::array<MeosOverload, 1> overloads886{MeosOverload{arguments886_0, "TCBUFFER", "Meos_temporal_from_hexwkb_0", false}};
 constexpr std::array<std::string_view, 1> arguments887_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads887{MeosOverload{arguments887_0, "TCBUFFER", "Meos_tcbuffer_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments888_0{"TCBUFFER"};
-constexpr std::array<MeosOverload, 1> overloads888{MeosOverload{arguments888_0, "TCBUFFER", "Meos_temporal_as_tinstant_0", false}};
-constexpr std::array<std::string_view, 4> arguments889_0{"TCBUFFER_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments889_1{"TCBUFFER_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments889_2{"TCBUFFER_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments889_3{"TCBUFFER_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments889_4{"TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments889_5{"TCBUFFER", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads889{
-    MeosOverload{arguments889_0, "TCBUFFER", "Meos_tsequence_make_0", false},
-    MeosOverload{arguments889_1, "TCBUFFER", "Meos_tsequence_make_0_3", false},
-    MeosOverload{arguments889_2, "TCBUFFER", "Meos_tsequence_make_0_2", false},
-    MeosOverload{arguments889_3, "TCBUFFER", "Meos_tsequence_make_0_1", false},
-    MeosOverload{arguments889_4, "TCBUFFER", "Meos_temporal_as_tsequence_0", false},
-    MeosOverload{arguments889_5, "TCBUFFER", "Meos_temporal_as_tsequence_1", false}};
-constexpr std::array<std::string_view, 1> arguments890_0{"TCBUFFER_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments890_1{"TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments890_2{"TCBUFFER", "VARSIZED"};
-constexpr std::array<MeosOverload, 3> overloads890{
-    MeosOverload{arguments890_0, "TCBUFFER", "Meos_tsequenceset_make_0", false},
-    MeosOverload{arguments890_1, "TCBUFFER", "Meos_temporal_as_tsequenceset_0", false},
-    MeosOverload{arguments890_2, "TCBUFFER", "Meos_temporal_as_tsequenceset_1", false}};
-constexpr std::array<std::string_view, 1> arguments891_0{"TCBUFFER"};
-constexpr std::array<std::string_view, 1> arguments891_1{"TGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments891_2{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 1> arguments891_3{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments891_4{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments891_5{"TH3INDEX"};
-constexpr std::array<std::string_view, 1> arguments891_6{"TJSONB"};
-constexpr std::array<std::string_view, 1> arguments891_7{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments891_8{"TPCPOINT"};
-constexpr std::array<std::string_view, 1> arguments891_9{"TPCPATCH"};
-constexpr std::array<std::string_view, 1> arguments891_10{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments891_11{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments891_12{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments891_13{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments891_14{"TS2CELL"};
-constexpr std::array<std::string_view, 1> arguments891_15{"TBOOL"};
-constexpr std::array<std::string_view, 1> arguments891_16{"TINT"};
-constexpr std::array<std::string_view, 1> arguments891_17{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments891_18{"TFLOAT"};
-constexpr std::array<std::string_view, 1> arguments891_19{"TTEXT"};
-constexpr std::array<MeosOverload, 20> overloads891{
-    MeosOverload{arguments891_0, "VARSIZED", "Meos_temporal_basetype_name_0", false},
-    MeosOverload{arguments891_1, "VARSIZED", "Meos_temporal_basetype_name_1", false},
-    MeosOverload{arguments891_2, "VARSIZED", "Meos_temporal_basetype_name_2", false},
-    MeosOverload{arguments891_3, "VARSIZED", "Meos_temporal_basetype_name_3", false},
-    MeosOverload{arguments891_4, "VARSIZED", "Meos_temporal_basetype_name_4", false},
-    MeosOverload{arguments891_5, "VARSIZED", "Meos_temporal_basetype_name_5", false},
-    MeosOverload{arguments891_6, "VARSIZED", "Meos_temporal_basetype_name_6", false},
-    MeosOverload{arguments891_7, "VARSIZED", "Meos_temporal_basetype_name_7", false},
-    MeosOverload{arguments891_8, "VARSIZED", "Meos_temporal_basetype_name_8", false},
-    MeosOverload{arguments891_9, "VARSIZED", "Meos_temporal_basetype_name_9", false},
-    MeosOverload{arguments891_10, "VARSIZED", "Meos_temporal_basetype_name_10", false},
-    MeosOverload{arguments891_11, "VARSIZED", "Meos_temporal_basetype_name_11", false},
-    MeosOverload{arguments891_12, "VARSIZED", "Meos_temporal_basetype_name_12", false},
-    MeosOverload{arguments891_13, "VARSIZED", "Meos_temporal_basetype_name_13", false},
-    MeosOverload{arguments891_14, "VARSIZED", "Meos_temporal_basetype_name_14", false},
-    MeosOverload{arguments891_15, "VARSIZED", "Meos_temporal_basetype_name_15", false},
-    MeosOverload{arguments891_16, "VARSIZED", "Meos_temporal_basetype_name_16", false},
-    MeosOverload{arguments891_17, "VARSIZED", "Meos_temporal_basetype_name_17", false},
-    MeosOverload{arguments891_18, "VARSIZED", "Meos_temporal_basetype_name_18", false},
-    MeosOverload{arguments891_19, "VARSIZED", "Meos_temporal_basetype_name_19", false}};
+constexpr std::array<MeosOverload, 1> overloads887{MeosOverload{arguments887_0, "TCBUFFER", "Meos_tcbuffer_from_mfjson_0", false}};
+constexpr std::array<std::string_view, 1> arguments888_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads888{MeosOverload{arguments888_0, "TCBUFFER", "Meos_tcbuffer_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments889_0{"TCBUFFER"};
+constexpr std::array<MeosOverload, 1> overloads889{MeosOverload{arguments889_0, "TCBUFFER", "Meos_temporal_as_tinstant_0", false}};
+constexpr std::array<std::string_view, 4> arguments890_0{"TCBUFFER_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments890_1{"TCBUFFER_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments890_2{"TCBUFFER_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments890_3{"TCBUFFER_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments890_4{"TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments890_5{"TCBUFFER", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads890{
+    MeosOverload{arguments890_0, "TCBUFFER", "Meos_tsequence_make_0", false},
+    MeosOverload{arguments890_1, "TCBUFFER", "Meos_tsequence_make_0_3", false},
+    MeosOverload{arguments890_2, "TCBUFFER", "Meos_tsequence_make_0_2", false},
+    MeosOverload{arguments890_3, "TCBUFFER", "Meos_tsequence_make_0_1", false},
+    MeosOverload{arguments890_4, "TCBUFFER", "Meos_temporal_as_tsequence_0", false},
+    MeosOverload{arguments890_5, "TCBUFFER", "Meos_temporal_as_tsequence_1", false}};
+constexpr std::array<std::string_view, 1> arguments891_0{"TCBUFFER_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments891_1{"TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments891_2{"TCBUFFER", "VARSIZED"};
+constexpr std::array<MeosOverload, 3> overloads891{
+    MeosOverload{arguments891_0, "TCBUFFER", "Meos_tsequenceset_make_0", false},
+    MeosOverload{arguments891_1, "TCBUFFER", "Meos_temporal_as_tsequenceset_0", false},
+    MeosOverload{arguments891_2, "TCBUFFER", "Meos_temporal_as_tsequenceset_1", false}};
 constexpr std::array<std::string_view, 1> arguments892_0{"TCBUFFER"};
 constexpr std::array<std::string_view, 1> arguments892_1{"TGEOMETRY"};
 constexpr std::array<std::string_view, 1> arguments892_2{"TGEOGRAPHY"};
@@ -17534,26 +17500,26 @@ constexpr std::array<std::string_view, 1> arguments892_17{"TBIGINT"};
 constexpr std::array<std::string_view, 1> arguments892_18{"TFLOAT"};
 constexpr std::array<std::string_view, 1> arguments892_19{"TTEXT"};
 constexpr std::array<MeosOverload, 20> overloads892{
-    MeosOverload{arguments892_0, "VARSIZED", "Meos_temporal_subtype_0", false},
-    MeosOverload{arguments892_1, "VARSIZED", "Meos_temporal_subtype_1", false},
-    MeosOverload{arguments892_2, "VARSIZED", "Meos_temporal_subtype_2", false},
-    MeosOverload{arguments892_3, "VARSIZED", "Meos_temporal_subtype_3", false},
-    MeosOverload{arguments892_4, "VARSIZED", "Meos_temporal_subtype_4", false},
-    MeosOverload{arguments892_5, "VARSIZED", "Meos_temporal_subtype_5", false},
-    MeosOverload{arguments892_6, "VARSIZED", "Meos_temporal_subtype_6", false},
-    MeosOverload{arguments892_7, "VARSIZED", "Meos_temporal_subtype_7", false},
-    MeosOverload{arguments892_8, "VARSIZED", "Meos_temporal_subtype_8", false},
-    MeosOverload{arguments892_9, "VARSIZED", "Meos_temporal_subtype_9", false},
-    MeosOverload{arguments892_10, "VARSIZED", "Meos_temporal_subtype_10", false},
-    MeosOverload{arguments892_11, "VARSIZED", "Meos_temporal_subtype_11", false},
-    MeosOverload{arguments892_12, "VARSIZED", "Meos_temporal_subtype_12", false},
-    MeosOverload{arguments892_13, "VARSIZED", "Meos_temporal_subtype_13", false},
-    MeosOverload{arguments892_14, "VARSIZED", "Meos_temporal_subtype_14", false},
-    MeosOverload{arguments892_15, "VARSIZED", "Meos_temporal_subtype_15", false},
-    MeosOverload{arguments892_16, "VARSIZED", "Meos_temporal_subtype_16", false},
-    MeosOverload{arguments892_17, "VARSIZED", "Meos_temporal_subtype_17", false},
-    MeosOverload{arguments892_18, "VARSIZED", "Meos_temporal_subtype_18", false},
-    MeosOverload{arguments892_19, "VARSIZED", "Meos_temporal_subtype_19", false}};
+    MeosOverload{arguments892_0, "VARSIZED", "Meos_temporal_basetype_name_0", false},
+    MeosOverload{arguments892_1, "VARSIZED", "Meos_temporal_basetype_name_1", false},
+    MeosOverload{arguments892_2, "VARSIZED", "Meos_temporal_basetype_name_2", false},
+    MeosOverload{arguments892_3, "VARSIZED", "Meos_temporal_basetype_name_3", false},
+    MeosOverload{arguments892_4, "VARSIZED", "Meos_temporal_basetype_name_4", false},
+    MeosOverload{arguments892_5, "VARSIZED", "Meos_temporal_basetype_name_5", false},
+    MeosOverload{arguments892_6, "VARSIZED", "Meos_temporal_basetype_name_6", false},
+    MeosOverload{arguments892_7, "VARSIZED", "Meos_temporal_basetype_name_7", false},
+    MeosOverload{arguments892_8, "VARSIZED", "Meos_temporal_basetype_name_8", false},
+    MeosOverload{arguments892_9, "VARSIZED", "Meos_temporal_basetype_name_9", false},
+    MeosOverload{arguments892_10, "VARSIZED", "Meos_temporal_basetype_name_10", false},
+    MeosOverload{arguments892_11, "VARSIZED", "Meos_temporal_basetype_name_11", false},
+    MeosOverload{arguments892_12, "VARSIZED", "Meos_temporal_basetype_name_12", false},
+    MeosOverload{arguments892_13, "VARSIZED", "Meos_temporal_basetype_name_13", false},
+    MeosOverload{arguments892_14, "VARSIZED", "Meos_temporal_basetype_name_14", false},
+    MeosOverload{arguments892_15, "VARSIZED", "Meos_temporal_basetype_name_15", false},
+    MeosOverload{arguments892_16, "VARSIZED", "Meos_temporal_basetype_name_16", false},
+    MeosOverload{arguments892_17, "VARSIZED", "Meos_temporal_basetype_name_17", false},
+    MeosOverload{arguments892_18, "VARSIZED", "Meos_temporal_basetype_name_18", false},
+    MeosOverload{arguments892_19, "VARSIZED", "Meos_temporal_basetype_name_19", false}};
 constexpr std::array<std::string_view, 1> arguments893_0{"TCBUFFER"};
 constexpr std::array<std::string_view, 1> arguments893_1{"TGEOMETRY"};
 constexpr std::array<std::string_view, 1> arguments893_2{"TGEOGRAPHY"};
@@ -17575,782 +17541,821 @@ constexpr std::array<std::string_view, 1> arguments893_17{"TBIGINT"};
 constexpr std::array<std::string_view, 1> arguments893_18{"TFLOAT"};
 constexpr std::array<std::string_view, 1> arguments893_19{"TTEXT"};
 constexpr std::array<MeosOverload, 20> overloads893{
-    MeosOverload{arguments893_0, "INT32", "Meos_temporal_hash_0", false},
-    MeosOverload{arguments893_1, "INT32", "Meos_temporal_hash_1", false},
-    MeosOverload{arguments893_2, "INT32", "Meos_temporal_hash_2", false},
-    MeosOverload{arguments893_3, "INT32", "Meos_temporal_hash_3", false},
-    MeosOverload{arguments893_4, "INT32", "Meos_temporal_hash_4", false},
-    MeosOverload{arguments893_5, "INT32", "Meos_temporal_hash_5", false},
-    MeosOverload{arguments893_6, "INT32", "Meos_temporal_hash_6", false},
-    MeosOverload{arguments893_7, "INT32", "Meos_temporal_hash_7", false},
-    MeosOverload{arguments893_8, "INT32", "Meos_temporal_hash_8", false},
-    MeosOverload{arguments893_9, "INT32", "Meos_temporal_hash_9", false},
-    MeosOverload{arguments893_10, "INT32", "Meos_temporal_hash_10", false},
-    MeosOverload{arguments893_11, "INT32", "Meos_temporal_hash_11", false},
-    MeosOverload{arguments893_12, "INT32", "Meos_temporal_hash_12", false},
-    MeosOverload{arguments893_13, "INT32", "Meos_temporal_hash_13", false},
-    MeosOverload{arguments893_14, "INT32", "Meos_temporal_hash_14", false},
-    MeosOverload{arguments893_15, "INT32", "Meos_temporal_hash_15", false},
-    MeosOverload{arguments893_16, "INT32", "Meos_temporal_hash_16", false},
-    MeosOverload{arguments893_17, "INT32", "Meos_temporal_hash_17", false},
-    MeosOverload{arguments893_18, "INT32", "Meos_temporal_hash_18", false},
-    MeosOverload{arguments893_19, "INT32", "Meos_temporal_hash_19", false}};
-constexpr std::array<std::string_view, 2> arguments894_0{"TCBUFFER", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_1{"TGEOMETRY", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_2{"TGEOGRAPHY", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_3{"TGEOMPOINT", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_4{"TGEOGPOINT", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_5{"TH3INDEX", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_6{"TJSONB", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_7{"TNPOINT", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_8{"TPCPOINT", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_9{"TPCPATCH", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_10{"TPOSE", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_11{"TPOSECHAIN", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_12{"TQUADBIN", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_13{"TRGEOMETRY", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_14{"TS2CELL", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_15{"TBOOL", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_16{"TINT", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_17{"TBIGINT", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_18{"TFLOAT", "INT64"};
-constexpr std::array<std::string_view, 2> arguments894_19{"TTEXT", "INT64"};
+    MeosOverload{arguments893_0, "VARSIZED", "Meos_temporal_subtype_0", false},
+    MeosOverload{arguments893_1, "VARSIZED", "Meos_temporal_subtype_1", false},
+    MeosOverload{arguments893_2, "VARSIZED", "Meos_temporal_subtype_2", false},
+    MeosOverload{arguments893_3, "VARSIZED", "Meos_temporal_subtype_3", false},
+    MeosOverload{arguments893_4, "VARSIZED", "Meos_temporal_subtype_4", false},
+    MeosOverload{arguments893_5, "VARSIZED", "Meos_temporal_subtype_5", false},
+    MeosOverload{arguments893_6, "VARSIZED", "Meos_temporal_subtype_6", false},
+    MeosOverload{arguments893_7, "VARSIZED", "Meos_temporal_subtype_7", false},
+    MeosOverload{arguments893_8, "VARSIZED", "Meos_temporal_subtype_8", false},
+    MeosOverload{arguments893_9, "VARSIZED", "Meos_temporal_subtype_9", false},
+    MeosOverload{arguments893_10, "VARSIZED", "Meos_temporal_subtype_10", false},
+    MeosOverload{arguments893_11, "VARSIZED", "Meos_temporal_subtype_11", false},
+    MeosOverload{arguments893_12, "VARSIZED", "Meos_temporal_subtype_12", false},
+    MeosOverload{arguments893_13, "VARSIZED", "Meos_temporal_subtype_13", false},
+    MeosOverload{arguments893_14, "VARSIZED", "Meos_temporal_subtype_14", false},
+    MeosOverload{arguments893_15, "VARSIZED", "Meos_temporal_subtype_15", false},
+    MeosOverload{arguments893_16, "VARSIZED", "Meos_temporal_subtype_16", false},
+    MeosOverload{arguments893_17, "VARSIZED", "Meos_temporal_subtype_17", false},
+    MeosOverload{arguments893_18, "VARSIZED", "Meos_temporal_subtype_18", false},
+    MeosOverload{arguments893_19, "VARSIZED", "Meos_temporal_subtype_19", false}};
+constexpr std::array<std::string_view, 1> arguments894_0{"TCBUFFER"};
+constexpr std::array<std::string_view, 1> arguments894_1{"TGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments894_2{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 1> arguments894_3{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments894_4{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments894_5{"TH3INDEX"};
+constexpr std::array<std::string_view, 1> arguments894_6{"TJSONB"};
+constexpr std::array<std::string_view, 1> arguments894_7{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments894_8{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments894_9{"TPCPATCH"};
+constexpr std::array<std::string_view, 1> arguments894_10{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments894_11{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments894_12{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments894_13{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments894_14{"TS2CELL"};
+constexpr std::array<std::string_view, 1> arguments894_15{"TBOOL"};
+constexpr std::array<std::string_view, 1> arguments894_16{"TINT"};
+constexpr std::array<std::string_view, 1> arguments894_17{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments894_18{"TFLOAT"};
+constexpr std::array<std::string_view, 1> arguments894_19{"TTEXT"};
 constexpr std::array<MeosOverload, 20> overloads894{
-    MeosOverload{arguments894_0, "INT64", "Meos_temporal_hash_extended_0", false},
-    MeosOverload{arguments894_1, "INT64", "Meos_temporal_hash_extended_1", false},
-    MeosOverload{arguments894_2, "INT64", "Meos_temporal_hash_extended_2", false},
-    MeosOverload{arguments894_3, "INT64", "Meos_temporal_hash_extended_3", false},
-    MeosOverload{arguments894_4, "INT64", "Meos_temporal_hash_extended_4", false},
-    MeosOverload{arguments894_5, "INT64", "Meos_temporal_hash_extended_5", false},
-    MeosOverload{arguments894_6, "INT64", "Meos_temporal_hash_extended_6", false},
-    MeosOverload{arguments894_7, "INT64", "Meos_temporal_hash_extended_7", false},
-    MeosOverload{arguments894_8, "INT64", "Meos_temporal_hash_extended_8", false},
-    MeosOverload{arguments894_9, "INT64", "Meos_temporal_hash_extended_9", false},
-    MeosOverload{arguments894_10, "INT64", "Meos_temporal_hash_extended_10", false},
-    MeosOverload{arguments894_11, "INT64", "Meos_temporal_hash_extended_11", false},
-    MeosOverload{arguments894_12, "INT64", "Meos_temporal_hash_extended_12", false},
-    MeosOverload{arguments894_13, "INT64", "Meos_temporal_hash_extended_13", false},
-    MeosOverload{arguments894_14, "INT64", "Meos_temporal_hash_extended_14", false},
-    MeosOverload{arguments894_15, "INT64", "Meos_temporal_hash_extended_15", false},
-    MeosOverload{arguments894_16, "INT64", "Meos_temporal_hash_extended_16", false},
-    MeosOverload{arguments894_17, "INT64", "Meos_temporal_hash_extended_17", false},
-    MeosOverload{arguments894_18, "INT64", "Meos_temporal_hash_extended_18", false},
-    MeosOverload{arguments894_19, "INT64", "Meos_temporal_hash_extended_19", false}};
-constexpr std::array<std::string_view, 3> arguments895_0{"TCBUFFER", "TCBUFFER", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_1{"TCBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 3> arguments895_2{"TGEOMETRY", "TGEOMETRY", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_3{"TGEOMETRY", "TGEOMETRY"};
-constexpr std::array<std::string_view, 3> arguments895_4{"TGEOGRAPHY", "TGEOGRAPHY", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_5{"TGEOGRAPHY", "TGEOGRAPHY"};
-constexpr std::array<std::string_view, 3> arguments895_6{"TGEOMPOINT", "TGEOMPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_7{"TGEOMPOINT", "TGEOMPOINT"};
-constexpr std::array<std::string_view, 3> arguments895_8{"TGEOGPOINT", "TGEOGPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_9{"TGEOGPOINT", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 3> arguments895_10{"TH3INDEX", "TH3INDEX", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_11{"TH3INDEX", "TH3INDEX"};
-constexpr std::array<std::string_view, 3> arguments895_12{"TJSONB", "TJSONB", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_13{"TJSONB", "TJSONB"};
-constexpr std::array<std::string_view, 3> arguments895_14{"TNPOINT", "TNPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_15{"TNPOINT", "TNPOINT"};
-constexpr std::array<std::string_view, 3> arguments895_16{"TPCPOINT", "TPCPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_17{"TPCPOINT", "TPCPOINT"};
-constexpr std::array<std::string_view, 3> arguments895_18{"TPCPATCH", "TPCPATCH", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_19{"TPCPATCH", "TPCPATCH"};
-constexpr std::array<std::string_view, 3> arguments895_20{"TPOSE", "TPOSE", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_21{"TPOSE", "TPOSE"};
-constexpr std::array<std::string_view, 3> arguments895_22{"TPOSECHAIN", "TPOSECHAIN", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_23{"TPOSECHAIN", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 3> arguments895_24{"TQUADBIN", "TQUADBIN", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_25{"TQUADBIN", "TQUADBIN"};
-constexpr std::array<std::string_view, 3> arguments895_26{"TRGEOMETRY", "TRGEOMETRY", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_27{"TRGEOMETRY", "TRGEOMETRY"};
-constexpr std::array<std::string_view, 3> arguments895_28{"TS2CELL", "TS2CELL", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_29{"TS2CELL", "TS2CELL"};
-constexpr std::array<std::string_view, 3> arguments895_30{"TBOOL", "TBOOL", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_31{"TBOOL", "TBOOL"};
-constexpr std::array<std::string_view, 3> arguments895_32{"TINT", "TINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_33{"TINT", "TINT"};
-constexpr std::array<std::string_view, 3> arguments895_34{"TBIGINT", "TBIGINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_35{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 3> arguments895_36{"TFLOAT", "TFLOAT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_37{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 3> arguments895_38{"TTEXT", "TTEXT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments895_39{"TTEXT", "TTEXT"};
-constexpr std::array<MeosOverload, 40> overloads895{
-    MeosOverload{arguments895_0, "TCBUFFER", "Meos_temporal_insert_0", false},
-    MeosOverload{arguments895_1, "TCBUFFER", "Meos_temporal_insert_0_2", false},
-    MeosOverload{arguments895_2, "TGEOMETRY", "Meos_temporal_insert_1", false},
-    MeosOverload{arguments895_3, "TGEOMETRY", "Meos_temporal_insert_1_2", false},
-    MeosOverload{arguments895_4, "TGEOGRAPHY", "Meos_temporal_insert_2", false},
-    MeosOverload{arguments895_5, "TGEOGRAPHY", "Meos_temporal_insert_2_2", false},
-    MeosOverload{arguments895_6, "TGEOMPOINT", "Meos_temporal_insert_3", false},
-    MeosOverload{arguments895_7, "TGEOMPOINT", "Meos_temporal_insert_3_2", false},
-    MeosOverload{arguments895_8, "TGEOGPOINT", "Meos_temporal_insert_4", false},
-    MeosOverload{arguments895_9, "TGEOGPOINT", "Meos_temporal_insert_4_2", false},
-    MeosOverload{arguments895_10, "TH3INDEX", "Meos_temporal_insert_5", false},
-    MeosOverload{arguments895_11, "TH3INDEX", "Meos_temporal_insert_5_2", false},
-    MeosOverload{arguments895_12, "TJSONB", "Meos_temporal_insert_6", false},
-    MeosOverload{arguments895_13, "TJSONB", "Meos_temporal_insert_6_2", false},
-    MeosOverload{arguments895_14, "TNPOINT", "Meos_temporal_insert_7", false},
-    MeosOverload{arguments895_15, "TNPOINT", "Meos_temporal_insert_7_2", false},
-    MeosOverload{arguments895_16, "TPCPOINT", "Meos_temporal_insert_8", false},
-    MeosOverload{arguments895_17, "TPCPOINT", "Meos_temporal_insert_8_2", false},
-    MeosOverload{arguments895_18, "TPCPATCH", "Meos_temporal_insert_9", false},
-    MeosOverload{arguments895_19, "TPCPATCH", "Meos_temporal_insert_9_2", false},
-    MeosOverload{arguments895_20, "TPOSE", "Meos_temporal_insert_10", false},
-    MeosOverload{arguments895_21, "TPOSE", "Meos_temporal_insert_10_2", false},
-    MeosOverload{arguments895_22, "TPOSECHAIN", "Meos_temporal_insert_11", false},
-    MeosOverload{arguments895_23, "TPOSECHAIN", "Meos_temporal_insert_11_2", false},
-    MeosOverload{arguments895_24, "TQUADBIN", "Meos_temporal_insert_12", false},
-    MeosOverload{arguments895_25, "TQUADBIN", "Meos_temporal_insert_12_2", false},
-    MeosOverload{arguments895_26, "TRGEOMETRY", "Meos_temporal_insert_13", false},
-    MeosOverload{arguments895_27, "TRGEOMETRY", "Meos_temporal_insert_13_2", false},
-    MeosOverload{arguments895_28, "TS2CELL", "Meos_temporal_insert_14", false},
-    MeosOverload{arguments895_29, "TS2CELL", "Meos_temporal_insert_14_2", false},
-    MeosOverload{arguments895_30, "TBOOL", "Meos_temporal_insert_15", false},
-    MeosOverload{arguments895_31, "TBOOL", "Meos_temporal_insert_15_2", false},
-    MeosOverload{arguments895_32, "TINT", "Meos_temporal_insert_16", false},
-    MeosOverload{arguments895_33, "TINT", "Meos_temporal_insert_16_2", false},
-    MeosOverload{arguments895_34, "TBIGINT", "Meos_temporal_insert_17", false},
-    MeosOverload{arguments895_35, "TBIGINT", "Meos_temporal_insert_17_2", false},
-    MeosOverload{arguments895_36, "TFLOAT", "Meos_temporal_insert_18", false},
-    MeosOverload{arguments895_37, "TFLOAT", "Meos_temporal_insert_18_2", false},
-    MeosOverload{arguments895_38, "TTEXT", "Meos_temporal_insert_19", false},
-    MeosOverload{arguments895_39, "TTEXT", "Meos_temporal_insert_19_2", false}};
-constexpr std::array<std::string_view, 1> arguments896_0{"TCBUFFER"};
-constexpr std::array<std::string_view, 1> arguments896_1{"TGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments896_2{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 1> arguments896_3{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments896_4{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments896_5{"TH3INDEX"};
-constexpr std::array<std::string_view, 1> arguments896_6{"TJSONB"};
-constexpr std::array<std::string_view, 1> arguments896_7{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments896_8{"TPCPOINT"};
-constexpr std::array<std::string_view, 1> arguments896_9{"TPCPATCH"};
-constexpr std::array<std::string_view, 1> arguments896_10{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments896_11{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments896_12{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments896_13{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments896_14{"TS2CELL"};
-constexpr std::array<std::string_view, 1> arguments896_15{"TBOOL"};
-constexpr std::array<std::string_view, 1> arguments896_16{"TINT"};
-constexpr std::array<std::string_view, 1> arguments896_17{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments896_18{"TFLOAT"};
-constexpr std::array<std::string_view, 1> arguments896_19{"TTEXT"};
-constexpr std::array<MeosOverload, 20> overloads896{
-    MeosOverload{arguments896_0, "BOOLEAN", "Meos_temporal_lower_inc_0", false},
-    MeosOverload{arguments896_1, "BOOLEAN", "Meos_temporal_lower_inc_1", false},
-    MeosOverload{arguments896_2, "BOOLEAN", "Meos_temporal_lower_inc_2", false},
-    MeosOverload{arguments896_3, "BOOLEAN", "Meos_temporal_lower_inc_3", false},
-    MeosOverload{arguments896_4, "BOOLEAN", "Meos_temporal_lower_inc_4", false},
-    MeosOverload{arguments896_5, "BOOLEAN", "Meos_temporal_lower_inc_5", false},
-    MeosOverload{arguments896_6, "BOOLEAN", "Meos_temporal_lower_inc_6", false},
-    MeosOverload{arguments896_7, "BOOLEAN", "Meos_temporal_lower_inc_7", false},
-    MeosOverload{arguments896_8, "BOOLEAN", "Meos_temporal_lower_inc_8", false},
-    MeosOverload{arguments896_9, "BOOLEAN", "Meos_temporal_lower_inc_9", false},
-    MeosOverload{arguments896_10, "BOOLEAN", "Meos_temporal_lower_inc_10", false},
-    MeosOverload{arguments896_11, "BOOLEAN", "Meos_temporal_lower_inc_11", false},
-    MeosOverload{arguments896_12, "BOOLEAN", "Meos_temporal_lower_inc_12", false},
-    MeosOverload{arguments896_13, "BOOLEAN", "Meos_temporal_lower_inc_13", false},
-    MeosOverload{arguments896_14, "BOOLEAN", "Meos_temporal_lower_inc_14", false},
-    MeosOverload{arguments896_15, "BOOLEAN", "Meos_temporal_lower_inc_15", false},
-    MeosOverload{arguments896_16, "BOOLEAN", "Meos_temporal_lower_inc_16", false},
-    MeosOverload{arguments896_17, "BOOLEAN", "Meos_temporal_lower_inc_17", false},
-    MeosOverload{arguments896_18, "BOOLEAN", "Meos_temporal_lower_inc_18", false},
-    MeosOverload{arguments896_19, "BOOLEAN", "Meos_temporal_lower_inc_19", false}};
-constexpr std::array<std::string_view, 2> arguments897_0{"TCBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments897_1{"TGEOMETRY", "TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments897_2{"TGEOGRAPHY", "TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments897_3{"TGEOMPOINT", "TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments897_4{"TGEOGPOINT", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments897_5{"TH3INDEX", "TH3INDEX"};
-constexpr std::array<std::string_view, 2> arguments897_6{"TJSONB", "TJSONB"};
-constexpr std::array<std::string_view, 2> arguments897_7{"TNPOINT", "TNPOINT"};
-constexpr std::array<std::string_view, 2> arguments897_8{"TPCPOINT", "TPCPOINT"};
-constexpr std::array<std::string_view, 2> arguments897_9{"TPCPATCH", "TPCPATCH"};
-constexpr std::array<std::string_view, 2> arguments897_10{"TPOSE", "TPOSE"};
-constexpr std::array<std::string_view, 2> arguments897_11{"TPOSECHAIN", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments897_12{"TQUADBIN", "TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments897_13{"TRGEOMETRY", "TRGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments897_14{"TS2CELL", "TS2CELL"};
-constexpr std::array<std::string_view, 2> arguments897_15{"TBOOL", "TBOOL"};
-constexpr std::array<std::string_view, 2> arguments897_16{"TINT", "TINT"};
-constexpr std::array<std::string_view, 2> arguments897_17{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 2> arguments897_18{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments897_19{"TTEXT", "TTEXT"};
-constexpr std::array<std::string_view, 1> arguments897_20{"TCBUFFER_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_21{"TGEOMETRY_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_22{"TGEOGRAPHY_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_23{"TGEOMPOINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_24{"TGEOGPOINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_25{"TH3INDEX_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_26{"TJSONB_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_27{"TNPOINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_28{"TPCPOINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_29{"TPCPATCH_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_30{"TPOSE_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_31{"TPOSECHAIN_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_32{"TQUADBIN_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_33{"TRGEOMETRY_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_34{"TS2CELL_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_35{"TBOOL_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_36{"TINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_37{"TBIGINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_38{"TFLOAT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments897_39{"TTEXT_ARRAY"};
-constexpr std::array<MeosOverload, 40> overloads897{
-    MeosOverload{arguments897_0, "TCBUFFER", "Meos_temporal_merge_0", true},
-    MeosOverload{arguments897_1, "TGEOMETRY", "Meos_temporal_merge_1", true},
-    MeosOverload{arguments897_2, "TGEOGRAPHY", "Meos_temporal_merge_2", true},
-    MeosOverload{arguments897_3, "TGEOMPOINT", "Meos_temporal_merge_3", true},
-    MeosOverload{arguments897_4, "TGEOGPOINT", "Meos_temporal_merge_4", true},
-    MeosOverload{arguments897_5, "TH3INDEX", "Meos_temporal_merge_5", true},
-    MeosOverload{arguments897_6, "TJSONB", "Meos_temporal_merge_6", true},
-    MeosOverload{arguments897_7, "TNPOINT", "Meos_temporal_merge_7", true},
-    MeosOverload{arguments897_8, "TPCPOINT", "Meos_temporal_merge_8", true},
-    MeosOverload{arguments897_9, "TPCPATCH", "Meos_temporal_merge_9", true},
-    MeosOverload{arguments897_10, "TPOSE", "Meos_temporal_merge_10", true},
-    MeosOverload{arguments897_11, "TPOSECHAIN", "Meos_temporal_merge_11", true},
-    MeosOverload{arguments897_12, "TQUADBIN", "Meos_temporal_merge_12", true},
-    MeosOverload{arguments897_13, "TRGEOMETRY", "Meos_temporal_merge_13", true},
-    MeosOverload{arguments897_14, "TS2CELL", "Meos_temporal_merge_14", true},
-    MeosOverload{arguments897_15, "TBOOL", "Meos_temporal_merge_15", true},
-    MeosOverload{arguments897_16, "TINT", "Meos_temporal_merge_16", true},
-    MeosOverload{arguments897_17, "TBIGINT", "Meos_temporal_merge_17", true},
-    MeosOverload{arguments897_18, "TFLOAT", "Meos_temporal_merge_18", true},
-    MeosOverload{arguments897_19, "TTEXT", "Meos_temporal_merge_19", true},
-    MeosOverload{arguments897_20, "TCBUFFER", "Meos_temporal_merge_array_0", false},
-    MeosOverload{arguments897_21, "TGEOMETRY", "Meos_temporal_merge_array_1", false},
-    MeosOverload{arguments897_22, "TGEOGRAPHY", "Meos_temporal_merge_array_2", false},
-    MeosOverload{arguments897_23, "TGEOMPOINT", "Meos_temporal_merge_array_3", false},
-    MeosOverload{arguments897_24, "TGEOGPOINT", "Meos_temporal_merge_array_4", false},
-    MeosOverload{arguments897_25, "TH3INDEX", "Meos_temporal_merge_array_5", false},
-    MeosOverload{arguments897_26, "TJSONB", "Meos_temporal_merge_array_6", false},
-    MeosOverload{arguments897_27, "TNPOINT", "Meos_temporal_merge_array_7", false},
-    MeosOverload{arguments897_28, "TPCPOINT", "Meos_temporal_merge_array_8", false},
-    MeosOverload{arguments897_29, "TPCPATCH", "Meos_temporal_merge_array_9", false},
-    MeosOverload{arguments897_30, "TPOSE", "Meos_temporal_merge_array_10", false},
-    MeosOverload{arguments897_31, "TPOSECHAIN", "Meos_temporal_merge_array_11", false},
-    MeosOverload{arguments897_32, "TQUADBIN", "Meos_temporal_merge_array_12", false},
-    MeosOverload{arguments897_33, "TRGEOMETRY", "Meos_temporal_merge_array_13", false},
-    MeosOverload{arguments897_34, "TS2CELL", "Meos_temporal_merge_array_14", false},
-    MeosOverload{arguments897_35, "TBOOL", "Meos_temporal_merge_array_15", false},
-    MeosOverload{arguments897_36, "TINT", "Meos_temporal_merge_array_16", false},
-    MeosOverload{arguments897_37, "TBIGINT", "Meos_temporal_merge_array_17", false},
-    MeosOverload{arguments897_38, "TFLOAT", "Meos_temporal_merge_array_18", false},
-    MeosOverload{arguments897_39, "TTEXT", "Meos_temporal_merge_array_19", false}};
-constexpr std::array<std::string_view, 3> arguments898_0{"TCBUFFER", "TCBUFFER", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_1{"TCBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 3> arguments898_2{"TGEOMETRY", "TGEOMETRY", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_3{"TGEOMETRY", "TGEOMETRY"};
-constexpr std::array<std::string_view, 3> arguments898_4{"TGEOGRAPHY", "TGEOGRAPHY", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_5{"TGEOGRAPHY", "TGEOGRAPHY"};
-constexpr std::array<std::string_view, 3> arguments898_6{"TGEOMPOINT", "TGEOMPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_7{"TGEOMPOINT", "TGEOMPOINT"};
-constexpr std::array<std::string_view, 3> arguments898_8{"TGEOGPOINT", "TGEOGPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_9{"TGEOGPOINT", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 3> arguments898_10{"TH3INDEX", "TH3INDEX", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_11{"TH3INDEX", "TH3INDEX"};
-constexpr std::array<std::string_view, 3> arguments898_12{"TJSONB", "TJSONB", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_13{"TJSONB", "TJSONB"};
-constexpr std::array<std::string_view, 3> arguments898_14{"TNPOINT", "TNPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_15{"TNPOINT", "TNPOINT"};
-constexpr std::array<std::string_view, 3> arguments898_16{"TPCPOINT", "TPCPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_17{"TPCPOINT", "TPCPOINT"};
-constexpr std::array<std::string_view, 3> arguments898_18{"TPCPATCH", "TPCPATCH", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_19{"TPCPATCH", "TPCPATCH"};
-constexpr std::array<std::string_view, 3> arguments898_20{"TPOSE", "TPOSE", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_21{"TPOSE", "TPOSE"};
-constexpr std::array<std::string_view, 3> arguments898_22{"TPOSECHAIN", "TPOSECHAIN", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_23{"TPOSECHAIN", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 3> arguments898_24{"TQUADBIN", "TQUADBIN", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_25{"TQUADBIN", "TQUADBIN"};
-constexpr std::array<std::string_view, 3> arguments898_26{"TRGEOMETRY", "TRGEOMETRY", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_27{"TRGEOMETRY", "TRGEOMETRY"};
-constexpr std::array<std::string_view, 3> arguments898_28{"TS2CELL", "TS2CELL", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_29{"TS2CELL", "TS2CELL"};
-constexpr std::array<std::string_view, 3> arguments898_30{"TBOOL", "TBOOL", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_31{"TBOOL", "TBOOL"};
-constexpr std::array<std::string_view, 3> arguments898_32{"TINT", "TINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_33{"TINT", "TINT"};
-constexpr std::array<std::string_view, 3> arguments898_34{"TBIGINT", "TBIGINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_35{"TBIGINT", "TBIGINT"};
-constexpr std::array<std::string_view, 3> arguments898_36{"TFLOAT", "TFLOAT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_37{"TFLOAT", "TFLOAT"};
-constexpr std::array<std::string_view, 3> arguments898_38{"TTEXT", "TTEXT", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments898_39{"TTEXT", "TTEXT"};
+    MeosOverload{arguments894_0, "INT32", "Meos_temporal_hash_0", false},
+    MeosOverload{arguments894_1, "INT32", "Meos_temporal_hash_1", false},
+    MeosOverload{arguments894_2, "INT32", "Meos_temporal_hash_2", false},
+    MeosOverload{arguments894_3, "INT32", "Meos_temporal_hash_3", false},
+    MeosOverload{arguments894_4, "INT32", "Meos_temporal_hash_4", false},
+    MeosOverload{arguments894_5, "INT32", "Meos_temporal_hash_5", false},
+    MeosOverload{arguments894_6, "INT32", "Meos_temporal_hash_6", false},
+    MeosOverload{arguments894_7, "INT32", "Meos_temporal_hash_7", false},
+    MeosOverload{arguments894_8, "INT32", "Meos_temporal_hash_8", false},
+    MeosOverload{arguments894_9, "INT32", "Meos_temporal_hash_9", false},
+    MeosOverload{arguments894_10, "INT32", "Meos_temporal_hash_10", false},
+    MeosOverload{arguments894_11, "INT32", "Meos_temporal_hash_11", false},
+    MeosOverload{arguments894_12, "INT32", "Meos_temporal_hash_12", false},
+    MeosOverload{arguments894_13, "INT32", "Meos_temporal_hash_13", false},
+    MeosOverload{arguments894_14, "INT32", "Meos_temporal_hash_14", false},
+    MeosOverload{arguments894_15, "INT32", "Meos_temporal_hash_15", false},
+    MeosOverload{arguments894_16, "INT32", "Meos_temporal_hash_16", false},
+    MeosOverload{arguments894_17, "INT32", "Meos_temporal_hash_17", false},
+    MeosOverload{arguments894_18, "INT32", "Meos_temporal_hash_18", false},
+    MeosOverload{arguments894_19, "INT32", "Meos_temporal_hash_19", false}};
+constexpr std::array<std::string_view, 2> arguments895_0{"TCBUFFER", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_1{"TGEOMETRY", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_2{"TGEOGRAPHY", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_3{"TGEOMPOINT", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_4{"TGEOGPOINT", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_5{"TH3INDEX", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_6{"TJSONB", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_7{"TNPOINT", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_8{"TPCPOINT", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_9{"TPCPATCH", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_10{"TPOSE", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_11{"TPOSECHAIN", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_12{"TQUADBIN", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_13{"TRGEOMETRY", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_14{"TS2CELL", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_15{"TBOOL", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_16{"TINT", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_17{"TBIGINT", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_18{"TFLOAT", "INT64"};
+constexpr std::array<std::string_view, 2> arguments895_19{"TTEXT", "INT64"};
+constexpr std::array<MeosOverload, 20> overloads895{
+    MeosOverload{arguments895_0, "INT64", "Meos_temporal_hash_extended_0", false},
+    MeosOverload{arguments895_1, "INT64", "Meos_temporal_hash_extended_1", false},
+    MeosOverload{arguments895_2, "INT64", "Meos_temporal_hash_extended_2", false},
+    MeosOverload{arguments895_3, "INT64", "Meos_temporal_hash_extended_3", false},
+    MeosOverload{arguments895_4, "INT64", "Meos_temporal_hash_extended_4", false},
+    MeosOverload{arguments895_5, "INT64", "Meos_temporal_hash_extended_5", false},
+    MeosOverload{arguments895_6, "INT64", "Meos_temporal_hash_extended_6", false},
+    MeosOverload{arguments895_7, "INT64", "Meos_temporal_hash_extended_7", false},
+    MeosOverload{arguments895_8, "INT64", "Meos_temporal_hash_extended_8", false},
+    MeosOverload{arguments895_9, "INT64", "Meos_temporal_hash_extended_9", false},
+    MeosOverload{arguments895_10, "INT64", "Meos_temporal_hash_extended_10", false},
+    MeosOverload{arguments895_11, "INT64", "Meos_temporal_hash_extended_11", false},
+    MeosOverload{arguments895_12, "INT64", "Meos_temporal_hash_extended_12", false},
+    MeosOverload{arguments895_13, "INT64", "Meos_temporal_hash_extended_13", false},
+    MeosOverload{arguments895_14, "INT64", "Meos_temporal_hash_extended_14", false},
+    MeosOverload{arguments895_15, "INT64", "Meos_temporal_hash_extended_15", false},
+    MeosOverload{arguments895_16, "INT64", "Meos_temporal_hash_extended_16", false},
+    MeosOverload{arguments895_17, "INT64", "Meos_temporal_hash_extended_17", false},
+    MeosOverload{arguments895_18, "INT64", "Meos_temporal_hash_extended_18", false},
+    MeosOverload{arguments895_19, "INT64", "Meos_temporal_hash_extended_19", false}};
+constexpr std::array<std::string_view, 3> arguments896_0{"TCBUFFER", "TCBUFFER", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_1{"TCBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 3> arguments896_2{"TGEOMETRY", "TGEOMETRY", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_3{"TGEOMETRY", "TGEOMETRY"};
+constexpr std::array<std::string_view, 3> arguments896_4{"TGEOGRAPHY", "TGEOGRAPHY", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_5{"TGEOGRAPHY", "TGEOGRAPHY"};
+constexpr std::array<std::string_view, 3> arguments896_6{"TGEOMPOINT", "TGEOMPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_7{"TGEOMPOINT", "TGEOMPOINT"};
+constexpr std::array<std::string_view, 3> arguments896_8{"TGEOGPOINT", "TGEOGPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_9{"TGEOGPOINT", "TGEOGPOINT"};
+constexpr std::array<std::string_view, 3> arguments896_10{"TH3INDEX", "TH3INDEX", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_11{"TH3INDEX", "TH3INDEX"};
+constexpr std::array<std::string_view, 3> arguments896_12{"TJSONB", "TJSONB", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_13{"TJSONB", "TJSONB"};
+constexpr std::array<std::string_view, 3> arguments896_14{"TNPOINT", "TNPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_15{"TNPOINT", "TNPOINT"};
+constexpr std::array<std::string_view, 3> arguments896_16{"TPCPOINT", "TPCPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_17{"TPCPOINT", "TPCPOINT"};
+constexpr std::array<std::string_view, 3> arguments896_18{"TPCPATCH", "TPCPATCH", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_19{"TPCPATCH", "TPCPATCH"};
+constexpr std::array<std::string_view, 3> arguments896_20{"TPOSE", "TPOSE", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_21{"TPOSE", "TPOSE"};
+constexpr std::array<std::string_view, 3> arguments896_22{"TPOSECHAIN", "TPOSECHAIN", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_23{"TPOSECHAIN", "TPOSECHAIN"};
+constexpr std::array<std::string_view, 3> arguments896_24{"TQUADBIN", "TQUADBIN", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_25{"TQUADBIN", "TQUADBIN"};
+constexpr std::array<std::string_view, 3> arguments896_26{"TRGEOMETRY", "TRGEOMETRY", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_27{"TRGEOMETRY", "TRGEOMETRY"};
+constexpr std::array<std::string_view, 3> arguments896_28{"TS2CELL", "TS2CELL", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_29{"TS2CELL", "TS2CELL"};
+constexpr std::array<std::string_view, 3> arguments896_30{"TBOOL", "TBOOL", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_31{"TBOOL", "TBOOL"};
+constexpr std::array<std::string_view, 3> arguments896_32{"TINT", "TINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_33{"TINT", "TINT"};
+constexpr std::array<std::string_view, 3> arguments896_34{"TBIGINT", "TBIGINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_35{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 3> arguments896_36{"TFLOAT", "TFLOAT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_37{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 3> arguments896_38{"TTEXT", "TTEXT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments896_39{"TTEXT", "TTEXT"};
+constexpr std::array<MeosOverload, 40> overloads896{
+    MeosOverload{arguments896_0, "TCBUFFER", "Meos_temporal_insert_0", false},
+    MeosOverload{arguments896_1, "TCBUFFER", "Meos_temporal_insert_0_2", false},
+    MeosOverload{arguments896_2, "TGEOMETRY", "Meos_temporal_insert_1", false},
+    MeosOverload{arguments896_3, "TGEOMETRY", "Meos_temporal_insert_1_2", false},
+    MeosOverload{arguments896_4, "TGEOGRAPHY", "Meos_temporal_insert_2", false},
+    MeosOverload{arguments896_5, "TGEOGRAPHY", "Meos_temporal_insert_2_2", false},
+    MeosOverload{arguments896_6, "TGEOMPOINT", "Meos_temporal_insert_3", false},
+    MeosOverload{arguments896_7, "TGEOMPOINT", "Meos_temporal_insert_3_2", false},
+    MeosOverload{arguments896_8, "TGEOGPOINT", "Meos_temporal_insert_4", false},
+    MeosOverload{arguments896_9, "TGEOGPOINT", "Meos_temporal_insert_4_2", false},
+    MeosOverload{arguments896_10, "TH3INDEX", "Meos_temporal_insert_5", false},
+    MeosOverload{arguments896_11, "TH3INDEX", "Meos_temporal_insert_5_2", false},
+    MeosOverload{arguments896_12, "TJSONB", "Meos_temporal_insert_6", false},
+    MeosOverload{arguments896_13, "TJSONB", "Meos_temporal_insert_6_2", false},
+    MeosOverload{arguments896_14, "TNPOINT", "Meos_temporal_insert_7", false},
+    MeosOverload{arguments896_15, "TNPOINT", "Meos_temporal_insert_7_2", false},
+    MeosOverload{arguments896_16, "TPCPOINT", "Meos_temporal_insert_8", false},
+    MeosOverload{arguments896_17, "TPCPOINT", "Meos_temporal_insert_8_2", false},
+    MeosOverload{arguments896_18, "TPCPATCH", "Meos_temporal_insert_9", false},
+    MeosOverload{arguments896_19, "TPCPATCH", "Meos_temporal_insert_9_2", false},
+    MeosOverload{arguments896_20, "TPOSE", "Meos_temporal_insert_10", false},
+    MeosOverload{arguments896_21, "TPOSE", "Meos_temporal_insert_10_2", false},
+    MeosOverload{arguments896_22, "TPOSECHAIN", "Meos_temporal_insert_11", false},
+    MeosOverload{arguments896_23, "TPOSECHAIN", "Meos_temporal_insert_11_2", false},
+    MeosOverload{arguments896_24, "TQUADBIN", "Meos_temporal_insert_12", false},
+    MeosOverload{arguments896_25, "TQUADBIN", "Meos_temporal_insert_12_2", false},
+    MeosOverload{arguments896_26, "TRGEOMETRY", "Meos_temporal_insert_13", false},
+    MeosOverload{arguments896_27, "TRGEOMETRY", "Meos_temporal_insert_13_2", false},
+    MeosOverload{arguments896_28, "TS2CELL", "Meos_temporal_insert_14", false},
+    MeosOverload{arguments896_29, "TS2CELL", "Meos_temporal_insert_14_2", false},
+    MeosOverload{arguments896_30, "TBOOL", "Meos_temporal_insert_15", false},
+    MeosOverload{arguments896_31, "TBOOL", "Meos_temporal_insert_15_2", false},
+    MeosOverload{arguments896_32, "TINT", "Meos_temporal_insert_16", false},
+    MeosOverload{arguments896_33, "TINT", "Meos_temporal_insert_16_2", false},
+    MeosOverload{arguments896_34, "TBIGINT", "Meos_temporal_insert_17", false},
+    MeosOverload{arguments896_35, "TBIGINT", "Meos_temporal_insert_17_2", false},
+    MeosOverload{arguments896_36, "TFLOAT", "Meos_temporal_insert_18", false},
+    MeosOverload{arguments896_37, "TFLOAT", "Meos_temporal_insert_18_2", false},
+    MeosOverload{arguments896_38, "TTEXT", "Meos_temporal_insert_19", false},
+    MeosOverload{arguments896_39, "TTEXT", "Meos_temporal_insert_19_2", false}};
+constexpr std::array<std::string_view, 1> arguments897_0{"TCBUFFER"};
+constexpr std::array<std::string_view, 1> arguments897_1{"TGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments897_2{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 1> arguments897_3{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments897_4{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments897_5{"TH3INDEX"};
+constexpr std::array<std::string_view, 1> arguments897_6{"TJSONB"};
+constexpr std::array<std::string_view, 1> arguments897_7{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments897_8{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments897_9{"TPCPATCH"};
+constexpr std::array<std::string_view, 1> arguments897_10{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments897_11{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments897_12{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments897_13{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments897_14{"TS2CELL"};
+constexpr std::array<std::string_view, 1> arguments897_15{"TBOOL"};
+constexpr std::array<std::string_view, 1> arguments897_16{"TINT"};
+constexpr std::array<std::string_view, 1> arguments897_17{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments897_18{"TFLOAT"};
+constexpr std::array<std::string_view, 1> arguments897_19{"TTEXT"};
+constexpr std::array<MeosOverload, 20> overloads897{
+    MeosOverload{arguments897_0, "BOOLEAN", "Meos_temporal_lower_inc_0", false},
+    MeosOverload{arguments897_1, "BOOLEAN", "Meos_temporal_lower_inc_1", false},
+    MeosOverload{arguments897_2, "BOOLEAN", "Meos_temporal_lower_inc_2", false},
+    MeosOverload{arguments897_3, "BOOLEAN", "Meos_temporal_lower_inc_3", false},
+    MeosOverload{arguments897_4, "BOOLEAN", "Meos_temporal_lower_inc_4", false},
+    MeosOverload{arguments897_5, "BOOLEAN", "Meos_temporal_lower_inc_5", false},
+    MeosOverload{arguments897_6, "BOOLEAN", "Meos_temporal_lower_inc_6", false},
+    MeosOverload{arguments897_7, "BOOLEAN", "Meos_temporal_lower_inc_7", false},
+    MeosOverload{arguments897_8, "BOOLEAN", "Meos_temporal_lower_inc_8", false},
+    MeosOverload{arguments897_9, "BOOLEAN", "Meos_temporal_lower_inc_9", false},
+    MeosOverload{arguments897_10, "BOOLEAN", "Meos_temporal_lower_inc_10", false},
+    MeosOverload{arguments897_11, "BOOLEAN", "Meos_temporal_lower_inc_11", false},
+    MeosOverload{arguments897_12, "BOOLEAN", "Meos_temporal_lower_inc_12", false},
+    MeosOverload{arguments897_13, "BOOLEAN", "Meos_temporal_lower_inc_13", false},
+    MeosOverload{arguments897_14, "BOOLEAN", "Meos_temporal_lower_inc_14", false},
+    MeosOverload{arguments897_15, "BOOLEAN", "Meos_temporal_lower_inc_15", false},
+    MeosOverload{arguments897_16, "BOOLEAN", "Meos_temporal_lower_inc_16", false},
+    MeosOverload{arguments897_17, "BOOLEAN", "Meos_temporal_lower_inc_17", false},
+    MeosOverload{arguments897_18, "BOOLEAN", "Meos_temporal_lower_inc_18", false},
+    MeosOverload{arguments897_19, "BOOLEAN", "Meos_temporal_lower_inc_19", false}};
+constexpr std::array<std::string_view, 2> arguments898_0{"TCBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments898_1{"TGEOMETRY", "TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments898_2{"TGEOGRAPHY", "TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments898_3{"TGEOMPOINT", "TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments898_4{"TGEOGPOINT", "TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments898_5{"TH3INDEX", "TH3INDEX"};
+constexpr std::array<std::string_view, 2> arguments898_6{"TJSONB", "TJSONB"};
+constexpr std::array<std::string_view, 2> arguments898_7{"TNPOINT", "TNPOINT"};
+constexpr std::array<std::string_view, 2> arguments898_8{"TPCPOINT", "TPCPOINT"};
+constexpr std::array<std::string_view, 2> arguments898_9{"TPCPATCH", "TPCPATCH"};
+constexpr std::array<std::string_view, 2> arguments898_10{"TPOSE", "TPOSE"};
+constexpr std::array<std::string_view, 2> arguments898_11{"TPOSECHAIN", "TPOSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments898_12{"TQUADBIN", "TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments898_13{"TRGEOMETRY", "TRGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments898_14{"TS2CELL", "TS2CELL"};
+constexpr std::array<std::string_view, 2> arguments898_15{"TBOOL", "TBOOL"};
+constexpr std::array<std::string_view, 2> arguments898_16{"TINT", "TINT"};
+constexpr std::array<std::string_view, 2> arguments898_17{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 2> arguments898_18{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments898_19{"TTEXT", "TTEXT"};
+constexpr std::array<std::string_view, 1> arguments898_20{"TCBUFFER_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_21{"TGEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_22{"TGEOGRAPHY_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_23{"TGEOMPOINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_24{"TGEOGPOINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_25{"TH3INDEX_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_26{"TJSONB_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_27{"TNPOINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_28{"TPCPOINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_29{"TPCPATCH_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_30{"TPOSE_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_31{"TPOSECHAIN_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_32{"TQUADBIN_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_33{"TRGEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_34{"TS2CELL_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_35{"TBOOL_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_36{"TINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_37{"TBIGINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_38{"TFLOAT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments898_39{"TTEXT_ARRAY"};
 constexpr std::array<MeosOverload, 40> overloads898{
-    MeosOverload{arguments898_0, "TCBUFFER", "Meos_temporal_update_0", false},
-    MeosOverload{arguments898_1, "TCBUFFER", "Meos_temporal_update_0_2", false},
-    MeosOverload{arguments898_2, "TGEOMETRY", "Meos_temporal_update_1", false},
-    MeosOverload{arguments898_3, "TGEOMETRY", "Meos_temporal_update_1_2", false},
-    MeosOverload{arguments898_4, "TGEOGRAPHY", "Meos_temporal_update_2", false},
-    MeosOverload{arguments898_5, "TGEOGRAPHY", "Meos_temporal_update_2_2", false},
-    MeosOverload{arguments898_6, "TGEOMPOINT", "Meos_temporal_update_3", false},
-    MeosOverload{arguments898_7, "TGEOMPOINT", "Meos_temporal_update_3_2", false},
-    MeosOverload{arguments898_8, "TGEOGPOINT", "Meos_temporal_update_4", false},
-    MeosOverload{arguments898_9, "TGEOGPOINT", "Meos_temporal_update_4_2", false},
-    MeosOverload{arguments898_10, "TH3INDEX", "Meos_temporal_update_5", false},
-    MeosOverload{arguments898_11, "TH3INDEX", "Meos_temporal_update_5_2", false},
-    MeosOverload{arguments898_12, "TJSONB", "Meos_temporal_update_6", false},
-    MeosOverload{arguments898_13, "TJSONB", "Meos_temporal_update_6_2", false},
-    MeosOverload{arguments898_14, "TNPOINT", "Meos_temporal_update_7", false},
-    MeosOverload{arguments898_15, "TNPOINT", "Meos_temporal_update_7_2", false},
-    MeosOverload{arguments898_16, "TPCPOINT", "Meos_temporal_update_8", false},
-    MeosOverload{arguments898_17, "TPCPOINT", "Meos_temporal_update_8_2", false},
-    MeosOverload{arguments898_18, "TPCPATCH", "Meos_temporal_update_9", false},
-    MeosOverload{arguments898_19, "TPCPATCH", "Meos_temporal_update_9_2", false},
-    MeosOverload{arguments898_20, "TPOSE", "Meos_temporal_update_10", false},
-    MeosOverload{arguments898_21, "TPOSE", "Meos_temporal_update_10_2", false},
-    MeosOverload{arguments898_22, "TPOSECHAIN", "Meos_temporal_update_11", false},
-    MeosOverload{arguments898_23, "TPOSECHAIN", "Meos_temporal_update_11_2", false},
-    MeosOverload{arguments898_24, "TQUADBIN", "Meos_temporal_update_12", false},
-    MeosOverload{arguments898_25, "TQUADBIN", "Meos_temporal_update_12_2", false},
-    MeosOverload{arguments898_26, "TRGEOMETRY", "Meos_temporal_update_13", false},
-    MeosOverload{arguments898_27, "TRGEOMETRY", "Meos_temporal_update_13_2", false},
-    MeosOverload{arguments898_28, "TS2CELL", "Meos_temporal_update_14", false},
-    MeosOverload{arguments898_29, "TS2CELL", "Meos_temporal_update_14_2", false},
-    MeosOverload{arguments898_30, "TBOOL", "Meos_temporal_update_15", false},
-    MeosOverload{arguments898_31, "TBOOL", "Meos_temporal_update_15_2", false},
-    MeosOverload{arguments898_32, "TINT", "Meos_temporal_update_16", false},
-    MeosOverload{arguments898_33, "TINT", "Meos_temporal_update_16_2", false},
-    MeosOverload{arguments898_34, "TBIGINT", "Meos_temporal_update_17", false},
-    MeosOverload{arguments898_35, "TBIGINT", "Meos_temporal_update_17_2", false},
-    MeosOverload{arguments898_36, "TFLOAT", "Meos_temporal_update_18", false},
-    MeosOverload{arguments898_37, "TFLOAT", "Meos_temporal_update_18_2", false},
-    MeosOverload{arguments898_38, "TTEXT", "Meos_temporal_update_19", false},
-    MeosOverload{arguments898_39, "TTEXT", "Meos_temporal_update_19_2", false}};
-constexpr std::array<std::string_view, 1> arguments899_0{"TCBUFFER"};
-constexpr std::array<std::string_view, 1> arguments899_1{"TGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments899_2{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 1> arguments899_3{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments899_4{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments899_5{"TH3INDEX"};
-constexpr std::array<std::string_view, 1> arguments899_6{"TJSONB"};
-constexpr std::array<std::string_view, 1> arguments899_7{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments899_8{"TPCPOINT"};
-constexpr std::array<std::string_view, 1> arguments899_9{"TPCPATCH"};
-constexpr std::array<std::string_view, 1> arguments899_10{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments899_11{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments899_12{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments899_13{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments899_14{"TS2CELL"};
-constexpr std::array<std::string_view, 1> arguments899_15{"TBOOL"};
-constexpr std::array<std::string_view, 1> arguments899_16{"TINT"};
-constexpr std::array<std::string_view, 1> arguments899_17{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments899_18{"TFLOAT"};
-constexpr std::array<std::string_view, 1> arguments899_19{"TTEXT"};
-constexpr std::array<MeosOverload, 20> overloads899{
-    MeosOverload{arguments899_0, "BOOLEAN", "Meos_temporal_upper_inc_0", false},
-    MeosOverload{arguments899_1, "BOOLEAN", "Meos_temporal_upper_inc_1", false},
-    MeosOverload{arguments899_2, "BOOLEAN", "Meos_temporal_upper_inc_2", false},
-    MeosOverload{arguments899_3, "BOOLEAN", "Meos_temporal_upper_inc_3", false},
-    MeosOverload{arguments899_4, "BOOLEAN", "Meos_temporal_upper_inc_4", false},
-    MeosOverload{arguments899_5, "BOOLEAN", "Meos_temporal_upper_inc_5", false},
-    MeosOverload{arguments899_6, "BOOLEAN", "Meos_temporal_upper_inc_6", false},
-    MeosOverload{arguments899_7, "BOOLEAN", "Meos_temporal_upper_inc_7", false},
-    MeosOverload{arguments899_8, "BOOLEAN", "Meos_temporal_upper_inc_8", false},
-    MeosOverload{arguments899_9, "BOOLEAN", "Meos_temporal_upper_inc_9", false},
-    MeosOverload{arguments899_10, "BOOLEAN", "Meos_temporal_upper_inc_10", false},
-    MeosOverload{arguments899_11, "BOOLEAN", "Meos_temporal_upper_inc_11", false},
-    MeosOverload{arguments899_12, "BOOLEAN", "Meos_temporal_upper_inc_12", false},
-    MeosOverload{arguments899_13, "BOOLEAN", "Meos_temporal_upper_inc_13", false},
-    MeosOverload{arguments899_14, "BOOLEAN", "Meos_temporal_upper_inc_14", false},
-    MeosOverload{arguments899_15, "BOOLEAN", "Meos_temporal_upper_inc_15", false},
-    MeosOverload{arguments899_16, "BOOLEAN", "Meos_temporal_upper_inc_16", false},
-    MeosOverload{arguments899_17, "BOOLEAN", "Meos_temporal_upper_inc_17", false},
-    MeosOverload{arguments899_18, "BOOLEAN", "Meos_temporal_upper_inc_18", false},
-    MeosOverload{arguments899_19, "BOOLEAN", "Meos_temporal_upper_inc_19", false}};
-constexpr std::array<std::string_view, 1> arguments900_0{"TEXTSET"};
-constexpr std::array<std::string_view, 1> arguments900_1{"TTEXT"};
-constexpr std::array<MeosOverload, 2> overloads900{
-    MeosOverload{arguments900_0, "TEXTSET", "Meos_textset_initcap_0", false},
-    MeosOverload{arguments900_1, "TTEXT", "Meos_ttext_initcap_0", false}};
+    MeosOverload{arguments898_0, "TCBUFFER", "Meos_temporal_merge_0", true},
+    MeosOverload{arguments898_1, "TGEOMETRY", "Meos_temporal_merge_1", true},
+    MeosOverload{arguments898_2, "TGEOGRAPHY", "Meos_temporal_merge_2", true},
+    MeosOverload{arguments898_3, "TGEOMPOINT", "Meos_temporal_merge_3", true},
+    MeosOverload{arguments898_4, "TGEOGPOINT", "Meos_temporal_merge_4", true},
+    MeosOverload{arguments898_5, "TH3INDEX", "Meos_temporal_merge_5", true},
+    MeosOverload{arguments898_6, "TJSONB", "Meos_temporal_merge_6", true},
+    MeosOverload{arguments898_7, "TNPOINT", "Meos_temporal_merge_7", true},
+    MeosOverload{arguments898_8, "TPCPOINT", "Meos_temporal_merge_8", true},
+    MeosOverload{arguments898_9, "TPCPATCH", "Meos_temporal_merge_9", true},
+    MeosOverload{arguments898_10, "TPOSE", "Meos_temporal_merge_10", true},
+    MeosOverload{arguments898_11, "TPOSECHAIN", "Meos_temporal_merge_11", true},
+    MeosOverload{arguments898_12, "TQUADBIN", "Meos_temporal_merge_12", true},
+    MeosOverload{arguments898_13, "TRGEOMETRY", "Meos_temporal_merge_13", true},
+    MeosOverload{arguments898_14, "TS2CELL", "Meos_temporal_merge_14", true},
+    MeosOverload{arguments898_15, "TBOOL", "Meos_temporal_merge_15", true},
+    MeosOverload{arguments898_16, "TINT", "Meos_temporal_merge_16", true},
+    MeosOverload{arguments898_17, "TBIGINT", "Meos_temporal_merge_17", true},
+    MeosOverload{arguments898_18, "TFLOAT", "Meos_temporal_merge_18", true},
+    MeosOverload{arguments898_19, "TTEXT", "Meos_temporal_merge_19", true},
+    MeosOverload{arguments898_20, "TCBUFFER", "Meos_temporal_merge_array_0", false},
+    MeosOverload{arguments898_21, "TGEOMETRY", "Meos_temporal_merge_array_1", false},
+    MeosOverload{arguments898_22, "TGEOGRAPHY", "Meos_temporal_merge_array_2", false},
+    MeosOverload{arguments898_23, "TGEOMPOINT", "Meos_temporal_merge_array_3", false},
+    MeosOverload{arguments898_24, "TGEOGPOINT", "Meos_temporal_merge_array_4", false},
+    MeosOverload{arguments898_25, "TH3INDEX", "Meos_temporal_merge_array_5", false},
+    MeosOverload{arguments898_26, "TJSONB", "Meos_temporal_merge_array_6", false},
+    MeosOverload{arguments898_27, "TNPOINT", "Meos_temporal_merge_array_7", false},
+    MeosOverload{arguments898_28, "TPCPOINT", "Meos_temporal_merge_array_8", false},
+    MeosOverload{arguments898_29, "TPCPATCH", "Meos_temporal_merge_array_9", false},
+    MeosOverload{arguments898_30, "TPOSE", "Meos_temporal_merge_array_10", false},
+    MeosOverload{arguments898_31, "TPOSECHAIN", "Meos_temporal_merge_array_11", false},
+    MeosOverload{arguments898_32, "TQUADBIN", "Meos_temporal_merge_array_12", false},
+    MeosOverload{arguments898_33, "TRGEOMETRY", "Meos_temporal_merge_array_13", false},
+    MeosOverload{arguments898_34, "TS2CELL", "Meos_temporal_merge_array_14", false},
+    MeosOverload{arguments898_35, "TBOOL", "Meos_temporal_merge_array_15", false},
+    MeosOverload{arguments898_36, "TINT", "Meos_temporal_merge_array_16", false},
+    MeosOverload{arguments898_37, "TBIGINT", "Meos_temporal_merge_array_17", false},
+    MeosOverload{arguments898_38, "TFLOAT", "Meos_temporal_merge_array_18", false},
+    MeosOverload{arguments898_39, "TTEXT", "Meos_temporal_merge_array_19", false}};
+constexpr std::array<std::string_view, 3> arguments899_0{"TCBUFFER", "TCBUFFER", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_1{"TCBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 3> arguments899_2{"TGEOMETRY", "TGEOMETRY", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_3{"TGEOMETRY", "TGEOMETRY"};
+constexpr std::array<std::string_view, 3> arguments899_4{"TGEOGRAPHY", "TGEOGRAPHY", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_5{"TGEOGRAPHY", "TGEOGRAPHY"};
+constexpr std::array<std::string_view, 3> arguments899_6{"TGEOMPOINT", "TGEOMPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_7{"TGEOMPOINT", "TGEOMPOINT"};
+constexpr std::array<std::string_view, 3> arguments899_8{"TGEOGPOINT", "TGEOGPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_9{"TGEOGPOINT", "TGEOGPOINT"};
+constexpr std::array<std::string_view, 3> arguments899_10{"TH3INDEX", "TH3INDEX", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_11{"TH3INDEX", "TH3INDEX"};
+constexpr std::array<std::string_view, 3> arguments899_12{"TJSONB", "TJSONB", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_13{"TJSONB", "TJSONB"};
+constexpr std::array<std::string_view, 3> arguments899_14{"TNPOINT", "TNPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_15{"TNPOINT", "TNPOINT"};
+constexpr std::array<std::string_view, 3> arguments899_16{"TPCPOINT", "TPCPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_17{"TPCPOINT", "TPCPOINT"};
+constexpr std::array<std::string_view, 3> arguments899_18{"TPCPATCH", "TPCPATCH", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_19{"TPCPATCH", "TPCPATCH"};
+constexpr std::array<std::string_view, 3> arguments899_20{"TPOSE", "TPOSE", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_21{"TPOSE", "TPOSE"};
+constexpr std::array<std::string_view, 3> arguments899_22{"TPOSECHAIN", "TPOSECHAIN", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_23{"TPOSECHAIN", "TPOSECHAIN"};
+constexpr std::array<std::string_view, 3> arguments899_24{"TQUADBIN", "TQUADBIN", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_25{"TQUADBIN", "TQUADBIN"};
+constexpr std::array<std::string_view, 3> arguments899_26{"TRGEOMETRY", "TRGEOMETRY", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_27{"TRGEOMETRY", "TRGEOMETRY"};
+constexpr std::array<std::string_view, 3> arguments899_28{"TS2CELL", "TS2CELL", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_29{"TS2CELL", "TS2CELL"};
+constexpr std::array<std::string_view, 3> arguments899_30{"TBOOL", "TBOOL", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_31{"TBOOL", "TBOOL"};
+constexpr std::array<std::string_view, 3> arguments899_32{"TINT", "TINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_33{"TINT", "TINT"};
+constexpr std::array<std::string_view, 3> arguments899_34{"TBIGINT", "TBIGINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_35{"TBIGINT", "TBIGINT"};
+constexpr std::array<std::string_view, 3> arguments899_36{"TFLOAT", "TFLOAT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_37{"TFLOAT", "TFLOAT"};
+constexpr std::array<std::string_view, 3> arguments899_38{"TTEXT", "TTEXT", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments899_39{"TTEXT", "TTEXT"};
+constexpr std::array<MeosOverload, 40> overloads899{
+    MeosOverload{arguments899_0, "TCBUFFER", "Meos_temporal_update_0", false},
+    MeosOverload{arguments899_1, "TCBUFFER", "Meos_temporal_update_0_2", false},
+    MeosOverload{arguments899_2, "TGEOMETRY", "Meos_temporal_update_1", false},
+    MeosOverload{arguments899_3, "TGEOMETRY", "Meos_temporal_update_1_2", false},
+    MeosOverload{arguments899_4, "TGEOGRAPHY", "Meos_temporal_update_2", false},
+    MeosOverload{arguments899_5, "TGEOGRAPHY", "Meos_temporal_update_2_2", false},
+    MeosOverload{arguments899_6, "TGEOMPOINT", "Meos_temporal_update_3", false},
+    MeosOverload{arguments899_7, "TGEOMPOINT", "Meos_temporal_update_3_2", false},
+    MeosOverload{arguments899_8, "TGEOGPOINT", "Meos_temporal_update_4", false},
+    MeosOverload{arguments899_9, "TGEOGPOINT", "Meos_temporal_update_4_2", false},
+    MeosOverload{arguments899_10, "TH3INDEX", "Meos_temporal_update_5", false},
+    MeosOverload{arguments899_11, "TH3INDEX", "Meos_temporal_update_5_2", false},
+    MeosOverload{arguments899_12, "TJSONB", "Meos_temporal_update_6", false},
+    MeosOverload{arguments899_13, "TJSONB", "Meos_temporal_update_6_2", false},
+    MeosOverload{arguments899_14, "TNPOINT", "Meos_temporal_update_7", false},
+    MeosOverload{arguments899_15, "TNPOINT", "Meos_temporal_update_7_2", false},
+    MeosOverload{arguments899_16, "TPCPOINT", "Meos_temporal_update_8", false},
+    MeosOverload{arguments899_17, "TPCPOINT", "Meos_temporal_update_8_2", false},
+    MeosOverload{arguments899_18, "TPCPATCH", "Meos_temporal_update_9", false},
+    MeosOverload{arguments899_19, "TPCPATCH", "Meos_temporal_update_9_2", false},
+    MeosOverload{arguments899_20, "TPOSE", "Meos_temporal_update_10", false},
+    MeosOverload{arguments899_21, "TPOSE", "Meos_temporal_update_10_2", false},
+    MeosOverload{arguments899_22, "TPOSECHAIN", "Meos_temporal_update_11", false},
+    MeosOverload{arguments899_23, "TPOSECHAIN", "Meos_temporal_update_11_2", false},
+    MeosOverload{arguments899_24, "TQUADBIN", "Meos_temporal_update_12", false},
+    MeosOverload{arguments899_25, "TQUADBIN", "Meos_temporal_update_12_2", false},
+    MeosOverload{arguments899_26, "TRGEOMETRY", "Meos_temporal_update_13", false},
+    MeosOverload{arguments899_27, "TRGEOMETRY", "Meos_temporal_update_13_2", false},
+    MeosOverload{arguments899_28, "TS2CELL", "Meos_temporal_update_14", false},
+    MeosOverload{arguments899_29, "TS2CELL", "Meos_temporal_update_14_2", false},
+    MeosOverload{arguments899_30, "TBOOL", "Meos_temporal_update_15", false},
+    MeosOverload{arguments899_31, "TBOOL", "Meos_temporal_update_15_2", false},
+    MeosOverload{arguments899_32, "TINT", "Meos_temporal_update_16", false},
+    MeosOverload{arguments899_33, "TINT", "Meos_temporal_update_16_2", false},
+    MeosOverload{arguments899_34, "TBIGINT", "Meos_temporal_update_17", false},
+    MeosOverload{arguments899_35, "TBIGINT", "Meos_temporal_update_17_2", false},
+    MeosOverload{arguments899_36, "TFLOAT", "Meos_temporal_update_18", false},
+    MeosOverload{arguments899_37, "TFLOAT", "Meos_temporal_update_18_2", false},
+    MeosOverload{arguments899_38, "TTEXT", "Meos_temporal_update_19", false},
+    MeosOverload{arguments899_39, "TTEXT", "Meos_temporal_update_19_2", false}};
+constexpr std::array<std::string_view, 1> arguments900_0{"TCBUFFER"};
+constexpr std::array<std::string_view, 1> arguments900_1{"TGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments900_2{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 1> arguments900_3{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments900_4{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments900_5{"TH3INDEX"};
+constexpr std::array<std::string_view, 1> arguments900_6{"TJSONB"};
+constexpr std::array<std::string_view, 1> arguments900_7{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments900_8{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments900_9{"TPCPATCH"};
+constexpr std::array<std::string_view, 1> arguments900_10{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments900_11{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments900_12{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments900_13{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments900_14{"TS2CELL"};
+constexpr std::array<std::string_view, 1> arguments900_15{"TBOOL"};
+constexpr std::array<std::string_view, 1> arguments900_16{"TINT"};
+constexpr std::array<std::string_view, 1> arguments900_17{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments900_18{"TFLOAT"};
+constexpr std::array<std::string_view, 1> arguments900_19{"TTEXT"};
+constexpr std::array<MeosOverload, 20> overloads900{
+    MeosOverload{arguments900_0, "BOOLEAN", "Meos_temporal_upper_inc_0", false},
+    MeosOverload{arguments900_1, "BOOLEAN", "Meos_temporal_upper_inc_1", false},
+    MeosOverload{arguments900_2, "BOOLEAN", "Meos_temporal_upper_inc_2", false},
+    MeosOverload{arguments900_3, "BOOLEAN", "Meos_temporal_upper_inc_3", false},
+    MeosOverload{arguments900_4, "BOOLEAN", "Meos_temporal_upper_inc_4", false},
+    MeosOverload{arguments900_5, "BOOLEAN", "Meos_temporal_upper_inc_5", false},
+    MeosOverload{arguments900_6, "BOOLEAN", "Meos_temporal_upper_inc_6", false},
+    MeosOverload{arguments900_7, "BOOLEAN", "Meos_temporal_upper_inc_7", false},
+    MeosOverload{arguments900_8, "BOOLEAN", "Meos_temporal_upper_inc_8", false},
+    MeosOverload{arguments900_9, "BOOLEAN", "Meos_temporal_upper_inc_9", false},
+    MeosOverload{arguments900_10, "BOOLEAN", "Meos_temporal_upper_inc_10", false},
+    MeosOverload{arguments900_11, "BOOLEAN", "Meos_temporal_upper_inc_11", false},
+    MeosOverload{arguments900_12, "BOOLEAN", "Meos_temporal_upper_inc_12", false},
+    MeosOverload{arguments900_13, "BOOLEAN", "Meos_temporal_upper_inc_13", false},
+    MeosOverload{arguments900_14, "BOOLEAN", "Meos_temporal_upper_inc_14", false},
+    MeosOverload{arguments900_15, "BOOLEAN", "Meos_temporal_upper_inc_15", false},
+    MeosOverload{arguments900_16, "BOOLEAN", "Meos_temporal_upper_inc_16", false},
+    MeosOverload{arguments900_17, "BOOLEAN", "Meos_temporal_upper_inc_17", false},
+    MeosOverload{arguments900_18, "BOOLEAN", "Meos_temporal_upper_inc_18", false},
+    MeosOverload{arguments900_19, "BOOLEAN", "Meos_temporal_upper_inc_19", false}};
 constexpr std::array<std::string_view, 1> arguments901_0{"TEXTSET"};
 constexpr std::array<std::string_view, 1> arguments901_1{"TTEXT"};
 constexpr std::array<MeosOverload, 2> overloads901{
-    MeosOverload{arguments901_0, "TEXTSET", "Meos_textset_lower_0", false},
-    MeosOverload{arguments901_1, "TTEXT", "Meos_ttext_lower_0", false}};
+    MeosOverload{arguments901_0, "TEXTSET", "Meos_textset_initcap_0", false},
+    MeosOverload{arguments901_1, "TTEXT", "Meos_ttext_initcap_0", false}};
 constexpr std::array<std::string_view, 1> arguments902_0{"TEXTSET"};
 constexpr std::array<std::string_view, 1> arguments902_1{"TTEXT"};
 constexpr std::array<MeosOverload, 2> overloads902{
-    MeosOverload{arguments902_0, "TEXTSET", "Meos_textset_upper_0", false},
-    MeosOverload{arguments902_1, "TTEXT", "Meos_ttext_upper_0", false}};
-constexpr std::array<std::string_view, 1> arguments903_0{"JSONBSET"};
-constexpr std::array<std::string_view, 3> arguments903_1{"JSONBSET", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments903_2{"JSONBSET", "VARSIZED"};
-constexpr std::array<MeosOverload, 3> overloads903{
-    MeosOverload{arguments903_0, "TEXTSET", "Meos_jsonbset_to_textset_0", false},
-    MeosOverload{arguments903_1, "TEXTSET", "Meos_jsonbset_to_textset_key_0", false},
-    MeosOverload{arguments903_2, "TEXTSET", "Meos_jsonbset_to_textset_key_0_2", false}};
-constexpr std::array<std::string_view, 1> arguments904_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads904{MeosOverload{arguments904_0, "TEXTSET", "Meos_set_from_wkb_44", false}};
-constexpr std::array<std::string_view, 1> arguments905_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads905{MeosOverload{arguments905_0, "TEXTSET", "Meos_set_from_hexwkb_26", false}};
+    MeosOverload{arguments902_0, "TEXTSET", "Meos_textset_lower_0", false},
+    MeosOverload{arguments902_1, "TTEXT", "Meos_ttext_lower_0", false}};
+constexpr std::array<std::string_view, 1> arguments903_0{"TEXTSET"};
+constexpr std::array<std::string_view, 1> arguments903_1{"TTEXT"};
+constexpr std::array<MeosOverload, 2> overloads903{
+    MeosOverload{arguments903_0, "TEXTSET", "Meos_textset_upper_0", false},
+    MeosOverload{arguments903_1, "TTEXT", "Meos_ttext_upper_0", false}};
+constexpr std::array<std::string_view, 1> arguments904_0{"JSONBSET"};
+constexpr std::array<std::string_view, 3> arguments904_1{"JSONBSET", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments904_2{"JSONBSET", "VARSIZED"};
+constexpr std::array<MeosOverload, 3> overloads904{
+    MeosOverload{arguments904_0, "TEXTSET", "Meos_jsonbset_to_textset_0", false},
+    MeosOverload{arguments904_1, "TEXTSET", "Meos_jsonbset_to_textset_key_0", false},
+    MeosOverload{arguments904_2, "TEXTSET", "Meos_jsonbset_to_textset_key_0_2", false}};
+constexpr std::array<std::string_view, 1> arguments905_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads905{MeosOverload{arguments905_0, "TEXTSET", "Meos_set_from_wkb_44", false}};
 constexpr std::array<std::string_view, 1> arguments906_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads906{MeosOverload{arguments906_0, "TEXTSET", "Meos_textset_in_1", false}};
-constexpr std::array<std::string_view, 2> arguments907_0{"FLOAT64", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments907_1{"FLOAT64", "TSTZSET"};
-constexpr std::array<std::string_view, 3> arguments907_2{"FLOAT64", "TSTZSPAN", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments907_3{"FLOAT64", "TSTZSPAN"};
-constexpr std::array<std::string_view, 3> arguments907_4{"FLOAT64", "TSTZSPANSET", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments907_5{"FLOAT64", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 1> arguments907_6{"TINT"};
-constexpr std::array<std::string_view, 1> arguments907_7{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments907_8{"TCBUFFER"};
-constexpr std::array<std::string_view, 4> arguments907_9{"TJSONB", "VARSIZED", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 3> arguments907_10{"TJSONB", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments907_11{"TJSONB", "VARSIZED"};
-constexpr std::array<MeosOverload, 12> overloads907{
-    MeosOverload{arguments907_0, "TFLOAT", "Meos_tfloatinst_make_0", false},
-    MeosOverload{arguments907_1, "TFLOAT", "Meos_tfloatseq_from_base_tstzset_0", false},
-    MeosOverload{arguments907_2, "TFLOAT", "Meos_tfloatseq_from_base_tstzspan_0", false},
-    MeosOverload{arguments907_3, "TFLOAT", "Meos_tfloatseq_from_base_tstzspan_0_2", false},
-    MeosOverload{arguments907_4, "TFLOAT", "Meos_tfloatseqset_from_base_tstzspanset_0", false},
-    MeosOverload{arguments907_5, "TFLOAT", "Meos_tfloatseqset_from_base_tstzspanset_0_2", false},
-    MeosOverload{arguments907_6, "TFLOAT", "Meos_tint_to_tfloat_0", false},
-    MeosOverload{arguments907_7, "TFLOAT", "Meos_tbigint_to_tfloat_0", false},
-    MeosOverload{arguments907_8, "TFLOAT", "Meos_tcbuffer_to_tfloat_0", false},
-    MeosOverload{arguments907_9, "TFLOAT", "Meos_tjsonb_to_tfloat_0", false},
-    MeosOverload{arguments907_10, "TFLOAT", "Meos_tjsonb_to_tfloat_0_3", false},
-    MeosOverload{arguments907_11, "TFLOAT", "Meos_tjsonb_to_tfloat_0_2", false}};
-constexpr std::array<std::string_view, 1> arguments908_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads908{MeosOverload{arguments908_0, "TFLOAT", "Meos_temporal_from_wkb_51", false}};
-constexpr std::array<std::string_view, 1> arguments909_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads909{MeosOverload{arguments909_0, "TFLOAT", "Meos_temporal_from_hexwkb_32", false}};
+constexpr std::array<MeosOverload, 1> overloads906{MeosOverload{arguments906_0, "TEXTSET", "Meos_set_from_hexwkb_26", false}};
+constexpr std::array<std::string_view, 1> arguments907_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads907{MeosOverload{arguments907_0, "TEXTSET", "Meos_textset_in_1", false}};
+constexpr std::array<std::string_view, 2> arguments908_0{"FLOAT64", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments908_1{"FLOAT64", "TSTZSET"};
+constexpr std::array<std::string_view, 3> arguments908_2{"FLOAT64", "TSTZSPAN", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments908_3{"FLOAT64", "TSTZSPAN"};
+constexpr std::array<std::string_view, 3> arguments908_4{"FLOAT64", "TSTZSPANSET", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments908_5{"FLOAT64", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 1> arguments908_6{"TINT"};
+constexpr std::array<std::string_view, 1> arguments908_7{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments908_8{"TCBUFFER"};
+constexpr std::array<std::string_view, 4> arguments908_9{"TJSONB", "VARSIZED", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 3> arguments908_10{"TJSONB", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments908_11{"TJSONB", "VARSIZED"};
+constexpr std::array<MeosOverload, 12> overloads908{
+    MeosOverload{arguments908_0, "TFLOAT", "Meos_tfloatinst_make_0", false},
+    MeosOverload{arguments908_1, "TFLOAT", "Meos_tfloatseq_from_base_tstzset_0", false},
+    MeosOverload{arguments908_2, "TFLOAT", "Meos_tfloatseq_from_base_tstzspan_0", false},
+    MeosOverload{arguments908_3, "TFLOAT", "Meos_tfloatseq_from_base_tstzspan_0_2", false},
+    MeosOverload{arguments908_4, "TFLOAT", "Meos_tfloatseqset_from_base_tstzspanset_0", false},
+    MeosOverload{arguments908_5, "TFLOAT", "Meos_tfloatseqset_from_base_tstzspanset_0_2", false},
+    MeosOverload{arguments908_6, "TFLOAT", "Meos_tint_to_tfloat_0", false},
+    MeosOverload{arguments908_7, "TFLOAT", "Meos_tbigint_to_tfloat_0", false},
+    MeosOverload{arguments908_8, "TFLOAT", "Meos_tcbuffer_to_tfloat_0", false},
+    MeosOverload{arguments908_9, "TFLOAT", "Meos_tjsonb_to_tfloat_0", false},
+    MeosOverload{arguments908_10, "TFLOAT", "Meos_tjsonb_to_tfloat_0_3", false},
+    MeosOverload{arguments908_11, "TFLOAT", "Meos_tjsonb_to_tfloat_0_2", false}};
+constexpr std::array<std::string_view, 1> arguments909_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads909{MeosOverload{arguments909_0, "TFLOAT", "Meos_temporal_from_wkb_51", false}};
 constexpr std::array<std::string_view, 1> arguments910_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads910{MeosOverload{arguments910_0, "TFLOAT", "Meos_tfloat_from_mfjson_0", false}};
+constexpr std::array<MeosOverload, 1> overloads910{MeosOverload{arguments910_0, "TFLOAT", "Meos_temporal_from_hexwkb_32", false}};
 constexpr std::array<std::string_view, 1> arguments911_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads911{MeosOverload{arguments911_0, "TFLOAT", "Meos_tfloat_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments912_0{"TFLOAT"};
-constexpr std::array<MeosOverload, 1> overloads912{MeosOverload{arguments912_0, "TFLOAT", "Meos_temporal_as_tinstant_17", false}};
-constexpr std::array<std::string_view, 4> arguments913_0{"TFLOAT_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments913_1{"TFLOAT_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments913_2{"TFLOAT_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments913_3{"TFLOAT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments913_4{"TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments913_5{"TFLOAT", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads913{
-    MeosOverload{arguments913_0, "TFLOAT", "Meos_tsequence_make_18", false},
-    MeosOverload{arguments913_1, "TFLOAT", "Meos_tsequence_make_18_3", false},
-    MeosOverload{arguments913_2, "TFLOAT", "Meos_tsequence_make_18_2", false},
-    MeosOverload{arguments913_3, "TFLOAT", "Meos_tsequence_make_18_1", false},
-    MeosOverload{arguments913_4, "TFLOAT", "Meos_temporal_as_tsequence_34", false},
-    MeosOverload{arguments913_5, "TFLOAT", "Meos_temporal_as_tsequence_35", false}};
-constexpr std::array<std::string_view, 1> arguments914_0{"TFLOAT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments914_1{"TFLOAT"};
-constexpr std::array<std::string_view, 2> arguments914_2{"TFLOAT", "VARSIZED"};
-constexpr std::array<MeosOverload, 3> overloads914{
-    MeosOverload{arguments914_0, "TFLOAT", "Meos_tsequenceset_make_18", false},
-    MeosOverload{arguments914_1, "TFLOAT", "Meos_temporal_as_tsequenceset_29", false},
-    MeosOverload{arguments914_2, "TFLOAT", "Meos_temporal_as_tsequenceset_30", false}};
-constexpr std::array<std::string_view, 2> arguments915_0{"GEOGRAPHY", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments915_1{"GEOGRAPHY", "TSTZSET"};
-constexpr std::array<std::string_view, 3> arguments915_2{"GEOGRAPHY", "TSTZSPAN", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments915_3{"GEOGRAPHY", "TSTZSPAN"};
-constexpr std::array<std::string_view, 3> arguments915_4{"GEOGRAPHY", "TSTZSPANSET", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments915_5{"GEOGRAPHY", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 1> arguments915_6{"GEOGRAPHY"};
-constexpr std::array<std::string_view, 1> arguments915_7{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 1> arguments915_8{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments915_9{"TCBUFFER"};
-constexpr std::array<std::string_view, 4> arguments915_10{"TJSONB", "VARSIZED", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 3> arguments915_11{"TJSONB", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments915_12{"TJSONB", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments915_13{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments915_14{"TPCPOINT"};
-constexpr std::array<std::string_view, 1> arguments915_15{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments915_16{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments915_17{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments915_18{"TRGEOMETRY"};
-constexpr std::array<MeosOverload, 19> overloads915{
-    MeosOverload{arguments915_0, "TGEOGPOINT", "Meos_tpointinst_make_1", false},
-    MeosOverload{arguments915_1, "TGEOGPOINT", "Meos_tpointseq_from_base_tstzset_1", false},
-    MeosOverload{arguments915_2, "TGEOGPOINT", "Meos_tpointseq_from_base_tstzspan_1", false},
-    MeosOverload{arguments915_3, "TGEOGPOINT", "Meos_tpointseq_from_base_tstzspan_1_2", false},
-    MeosOverload{arguments915_4, "TGEOGPOINT", "Meos_tpointseqset_from_base_tstzspanset_1", false},
-    MeosOverload{arguments915_5, "TGEOGPOINT", "Meos_tpointseqset_from_base_tstzspanset_1_2", false},
-    MeosOverload{arguments915_6, "TGEOGPOINT", "Meos_geomeas_to_tpoint_1", false},
-    MeosOverload{arguments915_7, "TGEOGPOINT", "Meos_tgeography_to_tgeogpoint_0", false},
-    MeosOverload{arguments915_8, "TGEOGPOINT", "Meos_tgeompoint_to_tgeogpoint_0", false},
-    MeosOverload{arguments915_9, "TGEOGPOINT", "Meos_tcbuffer_to_tgeogpoint_0", false},
-    MeosOverload{arguments915_10, "TGEOGPOINT", "Meos_tjsonb_to_tgeogpoint_0", false},
-    MeosOverload{arguments915_11, "TGEOGPOINT", "Meos_tjsonb_to_tgeogpoint_0_3", false},
-    MeosOverload{arguments915_12, "TGEOGPOINT", "Meos_tjsonb_to_tgeogpoint_0_2", false},
-    MeosOverload{arguments915_13, "TGEOGPOINT", "Meos_tnpoint_to_tgeogpoint_0", false},
-    MeosOverload{arguments915_14, "TGEOGPOINT", "Meos_tpcpoint_to_tgeogpoint_0", false},
-    MeosOverload{arguments915_15, "TGEOGPOINT", "Meos_tpose_to_tgeogpoint_0", false},
-    MeosOverload{arguments915_16, "TGEOGPOINT", "Meos_tposechain_to_tgeogpoint_0", false},
-    MeosOverload{arguments915_17, "TGEOGPOINT", "Meos_tquadbin_to_tgeogpoint_0", false},
-    MeosOverload{arguments915_18, "TGEOGPOINT", "Meos_trgeometry_to_tgeogpoint_0", false}};
-constexpr std::array<std::string_view, 1> arguments916_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads916{MeosOverload{arguments916_0, "TGEOGPOINT", "Meos_temporal_from_wkb_26", false}};
+constexpr std::array<MeosOverload, 1> overloads911{MeosOverload{arguments911_0, "TFLOAT", "Meos_tfloat_from_mfjson_0", false}};
+constexpr std::array<std::string_view, 1> arguments912_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads912{MeosOverload{arguments912_0, "TFLOAT", "Meos_tfloat_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments913_0{"TFLOAT"};
+constexpr std::array<MeosOverload, 1> overloads913{MeosOverload{arguments913_0, "TFLOAT", "Meos_temporal_as_tinstant_17", false}};
+constexpr std::array<std::string_view, 4> arguments914_0{"TFLOAT_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments914_1{"TFLOAT_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments914_2{"TFLOAT_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments914_3{"TFLOAT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments914_4{"TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments914_5{"TFLOAT", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads914{
+    MeosOverload{arguments914_0, "TFLOAT", "Meos_tsequence_make_18", false},
+    MeosOverload{arguments914_1, "TFLOAT", "Meos_tsequence_make_18_3", false},
+    MeosOverload{arguments914_2, "TFLOAT", "Meos_tsequence_make_18_2", false},
+    MeosOverload{arguments914_3, "TFLOAT", "Meos_tsequence_make_18_1", false},
+    MeosOverload{arguments914_4, "TFLOAT", "Meos_temporal_as_tsequence_34", false},
+    MeosOverload{arguments914_5, "TFLOAT", "Meos_temporal_as_tsequence_35", false}};
+constexpr std::array<std::string_view, 1> arguments915_0{"TFLOAT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments915_1{"TFLOAT"};
+constexpr std::array<std::string_view, 2> arguments915_2{"TFLOAT", "VARSIZED"};
+constexpr std::array<MeosOverload, 3> overloads915{
+    MeosOverload{arguments915_0, "TFLOAT", "Meos_tsequenceset_make_18", false},
+    MeosOverload{arguments915_1, "TFLOAT", "Meos_temporal_as_tsequenceset_29", false},
+    MeosOverload{arguments915_2, "TFLOAT", "Meos_temporal_as_tsequenceset_30", false}};
+constexpr std::array<std::string_view, 2> arguments916_0{"GEOGRAPHY", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments916_1{"GEOGRAPHY", "TSTZSET"};
+constexpr std::array<std::string_view, 3> arguments916_2{"GEOGRAPHY", "TSTZSPAN", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments916_3{"GEOGRAPHY", "TSTZSPAN"};
+constexpr std::array<std::string_view, 3> arguments916_4{"GEOGRAPHY", "TSTZSPANSET", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments916_5{"GEOGRAPHY", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 1> arguments916_6{"GEOGRAPHY"};
+constexpr std::array<std::string_view, 1> arguments916_7{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 1> arguments916_8{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments916_9{"TCBUFFER"};
+constexpr std::array<std::string_view, 4> arguments916_10{"TJSONB", "VARSIZED", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 3> arguments916_11{"TJSONB", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments916_12{"TJSONB", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments916_13{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments916_14{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments916_15{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments916_16{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments916_17{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments916_18{"TRGEOMETRY"};
+constexpr std::array<MeosOverload, 19> overloads916{
+    MeosOverload{arguments916_0, "TGEOGPOINT", "Meos_tpointinst_make_1", false},
+    MeosOverload{arguments916_1, "TGEOGPOINT", "Meos_tpointseq_from_base_tstzset_1", false},
+    MeosOverload{arguments916_2, "TGEOGPOINT", "Meos_tpointseq_from_base_tstzspan_1", false},
+    MeosOverload{arguments916_3, "TGEOGPOINT", "Meos_tpointseq_from_base_tstzspan_1_2", false},
+    MeosOverload{arguments916_4, "TGEOGPOINT", "Meos_tpointseqset_from_base_tstzspanset_1", false},
+    MeosOverload{arguments916_5, "TGEOGPOINT", "Meos_tpointseqset_from_base_tstzspanset_1_2", false},
+    MeosOverload{arguments916_6, "TGEOGPOINT", "Meos_geomeas_to_tpoint_1", false},
+    MeosOverload{arguments916_7, "TGEOGPOINT", "Meos_tgeography_to_tgeogpoint_0", false},
+    MeosOverload{arguments916_8, "TGEOGPOINT", "Meos_tgeompoint_to_tgeogpoint_0", false},
+    MeosOverload{arguments916_9, "TGEOGPOINT", "Meos_tcbuffer_to_tgeogpoint_0", false},
+    MeosOverload{arguments916_10, "TGEOGPOINT", "Meos_tjsonb_to_tgeogpoint_0", false},
+    MeosOverload{arguments916_11, "TGEOGPOINT", "Meos_tjsonb_to_tgeogpoint_0_3", false},
+    MeosOverload{arguments916_12, "TGEOGPOINT", "Meos_tjsonb_to_tgeogpoint_0_2", false},
+    MeosOverload{arguments916_13, "TGEOGPOINT", "Meos_tnpoint_to_tgeogpoint_0", false},
+    MeosOverload{arguments916_14, "TGEOGPOINT", "Meos_tpcpoint_to_tgeogpoint_0", false},
+    MeosOverload{arguments916_15, "TGEOGPOINT", "Meos_tpose_to_tgeogpoint_0", false},
+    MeosOverload{arguments916_16, "TGEOGPOINT", "Meos_tposechain_to_tgeogpoint_0", false},
+    MeosOverload{arguments916_17, "TGEOGPOINT", "Meos_tquadbin_to_tgeogpoint_0", false},
+    MeosOverload{arguments916_18, "TGEOGPOINT", "Meos_trgeometry_to_tgeogpoint_0", false}};
 constexpr std::array<std::string_view, 1> arguments917_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads917{MeosOverload{arguments917_0, "TGEOGPOINT", "Meos_temporal_from_wkb_28", false}};
-constexpr std::array<std::string_view, 1> arguments918_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads918{MeosOverload{arguments918_0, "TGEOGPOINT", "Meos_tgeogpoint_in_2", false}};
+constexpr std::array<MeosOverload, 1> overloads917{MeosOverload{arguments917_0, "TGEOGPOINT", "Meos_temporal_from_wkb_26", false}};
+constexpr std::array<std::string_view, 1> arguments918_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads918{MeosOverload{arguments918_0, "TGEOGPOINT", "Meos_temporal_from_wkb_28", false}};
 constexpr std::array<std::string_view, 1> arguments919_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads919{MeosOverload{arguments919_0, "TGEOGPOINT", "Meos_temporal_from_hexwkb_9", false}};
+constexpr std::array<MeosOverload, 1> overloads919{MeosOverload{arguments919_0, "TGEOGPOINT", "Meos_tgeogpoint_in_2", false}};
 constexpr std::array<std::string_view, 1> arguments920_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads920{MeosOverload{arguments920_0, "TGEOGPOINT", "Meos_temporal_from_hexwkb_7", false}};
+constexpr std::array<MeosOverload, 1> overloads920{MeosOverload{arguments920_0, "TGEOGPOINT", "Meos_temporal_from_hexwkb_9", false}};
 constexpr std::array<std::string_view, 1> arguments921_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads921{MeosOverload{arguments921_0, "TGEOGPOINT", "Meos_tgeogpoint_from_mfjson_0", false}};
+constexpr std::array<MeosOverload, 1> overloads921{MeosOverload{arguments921_0, "TGEOGPOINT", "Meos_temporal_from_hexwkb_7", false}};
 constexpr std::array<std::string_view, 1> arguments922_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads922{MeosOverload{arguments922_0, "TGEOGPOINT", "Meos_tgeogpoint_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments923_0{"TGEOGPOINT"};
-constexpr std::array<MeosOverload, 1> overloads923{MeosOverload{arguments923_0, "TGEOGPOINT", "Meos_temporal_as_tinstant_4", false}};
-constexpr std::array<std::string_view, 4> arguments924_0{"TGEOGPOINT_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments924_1{"TGEOGPOINT_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments924_2{"TGEOGPOINT_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments924_3{"TGEOGPOINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments924_4{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments924_5{"TGEOGPOINT", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads924{
-    MeosOverload{arguments924_0, "TGEOGPOINT", "Meos_tsequence_make_4", false},
-    MeosOverload{arguments924_1, "TGEOGPOINT", "Meos_tsequence_make_4_3", false},
-    MeosOverload{arguments924_2, "TGEOGPOINT", "Meos_tsequence_make_4_2", false},
-    MeosOverload{arguments924_3, "TGEOGPOINT", "Meos_tsequence_make_4_1", false},
-    MeosOverload{arguments924_4, "TGEOGPOINT", "Meos_temporal_as_tsequence_8", false},
-    MeosOverload{arguments924_5, "TGEOGPOINT", "Meos_temporal_as_tsequence_9", false}};
-constexpr std::array<std::string_view, 1> arguments925_0{"TGEOGPOINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments925_1{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments925_2{"TGEOGPOINT", "VARSIZED"};
-constexpr std::array<MeosOverload, 3> overloads925{
-    MeosOverload{arguments925_0, "TGEOGPOINT", "Meos_tsequenceset_make_4", false},
-    MeosOverload{arguments925_1, "TGEOGPOINT", "Meos_temporal_as_tsequenceset_8", false},
-    MeosOverload{arguments925_2, "TGEOGPOINT", "Meos_temporal_as_tsequenceset_9", false}};
-constexpr std::array<std::string_view, 2> arguments926_0{"GEOGRAPHY", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments926_1{"GEOGRAPHY", "TSTZSET"};
-constexpr std::array<std::string_view, 3> arguments926_2{"GEOGRAPHY", "TSTZSPAN", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments926_3{"GEOGRAPHY", "TSTZSPAN"};
-constexpr std::array<std::string_view, 3> arguments926_4{"GEOGRAPHY", "TSTZSPANSET", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments926_5{"GEOGRAPHY", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 1> arguments926_6{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments926_7{"TGEOMETRY"};
-constexpr std::array<std::string_view, 3> arguments926_8{"TJSONB", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments926_9{"TJSONB", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments926_10{"TPCPATCH"};
-constexpr std::array<std::string_view, 1> arguments926_11{"TRGEOMETRY"};
-constexpr std::array<MeosOverload, 12> overloads926{
-    MeosOverload{arguments926_0, "TGEOGRAPHY", "Meos_tgeoinst_make_1", false},
-    MeosOverload{arguments926_1, "TGEOGRAPHY", "Meos_tgeoseq_from_base_tstzset_1", false},
-    MeosOverload{arguments926_2, "TGEOGRAPHY", "Meos_tgeoseq_from_base_tstzspan_1", false},
-    MeosOverload{arguments926_3, "TGEOGRAPHY", "Meos_tgeoseq_from_base_tstzspan_1_2", false},
-    MeosOverload{arguments926_4, "TGEOGRAPHY", "Meos_tgeoseqset_from_base_tstzspanset_1", false},
-    MeosOverload{arguments926_5, "TGEOGRAPHY", "Meos_tgeoseqset_from_base_tstzspanset_1_2", false},
-    MeosOverload{arguments926_6, "TGEOGRAPHY", "Meos_tgeogpoint_to_tgeography_0", false},
-    MeosOverload{arguments926_7, "TGEOGRAPHY", "Meos_tgeometry_to_tgeography_0", false},
-    MeosOverload{arguments926_8, "TGEOGRAPHY", "Meos_tjsonb_to_tgeography_0", false},
-    MeosOverload{arguments926_9, "TGEOGRAPHY", "Meos_tjsonb_to_tgeography_0_2", false},
-    MeosOverload{arguments926_10, "TGEOGRAPHY", "Meos_tpcpatch_to_tgeography_0", false},
-    MeosOverload{arguments926_11, "TGEOGRAPHY", "Meos_trgeometry_to_tgeography_0", false}};
-constexpr std::array<std::string_view, 1> arguments927_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads927{MeosOverload{arguments927_0, "TGEOGRAPHY", "Meos_temporal_from_wkb_22", false}};
+constexpr std::array<MeosOverload, 1> overloads922{MeosOverload{arguments922_0, "TGEOGPOINT", "Meos_tgeogpoint_from_mfjson_0", false}};
+constexpr std::array<std::string_view, 1> arguments923_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads923{MeosOverload{arguments923_0, "TGEOGPOINT", "Meos_tgeogpoint_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments924_0{"TGEOGPOINT"};
+constexpr std::array<MeosOverload, 1> overloads924{MeosOverload{arguments924_0, "TGEOGPOINT", "Meos_temporal_as_tinstant_4", false}};
+constexpr std::array<std::string_view, 4> arguments925_0{"TGEOGPOINT_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments925_1{"TGEOGPOINT_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments925_2{"TGEOGPOINT_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments925_3{"TGEOGPOINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments925_4{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments925_5{"TGEOGPOINT", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads925{
+    MeosOverload{arguments925_0, "TGEOGPOINT", "Meos_tsequence_make_4", false},
+    MeosOverload{arguments925_1, "TGEOGPOINT", "Meos_tsequence_make_4_3", false},
+    MeosOverload{arguments925_2, "TGEOGPOINT", "Meos_tsequence_make_4_2", false},
+    MeosOverload{arguments925_3, "TGEOGPOINT", "Meos_tsequence_make_4_1", false},
+    MeosOverload{arguments925_4, "TGEOGPOINT", "Meos_temporal_as_tsequence_8", false},
+    MeosOverload{arguments925_5, "TGEOGPOINT", "Meos_temporal_as_tsequence_9", false}};
+constexpr std::array<std::string_view, 1> arguments926_0{"TGEOGPOINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments926_1{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments926_2{"TGEOGPOINT", "VARSIZED"};
+constexpr std::array<MeosOverload, 3> overloads926{
+    MeosOverload{arguments926_0, "TGEOGPOINT", "Meos_tsequenceset_make_4", false},
+    MeosOverload{arguments926_1, "TGEOGPOINT", "Meos_temporal_as_tsequenceset_8", false},
+    MeosOverload{arguments926_2, "TGEOGPOINT", "Meos_temporal_as_tsequenceset_9", false}};
+constexpr std::array<std::string_view, 2> arguments927_0{"GEOGRAPHY", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments927_1{"GEOGRAPHY", "TSTZSET"};
+constexpr std::array<std::string_view, 3> arguments927_2{"GEOGRAPHY", "TSTZSPAN", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments927_3{"GEOGRAPHY", "TSTZSPAN"};
+constexpr std::array<std::string_view, 3> arguments927_4{"GEOGRAPHY", "TSTZSPANSET", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments927_5{"GEOGRAPHY", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 1> arguments927_6{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments927_7{"TGEOMETRY"};
+constexpr std::array<std::string_view, 3> arguments927_8{"TJSONB", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments927_9{"TJSONB", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments927_10{"TPCPATCH"};
+constexpr std::array<std::string_view, 1> arguments927_11{"TRGEOMETRY"};
+constexpr std::array<MeosOverload, 12> overloads927{
+    MeosOverload{arguments927_0, "TGEOGRAPHY", "Meos_tgeoinst_make_1", false},
+    MeosOverload{arguments927_1, "TGEOGRAPHY", "Meos_tgeoseq_from_base_tstzset_1", false},
+    MeosOverload{arguments927_2, "TGEOGRAPHY", "Meos_tgeoseq_from_base_tstzspan_1", false},
+    MeosOverload{arguments927_3, "TGEOGRAPHY", "Meos_tgeoseq_from_base_tstzspan_1_2", false},
+    MeosOverload{arguments927_4, "TGEOGRAPHY", "Meos_tgeoseqset_from_base_tstzspanset_1", false},
+    MeosOverload{arguments927_5, "TGEOGRAPHY", "Meos_tgeoseqset_from_base_tstzspanset_1_2", false},
+    MeosOverload{arguments927_6, "TGEOGRAPHY", "Meos_tgeogpoint_to_tgeography_0", false},
+    MeosOverload{arguments927_7, "TGEOGRAPHY", "Meos_tgeometry_to_tgeography_0", false},
+    MeosOverload{arguments927_8, "TGEOGRAPHY", "Meos_tjsonb_to_tgeography_0", false},
+    MeosOverload{arguments927_9, "TGEOGRAPHY", "Meos_tjsonb_to_tgeography_0_2", false},
+    MeosOverload{arguments927_10, "TGEOGRAPHY", "Meos_tpcpatch_to_tgeography_0", false},
+    MeosOverload{arguments927_11, "TGEOGRAPHY", "Meos_trgeometry_to_tgeography_0", false}};
 constexpr std::array<std::string_view, 1> arguments928_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads928{MeosOverload{arguments928_0, "TGEOGRAPHY", "Meos_temporal_from_wkb_24", false}};
-constexpr std::array<std::string_view, 1> arguments929_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads929{MeosOverload{arguments929_0, "TGEOGRAPHY", "Meos_tgeography_in_2", false}};
+constexpr std::array<MeosOverload, 1> overloads928{MeosOverload{arguments928_0, "TGEOGRAPHY", "Meos_temporal_from_wkb_22", false}};
+constexpr std::array<std::string_view, 1> arguments929_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads929{MeosOverload{arguments929_0, "TGEOGRAPHY", "Meos_temporal_from_wkb_24", false}};
 constexpr std::array<std::string_view, 1> arguments930_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads930{MeosOverload{arguments930_0, "TGEOGRAPHY", "Meos_temporal_from_hexwkb_5", false}};
+constexpr std::array<MeosOverload, 1> overloads930{MeosOverload{arguments930_0, "TGEOGRAPHY", "Meos_tgeography_in_2", false}};
 constexpr std::array<std::string_view, 1> arguments931_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads931{MeosOverload{arguments931_0, "TGEOGRAPHY", "Meos_temporal_from_hexwkb_3", false}};
+constexpr std::array<MeosOverload, 1> overloads931{MeosOverload{arguments931_0, "TGEOGRAPHY", "Meos_temporal_from_hexwkb_5", false}};
 constexpr std::array<std::string_view, 1> arguments932_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads932{MeosOverload{arguments932_0, "TGEOGRAPHY", "Meos_tgeography_from_mfjson_0", false}};
+constexpr std::array<MeosOverload, 1> overloads932{MeosOverload{arguments932_0, "TGEOGRAPHY", "Meos_temporal_from_hexwkb_3", false}};
 constexpr std::array<std::string_view, 1> arguments933_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads933{MeosOverload{arguments933_0, "TGEOGRAPHY", "Meos_tgeography_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments934_0{"TGEOGRAPHY"};
-constexpr std::array<MeosOverload, 1> overloads934{MeosOverload{arguments934_0, "TGEOGRAPHY", "Meos_temporal_as_tinstant_2", false}};
-constexpr std::array<std::string_view, 4> arguments935_0{"TGEOGRAPHY_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments935_1{"TGEOGRAPHY_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments935_2{"TGEOGRAPHY_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments935_3{"TGEOGRAPHY_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments935_4{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments935_5{"TGEOGRAPHY", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads935{
-    MeosOverload{arguments935_0, "TGEOGRAPHY", "Meos_tsequence_make_2", false},
-    MeosOverload{arguments935_1, "TGEOGRAPHY", "Meos_tsequence_make_2_3", false},
-    MeosOverload{arguments935_2, "TGEOGRAPHY", "Meos_tsequence_make_2_2", false},
-    MeosOverload{arguments935_3, "TGEOGRAPHY", "Meos_tsequence_make_2_1", false},
-    MeosOverload{arguments935_4, "TGEOGRAPHY", "Meos_temporal_as_tsequence_4", false},
-    MeosOverload{arguments935_5, "TGEOGRAPHY", "Meos_temporal_as_tsequence_5", false}};
-constexpr std::array<std::string_view, 1> arguments936_0{"TGEOGRAPHY_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments936_1{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments936_2{"TGEOGRAPHY", "VARSIZED"};
-constexpr std::array<MeosOverload, 3> overloads936{
-    MeosOverload{arguments936_0, "TGEOGRAPHY", "Meos_tsequenceset_make_2", false},
-    MeosOverload{arguments936_1, "TGEOGRAPHY", "Meos_temporal_as_tsequenceset_4", false},
-    MeosOverload{arguments936_2, "TGEOGRAPHY", "Meos_temporal_as_tsequenceset_5", false}};
-constexpr std::array<std::string_view, 2> arguments937_0{"GEOMETRY", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments937_1{"GEOMETRY", "TSTZSET"};
-constexpr std::array<std::string_view, 3> arguments937_2{"GEOMETRY", "TSTZSPAN", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments937_3{"GEOMETRY", "TSTZSPAN"};
-constexpr std::array<std::string_view, 3> arguments937_4{"GEOMETRY", "TSTZSPANSET", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments937_5{"GEOMETRY", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 1> arguments937_6{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 1> arguments937_7{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 3> arguments937_8{"TJSONB", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments937_9{"TJSONB", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments937_10{"TPCPATCH"};
-constexpr std::array<std::string_view, 1> arguments937_11{"TRGEOMETRY"};
-constexpr std::array<MeosOverload, 12> overloads937{
-    MeosOverload{arguments937_0, "TGEOMETRY", "Meos_tgeoinst_make_0", false},
-    MeosOverload{arguments937_1, "TGEOMETRY", "Meos_tgeoseq_from_base_tstzset_0", false},
-    MeosOverload{arguments937_2, "TGEOMETRY", "Meos_tgeoseq_from_base_tstzspan_0", false},
-    MeosOverload{arguments937_3, "TGEOMETRY", "Meos_tgeoseq_from_base_tstzspan_0_2", false},
-    MeosOverload{arguments937_4, "TGEOMETRY", "Meos_tgeoseqset_from_base_tstzspanset_0", false},
-    MeosOverload{arguments937_5, "TGEOMETRY", "Meos_tgeoseqset_from_base_tstzspanset_0_2", false},
-    MeosOverload{arguments937_6, "TGEOMETRY", "Meos_tgeography_to_tgeometry_0", false},
-    MeosOverload{arguments937_7, "TGEOMETRY", "Meos_tgeompoint_to_tgeometry_0", false},
-    MeosOverload{arguments937_8, "TGEOMETRY", "Meos_tjsonb_to_tgeometry_0", false},
-    MeosOverload{arguments937_9, "TGEOMETRY", "Meos_tjsonb_to_tgeometry_0_2", false},
-    MeosOverload{arguments937_10, "TGEOMETRY", "Meos_tpcpatch_to_tgeometry_0", true},
-    MeosOverload{arguments937_11, "TGEOMETRY", "Meos_trgeometry_to_tgeometry_0", false}};
-constexpr std::array<std::string_view, 1> arguments938_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads938{MeosOverload{arguments938_0, "TGEOMETRY", "Meos_temporal_from_wkb_21", false}};
+constexpr std::array<MeosOverload, 1> overloads933{MeosOverload{arguments933_0, "TGEOGRAPHY", "Meos_tgeography_from_mfjson_0", false}};
+constexpr std::array<std::string_view, 1> arguments934_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads934{MeosOverload{arguments934_0, "TGEOGRAPHY", "Meos_tgeography_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments935_0{"TGEOGRAPHY"};
+constexpr std::array<MeosOverload, 1> overloads935{MeosOverload{arguments935_0, "TGEOGRAPHY", "Meos_temporal_as_tinstant_2", false}};
+constexpr std::array<std::string_view, 4> arguments936_0{"TGEOGRAPHY_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments936_1{"TGEOGRAPHY_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments936_2{"TGEOGRAPHY_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments936_3{"TGEOGRAPHY_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments936_4{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments936_5{"TGEOGRAPHY", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads936{
+    MeosOverload{arguments936_0, "TGEOGRAPHY", "Meos_tsequence_make_2", false},
+    MeosOverload{arguments936_1, "TGEOGRAPHY", "Meos_tsequence_make_2_3", false},
+    MeosOverload{arguments936_2, "TGEOGRAPHY", "Meos_tsequence_make_2_2", false},
+    MeosOverload{arguments936_3, "TGEOGRAPHY", "Meos_tsequence_make_2_1", false},
+    MeosOverload{arguments936_4, "TGEOGRAPHY", "Meos_temporal_as_tsequence_4", false},
+    MeosOverload{arguments936_5, "TGEOGRAPHY", "Meos_temporal_as_tsequence_5", false}};
+constexpr std::array<std::string_view, 1> arguments937_0{"TGEOGRAPHY_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments937_1{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments937_2{"TGEOGRAPHY", "VARSIZED"};
+constexpr std::array<MeosOverload, 3> overloads937{
+    MeosOverload{arguments937_0, "TGEOGRAPHY", "Meos_tsequenceset_make_2", false},
+    MeosOverload{arguments937_1, "TGEOGRAPHY", "Meos_temporal_as_tsequenceset_4", false},
+    MeosOverload{arguments937_2, "TGEOGRAPHY", "Meos_temporal_as_tsequenceset_5", false}};
+constexpr std::array<std::string_view, 2> arguments938_0{"GEOMETRY", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments938_1{"GEOMETRY", "TSTZSET"};
+constexpr std::array<std::string_view, 3> arguments938_2{"GEOMETRY", "TSTZSPAN", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments938_3{"GEOMETRY", "TSTZSPAN"};
+constexpr std::array<std::string_view, 3> arguments938_4{"GEOMETRY", "TSTZSPANSET", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments938_5{"GEOMETRY", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 1> arguments938_6{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 1> arguments938_7{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 3> arguments938_8{"TJSONB", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments938_9{"TJSONB", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments938_10{"TPCPATCH"};
+constexpr std::array<std::string_view, 1> arguments938_11{"TRGEOMETRY"};
+constexpr std::array<MeosOverload, 12> overloads938{
+    MeosOverload{arguments938_0, "TGEOMETRY", "Meos_tgeoinst_make_0", false},
+    MeosOverload{arguments938_1, "TGEOMETRY", "Meos_tgeoseq_from_base_tstzset_0", false},
+    MeosOverload{arguments938_2, "TGEOMETRY", "Meos_tgeoseq_from_base_tstzspan_0", false},
+    MeosOverload{arguments938_3, "TGEOMETRY", "Meos_tgeoseq_from_base_tstzspan_0_2", false},
+    MeosOverload{arguments938_4, "TGEOMETRY", "Meos_tgeoseqset_from_base_tstzspanset_0", false},
+    MeosOverload{arguments938_5, "TGEOMETRY", "Meos_tgeoseqset_from_base_tstzspanset_0_2", false},
+    MeosOverload{arguments938_6, "TGEOMETRY", "Meos_tgeography_to_tgeometry_0", false},
+    MeosOverload{arguments938_7, "TGEOMETRY", "Meos_tgeompoint_to_tgeometry_0", false},
+    MeosOverload{arguments938_8, "TGEOMETRY", "Meos_tjsonb_to_tgeometry_0", false},
+    MeosOverload{arguments938_9, "TGEOMETRY", "Meos_tjsonb_to_tgeometry_0_2", false},
+    MeosOverload{arguments938_10, "TGEOMETRY", "Meos_tpcpatch_to_tgeometry_0", true},
+    MeosOverload{arguments938_11, "TGEOMETRY", "Meos_trgeometry_to_tgeometry_0", false}};
 constexpr std::array<std::string_view, 1> arguments939_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads939{MeosOverload{arguments939_0, "TGEOMETRY", "Meos_temporal_from_wkb_23", false}};
-constexpr std::array<std::string_view, 1> arguments940_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads940{MeosOverload{arguments940_0, "TGEOMETRY", "Meos_tgeometry_in_2", false}};
+constexpr std::array<MeosOverload, 1> overloads939{MeosOverload{arguments939_0, "TGEOMETRY", "Meos_temporal_from_wkb_21", false}};
+constexpr std::array<std::string_view, 1> arguments940_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads940{MeosOverload{arguments940_0, "TGEOMETRY", "Meos_temporal_from_wkb_23", false}};
 constexpr std::array<std::string_view, 1> arguments941_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads941{MeosOverload{arguments941_0, "TGEOMETRY", "Meos_temporal_from_hexwkb_4", false}};
+constexpr std::array<MeosOverload, 1> overloads941{MeosOverload{arguments941_0, "TGEOMETRY", "Meos_tgeometry_in_2", false}};
 constexpr std::array<std::string_view, 1> arguments942_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads942{MeosOverload{arguments942_0, "TGEOMETRY", "Meos_temporal_from_hexwkb_2", false}};
+constexpr std::array<MeosOverload, 1> overloads942{MeosOverload{arguments942_0, "TGEOMETRY", "Meos_temporal_from_hexwkb_4", false}};
 constexpr std::array<std::string_view, 1> arguments943_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads943{MeosOverload{arguments943_0, "TGEOMETRY", "Meos_tgeometry_from_mfjson_0", false}};
+constexpr std::array<MeosOverload, 1> overloads943{MeosOverload{arguments943_0, "TGEOMETRY", "Meos_temporal_from_hexwkb_2", false}};
 constexpr std::array<std::string_view, 1> arguments944_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads944{MeosOverload{arguments944_0, "TGEOMETRY", "Meos_tgeometry_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments945_0{"TGEOMETRY"};
-constexpr std::array<MeosOverload, 1> overloads945{MeosOverload{arguments945_0, "TGEOMETRY", "Meos_temporal_as_tinstant_1", false}};
-constexpr std::array<std::string_view, 4> arguments946_0{"TGEOMETRY_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments946_1{"TGEOMETRY_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments946_2{"TGEOMETRY_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments946_3{"TGEOMETRY_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments946_4{"TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments946_5{"TGEOMETRY", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads946{
-    MeosOverload{arguments946_0, "TGEOMETRY", "Meos_tsequence_make_1", false},
-    MeosOverload{arguments946_1, "TGEOMETRY", "Meos_tsequence_make_1_3", false},
-    MeosOverload{arguments946_2, "TGEOMETRY", "Meos_tsequence_make_1_2", false},
-    MeosOverload{arguments946_3, "TGEOMETRY", "Meos_tsequence_make_1_1", false},
-    MeosOverload{arguments946_4, "TGEOMETRY", "Meos_temporal_as_tsequence_2", false},
-    MeosOverload{arguments946_5, "TGEOMETRY", "Meos_temporal_as_tsequence_3", false}};
-constexpr std::array<std::string_view, 1> arguments947_0{"TGEOMETRY_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments947_1{"TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments947_2{"TGEOMETRY", "VARSIZED"};
-constexpr std::array<MeosOverload, 3> overloads947{
-    MeosOverload{arguments947_0, "TGEOMETRY", "Meos_tsequenceset_make_1", false},
-    MeosOverload{arguments947_1, "TGEOMETRY", "Meos_temporal_as_tsequenceset_2", false},
-    MeosOverload{arguments947_2, "TGEOMETRY", "Meos_temporal_as_tsequenceset_3", false}};
-constexpr std::array<std::string_view, 2> arguments948_0{"GEOMETRY", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments948_1{"GEOMETRY", "TSTZSET"};
-constexpr std::array<std::string_view, 3> arguments948_2{"GEOMETRY", "TSTZSPAN", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments948_3{"GEOMETRY", "TSTZSPAN"};
-constexpr std::array<std::string_view, 3> arguments948_4{"GEOMETRY", "TSTZSPANSET", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments948_5{"GEOMETRY", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 1> arguments948_6{"GEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments948_7{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments948_8{"TGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments948_9{"TCBUFFER"};
-constexpr std::array<std::string_view, 1> arguments948_10{"TH3INDEX"};
-constexpr std::array<std::string_view, 4> arguments948_11{"TJSONB", "VARSIZED", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 3> arguments948_12{"TJSONB", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments948_13{"TJSONB", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments948_14{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments948_15{"TPCPOINT"};
-constexpr std::array<std::string_view, 1> arguments948_16{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments948_17{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments948_18{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments948_19{"TS2CELL"};
-constexpr std::array<MeosOverload, 20> overloads948{
-    MeosOverload{arguments948_0, "TGEOMPOINT", "Meos_tpointinst_make_0", false},
-    MeosOverload{arguments948_1, "TGEOMPOINT", "Meos_tpointseq_from_base_tstzset_0", false},
-    MeosOverload{arguments948_2, "TGEOMPOINT", "Meos_tpointseq_from_base_tstzspan_0", false},
-    MeosOverload{arguments948_3, "TGEOMPOINT", "Meos_tpointseq_from_base_tstzspan_0_2", false},
-    MeosOverload{arguments948_4, "TGEOMPOINT", "Meos_tpointseqset_from_base_tstzspanset_0", false},
-    MeosOverload{arguments948_5, "TGEOMPOINT", "Meos_tpointseqset_from_base_tstzspanset_0_2", false},
-    MeosOverload{arguments948_6, "TGEOMPOINT", "Meos_geomeas_to_tpoint_0", false},
-    MeosOverload{arguments948_7, "TGEOMPOINT", "Meos_tgeogpoint_to_tgeompoint_0", false},
-    MeosOverload{arguments948_8, "TGEOMPOINT", "Meos_tgeometry_to_tgeompoint_0", false},
-    MeosOverload{arguments948_9, "TGEOMPOINT", "Meos_tcbuffer_to_tgeompoint_0", false},
-    MeosOverload{arguments948_10, "TGEOMPOINT", "Meos_th3index_to_tgeompoint_0", false},
-    MeosOverload{arguments948_11, "TGEOMPOINT", "Meos_tjsonb_to_tgeompoint_0", false},
-    MeosOverload{arguments948_12, "TGEOMPOINT", "Meos_tjsonb_to_tgeompoint_0_3", false},
-    MeosOverload{arguments948_13, "TGEOMPOINT", "Meos_tjsonb_to_tgeompoint_0_2", false},
-    MeosOverload{arguments948_14, "TGEOMPOINT", "Meos_tnpoint_to_tgeompoint_0", false},
-    MeosOverload{arguments948_15, "TGEOMPOINT", "Meos_tpcpoint_to_tgeompoint_0", true},
-    MeosOverload{arguments948_16, "TGEOMPOINT", "Meos_tpose_to_tgeompoint_0", false},
-    MeosOverload{arguments948_17, "TGEOMPOINT", "Meos_tposechain_to_tgeompoint_0", false},
-    MeosOverload{arguments948_18, "TGEOMPOINT", "Meos_trgeometry_to_tgeompoint_0", false},
-    MeosOverload{arguments948_19, "TGEOMPOINT", "Meos_ts2cell_to_tgeompoint_0", false}};
-constexpr std::array<std::string_view, 1> arguments949_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads949{MeosOverload{arguments949_0, "TGEOMPOINT", "Meos_temporal_from_wkb_25", false}};
+constexpr std::array<MeosOverload, 1> overloads944{MeosOverload{arguments944_0, "TGEOMETRY", "Meos_tgeometry_from_mfjson_0", false}};
+constexpr std::array<std::string_view, 1> arguments945_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads945{MeosOverload{arguments945_0, "TGEOMETRY", "Meos_tgeometry_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments946_0{"TGEOMETRY"};
+constexpr std::array<MeosOverload, 1> overloads946{MeosOverload{arguments946_0, "TGEOMETRY", "Meos_temporal_as_tinstant_1", false}};
+constexpr std::array<std::string_view, 4> arguments947_0{"TGEOMETRY_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments947_1{"TGEOMETRY_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments947_2{"TGEOMETRY_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments947_3{"TGEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments947_4{"TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments947_5{"TGEOMETRY", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads947{
+    MeosOverload{arguments947_0, "TGEOMETRY", "Meos_tsequence_make_1", false},
+    MeosOverload{arguments947_1, "TGEOMETRY", "Meos_tsequence_make_1_3", false},
+    MeosOverload{arguments947_2, "TGEOMETRY", "Meos_tsequence_make_1_2", false},
+    MeosOverload{arguments947_3, "TGEOMETRY", "Meos_tsequence_make_1_1", false},
+    MeosOverload{arguments947_4, "TGEOMETRY", "Meos_temporal_as_tsequence_2", false},
+    MeosOverload{arguments947_5, "TGEOMETRY", "Meos_temporal_as_tsequence_3", false}};
+constexpr std::array<std::string_view, 1> arguments948_0{"TGEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments948_1{"TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments948_2{"TGEOMETRY", "VARSIZED"};
+constexpr std::array<MeosOverload, 3> overloads948{
+    MeosOverload{arguments948_0, "TGEOMETRY", "Meos_tsequenceset_make_1", false},
+    MeosOverload{arguments948_1, "TGEOMETRY", "Meos_temporal_as_tsequenceset_2", false},
+    MeosOverload{arguments948_2, "TGEOMETRY", "Meos_temporal_as_tsequenceset_3", false}};
+constexpr std::array<std::string_view, 2> arguments949_0{"GEOMETRY", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments949_1{"GEOMETRY", "TSTZSET"};
+constexpr std::array<std::string_view, 3> arguments949_2{"GEOMETRY", "TSTZSPAN", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments949_3{"GEOMETRY", "TSTZSPAN"};
+constexpr std::array<std::string_view, 3> arguments949_4{"GEOMETRY", "TSTZSPANSET", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments949_5{"GEOMETRY", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 1> arguments949_6{"GEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments949_7{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments949_8{"TGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments949_9{"TCBUFFER"};
+constexpr std::array<std::string_view, 1> arguments949_10{"TH3INDEX"};
+constexpr std::array<std::string_view, 4> arguments949_11{"TJSONB", "VARSIZED", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 3> arguments949_12{"TJSONB", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments949_13{"TJSONB", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments949_14{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments949_15{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments949_16{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments949_17{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments949_18{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments949_19{"TS2CELL"};
+constexpr std::array<MeosOverload, 20> overloads949{
+    MeosOverload{arguments949_0, "TGEOMPOINT", "Meos_tpointinst_make_0", false},
+    MeosOverload{arguments949_1, "TGEOMPOINT", "Meos_tpointseq_from_base_tstzset_0", false},
+    MeosOverload{arguments949_2, "TGEOMPOINT", "Meos_tpointseq_from_base_tstzspan_0", false},
+    MeosOverload{arguments949_3, "TGEOMPOINT", "Meos_tpointseq_from_base_tstzspan_0_2", false},
+    MeosOverload{arguments949_4, "TGEOMPOINT", "Meos_tpointseqset_from_base_tstzspanset_0", false},
+    MeosOverload{arguments949_5, "TGEOMPOINT", "Meos_tpointseqset_from_base_tstzspanset_0_2", false},
+    MeosOverload{arguments949_6, "TGEOMPOINT", "Meos_geomeas_to_tpoint_0", false},
+    MeosOverload{arguments949_7, "TGEOMPOINT", "Meos_tgeogpoint_to_tgeompoint_0", false},
+    MeosOverload{arguments949_8, "TGEOMPOINT", "Meos_tgeometry_to_tgeompoint_0", false},
+    MeosOverload{arguments949_9, "TGEOMPOINT", "Meos_tcbuffer_to_tgeompoint_0", false},
+    MeosOverload{arguments949_10, "TGEOMPOINT", "Meos_th3index_to_tgeompoint_0", false},
+    MeosOverload{arguments949_11, "TGEOMPOINT", "Meos_tjsonb_to_tgeompoint_0", false},
+    MeosOverload{arguments949_12, "TGEOMPOINT", "Meos_tjsonb_to_tgeompoint_0_3", false},
+    MeosOverload{arguments949_13, "TGEOMPOINT", "Meos_tjsonb_to_tgeompoint_0_2", false},
+    MeosOverload{arguments949_14, "TGEOMPOINT", "Meos_tnpoint_to_tgeompoint_0", false},
+    MeosOverload{arguments949_15, "TGEOMPOINT", "Meos_tpcpoint_to_tgeompoint_0", true},
+    MeosOverload{arguments949_16, "TGEOMPOINT", "Meos_tpose_to_tgeompoint_0", false},
+    MeosOverload{arguments949_17, "TGEOMPOINT", "Meos_tposechain_to_tgeompoint_0", false},
+    MeosOverload{arguments949_18, "TGEOMPOINT", "Meos_trgeometry_to_tgeompoint_0", false},
+    MeosOverload{arguments949_19, "TGEOMPOINT", "Meos_ts2cell_to_tgeompoint_0", false}};
 constexpr std::array<std::string_view, 1> arguments950_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads950{MeosOverload{arguments950_0, "TGEOMPOINT", "Meos_temporal_from_wkb_27", false}};
-constexpr std::array<std::string_view, 1> arguments951_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads951{MeosOverload{arguments951_0, "TGEOMPOINT", "Meos_tgeompoint_in_2", false}};
+constexpr std::array<MeosOverload, 1> overloads950{MeosOverload{arguments950_0, "TGEOMPOINT", "Meos_temporal_from_wkb_25", false}};
+constexpr std::array<std::string_view, 1> arguments951_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads951{MeosOverload{arguments951_0, "TGEOMPOINT", "Meos_temporal_from_wkb_27", false}};
 constexpr std::array<std::string_view, 1> arguments952_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads952{MeosOverload{arguments952_0, "TGEOMPOINT", "Meos_temporal_from_hexwkb_8", false}};
+constexpr std::array<MeosOverload, 1> overloads952{MeosOverload{arguments952_0, "TGEOMPOINT", "Meos_tgeompoint_in_2", false}};
 constexpr std::array<std::string_view, 1> arguments953_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads953{MeosOverload{arguments953_0, "TGEOMPOINT", "Meos_temporal_from_hexwkb_6", false}};
+constexpr std::array<MeosOverload, 1> overloads953{MeosOverload{arguments953_0, "TGEOMPOINT", "Meos_temporal_from_hexwkb_8", false}};
 constexpr std::array<std::string_view, 1> arguments954_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads954{MeosOverload{arguments954_0, "TGEOMPOINT", "Meos_tgeompoint_from_mfjson_0", false}};
+constexpr std::array<MeosOverload, 1> overloads954{MeosOverload{arguments954_0, "TGEOMPOINT", "Meos_temporal_from_hexwkb_6", false}};
 constexpr std::array<std::string_view, 1> arguments955_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads955{MeosOverload{arguments955_0, "TGEOMPOINT", "Meos_tgeompoint_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments956_0{"TGEOMPOINT"};
-constexpr std::array<MeosOverload, 1> overloads956{MeosOverload{arguments956_0, "TGEOMPOINT", "Meos_temporal_as_tinstant_3", false}};
-constexpr std::array<std::string_view, 4> arguments957_0{"TGEOMPOINT_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments957_1{"TGEOMPOINT_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments957_2{"TGEOMPOINT_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments957_3{"TGEOMPOINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments957_4{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments957_5{"TGEOMPOINT", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads957{
-    MeosOverload{arguments957_0, "TGEOMPOINT", "Meos_tsequence_make_3", false},
-    MeosOverload{arguments957_1, "TGEOMPOINT", "Meos_tsequence_make_3_3", false},
-    MeosOverload{arguments957_2, "TGEOMPOINT", "Meos_tsequence_make_3_2", false},
-    MeosOverload{arguments957_3, "TGEOMPOINT", "Meos_tsequence_make_3_1", false},
-    MeosOverload{arguments957_4, "TGEOMPOINT", "Meos_temporal_as_tsequence_6", false},
-    MeosOverload{arguments957_5, "TGEOMPOINT", "Meos_temporal_as_tsequence_7", false}};
-constexpr std::array<std::string_view, 1> arguments958_0{"TGEOMPOINT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments958_1{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments958_2{"TGEOMPOINT", "VARSIZED"};
-constexpr std::array<MeosOverload, 3> overloads958{
-    MeosOverload{arguments958_0, "TGEOMPOINT", "Meos_tsequenceset_make_3", false},
-    MeosOverload{arguments958_1, "TGEOMPOINT", "Meos_temporal_as_tsequenceset_6", false},
-    MeosOverload{arguments958_2, "TGEOMPOINT", "Meos_temporal_as_tsequenceset_7", false}};
-constexpr std::array<std::string_view, 2> arguments959_0{"TH3INDEX", "TH3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads959{MeosOverload{arguments959_0, "TBOOL", "Meos_th3index_are_neighbor_cells_0", false}};
-constexpr std::array<std::string_view, 2> arguments960_0{"TH3INDEX", "INT32"};
-constexpr std::array<std::string_view, 1> arguments960_1{"TH3INDEX"};
-constexpr std::array<MeosOverload, 2> overloads960{
-    MeosOverload{arguments960_0, "TH3INDEX", "Meos_th3index_cell_to_center_child_0", false},
-    MeosOverload{arguments960_1, "TH3INDEX", "Meos_th3index_cell_to_center_child_next_0", false}};
+constexpr std::array<MeosOverload, 1> overloads955{MeosOverload{arguments955_0, "TGEOMPOINT", "Meos_tgeompoint_from_mfjson_0", false}};
+constexpr std::array<std::string_view, 1> arguments956_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads956{MeosOverload{arguments956_0, "TGEOMPOINT", "Meos_tgeompoint_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments957_0{"TGEOMPOINT"};
+constexpr std::array<MeosOverload, 1> overloads957{MeosOverload{arguments957_0, "TGEOMPOINT", "Meos_temporal_as_tinstant_3", false}};
+constexpr std::array<std::string_view, 4> arguments958_0{"TGEOMPOINT_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments958_1{"TGEOMPOINT_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments958_2{"TGEOMPOINT_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments958_3{"TGEOMPOINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments958_4{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments958_5{"TGEOMPOINT", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads958{
+    MeosOverload{arguments958_0, "TGEOMPOINT", "Meos_tsequence_make_3", false},
+    MeosOverload{arguments958_1, "TGEOMPOINT", "Meos_tsequence_make_3_3", false},
+    MeosOverload{arguments958_2, "TGEOMPOINT", "Meos_tsequence_make_3_2", false},
+    MeosOverload{arguments958_3, "TGEOMPOINT", "Meos_tsequence_make_3_1", false},
+    MeosOverload{arguments958_4, "TGEOMPOINT", "Meos_temporal_as_tsequence_6", false},
+    MeosOverload{arguments958_5, "TGEOMPOINT", "Meos_temporal_as_tsequence_7", false}};
+constexpr std::array<std::string_view, 1> arguments959_0{"TGEOMPOINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments959_1{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments959_2{"TGEOMPOINT", "VARSIZED"};
+constexpr std::array<MeosOverload, 3> overloads959{
+    MeosOverload{arguments959_0, "TGEOMPOINT", "Meos_tsequenceset_make_3", false},
+    MeosOverload{arguments959_1, "TGEOMPOINT", "Meos_temporal_as_tsequenceset_6", false},
+    MeosOverload{arguments959_2, "TGEOMPOINT", "Meos_temporal_as_tsequenceset_7", false}};
+constexpr std::array<std::string_view, 2> arguments960_0{"TH3INDEX", "TH3INDEX"};
+constexpr std::array<MeosOverload, 1> overloads960{MeosOverload{arguments960_0, "TBOOL", "Meos_th3index_are_neighbor_cells_0", false}};
 constexpr std::array<std::string_view, 2> arguments961_0{"TH3INDEX", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads961{MeosOverload{arguments961_0, "TBIGINT", "Meos_th3index_cell_to_child_pos_0", false}};
-constexpr std::array<std::string_view, 2> arguments962_0{"TH3INDEX", "TH3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads962{MeosOverload{arguments962_0, "TGEOMPOINT", "Meos_th3index_cell_to_local_ij_0", false}};
-constexpr std::array<std::string_view, 2> arguments963_0{"TH3INDEX", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads963{MeosOverload{arguments963_0, "TH3INDEX", "Meos_th3index_cell_to_vertex_0", false}};
-constexpr std::array<std::string_view, 2> arguments964_0{"TH3INDEX", "TH3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads964{
-    MeosOverload{arguments964_0, "TH3INDEX", "Meos_th3index_cells_to_directed_edge_0", false}};
-constexpr std::array<std::string_view, 3> arguments965_0{"TBIGINT", "TH3INDEX", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads965{MeosOverload{arguments965_0, "TH3INDEX", "Meos_th3index_child_pos_to_cell_0", false}};
-constexpr std::array<std::string_view, 1> arguments966_0{"TH3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads966{
-    MeosOverload{arguments966_0, "TGEOGRAPHY", "Meos_th3index_directed_edge_to_boundary_0", false}};
+constexpr std::array<std::string_view, 1> arguments961_1{"TH3INDEX"};
+constexpr std::array<MeosOverload, 2> overloads961{
+    MeosOverload{arguments961_0, "TH3INDEX", "Meos_th3index_cell_to_center_child_0", false},
+    MeosOverload{arguments961_1, "TH3INDEX", "Meos_th3index_cell_to_center_child_next_0", false}};
+constexpr std::array<std::string_view, 2> arguments962_0{"TH3INDEX", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads962{MeosOverload{arguments962_0, "TBIGINT", "Meos_th3index_cell_to_child_pos_0", false}};
+constexpr std::array<std::string_view, 2> arguments963_0{"TH3INDEX", "TH3INDEX"};
+constexpr std::array<MeosOverload, 1> overloads963{MeosOverload{arguments963_0, "TGEOMPOINT", "Meos_th3index_cell_to_local_ij_0", false}};
+constexpr std::array<std::string_view, 2> arguments964_0{"TH3INDEX", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads964{MeosOverload{arguments964_0, "TH3INDEX", "Meos_th3index_cell_to_vertex_0", false}};
+constexpr std::array<std::string_view, 2> arguments965_0{"TH3INDEX", "TH3INDEX"};
+constexpr std::array<MeosOverload, 1> overloads965{
+    MeosOverload{arguments965_0, "TH3INDEX", "Meos_th3index_cells_to_directed_edge_0", false}};
+constexpr std::array<std::string_view, 3> arguments966_0{"TBIGINT", "TH3INDEX", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads966{MeosOverload{arguments966_0, "TH3INDEX", "Meos_th3index_child_pos_to_cell_0", false}};
 constexpr std::array<std::string_view, 1> arguments967_0{"TH3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads967{MeosOverload{arguments967_0, "TFLOAT", "Meos_th3index_edge_length_0", false}};
+constexpr std::array<MeosOverload, 1> overloads967{
+    MeosOverload{arguments967_0, "TGEOGRAPHY", "Meos_th3index_directed_edge_to_boundary_0", false}};
 constexpr std::array<std::string_view, 1> arguments968_0{"TH3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads968{MeosOverload{arguments968_0, "TINT", "Meos_th3index_get_base_cell_number_0", false}};
+constexpr std::array<MeosOverload, 1> overloads968{MeosOverload{arguments968_0, "TFLOAT", "Meos_th3index_edge_length_0", false}};
 constexpr std::array<std::string_view, 1> arguments969_0{"TH3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads969{
-    MeosOverload{arguments969_0, "TH3INDEX", "Meos_th3index_get_directed_edge_destination_0", false}};
+constexpr std::array<MeosOverload, 1> overloads969{MeosOverload{arguments969_0, "TINT", "Meos_th3index_get_base_cell_number_0", false}};
 constexpr std::array<std::string_view, 1> arguments970_0{"TH3INDEX"};
 constexpr std::array<MeosOverload, 1> overloads970{
-    MeosOverload{arguments970_0, "TH3INDEX", "Meos_th3index_get_directed_edge_origin_0", false}};
-constexpr std::array<std::string_view, 2> arguments971_0{"TH3INDEX", "TH3INDEX"};
-constexpr std::array<MeosOverload, 1> overloads971{MeosOverload{arguments971_0, "TBIGINT", "Meos_th3index_grid_distance_0", false}};
+    MeosOverload{arguments970_0, "TH3INDEX", "Meos_th3index_get_directed_edge_destination_0", false}};
+constexpr std::array<std::string_view, 1> arguments971_0{"TH3INDEX"};
+constexpr std::array<MeosOverload, 1> overloads971{
+    MeosOverload{arguments971_0, "TH3INDEX", "Meos_th3index_get_directed_edge_origin_0", false}};
 constexpr std::array<std::string_view, 1> arguments972_0{"TH3INDEX"};
 constexpr std::array<MeosOverload, 1> overloads972{MeosOverload{arguments972_0, "TBOOL", "Meos_th3index_is_pentagon_0", false}};
 constexpr std::array<std::string_view, 1> arguments973_0{"TH3INDEX"};
@@ -19600,522 +19605,518 @@ constexpr std::array<std::string_view, 1> arguments1143_0{"VARSIZED"};
 constexpr std::array<MeosOverload, 1> overloads1143{MeosOverload{arguments1143_0, "TQUADBIN", "Meos_tquadbin_from_mfjson_0", false}};
 constexpr std::array<std::string_view, 1> arguments1144_0{"VARSIZED"};
 constexpr std::array<MeosOverload, 1> overloads1144{MeosOverload{arguments1144_0, "TQUADBIN", "Meos_tquadbin_in_1", false}};
-constexpr std::array<std::string_view, 2> arguments1145_0{"TQUADBIN", "TQUADBIN"};
-constexpr std::array<MeosOverload, 1> overloads1145{MeosOverload{arguments1145_0, "TBIGINT", "Meos_tquadbin_grid_distance_0", false}};
-constexpr std::array<std::string_view, 1> arguments1146_0{"TQUADBIN"};
-constexpr std::array<MeosOverload, 1> overloads1146{MeosOverload{arguments1146_0, "TQUADBIN", "Meos_temporal_as_tinstant_12", false}};
-constexpr std::array<std::string_view, 4> arguments1147_0{"TQUADBIN_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments1147_1{"TQUADBIN_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments1147_2{"TQUADBIN_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments1147_3{"TQUADBIN_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments1147_4{"TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments1147_5{"TQUADBIN", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads1147{
-    MeosOverload{arguments1147_0, "TQUADBIN", "Meos_tsequence_make_12", false},
-    MeosOverload{arguments1147_1, "TQUADBIN", "Meos_tsequence_make_12_3", false},
-    MeosOverload{arguments1147_2, "TQUADBIN", "Meos_tsequence_make_12_2", false},
-    MeosOverload{arguments1147_3, "TQUADBIN", "Meos_tsequence_make_12_1", false},
-    MeosOverload{arguments1147_4, "TQUADBIN", "Meos_temporal_as_tsequence_24", false},
-    MeosOverload{arguments1147_5, "TQUADBIN", "Meos_temporal_as_tsequence_25", false}};
-constexpr std::array<std::string_view, 1> arguments1148_0{"TQUADBIN_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments1148_1{"TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments1148_2{"TQUADBIN", "VARSIZED"};
-constexpr std::array<MeosOverload, 3> overloads1148{
-    MeosOverload{arguments1148_0, "TQUADBIN", "Meos_tsequenceset_make_12", false},
-    MeosOverload{arguments1148_1, "TQUADBIN", "Meos_temporal_as_tsequenceset_22", false},
-    MeosOverload{arguments1148_2, "TQUADBIN", "Meos_temporal_as_tsequenceset_23", false}};
-constexpr std::array<std::string_view, 2> arguments1149_0{"TGEOMPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1149_1{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments1149_2{"TGEOGPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1149_3{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments1149_4{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments1149_5{"TPOSE"};
-constexpr std::array<std::string_view, 2> arguments1149_6{"TPCPOINT", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1149_7{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments1145_0{"TQUADBIN"};
+constexpr std::array<MeosOverload, 1> overloads1145{MeosOverload{arguments1145_0, "TQUADBIN", "Meos_temporal_as_tinstant_12", false}};
+constexpr std::array<std::string_view, 4> arguments1146_0{"TQUADBIN_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments1146_1{"TQUADBIN_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments1146_2{"TQUADBIN_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments1146_3{"TQUADBIN_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments1146_4{"TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments1146_5{"TQUADBIN", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads1146{
+    MeosOverload{arguments1146_0, "TQUADBIN", "Meos_tsequence_make_12", false},
+    MeosOverload{arguments1146_1, "TQUADBIN", "Meos_tsequence_make_12_3", false},
+    MeosOverload{arguments1146_2, "TQUADBIN", "Meos_tsequence_make_12_2", false},
+    MeosOverload{arguments1146_3, "TQUADBIN", "Meos_tsequence_make_12_1", false},
+    MeosOverload{arguments1146_4, "TQUADBIN", "Meos_temporal_as_tsequence_24", false},
+    MeosOverload{arguments1146_5, "TQUADBIN", "Meos_temporal_as_tsequence_25", false}};
+constexpr std::array<std::string_view, 1> arguments1147_0{"TQUADBIN_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments1147_1{"TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments1147_2{"TQUADBIN", "VARSIZED"};
+constexpr std::array<MeosOverload, 3> overloads1147{
+    MeosOverload{arguments1147_0, "TQUADBIN", "Meos_tsequenceset_make_12", false},
+    MeosOverload{arguments1147_1, "TQUADBIN", "Meos_temporal_as_tsequenceset_22", false},
+    MeosOverload{arguments1147_2, "TQUADBIN", "Meos_temporal_as_tsequenceset_23", false}};
+constexpr std::array<std::string_view, 2> arguments1148_0{"TGEOMPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1148_1{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments1148_2{"TGEOGPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1148_3{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments1148_4{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments1148_5{"TPOSE"};
+constexpr std::array<std::string_view, 2> arguments1148_6{"TPCPOINT", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1148_7{"TPCPOINT"};
+constexpr std::array<MeosOverload, 8> overloads1148{
+    MeosOverload{arguments1148_0, "GEOMETRY", "Meos_tpoint_trajectory_0", false},
+    MeosOverload{arguments1148_1, "GEOMETRY", "Meos_tpoint_trajectory_0_1", false},
+    MeosOverload{arguments1148_2, "GEOGRAPHY", "Meos_tpoint_trajectory_1", false},
+    MeosOverload{arguments1148_3, "GEOGRAPHY", "Meos_tpoint_trajectory_1_1", false},
+    MeosOverload{arguments1148_4, "GEOMETRY", "Meos_tnpoint_trajectory_0", false},
+    MeosOverload{arguments1148_5, "GEOMETRY", "Meos_tpose_trajectory_0", true},
+    MeosOverload{arguments1148_6, "GEOMETRY", "Meos_composition312", false},
+    MeosOverload{arguments1148_7, "GEOMETRY", "Meos_composition312_1", false}};
+constexpr std::array<std::string_view, 2> arguments1149_0{"TGEOMETRY", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1149_1{"TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments1149_2{"TGEOGRAPHY", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1149_3{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments1149_4{"TCBUFFER", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1149_5{"TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments1149_6{"TRGEOMETRY", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1149_7{"TRGEOMETRY"};
 constexpr std::array<MeosOverload, 8> overloads1149{
-    MeosOverload{arguments1149_0, "GEOMETRY", "Meos_tpoint_trajectory_0", false},
-    MeosOverload{arguments1149_1, "GEOMETRY", "Meos_tpoint_trajectory_0_1", false},
-    MeosOverload{arguments1149_2, "GEOGRAPHY", "Meos_tpoint_trajectory_1", false},
-    MeosOverload{arguments1149_3, "GEOGRAPHY", "Meos_tpoint_trajectory_1_1", false},
-    MeosOverload{arguments1149_4, "GEOMETRY", "Meos_tnpoint_trajectory_0", false},
-    MeosOverload{arguments1149_5, "GEOMETRY", "Meos_tpose_trajectory_0", true},
-    MeosOverload{arguments1149_6, "GEOMETRY", "Meos_composition312", false},
-    MeosOverload{arguments1149_7, "GEOMETRY", "Meos_composition312_1", false}};
-constexpr std::array<std::string_view, 2> arguments1150_0{"TGEOMETRY", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1150_1{"TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments1150_2{"TGEOGRAPHY", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1150_3{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments1150_4{"TCBUFFER", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1150_5{"TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments1150_6{"TRGEOMETRY", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1150_7{"TRGEOMETRY"};
-constexpr std::array<MeosOverload, 8> overloads1150{
-    MeosOverload{arguments1150_0, "GEOMETRY", "Meos_tgeo_traversed_area_0", false},
-    MeosOverload{arguments1150_1, "GEOMETRY", "Meos_tgeo_traversed_area_0_1", false},
-    MeosOverload{arguments1150_2, "GEOGRAPHY", "Meos_tgeo_traversed_area_1", false},
-    MeosOverload{arguments1150_3, "GEOGRAPHY", "Meos_tgeo_traversed_area_1_1", false},
-    MeosOverload{arguments1150_4, "GEOMETRY", "Meos_tcbuffer_traversed_area_0", false},
-    MeosOverload{arguments1150_5, "GEOMETRY", "Meos_tcbuffer_traversed_area_0_1", false},
-    MeosOverload{arguments1150_6, "GEOMETRY", "Meos_trgeometry_traversed_area_0", true},
-    MeosOverload{arguments1150_7, "GEOMETRY", "Meos_trgeometry_traversed_area_0_1", true}};
-constexpr std::array<std::string_view, 1> arguments1151_0{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments1151_1{"TINT"};
-constexpr std::array<std::string_view, 1> arguments1151_2{"TFLOAT"};
-constexpr std::array<MeosOverload, 3> overloads1151{
-    MeosOverload{arguments1151_0, "TINT", "Meos_tnumber_trend_0", true},
-    MeosOverload{arguments1151_1, "TINT", "Meos_tnumber_trend_1", true},
-    MeosOverload{arguments1151_2, "TINT", "Meos_tnumber_trend_2", true}};
-constexpr std::array<std::string_view, 2> arguments1152_0{"GEOMETRY", "TPOSE"};
-constexpr std::array<MeosOverload, 1> overloads1152{
-    MeosOverload{arguments1152_0, "TRGEOMETRY", "Meos_geometry_tpose_to_trgeometry_0", true}};
+    MeosOverload{arguments1149_0, "GEOMETRY", "Meos_tgeo_traversed_area_0", false},
+    MeosOverload{arguments1149_1, "GEOMETRY", "Meos_tgeo_traversed_area_0_1", false},
+    MeosOverload{arguments1149_2, "GEOGRAPHY", "Meos_tgeo_traversed_area_1", false},
+    MeosOverload{arguments1149_3, "GEOGRAPHY", "Meos_tgeo_traversed_area_1_1", false},
+    MeosOverload{arguments1149_4, "GEOMETRY", "Meos_tcbuffer_traversed_area_0", false},
+    MeosOverload{arguments1149_5, "GEOMETRY", "Meos_tcbuffer_traversed_area_0_1", false},
+    MeosOverload{arguments1149_6, "GEOMETRY", "Meos_trgeometry_traversed_area_0", true},
+    MeosOverload{arguments1149_7, "GEOMETRY", "Meos_trgeometry_traversed_area_0_1", true}};
+constexpr std::array<std::string_view, 1> arguments1150_0{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments1150_1{"TINT"};
+constexpr std::array<std::string_view, 1> arguments1150_2{"TFLOAT"};
+constexpr std::array<MeosOverload, 3> overloads1150{
+    MeosOverload{arguments1150_0, "TINT", "Meos_tnumber_trend_0", true},
+    MeosOverload{arguments1150_1, "TINT", "Meos_tnumber_trend_1", true},
+    MeosOverload{arguments1150_2, "TINT", "Meos_tnumber_trend_2", true}};
+constexpr std::array<std::string_view, 2> arguments1151_0{"GEOMETRY", "TPOSE"};
+constexpr std::array<MeosOverload, 1> overloads1151{
+    MeosOverload{arguments1151_0, "TRGEOMETRY", "Meos_geometry_tpose_to_trgeometry_0", true}};
+constexpr std::array<std::string_view, 1> arguments1152_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads1152{MeosOverload{arguments1152_0, "TRGEOMETRY", "Meos_temporal_from_wkb_44", false}};
 constexpr std::array<std::string_view, 1> arguments1153_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads1153{MeosOverload{arguments1153_0, "TRGEOMETRY", "Meos_temporal_from_wkb_44", false}};
-constexpr std::array<std::string_view, 1> arguments1154_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads1154{MeosOverload{arguments1154_0, "TRGEOMETRY", "Meos_temporal_from_wkb_45", false}};
+constexpr std::array<MeosOverload, 1> overloads1153{MeosOverload{arguments1153_0, "TRGEOMETRY", "Meos_temporal_from_wkb_45", false}};
+constexpr std::array<std::string_view, 1> arguments1154_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads1154{MeosOverload{arguments1154_0, "TRGEOMETRY", "Meos_trgeometry_in_2", false}};
 constexpr std::array<std::string_view, 1> arguments1155_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1155{MeosOverload{arguments1155_0, "TRGEOMETRY", "Meos_trgeometry_in_2", false}};
+constexpr std::array<MeosOverload, 1> overloads1155{MeosOverload{arguments1155_0, "TRGEOMETRY", "Meos_temporal_from_hexwkb_26", false}};
 constexpr std::array<std::string_view, 1> arguments1156_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1156{MeosOverload{arguments1156_0, "TRGEOMETRY", "Meos_temporal_from_hexwkb_26", false}};
+constexpr std::array<MeosOverload, 1> overloads1156{MeosOverload{arguments1156_0, "TRGEOMETRY", "Meos_temporal_from_hexwkb_25", false}};
 constexpr std::array<std::string_view, 1> arguments1157_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1157{MeosOverload{arguments1157_0, "TRGEOMETRY", "Meos_temporal_from_hexwkb_25", false}};
+constexpr std::array<MeosOverload, 1> overloads1157{MeosOverload{arguments1157_0, "TRGEOMETRY", "Meos_trgeometry_from_mfjson_0", false}};
 constexpr std::array<std::string_view, 1> arguments1158_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1158{MeosOverload{arguments1158_0, "TRGEOMETRY", "Meos_trgeometry_from_mfjson_0", false}};
-constexpr std::array<std::string_view, 1> arguments1159_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1159{MeosOverload{arguments1159_0, "TRGEOMETRY", "Meos_trgeometry_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments1160_0{"TRGEOMETRY"};
-constexpr std::array<MeosOverload, 1> overloads1160{MeosOverload{arguments1160_0, "TRGEOMETRY", "Meos_trgeometry_as_tinstant_0", false}};
-constexpr std::array<std::string_view, 4> arguments1161_0{"TRGEOMETRY_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments1161_1{"TRGEOMETRY_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments1161_2{"TRGEOMETRY_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments1161_3{"TRGEOMETRY_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments1161_4{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments1161_5{"TRGEOMETRY", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads1161{
-    MeosOverload{arguments1161_0, "TRGEOMETRY", "Meos_tsequence_make_13", false},
-    MeosOverload{arguments1161_1, "TRGEOMETRY", "Meos_tsequence_make_13_3", false},
-    MeosOverload{arguments1161_2, "TRGEOMETRY", "Meos_tsequence_make_13_2", false},
-    MeosOverload{arguments1161_3, "TRGEOMETRY", "Meos_tsequence_make_13_1", false},
-    MeosOverload{arguments1161_4, "TRGEOMETRY", "Meos_trgeometry_as_tsequence_0", false},
-    MeosOverload{arguments1161_5, "TRGEOMETRY", "Meos_trgeometry_as_tsequence_1", false}};
-constexpr std::array<std::string_view, 1> arguments1162_0{"TRGEOMETRY_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments1162_1{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments1162_2{"TRGEOMETRY", "VARSIZED"};
-constexpr std::array<MeosOverload, 3> overloads1162{
-    MeosOverload{arguments1162_0, "TRGEOMETRY", "Meos_tsequenceset_make_13", false},
-    MeosOverload{arguments1162_1, "TRGEOMETRY", "Meos_trgeometry_as_tsequenceset_0", false},
-    MeosOverload{arguments1162_2, "TRGEOMETRY", "Meos_trgeometry_as_tsequenceset_1", false}};
-constexpr std::array<std::string_view, 4> arguments1163_0{"RASTER", "INT32", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments1163_1{"RASTER", "INT32", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments1163_2{"RASTER", "INT32"};
-constexpr std::array<std::string_view, 1> arguments1163_3{"RASTER"};
-constexpr std::array<std::string_view, 5> arguments1163_4{"RASTER", "INT32", "RASTER", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 4> arguments1163_5{"RASTER", "INT32", "RASTER", "VARSIZED"};
-constexpr std::array<std::string_view, 3> arguments1163_6{"RASTER", "INT32", "RASTER"};
-constexpr std::array<MeosOverload, 7> overloads1163{
-    MeosOverload{arguments1163_0, "RASTER", "Meos_raster_tri_0", true},
-    MeosOverload{arguments1163_1, "RASTER", "Meos_raster_tri_0_3", true},
-    MeosOverload{arguments1163_2, "RASTER", "Meos_raster_tri_0_2", true},
-    MeosOverload{arguments1163_3, "RASTER", "Meos_raster_tri_0_1", true},
-    MeosOverload{arguments1163_4, "RASTER", "Meos_raster_tri_1", true},
-    MeosOverload{arguments1163_5, "RASTER", "Meos_raster_tri_1_4", true},
-    MeosOverload{arguments1163_6, "RASTER", "Meos_raster_tri_1_3", true}};
-constexpr std::array<std::string_view, 1> arguments1164_0{"TS2CELL"};
-constexpr std::array<MeosOverload, 1> overloads1164{MeosOverload{arguments1164_0, "TTEXT", "Meos_ts2cell_cell_to_token_0", false}};
-constexpr std::array<std::string_view, 2> arguments1165_0{"TS2CELL", "TS2CELL"};
-constexpr std::array<MeosOverload, 1> overloads1165{MeosOverload{arguments1165_0, "TBIGINT", "Meos_ts2cell_grid_distance_0", false}};
-constexpr std::array<std::string_view, 2> arguments1166_0{"S2CELL", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1166_1{"S2CELL", "TSTZSET"};
-constexpr std::array<std::string_view, 2> arguments1166_2{"S2CELL", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments1166_3{"S2CELL", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 1> arguments1166_4{"TBIGINT"};
-constexpr std::array<std::string_view, 3> arguments1166_5{"TGEOGPOINT", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments1166_6{"TGEOGPOINT", "INT32"};
-constexpr std::array<std::string_view, 3> arguments1166_7{"TGEOMPOINT", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments1166_8{"TGEOMPOINT", "INT32"};
-constexpr std::array<MeosOverload, 9> overloads1166{
-    MeosOverload{arguments1166_0, "TS2CELL", "Meos_ts2cellinst_make_0", false},
-    MeosOverload{arguments1166_1, "TS2CELL", "Meos_ts2cellseq_from_base_tstzset_0", false},
-    MeosOverload{arguments1166_2, "TS2CELL", "Meos_ts2cellseq_from_base_tstzspan_0", false},
-    MeosOverload{arguments1166_3, "TS2CELL", "Meos_ts2cellseqset_from_base_tstzspanset_0", false},
-    MeosOverload{arguments1166_4, "TS2CELL", "Meos_tbigint_to_ts2cell_0", false},
-    MeosOverload{arguments1166_5, "TS2CELL", "Meos_tgeogpoint_to_ts2cell_0", false},
-    MeosOverload{arguments1166_6, "TS2CELL", "Meos_tgeogpoint_to_ts2cell_0_2", false},
-    MeosOverload{arguments1166_7, "TS2CELL", "Meos_tgeompoint_to_ts2cell_0", false},
-    MeosOverload{arguments1166_8, "TS2CELL", "Meos_tgeompoint_to_ts2cell_0_2", false}};
-constexpr std::array<std::string_view, 1> arguments1167_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads1167{MeosOverload{arguments1167_0, "TS2CELL", "Meos_temporal_from_wkb_46", false}};
-constexpr std::array<std::string_view, 1> arguments1168_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads1168{MeosOverload{arguments1168_0, "TS2CELL", "Meos_temporal_from_wkb_47", false}};
+constexpr std::array<MeosOverload, 1> overloads1158{MeosOverload{arguments1158_0, "TRGEOMETRY", "Meos_trgeometry_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments1159_0{"TRGEOMETRY"};
+constexpr std::array<MeosOverload, 1> overloads1159{MeosOverload{arguments1159_0, "TRGEOMETRY", "Meos_trgeometry_as_tinstant_0", false}};
+constexpr std::array<std::string_view, 4> arguments1160_0{"TRGEOMETRY_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments1160_1{"TRGEOMETRY_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments1160_2{"TRGEOMETRY_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments1160_3{"TRGEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments1160_4{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments1160_5{"TRGEOMETRY", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads1160{
+    MeosOverload{arguments1160_0, "TRGEOMETRY", "Meos_tsequence_make_13", false},
+    MeosOverload{arguments1160_1, "TRGEOMETRY", "Meos_tsequence_make_13_3", false},
+    MeosOverload{arguments1160_2, "TRGEOMETRY", "Meos_tsequence_make_13_2", false},
+    MeosOverload{arguments1160_3, "TRGEOMETRY", "Meos_tsequence_make_13_1", false},
+    MeosOverload{arguments1160_4, "TRGEOMETRY", "Meos_trgeometry_as_tsequence_0", false},
+    MeosOverload{arguments1160_5, "TRGEOMETRY", "Meos_trgeometry_as_tsequence_1", false}};
+constexpr std::array<std::string_view, 1> arguments1161_0{"TRGEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments1161_1{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments1161_2{"TRGEOMETRY", "VARSIZED"};
+constexpr std::array<MeosOverload, 3> overloads1161{
+    MeosOverload{arguments1161_0, "TRGEOMETRY", "Meos_tsequenceset_make_13", false},
+    MeosOverload{arguments1161_1, "TRGEOMETRY", "Meos_trgeometry_as_tsequenceset_0", false},
+    MeosOverload{arguments1161_2, "TRGEOMETRY", "Meos_trgeometry_as_tsequenceset_1", false}};
+constexpr std::array<std::string_view, 4> arguments1162_0{"RASTER", "INT32", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments1162_1{"RASTER", "INT32", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments1162_2{"RASTER", "INT32"};
+constexpr std::array<std::string_view, 1> arguments1162_3{"RASTER"};
+constexpr std::array<std::string_view, 5> arguments1162_4{"RASTER", "INT32", "RASTER", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 4> arguments1162_5{"RASTER", "INT32", "RASTER", "VARSIZED"};
+constexpr std::array<std::string_view, 3> arguments1162_6{"RASTER", "INT32", "RASTER"};
+constexpr std::array<MeosOverload, 7> overloads1162{
+    MeosOverload{arguments1162_0, "RASTER", "Meos_raster_tri_0", true},
+    MeosOverload{arguments1162_1, "RASTER", "Meos_raster_tri_0_3", true},
+    MeosOverload{arguments1162_2, "RASTER", "Meos_raster_tri_0_2", true},
+    MeosOverload{arguments1162_3, "RASTER", "Meos_raster_tri_0_1", true},
+    MeosOverload{arguments1162_4, "RASTER", "Meos_raster_tri_1", true},
+    MeosOverload{arguments1162_5, "RASTER", "Meos_raster_tri_1_4", true},
+    MeosOverload{arguments1162_6, "RASTER", "Meos_raster_tri_1_3", true}};
+constexpr std::array<std::string_view, 1> arguments1163_0{"TS2CELL"};
+constexpr std::array<MeosOverload, 1> overloads1163{MeosOverload{arguments1163_0, "TTEXT", "Meos_ts2cell_cell_to_token_0", false}};
+constexpr std::array<std::string_view, 2> arguments1164_0{"S2CELL", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1164_1{"S2CELL", "TSTZSET"};
+constexpr std::array<std::string_view, 2> arguments1164_2{"S2CELL", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments1164_3{"S2CELL", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 1> arguments1164_4{"TBIGINT"};
+constexpr std::array<std::string_view, 3> arguments1164_5{"TGEOGPOINT", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments1164_6{"TGEOGPOINT", "INT32"};
+constexpr std::array<std::string_view, 3> arguments1164_7{"TGEOMPOINT", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments1164_8{"TGEOMPOINT", "INT32"};
+constexpr std::array<MeosOverload, 9> overloads1164{
+    MeosOverload{arguments1164_0, "TS2CELL", "Meos_ts2cellinst_make_0", false},
+    MeosOverload{arguments1164_1, "TS2CELL", "Meos_ts2cellseq_from_base_tstzset_0", false},
+    MeosOverload{arguments1164_2, "TS2CELL", "Meos_ts2cellseq_from_base_tstzspan_0", false},
+    MeosOverload{arguments1164_3, "TS2CELL", "Meos_ts2cellseqset_from_base_tstzspanset_0", false},
+    MeosOverload{arguments1164_4, "TS2CELL", "Meos_tbigint_to_ts2cell_0", false},
+    MeosOverload{arguments1164_5, "TS2CELL", "Meos_tgeogpoint_to_ts2cell_0", false},
+    MeosOverload{arguments1164_6, "TS2CELL", "Meos_tgeogpoint_to_ts2cell_0_2", false},
+    MeosOverload{arguments1164_7, "TS2CELL", "Meos_tgeompoint_to_ts2cell_0", false},
+    MeosOverload{arguments1164_8, "TS2CELL", "Meos_tgeompoint_to_ts2cell_0_2", false}};
+constexpr std::array<std::string_view, 1> arguments1165_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads1165{MeosOverload{arguments1165_0, "TS2CELL", "Meos_temporal_from_wkb_46", false}};
+constexpr std::array<std::string_view, 1> arguments1166_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads1166{MeosOverload{arguments1166_0, "TS2CELL", "Meos_temporal_from_wkb_47", false}};
+constexpr std::array<std::string_view, 1> arguments1167_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads1167{MeosOverload{arguments1167_0, "TS2CELL", "Meos_ts2cell_in_2", false}};
+constexpr std::array<std::string_view, 1> arguments1168_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads1168{MeosOverload{arguments1168_0, "TS2CELL", "Meos_temporal_from_hexwkb_28", false}};
 constexpr std::array<std::string_view, 1> arguments1169_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1169{MeosOverload{arguments1169_0, "TS2CELL", "Meos_ts2cell_in_2", false}};
+constexpr std::array<MeosOverload, 1> overloads1169{MeosOverload{arguments1169_0, "TS2CELL", "Meos_temporal_from_hexwkb_27", false}};
 constexpr std::array<std::string_view, 1> arguments1170_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1170{MeosOverload{arguments1170_0, "TS2CELL", "Meos_temporal_from_hexwkb_28", false}};
+constexpr std::array<MeosOverload, 1> overloads1170{MeosOverload{arguments1170_0, "TS2CELL", "Meos_ts2cell_from_mfjson_0", false}};
 constexpr std::array<std::string_view, 1> arguments1171_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1171{MeosOverload{arguments1171_0, "TS2CELL", "Meos_temporal_from_hexwkb_27", false}};
-constexpr std::array<std::string_view, 1> arguments1172_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1172{MeosOverload{arguments1172_0, "TS2CELL", "Meos_ts2cell_from_mfjson_0", false}};
-constexpr std::array<std::string_view, 1> arguments1173_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1173{MeosOverload{arguments1173_0, "TS2CELL", "Meos_ts2cell_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments1174_0{"TS2CELL"};
-constexpr std::array<MeosOverload, 1> overloads1174{MeosOverload{arguments1174_0, "TS2CELL", "Meos_temporal_as_tinstant_13", false}};
-constexpr std::array<std::string_view, 4> arguments1175_0{"TS2CELL_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments1175_1{"TS2CELL_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments1175_2{"TS2CELL_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments1175_3{"TS2CELL_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments1175_4{"TS2CELL"};
-constexpr std::array<std::string_view, 2> arguments1175_5{"TS2CELL", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads1175{
-    MeosOverload{arguments1175_0, "TS2CELL", "Meos_tsequence_make_14", false},
-    MeosOverload{arguments1175_1, "TS2CELL", "Meos_tsequence_make_14_3", false},
-    MeosOverload{arguments1175_2, "TS2CELL", "Meos_tsequence_make_14_2", false},
-    MeosOverload{arguments1175_3, "TS2CELL", "Meos_tsequence_make_14_1", false},
-    MeosOverload{arguments1175_4, "TS2CELL", "Meos_temporal_as_tsequence_26", false},
-    MeosOverload{arguments1175_5, "TS2CELL", "Meos_temporal_as_tsequence_27", false}};
-constexpr std::array<std::string_view, 1> arguments1176_0{"TS2CELL_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments1176_1{"TS2CELL"};
-constexpr std::array<std::string_view, 2> arguments1176_2{"TS2CELL", "VARSIZED"};
-constexpr std::array<MeosOverload, 3> overloads1176{
-    MeosOverload{arguments1176_0, "TS2CELL", "Meos_tsequenceset_make_14", false},
-    MeosOverload{arguments1176_1, "TS2CELL", "Meos_temporal_as_tsequenceset_24", false},
-    MeosOverload{arguments1176_2, "TS2CELL", "Meos_temporal_as_tsequenceset_25", false}};
-constexpr std::array<std::string_view, 1> arguments1177_0{"DATESET"};
-constexpr std::array<MeosOverload, 1> overloads1177{MeosOverload{arguments1177_0, "TSTZSET", "Meos_dateset_to_tstzset_0", false}};
-constexpr std::array<std::string_view, 1> arguments1178_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads1178{MeosOverload{arguments1178_0, "TSTZSET", "Meos_set_from_wkb_46", false}};
-constexpr std::array<std::string_view, 1> arguments1179_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1179{MeosOverload{arguments1179_0, "TSTZSET", "Meos_set_from_hexwkb_28", false}};
-constexpr std::array<std::string_view, 1> arguments1180_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1180{MeosOverload{arguments1180_0, "TSTZSET", "Meos_tstzset_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments1181_0{"DATESPAN"};
-constexpr std::array<MeosOverload, 1> overloads1181{MeosOverload{arguments1181_0, "TSTZSPAN", "Meos_datespan_to_tstzspan_0", false}};
-constexpr std::array<std::string_view, 1> arguments1182_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads1182{MeosOverload{arguments1182_0, "TSTZSPAN", "Meos_span_from_wkb_8", false}};
-constexpr std::array<std::string_view, 1> arguments1183_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1183{MeosOverload{arguments1183_0, "TSTZSPAN", "Meos_span_from_hexwkb_3", false}};
-constexpr std::array<std::string_view, 1> arguments1184_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1184{MeosOverload{arguments1184_0, "TSTZSPAN", "Meos_tstzspan_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments1185_0{"DATESPANSET"};
-constexpr std::array<MeosOverload, 1> overloads1185{
-    MeosOverload{arguments1185_0, "TSTZSPANSET", "Meos_datespanset_to_tstzspanset_0", false}};
-constexpr std::array<std::string_view, 1> arguments1186_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads1186{MeosOverload{arguments1186_0, "TSTZSPANSET", "Meos_spanset_from_wkb_9", false}};
-constexpr std::array<std::string_view, 1> arguments1187_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1187{MeosOverload{arguments1187_0, "TSTZSPANSET", "Meos_spanset_from_hexwkb_4", false}};
-constexpr std::array<std::string_view, 1> arguments1188_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1188{MeosOverload{arguments1188_0, "TSTZSPANSET", "Meos_tstzspanset_in_1", false}};
-constexpr std::array<std::string_view, 2> arguments1189_0{"VARSIZED", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1189_1{"VARSIZED", "TSTZSET"};
-constexpr std::array<std::string_view, 2> arguments1189_2{"VARSIZED", "TSTZSPAN"};
-constexpr std::array<std::string_view, 2> arguments1189_3{"VARSIZED", "TSTZSPANSET"};
-constexpr std::array<std::string_view, 1> arguments1189_4{"TJSONB"};
-constexpr std::array<std::string_view, 3> arguments1189_5{"TJSONB", "VARSIZED", "VARSIZED"};
-constexpr std::array<std::string_view, 2> arguments1189_6{"TJSONB", "VARSIZED"};
-constexpr std::array<MeosOverload, 7> overloads1189{
-    MeosOverload{arguments1189_0, "TTEXT", "Meos_ttextinst_make_0", false},
-    MeosOverload{arguments1189_1, "TTEXT", "Meos_ttextseq_from_base_tstzset_0", false},
-    MeosOverload{arguments1189_2, "TTEXT", "Meos_ttextseq_from_base_tstzspan_0", false},
-    MeosOverload{arguments1189_3, "TTEXT", "Meos_ttextseqset_from_base_tstzspanset_0", false},
-    MeosOverload{arguments1189_4, "TTEXT", "Meos_tjsonb_to_ttext_0", false},
-    MeosOverload{arguments1189_5, "TTEXT", "Meos_tjsonb_to_ttext_key_0", false},
-    MeosOverload{arguments1189_6, "TTEXT", "Meos_tjsonb_to_ttext_key_0_2", false}};
-constexpr std::array<std::string_view, 1> arguments1190_0{"BYTEA"};
-constexpr std::array<MeosOverload, 1> overloads1190{MeosOverload{arguments1190_0, "TTEXT", "Meos_temporal_from_wkb_52", false}};
+constexpr std::array<MeosOverload, 1> overloads1171{MeosOverload{arguments1171_0, "TS2CELL", "Meos_ts2cell_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments1172_0{"TS2CELL"};
+constexpr std::array<MeosOverload, 1> overloads1172{MeosOverload{arguments1172_0, "TS2CELL", "Meos_temporal_as_tinstant_13", false}};
+constexpr std::array<std::string_view, 4> arguments1173_0{"TS2CELL_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments1173_1{"TS2CELL_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments1173_2{"TS2CELL_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments1173_3{"TS2CELL_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments1173_4{"TS2CELL"};
+constexpr std::array<std::string_view, 2> arguments1173_5{"TS2CELL", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads1173{
+    MeosOverload{arguments1173_0, "TS2CELL", "Meos_tsequence_make_14", false},
+    MeosOverload{arguments1173_1, "TS2CELL", "Meos_tsequence_make_14_3", false},
+    MeosOverload{arguments1173_2, "TS2CELL", "Meos_tsequence_make_14_2", false},
+    MeosOverload{arguments1173_3, "TS2CELL", "Meos_tsequence_make_14_1", false},
+    MeosOverload{arguments1173_4, "TS2CELL", "Meos_temporal_as_tsequence_26", false},
+    MeosOverload{arguments1173_5, "TS2CELL", "Meos_temporal_as_tsequence_27", false}};
+constexpr std::array<std::string_view, 1> arguments1174_0{"TS2CELL_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments1174_1{"TS2CELL"};
+constexpr std::array<std::string_view, 2> arguments1174_2{"TS2CELL", "VARSIZED"};
+constexpr std::array<MeosOverload, 3> overloads1174{
+    MeosOverload{arguments1174_0, "TS2CELL", "Meos_tsequenceset_make_14", false},
+    MeosOverload{arguments1174_1, "TS2CELL", "Meos_temporal_as_tsequenceset_24", false},
+    MeosOverload{arguments1174_2, "TS2CELL", "Meos_temporal_as_tsequenceset_25", false}};
+constexpr std::array<std::string_view, 1> arguments1175_0{"DATESET"};
+constexpr std::array<MeosOverload, 1> overloads1175{MeosOverload{arguments1175_0, "TSTZSET", "Meos_dateset_to_tstzset_0", false}};
+constexpr std::array<std::string_view, 1> arguments1176_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads1176{MeosOverload{arguments1176_0, "TSTZSET", "Meos_set_from_wkb_46", false}};
+constexpr std::array<std::string_view, 1> arguments1177_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads1177{MeosOverload{arguments1177_0, "TSTZSET", "Meos_set_from_hexwkb_28", false}};
+constexpr std::array<std::string_view, 1> arguments1178_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads1178{MeosOverload{arguments1178_0, "TSTZSET", "Meos_tstzset_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments1179_0{"DATESPAN"};
+constexpr std::array<MeosOverload, 1> overloads1179{MeosOverload{arguments1179_0, "TSTZSPAN", "Meos_datespan_to_tstzspan_0", false}};
+constexpr std::array<std::string_view, 1> arguments1180_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads1180{MeosOverload{arguments1180_0, "TSTZSPAN", "Meos_span_from_wkb_8", false}};
+constexpr std::array<std::string_view, 1> arguments1181_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads1181{MeosOverload{arguments1181_0, "TSTZSPAN", "Meos_span_from_hexwkb_3", false}};
+constexpr std::array<std::string_view, 1> arguments1182_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads1182{MeosOverload{arguments1182_0, "TSTZSPAN", "Meos_tstzspan_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments1183_0{"DATESPANSET"};
+constexpr std::array<MeosOverload, 1> overloads1183{
+    MeosOverload{arguments1183_0, "TSTZSPANSET", "Meos_datespanset_to_tstzspanset_0", false}};
+constexpr std::array<std::string_view, 1> arguments1184_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads1184{MeosOverload{arguments1184_0, "TSTZSPANSET", "Meos_spanset_from_wkb_9", false}};
+constexpr std::array<std::string_view, 1> arguments1185_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads1185{MeosOverload{arguments1185_0, "TSTZSPANSET", "Meos_spanset_from_hexwkb_4", false}};
+constexpr std::array<std::string_view, 1> arguments1186_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads1186{MeosOverload{arguments1186_0, "TSTZSPANSET", "Meos_tstzspanset_in_1", false}};
+constexpr std::array<std::string_view, 2> arguments1187_0{"VARSIZED", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1187_1{"VARSIZED", "TSTZSET"};
+constexpr std::array<std::string_view, 2> arguments1187_2{"VARSIZED", "TSTZSPAN"};
+constexpr std::array<std::string_view, 2> arguments1187_3{"VARSIZED", "TSTZSPANSET"};
+constexpr std::array<std::string_view, 1> arguments1187_4{"TJSONB"};
+constexpr std::array<std::string_view, 3> arguments1187_5{"TJSONB", "VARSIZED", "VARSIZED"};
+constexpr std::array<std::string_view, 2> arguments1187_6{"TJSONB", "VARSIZED"};
+constexpr std::array<MeosOverload, 7> overloads1187{
+    MeosOverload{arguments1187_0, "TTEXT", "Meos_ttextinst_make_0", false},
+    MeosOverload{arguments1187_1, "TTEXT", "Meos_ttextseq_from_base_tstzset_0", false},
+    MeosOverload{arguments1187_2, "TTEXT", "Meos_ttextseq_from_base_tstzspan_0", false},
+    MeosOverload{arguments1187_3, "TTEXT", "Meos_ttextseqset_from_base_tstzspanset_0", false},
+    MeosOverload{arguments1187_4, "TTEXT", "Meos_tjsonb_to_ttext_0", false},
+    MeosOverload{arguments1187_5, "TTEXT", "Meos_tjsonb_to_ttext_key_0", false},
+    MeosOverload{arguments1187_6, "TTEXT", "Meos_tjsonb_to_ttext_key_0_2", false}};
+constexpr std::array<std::string_view, 1> arguments1188_0{"BYTEA"};
+constexpr std::array<MeosOverload, 1> overloads1188{MeosOverload{arguments1188_0, "TTEXT", "Meos_temporal_from_wkb_52", false}};
+constexpr std::array<std::string_view, 1> arguments1189_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads1189{MeosOverload{arguments1189_0, "TTEXT", "Meos_temporal_from_hexwkb_33", false}};
+constexpr std::array<std::string_view, 1> arguments1190_0{"VARSIZED"};
+constexpr std::array<MeosOverload, 1> overloads1190{MeosOverload{arguments1190_0, "TTEXT", "Meos_ttext_from_mfjson_0", false}};
 constexpr std::array<std::string_view, 1> arguments1191_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1191{MeosOverload{arguments1191_0, "TTEXT", "Meos_temporal_from_hexwkb_33", false}};
-constexpr std::array<std::string_view, 1> arguments1192_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1192{MeosOverload{arguments1192_0, "TTEXT", "Meos_ttext_from_mfjson_0", false}};
-constexpr std::array<std::string_view, 1> arguments1193_0{"VARSIZED"};
-constexpr std::array<MeosOverload, 1> overloads1193{MeosOverload{arguments1193_0, "TTEXT", "Meos_ttext_in_1", false}};
-constexpr std::array<std::string_view, 1> arguments1194_0{"TTEXT"};
-constexpr std::array<MeosOverload, 1> overloads1194{MeosOverload{arguments1194_0, "TTEXT", "Meos_temporal_as_tinstant_18", false}};
-constexpr std::array<std::string_view, 4> arguments1195_0{"TTEXT_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments1195_1{"TTEXT_ARRAY", "VARSIZED", "BOOLEAN"};
-constexpr std::array<std::string_view, 2> arguments1195_2{"TTEXT_ARRAY", "VARSIZED"};
-constexpr std::array<std::string_view, 1> arguments1195_3{"TTEXT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments1195_4{"TTEXT"};
-constexpr std::array<std::string_view, 2> arguments1195_5{"TTEXT", "VARSIZED"};
-constexpr std::array<MeosOverload, 6> overloads1195{
-    MeosOverload{arguments1195_0, "TTEXT", "Meos_tsequence_make_19", false},
-    MeosOverload{arguments1195_1, "TTEXT", "Meos_tsequence_make_19_3", false},
-    MeosOverload{arguments1195_2, "TTEXT", "Meos_tsequence_make_19_2", false},
-    MeosOverload{arguments1195_3, "TTEXT", "Meos_tsequence_make_19_1", false},
-    MeosOverload{arguments1195_4, "TTEXT", "Meos_temporal_as_tsequence_36", false},
-    MeosOverload{arguments1195_5, "TTEXT", "Meos_temporal_as_tsequence_37", false}};
-constexpr std::array<std::string_view, 1> arguments1196_0{"TTEXT_ARRAY"};
-constexpr std::array<std::string_view, 1> arguments1196_1{"TTEXT"};
-constexpr std::array<MeosOverload, 2> overloads1196{
-    MeosOverload{arguments1196_0, "TTEXT", "Meos_tsequenceset_make_19", false},
-    MeosOverload{arguments1196_1, "TTEXT", "Meos_temporal_as_tsequenceset_31", false}};
-constexpr std::array<std::string_view, 1> arguments1197_0{"TINT"};
-constexpr std::array<std::string_view, 1> arguments1197_1{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments1197_2{"TFLOAT"};
-constexpr std::array<MeosOverload, 3> overloads1197{
-    MeosOverload{arguments1197_0, "FLOAT64", "Meos_tnumber_twavg_0", false},
-    MeosOverload{arguments1197_1, "FLOAT64", "Meos_tnumber_twavg_1", false},
-    MeosOverload{arguments1197_2, "FLOAT64", "Meos_tnumber_twavg_2", false}};
-constexpr std::array<std::string_view, 1> arguments1198_0{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 1> arguments1198_1{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments1198_2{"TRGEOMETRY"};
+constexpr std::array<MeosOverload, 1> overloads1191{MeosOverload{arguments1191_0, "TTEXT", "Meos_ttext_in_1", false}};
+constexpr std::array<std::string_view, 1> arguments1192_0{"TTEXT"};
+constexpr std::array<MeosOverload, 1> overloads1192{MeosOverload{arguments1192_0, "TTEXT", "Meos_temporal_as_tinstant_18", false}};
+constexpr std::array<std::string_view, 4> arguments1193_0{"TTEXT_ARRAY", "VARSIZED", "BOOLEAN", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments1193_1{"TTEXT_ARRAY", "VARSIZED", "BOOLEAN"};
+constexpr std::array<std::string_view, 2> arguments1193_2{"TTEXT_ARRAY", "VARSIZED"};
+constexpr std::array<std::string_view, 1> arguments1193_3{"TTEXT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments1193_4{"TTEXT"};
+constexpr std::array<std::string_view, 2> arguments1193_5{"TTEXT", "VARSIZED"};
+constexpr std::array<MeosOverload, 6> overloads1193{
+    MeosOverload{arguments1193_0, "TTEXT", "Meos_tsequence_make_19", false},
+    MeosOverload{arguments1193_1, "TTEXT", "Meos_tsequence_make_19_3", false},
+    MeosOverload{arguments1193_2, "TTEXT", "Meos_tsequence_make_19_2", false},
+    MeosOverload{arguments1193_3, "TTEXT", "Meos_tsequence_make_19_1", false},
+    MeosOverload{arguments1193_4, "TTEXT", "Meos_temporal_as_tsequence_36", false},
+    MeosOverload{arguments1193_5, "TTEXT", "Meos_temporal_as_tsequence_37", false}};
+constexpr std::array<std::string_view, 1> arguments1194_0{"TTEXT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments1194_1{"TTEXT"};
+constexpr std::array<MeosOverload, 2> overloads1194{
+    MeosOverload{arguments1194_0, "TTEXT", "Meos_tsequenceset_make_19", false},
+    MeosOverload{arguments1194_1, "TTEXT", "Meos_temporal_as_tsequenceset_31", false}};
+constexpr std::array<std::string_view, 1> arguments1195_0{"TINT"};
+constexpr std::array<std::string_view, 1> arguments1195_1{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments1195_2{"TFLOAT"};
+constexpr std::array<MeosOverload, 3> overloads1195{
+    MeosOverload{arguments1195_0, "FLOAT64", "Meos_tnumber_twavg_0", false},
+    MeosOverload{arguments1195_1, "FLOAT64", "Meos_tnumber_twavg_1", false},
+    MeosOverload{arguments1195_2, "FLOAT64", "Meos_tnumber_twavg_2", false}};
+constexpr std::array<std::string_view, 1> arguments1196_0{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 1> arguments1196_1{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments1196_2{"TRGEOMETRY"};
+constexpr std::array<MeosOverload, 3> overloads1196{
+    MeosOverload{arguments1196_0, "GEOMETRY", "Meos_tpoint_twcentroid_0", false},
+    MeosOverload{arguments1196_1, "GEOMETRY", "Meos_tnpoint_twcentroid_0", false},
+    MeosOverload{arguments1196_2, "GEOMETRY", "Meos_trgeometry_twcentroid_0", false}};
+constexpr std::array<std::string_view, 1> arguments1197_0{"GEOMETRY"};
+constexpr std::array<MeosOverload, 1> overloads1197{MeosOverload{arguments1197_0, "GEOMETRY", "Meos_geom_unary_union_0", true}};
+constexpr std::array<std::string_view, 2> arguments1198_0{"H3INDEXSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1198_1{"QUADBINSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1198_2{"S2CELLSET", "INT32"};
 constexpr std::array<MeosOverload, 3> overloads1198{
-    MeosOverload{arguments1198_0, "GEOMETRY", "Meos_tpoint_twcentroid_0", false},
-    MeosOverload{arguments1198_1, "GEOMETRY", "Meos_tnpoint_twcentroid_0", false},
-    MeosOverload{arguments1198_2, "GEOMETRY", "Meos_trgeometry_twcentroid_0", false}};
-constexpr std::array<std::string_view, 1> arguments1199_0{"GEOMETRY"};
-constexpr std::array<MeosOverload, 1> overloads1199{MeosOverload{arguments1199_0, "GEOMETRY", "Meos_geom_unary_union_0", true}};
-constexpr std::array<std::string_view, 2> arguments1200_0{"H3INDEXSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1200_1{"QUADBINSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1200_2{"S2CELLSET", "INT32"};
-constexpr std::array<MeosOverload, 3> overloads1200{
-    MeosOverload{arguments1200_0, "H3INDEXSET", "Meos_h3_uncompact_cells_0", true},
-    MeosOverload{arguments1200_1, "QUADBINSET", "Meos_quadbinset_uncompact_cells_0", true},
-    MeosOverload{arguments1200_2, "S2CELLSET", "Meos_s2cellset_uncompact_cells_0", true}};
-constexpr std::array<std::string_view, 1> arguments1201_0{"RASTER"};
-constexpr std::array<MeosOverload, 1> overloads1201{MeosOverload{arguments1201_0, "FLOAT64", "Meos_raster_upper_left_x_0", false}};
-constexpr std::array<std::string_view, 1> arguments1202_0{"RASTER"};
-constexpr std::array<MeosOverload, 1> overloads1202{MeosOverload{arguments1202_0, "FLOAT64", "Meos_raster_upper_left_y_0", false}};
-constexpr std::array<std::string_view, 2> arguments1203_0{"TBOOL", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_1{"TFLOAT", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_2{"TBIGINT", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_3{"TINT", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_4{"TTEXT", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_5{"TGEOMETRY", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_6{"TGEOGRAPHY", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_7{"TGEOMPOINT", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_8{"TGEOGPOINT", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_9{"TCBUFFER", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_10{"TH3INDEX", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_11{"TJSONB", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_12{"TNPOINT", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_13{"TPCPOINT", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_14{"TPCPATCH", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_15{"TPOSE", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_16{"TPOSECHAIN", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_17{"TQUADBIN", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_18{"TRGEOMETRY", "UINT64"};
-constexpr std::array<std::string_view, 2> arguments1203_19{"TS2CELL", "UINT64"};
-constexpr std::array<MeosOverload, 20> overloads1203{
-    MeosOverload{arguments1203_0, "BOOLEAN", "Meos_tbool_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_1, "FLOAT64", "Meos_tfloat_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_2, "INT64", "Meos_tbigint_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_3, "INT32", "Meos_tint_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_4, "VARSIZED", "Meos_ttext_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_5, "GEOMETRY", "Meos_tgeo_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_6, "GEOGRAPHY", "Meos_tgeo_value_at_timestamptz_1", true},
-    MeosOverload{arguments1203_7, "GEOMETRY", "Meos_tgeo_value_at_timestamptz_2", true},
-    MeosOverload{arguments1203_8, "GEOGRAPHY", "Meos_tgeo_value_at_timestamptz_3", true},
-    MeosOverload{arguments1203_9, "CBUFFER", "Meos_tcbuffer_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_10, "H3INDEX", "Meos_th3index_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_11, "JSONB", "Meos_tjsonb_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_12, "NPOINT", "Meos_tnpoint_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_13, "PCPOINT", "Meos_tpcpoint_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_14, "PCPATCH", "Meos_tpcpatch_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_15, "POSE", "Meos_tpose_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_16, "POSECHAIN", "Meos_tposechain_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_17, "QUADBIN", "Meos_tquadbin_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_18, "GEOMETRY", "Meos_trgeometry_value_at_timestamptz_0", true},
-    MeosOverload{arguments1203_19, "S2CELL", "Meos_ts2cell_value_at_timestamptz_0", true}};
-constexpr std::array<std::string_view, 4> arguments1204_0{"TBIGINT", "INT64", "INT64", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments1204_1{"TBIGINT", "INT64", "INT64"};
-constexpr std::array<std::string_view, 2> arguments1204_2{"TBIGINT", "INT64"};
-constexpr std::array<std::string_view, 4> arguments1204_3{"TFLOAT", "FLOAT64", "FLOAT64", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments1204_4{"TFLOAT", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 2> arguments1204_5{"TFLOAT", "FLOAT64"};
-constexpr std::array<std::string_view, 4> arguments1204_6{"TINT", "INT32", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments1204_7{"TINT", "INT32", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1204_8{"TINT", "INT32"};
-constexpr std::array<MeosOverload, 9> overloads1204{
-    MeosOverload{arguments1204_0, "BIGINTSPAN_ARRAY", "Meos_tbigint_value_bins_0", false},
-    MeosOverload{arguments1204_1, "BIGINTSPAN_ARRAY", "Meos_tbigint_value_bins_0_3", false},
-    MeosOverload{arguments1204_2, "BIGINTSPAN_ARRAY", "Meos_tbigint_value_bins_0_2", false},
-    MeosOverload{arguments1204_3, "FLOATSPAN_ARRAY", "Meos_tfloat_value_bins_0", false},
-    MeosOverload{arguments1204_4, "FLOATSPAN_ARRAY", "Meos_tfloat_value_bins_0_3", false},
-    MeosOverload{arguments1204_5, "FLOATSPAN_ARRAY", "Meos_tfloat_value_bins_0_2", false},
-    MeosOverload{arguments1204_6, "INTSPAN_ARRAY", "Meos_tint_value_bins_0", false},
-    MeosOverload{arguments1204_7, "INTSPAN_ARRAY", "Meos_tint_value_bins_0_3", false},
-    MeosOverload{arguments1204_8, "INTSPAN_ARRAY", "Meos_tint_value_bins_0_2", false}};
-constexpr std::array<std::string_view, 4> arguments1205_0{"TBIGINT", "INT64", "INT64", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments1205_1{"TBIGINT", "INT64", "INT64"};
-constexpr std::array<std::string_view, 2> arguments1205_2{"TBIGINT", "INT64"};
-constexpr std::array<std::string_view, 4> arguments1205_3{"TFLOAT", "FLOAT64", "FLOAT64", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments1205_4{"TFLOAT", "FLOAT64", "FLOAT64"};
-constexpr std::array<std::string_view, 2> arguments1205_5{"TFLOAT", "FLOAT64"};
-constexpr std::array<std::string_view, 4> arguments1205_6{"TINT", "INT32", "INT32", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments1205_7{"TINT", "INT32", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1205_8{"TINT", "INT32"};
-constexpr std::array<MeosOverload, 9> overloads1205{
-    MeosOverload{arguments1205_0, "TBOX_ARRAY", "Meos_tbigint_value_boxes_0", false},
-    MeosOverload{arguments1205_1, "TBOX_ARRAY", "Meos_tbigint_value_boxes_0_3", false},
-    MeosOverload{arguments1205_2, "TBOX_ARRAY", "Meos_tbigint_value_boxes_0_2", false},
-    MeosOverload{arguments1205_3, "TBOX_ARRAY", "Meos_tfloat_value_boxes_0", false},
-    MeosOverload{arguments1205_4, "TBOX_ARRAY", "Meos_tfloat_value_boxes_0_3", false},
-    MeosOverload{arguments1205_5, "TBOX_ARRAY", "Meos_tfloat_value_boxes_0_2", false},
-    MeosOverload{arguments1205_6, "TBOX_ARRAY", "Meos_tint_value_boxes_0", false},
-    MeosOverload{arguments1205_7, "TBOX_ARRAY", "Meos_tint_value_boxes_0_3", false},
-    MeosOverload{arguments1205_8, "TBOX_ARRAY", "Meos_tint_value_boxes_0_2", false}};
-constexpr std::array<std::string_view, 2> arguments1206_0{"BIGINTSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_1{"FLOATSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_2{"INTSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_3{"TEXTSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_4{"TSTZSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_5{"TBOOL", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_6{"TFLOAT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_7{"TINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_8{"TBIGINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_9{"TTEXT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_10{"GEOMSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_11{"GEOGSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_12{"TGEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_13{"TGEOGRAPHY", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_14{"TGEOMPOINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_15{"TGEOGPOINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_16{"CBUFFERSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_17{"TCBUFFER", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_18{"TH3INDEX", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_19{"H3INDEXSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_20{"JSONBSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_21{"TJSONB", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_22{"NPOINTSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_23{"TNPOINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_24{"PCPOINTSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_25{"PCPATCHSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_26{"TPCPOINT", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_27{"TPCPATCH", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_28{"POSESET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_29{"TPOSE", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_30{"POSECHAINSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_31{"TPOSECHAIN", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_32{"QUADBINSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_33{"TQUADBIN", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_34{"TRGEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_35{"S2CELLSET", "INT32"};
-constexpr std::array<std::string_view, 2> arguments1206_36{"TS2CELL", "INT32"};
-constexpr std::array<MeosOverload, 37> overloads1206{
-    MeosOverload{arguments1206_0, "INT64", "Meos_bigintset_value_n_0", true},
-    MeosOverload{arguments1206_1, "FLOAT64", "Meos_floatset_value_n_0", true},
-    MeosOverload{arguments1206_2, "INT32", "Meos_intset_value_n_0", true},
-    MeosOverload{arguments1206_3, "VARSIZED", "Meos_textset_value_n_0", true},
-    MeosOverload{arguments1206_4, "UINT64", "Meos_tstzset_value_n_0", true},
-    MeosOverload{arguments1206_5, "BOOLEAN", "Meos_tbool_value_n_0", true},
-    MeosOverload{arguments1206_6, "FLOAT64", "Meos_tfloat_value_n_0", true},
-    MeosOverload{arguments1206_7, "INT32", "Meos_tint_value_n_0", true},
-    MeosOverload{arguments1206_8, "INT64", "Meos_tbigint_value_n_0", true},
-    MeosOverload{arguments1206_9, "VARSIZED", "Meos_ttext_value_n_0", true},
-    MeosOverload{arguments1206_10, "GEOMETRY", "Meos_geoset_value_n_0", true},
-    MeosOverload{arguments1206_11, "GEOGRAPHY", "Meos_geoset_value_n_1", true},
-    MeosOverload{arguments1206_12, "GEOMETRY", "Meos_tgeo_value_n_0", true},
-    MeosOverload{arguments1206_13, "GEOGRAPHY", "Meos_tgeo_value_n_1", true},
-    MeosOverload{arguments1206_14, "GEOMETRY", "Meos_tgeo_value_n_2", true},
-    MeosOverload{arguments1206_15, "GEOGRAPHY", "Meos_tgeo_value_n_3", true},
-    MeosOverload{arguments1206_16, "CBUFFER", "Meos_cbufferset_value_n_0", true},
-    MeosOverload{arguments1206_17, "CBUFFER", "Meos_tcbuffer_value_n_0", true},
-    MeosOverload{arguments1206_18, "H3INDEX", "Meos_th3index_value_n_0", true},
-    MeosOverload{arguments1206_19, "H3INDEX", "Meos_h3indexset_value_n_0", true},
-    MeosOverload{arguments1206_20, "JSONB", "Meos_jsonbset_value_n_0", true},
-    MeosOverload{arguments1206_21, "JSONB", "Meos_tjsonb_value_n_0", true},
-    MeosOverload{arguments1206_22, "NPOINT", "Meos_npointset_value_n_0", true},
-    MeosOverload{arguments1206_23, "NPOINT", "Meos_tnpoint_value_n_0", true},
-    MeosOverload{arguments1206_24, "PCPOINT", "Meos_pcpointset_value_n_0", true},
-    MeosOverload{arguments1206_25, "PCPATCH", "Meos_pcpatchset_value_n_0", true},
-    MeosOverload{arguments1206_26, "PCPOINT", "Meos_tpcpoint_value_n_0", true},
-    MeosOverload{arguments1206_27, "PCPATCH", "Meos_tpcpatch_value_n_0", true},
-    MeosOverload{arguments1206_28, "POSE", "Meos_poseset_value_n_0", true},
-    MeosOverload{arguments1206_29, "POSE", "Meos_tpose_value_n_0", true},
-    MeosOverload{arguments1206_30, "POSECHAIN", "Meos_posechainset_value_n_0", true},
-    MeosOverload{arguments1206_31, "POSECHAIN", "Meos_tposechain_value_n_0", true},
-    MeosOverload{arguments1206_32, "QUADBIN", "Meos_quadbinset_value_n_0", true},
-    MeosOverload{arguments1206_33, "QUADBIN", "Meos_tquadbin_value_n_0", true},
-    MeosOverload{arguments1206_34, "GEOMETRY", "Meos_trgeometry_value_n_0", true},
-    MeosOverload{arguments1206_35, "S2CELL", "Meos_s2cellset_value_n_0", true},
-    MeosOverload{arguments1206_36, "S2CELL", "Meos_ts2cell_value_n_0", true}};
-constexpr std::array<std::string_view, 1> arguments1207_0{"TINT"};
-constexpr std::array<std::string_view, 1> arguments1207_1{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments1207_2{"TFLOAT"};
-constexpr std::array<MeosOverload, 3> overloads1207{
-    MeosOverload{arguments1207_0, "INTSET", "Meos_temporal_valueset_16", false},
-    MeosOverload{arguments1207_1, "BIGINTSET", "Meos_temporal_valueset_17", false},
-    MeosOverload{arguments1207_2, "FLOATSET", "Meos_temporal_valueset_18", false}};
-constexpr std::array<std::string_view, 1> arguments1208_0{"TINT"};
-constexpr std::array<std::string_view, 1> arguments1208_1{"TBIGINT"};
-constexpr std::array<std::string_view, 1> arguments1208_2{"TFLOAT"};
-constexpr std::array<MeosOverload, 3> overloads1208{
-    MeosOverload{arguments1208_0, "INTSPAN", "Meos_tnumber_to_span_0", false},
-    MeosOverload{arguments1208_1, "BIGINTSPAN", "Meos_tnumber_to_span_1", false},
-    MeosOverload{arguments1208_2, "FLOATSPAN", "Meos_tnumber_to_span_2", false}};
-constexpr std::array<std::string_view, 1> arguments1209_0{"STBOX"};
-constexpr std::array<MeosOverload, 1> overloads1209{MeosOverload{arguments1209_0, "FLOAT64", "Meos_stbox_volume_0", true}};
-constexpr std::array<std::string_view, 2> arguments1210_0{"DATESPAN", "INT32"};
-constexpr std::array<MeosOverload, 1> overloads1210{MeosOverload{arguments1210_0, "DATESET", "Meos_datespan_weekdays_0", true}};
-constexpr std::array<std::string_view, 1> arguments1211_0{"TBOOL"};
-constexpr std::array<MeosOverload, 1> overloads1211{MeosOverload{arguments1211_0, "TSTZSPANSET", "Meos_tbool_when_true_0", true}};
-constexpr std::array<std::string_view, 1> arguments1212_0{"BIGINTSPAN"};
-constexpr std::array<std::string_view, 2> arguments1212_1{"BIGINTSPANSET", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1212_2{"BIGINTSPANSET"};
-constexpr std::array<std::string_view, 1> arguments1212_3{"FLOATSPAN"};
-constexpr std::array<std::string_view, 2> arguments1212_4{"FLOATSPANSET", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1212_5{"FLOATSPANSET"};
-constexpr std::array<std::string_view, 1> arguments1212_6{"INTSPAN"};
-constexpr std::array<std::string_view, 2> arguments1212_7{"INTSPANSET", "BOOLEAN"};
-constexpr std::array<std::string_view, 1> arguments1212_8{"INTSPANSET"};
-constexpr std::array<MeosOverload, 9> overloads1212{
-    MeosOverload{arguments1212_0, "INT64", "Meos_bigintspan_width_0", false},
-    MeosOverload{arguments1212_1, "INT64", "Meos_bigintspanset_width_0", false},
-    MeosOverload{arguments1212_2, "INT64", "Meos_bigintspanset_width_0_1", false},
-    MeosOverload{arguments1212_3, "FLOAT64", "Meos_floatspan_width_0", false},
-    MeosOverload{arguments1212_4, "FLOAT64", "Meos_floatspanset_width_0", false},
-    MeosOverload{arguments1212_5, "FLOAT64", "Meos_floatspanset_width_0_1", false},
-    MeosOverload{arguments1212_6, "INT32", "Meos_intspan_width_0", false},
-    MeosOverload{arguments1212_7, "INT32", "Meos_intspanset_width_0", false},
-    MeosOverload{arguments1212_8, "INT32", "Meos_intspanset_width_0_1", false}};
+    MeosOverload{arguments1198_0, "H3INDEXSET", "Meos_h3_uncompact_cells_0", true},
+    MeosOverload{arguments1198_1, "QUADBINSET", "Meos_quadbinset_uncompact_cells_0", true},
+    MeosOverload{arguments1198_2, "S2CELLSET", "Meos_s2cellset_uncompact_cells_0", true}};
+constexpr std::array<std::string_view, 1> arguments1199_0{"RASTER"};
+constexpr std::array<MeosOverload, 1> overloads1199{MeosOverload{arguments1199_0, "FLOAT64", "Meos_raster_upper_left_x_0", false}};
+constexpr std::array<std::string_view, 1> arguments1200_0{"RASTER"};
+constexpr std::array<MeosOverload, 1> overloads1200{MeosOverload{arguments1200_0, "FLOAT64", "Meos_raster_upper_left_y_0", false}};
+constexpr std::array<std::string_view, 2> arguments1201_0{"TBOOL", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_1{"TFLOAT", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_2{"TBIGINT", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_3{"TINT", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_4{"TTEXT", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_5{"TGEOMETRY", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_6{"TGEOGRAPHY", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_7{"TGEOMPOINT", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_8{"TGEOGPOINT", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_9{"TCBUFFER", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_10{"TH3INDEX", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_11{"TJSONB", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_12{"TNPOINT", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_13{"TPCPOINT", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_14{"TPCPATCH", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_15{"TPOSE", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_16{"TPOSECHAIN", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_17{"TQUADBIN", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_18{"TRGEOMETRY", "UINT64"};
+constexpr std::array<std::string_view, 2> arguments1201_19{"TS2CELL", "UINT64"};
+constexpr std::array<MeosOverload, 20> overloads1201{
+    MeosOverload{arguments1201_0, "BOOLEAN", "Meos_tbool_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_1, "FLOAT64", "Meos_tfloat_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_2, "INT64", "Meos_tbigint_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_3, "INT32", "Meos_tint_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_4, "VARSIZED", "Meos_ttext_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_5, "GEOMETRY", "Meos_tgeo_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_6, "GEOGRAPHY", "Meos_tgeo_value_at_timestamptz_1", true},
+    MeosOverload{arguments1201_7, "GEOMETRY", "Meos_tgeo_value_at_timestamptz_2", true},
+    MeosOverload{arguments1201_8, "GEOGRAPHY", "Meos_tgeo_value_at_timestamptz_3", true},
+    MeosOverload{arguments1201_9, "CBUFFER", "Meos_tcbuffer_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_10, "H3INDEX", "Meos_th3index_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_11, "JSONB", "Meos_tjsonb_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_12, "NPOINT", "Meos_tnpoint_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_13, "PCPOINT", "Meos_tpcpoint_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_14, "PCPATCH", "Meos_tpcpatch_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_15, "POSE", "Meos_tpose_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_16, "POSECHAIN", "Meos_tposechain_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_17, "QUADBIN", "Meos_tquadbin_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_18, "GEOMETRY", "Meos_trgeometry_value_at_timestamptz_0", true},
+    MeosOverload{arguments1201_19, "S2CELL", "Meos_ts2cell_value_at_timestamptz_0", true}};
+constexpr std::array<std::string_view, 4> arguments1202_0{"TBIGINT", "INT64", "INT64", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments1202_1{"TBIGINT", "INT64", "INT64"};
+constexpr std::array<std::string_view, 2> arguments1202_2{"TBIGINT", "INT64"};
+constexpr std::array<std::string_view, 4> arguments1202_3{"TFLOAT", "FLOAT64", "FLOAT64", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments1202_4{"TFLOAT", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 2> arguments1202_5{"TFLOAT", "FLOAT64"};
+constexpr std::array<std::string_view, 4> arguments1202_6{"TINT", "INT32", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments1202_7{"TINT", "INT32", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1202_8{"TINT", "INT32"};
+constexpr std::array<MeosOverload, 9> overloads1202{
+    MeosOverload{arguments1202_0, "BIGINTSPAN_ARRAY", "Meos_tbigint_value_bins_0", false},
+    MeosOverload{arguments1202_1, "BIGINTSPAN_ARRAY", "Meos_tbigint_value_bins_0_3", false},
+    MeosOverload{arguments1202_2, "BIGINTSPAN_ARRAY", "Meos_tbigint_value_bins_0_2", false},
+    MeosOverload{arguments1202_3, "FLOATSPAN_ARRAY", "Meos_tfloat_value_bins_0", false},
+    MeosOverload{arguments1202_4, "FLOATSPAN_ARRAY", "Meos_tfloat_value_bins_0_3", false},
+    MeosOverload{arguments1202_5, "FLOATSPAN_ARRAY", "Meos_tfloat_value_bins_0_2", false},
+    MeosOverload{arguments1202_6, "INTSPAN_ARRAY", "Meos_tint_value_bins_0", false},
+    MeosOverload{arguments1202_7, "INTSPAN_ARRAY", "Meos_tint_value_bins_0_3", false},
+    MeosOverload{arguments1202_8, "INTSPAN_ARRAY", "Meos_tint_value_bins_0_2", false}};
+constexpr std::array<std::string_view, 4> arguments1203_0{"TBIGINT", "INT64", "INT64", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments1203_1{"TBIGINT", "INT64", "INT64"};
+constexpr std::array<std::string_view, 2> arguments1203_2{"TBIGINT", "INT64"};
+constexpr std::array<std::string_view, 4> arguments1203_3{"TFLOAT", "FLOAT64", "FLOAT64", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments1203_4{"TFLOAT", "FLOAT64", "FLOAT64"};
+constexpr std::array<std::string_view, 2> arguments1203_5{"TFLOAT", "FLOAT64"};
+constexpr std::array<std::string_view, 4> arguments1203_6{"TINT", "INT32", "INT32", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments1203_7{"TINT", "INT32", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1203_8{"TINT", "INT32"};
+constexpr std::array<MeosOverload, 9> overloads1203{
+    MeosOverload{arguments1203_0, "TBOX_ARRAY", "Meos_tbigint_value_boxes_0", false},
+    MeosOverload{arguments1203_1, "TBOX_ARRAY", "Meos_tbigint_value_boxes_0_3", false},
+    MeosOverload{arguments1203_2, "TBOX_ARRAY", "Meos_tbigint_value_boxes_0_2", false},
+    MeosOverload{arguments1203_3, "TBOX_ARRAY", "Meos_tfloat_value_boxes_0", false},
+    MeosOverload{arguments1203_4, "TBOX_ARRAY", "Meos_tfloat_value_boxes_0_3", false},
+    MeosOverload{arguments1203_5, "TBOX_ARRAY", "Meos_tfloat_value_boxes_0_2", false},
+    MeosOverload{arguments1203_6, "TBOX_ARRAY", "Meos_tint_value_boxes_0", false},
+    MeosOverload{arguments1203_7, "TBOX_ARRAY", "Meos_tint_value_boxes_0_3", false},
+    MeosOverload{arguments1203_8, "TBOX_ARRAY", "Meos_tint_value_boxes_0_2", false}};
+constexpr std::array<std::string_view, 2> arguments1204_0{"BIGINTSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_1{"FLOATSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_2{"INTSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_3{"TEXTSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_4{"TSTZSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_5{"TBOOL", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_6{"TFLOAT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_7{"TINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_8{"TBIGINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_9{"TTEXT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_10{"GEOMSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_11{"GEOGSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_12{"TGEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_13{"TGEOGRAPHY", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_14{"TGEOMPOINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_15{"TGEOGPOINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_16{"CBUFFERSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_17{"TCBUFFER", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_18{"TH3INDEX", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_19{"H3INDEXSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_20{"JSONBSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_21{"TJSONB", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_22{"NPOINTSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_23{"TNPOINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_24{"PCPOINTSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_25{"PCPATCHSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_26{"TPCPOINT", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_27{"TPCPATCH", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_28{"POSESET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_29{"TPOSE", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_30{"POSECHAINSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_31{"TPOSECHAIN", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_32{"QUADBINSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_33{"TQUADBIN", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_34{"TRGEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_35{"S2CELLSET", "INT32"};
+constexpr std::array<std::string_view, 2> arguments1204_36{"TS2CELL", "INT32"};
+constexpr std::array<MeosOverload, 37> overloads1204{
+    MeosOverload{arguments1204_0, "INT64", "Meos_bigintset_value_n_0", true},
+    MeosOverload{arguments1204_1, "FLOAT64", "Meos_floatset_value_n_0", true},
+    MeosOverload{arguments1204_2, "INT32", "Meos_intset_value_n_0", true},
+    MeosOverload{arguments1204_3, "VARSIZED", "Meos_textset_value_n_0", true},
+    MeosOverload{arguments1204_4, "UINT64", "Meos_tstzset_value_n_0", true},
+    MeosOverload{arguments1204_5, "BOOLEAN", "Meos_tbool_value_n_0", true},
+    MeosOverload{arguments1204_6, "FLOAT64", "Meos_tfloat_value_n_0", true},
+    MeosOverload{arguments1204_7, "INT32", "Meos_tint_value_n_0", true},
+    MeosOverload{arguments1204_8, "INT64", "Meos_tbigint_value_n_0", true},
+    MeosOverload{arguments1204_9, "VARSIZED", "Meos_ttext_value_n_0", true},
+    MeosOverload{arguments1204_10, "GEOMETRY", "Meos_geoset_value_n_0", true},
+    MeosOverload{arguments1204_11, "GEOGRAPHY", "Meos_geoset_value_n_1", true},
+    MeosOverload{arguments1204_12, "GEOMETRY", "Meos_tgeo_value_n_0", true},
+    MeosOverload{arguments1204_13, "GEOGRAPHY", "Meos_tgeo_value_n_1", true},
+    MeosOverload{arguments1204_14, "GEOMETRY", "Meos_tgeo_value_n_2", true},
+    MeosOverload{arguments1204_15, "GEOGRAPHY", "Meos_tgeo_value_n_3", true},
+    MeosOverload{arguments1204_16, "CBUFFER", "Meos_cbufferset_value_n_0", true},
+    MeosOverload{arguments1204_17, "CBUFFER", "Meos_tcbuffer_value_n_0", true},
+    MeosOverload{arguments1204_18, "H3INDEX", "Meos_th3index_value_n_0", true},
+    MeosOverload{arguments1204_19, "H3INDEX", "Meos_h3indexset_value_n_0", true},
+    MeosOverload{arguments1204_20, "JSONB", "Meos_jsonbset_value_n_0", true},
+    MeosOverload{arguments1204_21, "JSONB", "Meos_tjsonb_value_n_0", true},
+    MeosOverload{arguments1204_22, "NPOINT", "Meos_npointset_value_n_0", true},
+    MeosOverload{arguments1204_23, "NPOINT", "Meos_tnpoint_value_n_0", true},
+    MeosOverload{arguments1204_24, "PCPOINT", "Meos_pcpointset_value_n_0", true},
+    MeosOverload{arguments1204_25, "PCPATCH", "Meos_pcpatchset_value_n_0", true},
+    MeosOverload{arguments1204_26, "PCPOINT", "Meos_tpcpoint_value_n_0", true},
+    MeosOverload{arguments1204_27, "PCPATCH", "Meos_tpcpatch_value_n_0", true},
+    MeosOverload{arguments1204_28, "POSE", "Meos_poseset_value_n_0", true},
+    MeosOverload{arguments1204_29, "POSE", "Meos_tpose_value_n_0", true},
+    MeosOverload{arguments1204_30, "POSECHAIN", "Meos_posechainset_value_n_0", true},
+    MeosOverload{arguments1204_31, "POSECHAIN", "Meos_tposechain_value_n_0", true},
+    MeosOverload{arguments1204_32, "QUADBIN", "Meos_quadbinset_value_n_0", true},
+    MeosOverload{arguments1204_33, "QUADBIN", "Meos_tquadbin_value_n_0", true},
+    MeosOverload{arguments1204_34, "GEOMETRY", "Meos_trgeometry_value_n_0", true},
+    MeosOverload{arguments1204_35, "S2CELL", "Meos_s2cellset_value_n_0", true},
+    MeosOverload{arguments1204_36, "S2CELL", "Meos_ts2cell_value_n_0", true}};
+constexpr std::array<std::string_view, 1> arguments1205_0{"TINT"};
+constexpr std::array<std::string_view, 1> arguments1205_1{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments1205_2{"TFLOAT"};
+constexpr std::array<MeosOverload, 3> overloads1205{
+    MeosOverload{arguments1205_0, "INTSET", "Meos_temporal_valueset_16", false},
+    MeosOverload{arguments1205_1, "BIGINTSET", "Meos_temporal_valueset_17", false},
+    MeosOverload{arguments1205_2, "FLOATSET", "Meos_temporal_valueset_18", false}};
+constexpr std::array<std::string_view, 1> arguments1206_0{"TINT"};
+constexpr std::array<std::string_view, 1> arguments1206_1{"TBIGINT"};
+constexpr std::array<std::string_view, 1> arguments1206_2{"TFLOAT"};
+constexpr std::array<MeosOverload, 3> overloads1206{
+    MeosOverload{arguments1206_0, "INTSPAN", "Meos_tnumber_to_span_0", false},
+    MeosOverload{arguments1206_1, "BIGINTSPAN", "Meos_tnumber_to_span_1", false},
+    MeosOverload{arguments1206_2, "FLOATSPAN", "Meos_tnumber_to_span_2", false}};
+constexpr std::array<std::string_view, 1> arguments1207_0{"STBOX"};
+constexpr std::array<MeosOverload, 1> overloads1207{MeosOverload{arguments1207_0, "FLOAT64", "Meos_stbox_volume_0", true}};
+constexpr std::array<std::string_view, 2> arguments1208_0{"DATESPAN", "INT32"};
+constexpr std::array<MeosOverload, 1> overloads1208{MeosOverload{arguments1208_0, "DATESET", "Meos_datespan_weekdays_0", true}};
+constexpr std::array<std::string_view, 1> arguments1209_0{"TBOOL"};
+constexpr std::array<MeosOverload, 1> overloads1209{MeosOverload{arguments1209_0, "TSTZSPANSET", "Meos_tbool_when_true_0", true}};
+constexpr std::array<std::string_view, 1> arguments1210_0{"BIGINTSPAN"};
+constexpr std::array<std::string_view, 2> arguments1210_1{"BIGINTSPANSET", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1210_2{"BIGINTSPANSET"};
+constexpr std::array<std::string_view, 1> arguments1210_3{"FLOATSPAN"};
+constexpr std::array<std::string_view, 2> arguments1210_4{"FLOATSPANSET", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1210_5{"FLOATSPANSET"};
+constexpr std::array<std::string_view, 1> arguments1210_6{"INTSPAN"};
+constexpr std::array<std::string_view, 2> arguments1210_7{"INTSPANSET", "BOOLEAN"};
+constexpr std::array<std::string_view, 1> arguments1210_8{"INTSPANSET"};
+constexpr std::array<MeosOverload, 9> overloads1210{
+    MeosOverload{arguments1210_0, "INT64", "Meos_bigintspan_width_0", false},
+    MeosOverload{arguments1210_1, "INT64", "Meos_bigintspanset_width_0", false},
+    MeosOverload{arguments1210_2, "INT64", "Meos_bigintspanset_width_0_1", false},
+    MeosOverload{arguments1210_3, "FLOAT64", "Meos_floatspan_width_0", false},
+    MeosOverload{arguments1210_4, "FLOAT64", "Meos_floatspanset_width_0", false},
+    MeosOverload{arguments1210_5, "FLOAT64", "Meos_floatspanset_width_0_1", false},
+    MeosOverload{arguments1210_6, "INT32", "Meos_intspan_width_0", false},
+    MeosOverload{arguments1210_7, "INT32", "Meos_intspanset_width_0", false},
+    MeosOverload{arguments1210_8, "INT32", "Meos_intspanset_width_0_1", false}};
+constexpr std::array<std::string_view, 1> arguments1211_0{"TBOX"};
+constexpr std::array<std::string_view, 1> arguments1211_1{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments1211_2{"TPCBOX"};
+constexpr std::array<MeosOverload, 3> overloads1211{
+    MeosOverload{arguments1211_0, "FLOAT64", "Meos_tbox_xmax_0", true},
+    MeosOverload{arguments1211_1, "FLOAT64", "Meos_stbox_xmax_0", true},
+    MeosOverload{arguments1211_2, "FLOAT64", "Meos_tpcbox_xmax_0", true}};
+constexpr std::array<std::string_view, 1> arguments1212_0{"TBOX"};
+constexpr std::array<MeosOverload, 1> overloads1212{MeosOverload{arguments1212_0, "BOOLEAN", "Meos_tbox_xmax_inc_0", true}};
 constexpr std::array<std::string_view, 1> arguments1213_0{"TBOX"};
 constexpr std::array<std::string_view, 1> arguments1213_1{"STBOX"};
 constexpr std::array<std::string_view, 1> arguments1213_2{"TPCBOX"};
 constexpr std::array<MeosOverload, 3> overloads1213{
-    MeosOverload{arguments1213_0, "FLOAT64", "Meos_tbox_xmax_0", true},
-    MeosOverload{arguments1213_1, "FLOAT64", "Meos_stbox_xmax_0", true},
-    MeosOverload{arguments1213_2, "FLOAT64", "Meos_tpcbox_xmax_0", true}};
+    MeosOverload{arguments1213_0, "FLOAT64", "Meos_tbox_xmin_0", true},
+    MeosOverload{arguments1213_1, "FLOAT64", "Meos_stbox_xmin_0", true},
+    MeosOverload{arguments1213_2, "FLOAT64", "Meos_tpcbox_xmin_0", true}};
 constexpr std::array<std::string_view, 1> arguments1214_0{"TBOX"};
-constexpr std::array<MeosOverload, 1> overloads1214{MeosOverload{arguments1214_0, "BOOLEAN", "Meos_tbox_xmax_inc_0", true}};
-constexpr std::array<std::string_view, 1> arguments1215_0{"TBOX"};
-constexpr std::array<std::string_view, 1> arguments1215_1{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments1215_2{"TPCBOX"};
-constexpr std::array<MeosOverload, 3> overloads1215{
-    MeosOverload{arguments1215_0, "FLOAT64", "Meos_tbox_xmin_0", true},
-    MeosOverload{arguments1215_1, "FLOAT64", "Meos_stbox_xmin_0", true},
-    MeosOverload{arguments1215_2, "FLOAT64", "Meos_tpcbox_xmin_0", true}};
-constexpr std::array<std::string_view, 1> arguments1216_0{"TBOX"};
-constexpr std::array<MeosOverload, 1> overloads1216{MeosOverload{arguments1216_0, "BOOLEAN", "Meos_tbox_xmin_inc_0", true}};
-constexpr std::array<std::string_view, 1> arguments1217_0{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments1217_1{"TPCBOX"};
-constexpr std::array<MeosOverload, 2> overloads1217{
-    MeosOverload{arguments1217_0, "FLOAT64", "Meos_stbox_ymax_0", true},
-    MeosOverload{arguments1217_1, "FLOAT64", "Meos_tpcbox_ymax_0", true}};
+constexpr std::array<MeosOverload, 1> overloads1214{MeosOverload{arguments1214_0, "BOOLEAN", "Meos_tbox_xmin_inc_0", true}};
+constexpr std::array<std::string_view, 1> arguments1215_0{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments1215_1{"TPCBOX"};
+constexpr std::array<MeosOverload, 2> overloads1215{
+    MeosOverload{arguments1215_0, "FLOAT64", "Meos_stbox_ymax_0", true},
+    MeosOverload{arguments1215_1, "FLOAT64", "Meos_tpcbox_ymax_0", true}};
+constexpr std::array<std::string_view, 1> arguments1216_0{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments1216_1{"TPCBOX"};
+constexpr std::array<MeosOverload, 2> overloads1216{
+    MeosOverload{arguments1216_0, "FLOAT64", "Meos_stbox_ymin_0", true},
+    MeosOverload{arguments1216_1, "FLOAT64", "Meos_tpcbox_ymin_0", true}};
+constexpr std::array<std::string_view, 1> arguments1217_0{"POSE"};
+constexpr std::array<std::string_view, 1> arguments1217_1{"TPOSE"};
+constexpr std::array<std::string_view, 1> arguments1217_2{"TRGEOMETRY"};
+constexpr std::array<MeosOverload, 3> overloads1217{
+    MeosOverload{arguments1217_0, "FLOAT64", "Meos_pose_yaw_0", false},
+    MeosOverload{arguments1217_1, "TFLOAT", "Meos_tpose_yaw_0", true},
+    MeosOverload{arguments1217_2, "TFLOAT", "Meos_trgeometry_yaw_0", true}};
 constexpr std::array<std::string_view, 1> arguments1218_0{"STBOX"};
 constexpr std::array<std::string_view, 1> arguments1218_1{"TPCBOX"};
 constexpr std::array<MeosOverload, 2> overloads1218{
-    MeosOverload{arguments1218_0, "FLOAT64", "Meos_stbox_ymin_0", true},
-    MeosOverload{arguments1218_1, "FLOAT64", "Meos_tpcbox_ymin_0", true}};
-constexpr std::array<std::string_view, 1> arguments1219_0{"POSE"};
-constexpr std::array<std::string_view, 1> arguments1219_1{"TPOSE"};
-constexpr std::array<std::string_view, 1> arguments1219_2{"TRGEOMETRY"};
-constexpr std::array<MeosOverload, 3> overloads1219{
-    MeosOverload{arguments1219_0, "FLOAT64", "Meos_pose_yaw_0", false},
-    MeosOverload{arguments1219_1, "TFLOAT", "Meos_tpose_yaw_0", true},
-    MeosOverload{arguments1219_2, "TFLOAT", "Meos_trgeometry_yaw_0", true}};
-constexpr std::array<std::string_view, 1> arguments1220_0{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments1220_1{"TPCBOX"};
-constexpr std::array<MeosOverload, 2> overloads1220{
-    MeosOverload{arguments1220_0, "FLOAT64", "Meos_stbox_zmax_0", true},
-    MeosOverload{arguments1220_1, "FLOAT64", "Meos_tpcbox_zmax_0", true}};
-constexpr std::array<std::string_view, 1> arguments1221_0{"STBOX"};
-constexpr std::array<std::string_view, 1> arguments1221_1{"TPCBOX"};
-constexpr std::array<MeosOverload, 2> overloads1221{
-    MeosOverload{arguments1221_0, "FLOAT64", "Meos_stbox_zmin_0", true},
-    MeosOverload{arguments1221_1, "FLOAT64", "Meos_tpcbox_zmin_0", true}};
+    MeosOverload{arguments1218_0, "FLOAT64", "Meos_stbox_zmax_0", true},
+    MeosOverload{arguments1218_1, "FLOAT64", "Meos_tpcbox_zmax_0", true}};
+constexpr std::array<std::string_view, 1> arguments1219_0{"STBOX"};
+constexpr std::array<std::string_view, 1> arguments1219_1{"TPCBOX"};
+constexpr std::array<MeosOverload, 2> overloads1219{
+    MeosOverload{arguments1219_0, "FLOAT64", "Meos_stbox_zmin_0", true},
+    MeosOverload{arguments1219_1, "FLOAT64", "Meos_tpcbox_zmin_0", true}};
 }
 
 std::span<const MeosFunction> meosFunctions()
 {
-    static constexpr std::array<MeosFunction, 1222> functions{
+    static constexpr std::array<MeosFunction, 1220> functions{
         {MeosFunction{"SRID", overloads0},
          MeosFunction{"aContains", overloads1},
          MeosFunction{"aCovers", overloads2},
@@ -20341,177 +20342,177 @@ std::span<const MeosFunction> meosFunctions()
          MeosFunction{"geoRotateZ", overloads222},
          MeosFunction{"geoRound", overloads223},
          MeosFunction{"geoScale", overloads224},
-         MeosFunction{"geoToH3Set", overloads225},
-         MeosFunction{"geoToQuadbinCell", overloads226},
-         MeosFunction{"geoToQuadbinSet", overloads227},
-         MeosFunction{"geoToS2Cell", overloads228},
-         MeosFunction{"geoToS2Set", overloads229},
-         MeosFunction{"geoTouches", overloads230},
-         MeosFunction{"geoTransform", overloads231},
-         MeosFunction{"geoTransformPipeline", overloads232},
-         MeosFunction{"geoTranslate", overloads233},
-         MeosFunction{"geoTransscale", overloads234},
-         MeosFunction{"geoUnion", overloads235},
-         MeosFunction{"geodpose", overloads236},
-         MeosFunction{"geodstboxZ", overloads237},
-         MeosFunction{"geodstboxZT", overloads238},
-         MeosFunction{"geography", overloads239},
-         MeosFunction{"geographyFromBinary", overloads240},
-         MeosFunction{"geographyFromEWKB", overloads241},
-         MeosFunction{"geographyFromEWKT", overloads242},
-         MeosFunction{"geographyFromGeoJSON", overloads243},
-         MeosFunction{"geographyFromHexEWKB", overloads244},
-         MeosFunction{"geographyFromHexWKB", overloads245},
-         MeosFunction{"geographyFromText", overloads246},
-         MeosFunction{"geogset", overloads247},
-         MeosFunction{"geogsetFromBinary", overloads248},
-         MeosFunction{"geogsetFromEWKB", overloads249},
-         MeosFunction{"geogsetFromEWKT", overloads250},
-         MeosFunction{"geogsetFromHexEWKB", overloads251},
-         MeosFunction{"geogsetFromHexWKB", overloads252},
-         MeosFunction{"geogsetFromText", overloads253},
-         MeosFunction{"geometry", overloads254},
-         MeosFunction{"geometryFromBinary", overloads255},
-         MeosFunction{"geometryFromEWKB", overloads256},
-         MeosFunction{"geometryFromEWKT", overloads257},
-         MeosFunction{"geometryFromGeoJSON", overloads258},
-         MeosFunction{"geometryFromHexEWKB", overloads259},
-         MeosFunction{"geometryFromHexWKB", overloads260},
-         MeosFunction{"geometryFromText", overloads261},
-         MeosFunction{"geometryN", overloads262},
-         MeosFunction{"geomset", overloads263},
-         MeosFunction{"geomsetFromBinary", overloads264},
-         MeosFunction{"geomsetFromEWKB", overloads265},
-         MeosFunction{"geomsetFromEWKT", overloads266},
-         MeosFunction{"geomsetFromHexEWKB", overloads267},
-         MeosFunction{"geomsetFromHexWKB", overloads268},
-         MeosFunction{"geomsetFromText", overloads269},
-         MeosFunction{"getBin", overloads270},
-         MeosFunction{"getDim", overloads271},
-         MeosFunction{"getPosition", overloads272},
-         MeosFunction{"getResolution", overloads273},
-         MeosFunction{"getSpace", overloads274},
-         MeosFunction{"getSpaceTile", overloads275},
-         MeosFunction{"getTime", overloads276},
-         MeosFunction{"getTimestamp", overloads277},
-         MeosFunction{"getValue", overloads278},
-         MeosFunction{"getValueTile", overloads279},
-         MeosFunction{"getValues", overloads280},
-         MeosFunction{"getX", overloads281},
-         MeosFunction{"getY", overloads282},
-         MeosFunction{"getZ", overloads283},
-         MeosFunction{"greatCircleDistance", overloads284},
-         MeosFunction{"gridDisk", overloads285},
-         MeosFunction{"gt", overloads286},
-         MeosFunction{"h3CellToVertexes", overloads287},
-         MeosFunction{"h3GetIcosahedronFaces", overloads288},
-         MeosFunction{"h3GridPathCells", overloads289},
-         MeosFunction{"h3GridRing", overloads290},
-         MeosFunction{"h3OriginToDirectedEdges", overloads291},
-         MeosFunction{"h3indexFromBinary", overloads292},
-         MeosFunction{"h3indexFromHexWKB", overloads293},
-         MeosFunction{"h3indexFromText", overloads294},
-         MeosFunction{"h3indexHash", overloads295},
-         MeosFunction{"h3indexHashExtended", overloads296},
-         MeosFunction{"h3indexsetFromBinary", overloads297},
-         MeosFunction{"h3indexsetFromEWKB", overloads298},
-         MeosFunction{"h3indexsetFromEWKT", overloads299},
-         MeosFunction{"h3indexsetFromHexEWKB", overloads300},
-         MeosFunction{"h3indexsetFromHexWKB", overloads301},
-         MeosFunction{"h3indexsetFromText", overloads302},
-         MeosFunction{"hasT", overloads303},
-         MeosFunction{"hasX", overloads304},
-         MeosFunction{"hasZ", overloads305},
-         MeosFunction{"hausdorffDistance", overloads306},
-         MeosFunction{"instantN", overloads307},
-         MeosFunction{"instants", overloads308},
-         MeosFunction{"intAbs", overloads309},
-         MeosFunction{"integral", overloads310},
-         MeosFunction{"interp", overloads311},
-         MeosFunction{"intersection", overloads312},
-         MeosFunction{"intset", overloads313},
-         MeosFunction{"intsetFromBinary", overloads314},
-         MeosFunction{"intsetFromHexWKB", overloads315},
-         MeosFunction{"intsetFromText", overloads316},
-         MeosFunction{"intspan", overloads317},
-         MeosFunction{"intspanFromBinary", overloads318},
-         MeosFunction{"intspanFromHexWKB", overloads319},
-         MeosFunction{"intspanFromText", overloads320},
-         MeosFunction{"intspanset", overloads321},
-         MeosFunction{"intspansetFromBinary", overloads322},
-         MeosFunction{"intspansetFromHexWKB", overloads323},
-         MeosFunction{"intspansetFromText", overloads324},
-         MeosFunction{"isEmpty", overloads325},
-         MeosFunction{"isGeodetic", overloads326},
-         MeosFunction{"isSimple", overloads327},
-         MeosFunction{"isValidCell", overloads328},
-         MeosFunction{"isValidDirectedEdge", overloads329},
-         MeosFunction{"isValidIndex", overloads330},
-         MeosFunction{"isValidVertex", overloads331},
-         MeosFunction{"jsonbArrayElement", overloads332},
-         MeosFunction{"jsonbArrayElementText", overloads333},
-         MeosFunction{"jsonbArrayLength", overloads334},
-         MeosFunction{"jsonbConcat", overloads335},
-         MeosFunction{"jsonbContained", overloads336},
-         MeosFunction{"jsonbContains", overloads337},
-         MeosFunction{"jsonbDelete", overloads338},
-         MeosFunction{"jsonbDeleteArray", overloads339},
-         MeosFunction{"jsonbDeleteIndex", overloads340},
-         MeosFunction{"jsonbDeletePath", overloads341},
-         MeosFunction{"jsonbExists", overloads342},
-         MeosFunction{"jsonbExistsAll", overloads343},
-         MeosFunction{"jsonbExistsAny", overloads344},
-         MeosFunction{"jsonbExtractPath", overloads345},
-         MeosFunction{"jsonbExtractPathText", overloads346},
-         MeosFunction{"jsonbFromText", overloads347},
-         MeosFunction{"jsonbHash", overloads348},
-         MeosFunction{"jsonbHashExtended", overloads349},
-         MeosFunction{"jsonbInsert", overloads350},
-         MeosFunction{"jsonbObjectField", overloads351},
-         MeosFunction{"jsonbObjectFieldText", overloads352},
-         MeosFunction{"jsonbPathExists", overloads353},
-         MeosFunction{"jsonbPathExistsTz", overloads354},
-         MeosFunction{"jsonbPathMatch", overloads355},
-         MeosFunction{"jsonbPathMatchTz", overloads356},
-         MeosFunction{"jsonbPathQueryArray", overloads357},
-         MeosFunction{"jsonbPathQueryArrayTz", overloads358},
-         MeosFunction{"jsonbPathQueryFirst", overloads359},
-         MeosFunction{"jsonbPathQueryFirstTz", overloads360},
-         MeosFunction{"jsonbPretty", overloads361},
-         MeosFunction{"jsonbStripNulls", overloads362},
-         MeosFunction{"jsonbset", overloads363},
-         MeosFunction{"jsonbsetArrayElement", overloads364},
-         MeosFunction{"jsonbsetArrayElementText", overloads365},
-         MeosFunction{"jsonbsetArrayLength", overloads366},
-         MeosFunction{"jsonbsetDelete", overloads367},
-         MeosFunction{"jsonbsetDeleteArray", overloads368},
-         MeosFunction{"jsonbsetDeleteIndex", overloads369},
-         MeosFunction{"jsonbsetDeletePath", overloads370},
-         MeosFunction{"jsonbsetExists", overloads371},
-         MeosFunction{"jsonbsetExistsAll", overloads372},
-         MeosFunction{"jsonbsetExistsAny", overloads373},
-         MeosFunction{"jsonbsetExtractPath", overloads374},
-         MeosFunction{"jsonbsetExtractPathText", overloads375},
-         MeosFunction{"jsonbsetFromBinary", overloads376},
-         MeosFunction{"jsonbsetFromHexWKB", overloads377},
-         MeosFunction{"jsonbsetFromText", overloads378},
-         MeosFunction{"jsonbsetInsert", overloads379},
-         MeosFunction{"jsonbsetObjectField", overloads380},
-         MeosFunction{"jsonbsetObjectFieldText", overloads381},
-         MeosFunction{"jsonbsetPathExists", overloads382},
-         MeosFunction{"jsonbsetPathExistsTz", overloads383},
-         MeosFunction{"jsonbsetPathMatch", overloads384},
-         MeosFunction{"jsonbsetPathMatchTz", overloads385},
-         MeosFunction{"jsonbsetPathQueryArray", overloads386},
-         MeosFunction{"jsonbsetPathQueryArrayTz", overloads387},
-         MeosFunction{"jsonbsetPathQueryFirst", overloads388},
-         MeosFunction{"jsonbsetPathQueryFirstTz", overloads389},
-         MeosFunction{"jsonbsetPretty", overloads390},
-         MeosFunction{"jsonbsetSet", overloads391},
-         MeosFunction{"jsonbsetSetLax", overloads392},
-         MeosFunction{"jsonbsetStripNulls", overloads393},
-         MeosFunction{"jsonpathFromText", overloads394},
-         MeosFunction{"latLngToCell", overloads395},
+         MeosFunction{"geoToH3Cell", overloads225},
+         MeosFunction{"geoToH3Set", overloads226},
+         MeosFunction{"geoToQuadbinCell", overloads227},
+         MeosFunction{"geoToQuadbinSet", overloads228},
+         MeosFunction{"geoToS2Cell", overloads229},
+         MeosFunction{"geoToS2Set", overloads230},
+         MeosFunction{"geoTouches", overloads231},
+         MeosFunction{"geoTransform", overloads232},
+         MeosFunction{"geoTransformPipeline", overloads233},
+         MeosFunction{"geoTranslate", overloads234},
+         MeosFunction{"geoTransscale", overloads235},
+         MeosFunction{"geoUnion", overloads236},
+         MeosFunction{"geodpose", overloads237},
+         MeosFunction{"geodstboxZ", overloads238},
+         MeosFunction{"geodstboxZT", overloads239},
+         MeosFunction{"geography", overloads240},
+         MeosFunction{"geographyFromBinary", overloads241},
+         MeosFunction{"geographyFromEWKB", overloads242},
+         MeosFunction{"geographyFromEWKT", overloads243},
+         MeosFunction{"geographyFromGeoJSON", overloads244},
+         MeosFunction{"geographyFromHexEWKB", overloads245},
+         MeosFunction{"geographyFromHexWKB", overloads246},
+         MeosFunction{"geographyFromText", overloads247},
+         MeosFunction{"geogset", overloads248},
+         MeosFunction{"geogsetFromBinary", overloads249},
+         MeosFunction{"geogsetFromEWKB", overloads250},
+         MeosFunction{"geogsetFromEWKT", overloads251},
+         MeosFunction{"geogsetFromHexEWKB", overloads252},
+         MeosFunction{"geogsetFromHexWKB", overloads253},
+         MeosFunction{"geogsetFromText", overloads254},
+         MeosFunction{"geometry", overloads255},
+         MeosFunction{"geometryFromBinary", overloads256},
+         MeosFunction{"geometryFromEWKB", overloads257},
+         MeosFunction{"geometryFromEWKT", overloads258},
+         MeosFunction{"geometryFromGeoJSON", overloads259},
+         MeosFunction{"geometryFromHexEWKB", overloads260},
+         MeosFunction{"geometryFromHexWKB", overloads261},
+         MeosFunction{"geometryFromText", overloads262},
+         MeosFunction{"geometryN", overloads263},
+         MeosFunction{"geomset", overloads264},
+         MeosFunction{"geomsetFromBinary", overloads265},
+         MeosFunction{"geomsetFromEWKB", overloads266},
+         MeosFunction{"geomsetFromEWKT", overloads267},
+         MeosFunction{"geomsetFromHexEWKB", overloads268},
+         MeosFunction{"geomsetFromHexWKB", overloads269},
+         MeosFunction{"geomsetFromText", overloads270},
+         MeosFunction{"getBin", overloads271},
+         MeosFunction{"getDim", overloads272},
+         MeosFunction{"getPosition", overloads273},
+         MeosFunction{"getResolution", overloads274},
+         MeosFunction{"getSpace", overloads275},
+         MeosFunction{"getSpaceTile", overloads276},
+         MeosFunction{"getTime", overloads277},
+         MeosFunction{"getTimestamp", overloads278},
+         MeosFunction{"getValue", overloads279},
+         MeosFunction{"getValueTile", overloads280},
+         MeosFunction{"getValues", overloads281},
+         MeosFunction{"getX", overloads282},
+         MeosFunction{"getY", overloads283},
+         MeosFunction{"getZ", overloads284},
+         MeosFunction{"greatCircleDistance", overloads285},
+         MeosFunction{"gridDisk", overloads286},
+         MeosFunction{"gt", overloads287},
+         MeosFunction{"h3CellToVertexes", overloads288},
+         MeosFunction{"h3GetIcosahedronFaces", overloads289},
+         MeosFunction{"h3GridPathCells", overloads290},
+         MeosFunction{"h3GridRing", overloads291},
+         MeosFunction{"h3OriginToDirectedEdges", overloads292},
+         MeosFunction{"h3indexFromBinary", overloads293},
+         MeosFunction{"h3indexFromHexWKB", overloads294},
+         MeosFunction{"h3indexFromText", overloads295},
+         MeosFunction{"h3indexHash", overloads296},
+         MeosFunction{"h3indexHashExtended", overloads297},
+         MeosFunction{"h3indexsetFromBinary", overloads298},
+         MeosFunction{"h3indexsetFromEWKB", overloads299},
+         MeosFunction{"h3indexsetFromEWKT", overloads300},
+         MeosFunction{"h3indexsetFromHexEWKB", overloads301},
+         MeosFunction{"h3indexsetFromHexWKB", overloads302},
+         MeosFunction{"h3indexsetFromText", overloads303},
+         MeosFunction{"hasT", overloads304},
+         MeosFunction{"hasX", overloads305},
+         MeosFunction{"hasZ", overloads306},
+         MeosFunction{"hausdorffDistance", overloads307},
+         MeosFunction{"instantN", overloads308},
+         MeosFunction{"instants", overloads309},
+         MeosFunction{"intAbs", overloads310},
+         MeosFunction{"integral", overloads311},
+         MeosFunction{"interp", overloads312},
+         MeosFunction{"intersection", overloads313},
+         MeosFunction{"intset", overloads314},
+         MeosFunction{"intsetFromBinary", overloads315},
+         MeosFunction{"intsetFromHexWKB", overloads316},
+         MeosFunction{"intsetFromText", overloads317},
+         MeosFunction{"intspan", overloads318},
+         MeosFunction{"intspanFromBinary", overloads319},
+         MeosFunction{"intspanFromHexWKB", overloads320},
+         MeosFunction{"intspanFromText", overloads321},
+         MeosFunction{"intspanset", overloads322},
+         MeosFunction{"intspansetFromBinary", overloads323},
+         MeosFunction{"intspansetFromHexWKB", overloads324},
+         MeosFunction{"intspansetFromText", overloads325},
+         MeosFunction{"isEmpty", overloads326},
+         MeosFunction{"isGeodetic", overloads327},
+         MeosFunction{"isSimple", overloads328},
+         MeosFunction{"isValidCell", overloads329},
+         MeosFunction{"isValidDirectedEdge", overloads330},
+         MeosFunction{"isValidIndex", overloads331},
+         MeosFunction{"isValidVertex", overloads332},
+         MeosFunction{"jsonbArrayElement", overloads333},
+         MeosFunction{"jsonbArrayElementText", overloads334},
+         MeosFunction{"jsonbArrayLength", overloads335},
+         MeosFunction{"jsonbConcat", overloads336},
+         MeosFunction{"jsonbContained", overloads337},
+         MeosFunction{"jsonbContains", overloads338},
+         MeosFunction{"jsonbDelete", overloads339},
+         MeosFunction{"jsonbDeleteArray", overloads340},
+         MeosFunction{"jsonbDeleteIndex", overloads341},
+         MeosFunction{"jsonbDeletePath", overloads342},
+         MeosFunction{"jsonbExists", overloads343},
+         MeosFunction{"jsonbExistsAll", overloads344},
+         MeosFunction{"jsonbExistsAny", overloads345},
+         MeosFunction{"jsonbExtractPath", overloads346},
+         MeosFunction{"jsonbExtractPathText", overloads347},
+         MeosFunction{"jsonbFromText", overloads348},
+         MeosFunction{"jsonbHash", overloads349},
+         MeosFunction{"jsonbHashExtended", overloads350},
+         MeosFunction{"jsonbInsert", overloads351},
+         MeosFunction{"jsonbObjectField", overloads352},
+         MeosFunction{"jsonbObjectFieldText", overloads353},
+         MeosFunction{"jsonbPathExists", overloads354},
+         MeosFunction{"jsonbPathExistsTz", overloads355},
+         MeosFunction{"jsonbPathMatch", overloads356},
+         MeosFunction{"jsonbPathMatchTz", overloads357},
+         MeosFunction{"jsonbPathQueryArray", overloads358},
+         MeosFunction{"jsonbPathQueryArrayTz", overloads359},
+         MeosFunction{"jsonbPathQueryFirst", overloads360},
+         MeosFunction{"jsonbPathQueryFirstTz", overloads361},
+         MeosFunction{"jsonbPretty", overloads362},
+         MeosFunction{"jsonbStripNulls", overloads363},
+         MeosFunction{"jsonbset", overloads364},
+         MeosFunction{"jsonbsetArrayElement", overloads365},
+         MeosFunction{"jsonbsetArrayElementText", overloads366},
+         MeosFunction{"jsonbsetArrayLength", overloads367},
+         MeosFunction{"jsonbsetDelete", overloads368},
+         MeosFunction{"jsonbsetDeleteArray", overloads369},
+         MeosFunction{"jsonbsetDeleteIndex", overloads370},
+         MeosFunction{"jsonbsetDeletePath", overloads371},
+         MeosFunction{"jsonbsetExists", overloads372},
+         MeosFunction{"jsonbsetExistsAll", overloads373},
+         MeosFunction{"jsonbsetExistsAny", overloads374},
+         MeosFunction{"jsonbsetExtractPath", overloads375},
+         MeosFunction{"jsonbsetExtractPathText", overloads376},
+         MeosFunction{"jsonbsetFromBinary", overloads377},
+         MeosFunction{"jsonbsetFromHexWKB", overloads378},
+         MeosFunction{"jsonbsetFromText", overloads379},
+         MeosFunction{"jsonbsetInsert", overloads380},
+         MeosFunction{"jsonbsetObjectField", overloads381},
+         MeosFunction{"jsonbsetObjectFieldText", overloads382},
+         MeosFunction{"jsonbsetPathExists", overloads383},
+         MeosFunction{"jsonbsetPathExistsTz", overloads384},
+         MeosFunction{"jsonbsetPathMatch", overloads385},
+         MeosFunction{"jsonbsetPathMatchTz", overloads386},
+         MeosFunction{"jsonbsetPathQueryArray", overloads387},
+         MeosFunction{"jsonbsetPathQueryArrayTz", overloads388},
+         MeosFunction{"jsonbsetPathQueryFirst", overloads389},
+         MeosFunction{"jsonbsetPathQueryFirstTz", overloads390},
+         MeosFunction{"jsonbsetPretty", overloads391},
+         MeosFunction{"jsonbsetSet", overloads392},
+         MeosFunction{"jsonbsetSetLax", overloads393},
+         MeosFunction{"jsonbsetStripNulls", overloads394},
+         MeosFunction{"jsonpathFromText", overloads395},
          MeosFunction{"lcssDistance", overloads396},
          MeosFunction{"le", overloads397},
          MeosFunction{"lineInterpolatePoint", overloads398},
@@ -20944,150 +20945,150 @@ std::span<const MeosFunction> meosFunctions()
          MeosFunction{"tEqual", overloads825},
          MeosFunction{"tGreaterEqual", overloads826},
          MeosFunction{"tGreaterThan", overloads827},
-         MeosFunction{"tIntersects", overloads828},
-         MeosFunction{"tLessEqual", overloads829},
-         MeosFunction{"tLessThan", overloads830},
-         MeosFunction{"tMax", overloads831},
-         MeosFunction{"tMaxInc", overloads832},
-         MeosFunction{"tMin", overloads833},
-         MeosFunction{"tMinInc", overloads834},
-         MeosFunction{"tMul", overloads835},
-         MeosFunction{"tNot", overloads836},
-         MeosFunction{"tNotEqual", overloads837},
-         MeosFunction{"tOr", overloads838},
-         MeosFunction{"tSub", overloads839},
-         MeosFunction{"tTouches", overloads840},
-         MeosFunction{"tbigint", overloads841},
-         MeosFunction{"tbigintFromBinary", overloads842},
-         MeosFunction{"tbigintFromHexWKB", overloads843},
-         MeosFunction{"tbigintFromMFJSON", overloads844},
-         MeosFunction{"tbigintFromText", overloads845},
-         MeosFunction{"tbigintInst", overloads846},
-         MeosFunction{"tbigintSeq", overloads847},
-         MeosFunction{"tbigintSeqSet", overloads848},
-         MeosFunction{"tbool", overloads849},
-         MeosFunction{"tboolFromBinary", overloads850},
-         MeosFunction{"tboolFromHexWKB", overloads851},
-         MeosFunction{"tboolFromMFJSON", overloads852},
-         MeosFunction{"tboolFromText", overloads853},
-         MeosFunction{"tboolInst", overloads854},
-         MeosFunction{"tboolSeq", overloads855},
-         MeosFunction{"tboolSeqSet", overloads856},
-         MeosFunction{"tbox", overloads857},
-         MeosFunction{"tboxAdjacent", overloads858},
-         MeosFunction{"tboxAfter", overloads859},
-         MeosFunction{"tboxBefore", overloads860},
-         MeosFunction{"tboxContained", overloads861},
-         MeosFunction{"tboxContains", overloads862},
-         MeosFunction{"tboxFromBinary", overloads863},
-         MeosFunction{"tboxFromHexWKB", overloads864},
-         MeosFunction{"tboxFromText", overloads865},
-         MeosFunction{"tboxHash", overloads866},
-         MeosFunction{"tboxHashExtended", overloads867},
-         MeosFunction{"tboxIntersection", overloads868},
-         MeosFunction{"tboxLeft", overloads869},
-         MeosFunction{"tboxOverafter", overloads870},
-         MeosFunction{"tboxOverbefore", overloads871},
-         MeosFunction{"tboxOverlaps", overloads872},
-         MeosFunction{"tboxOverleft", overloads873},
-         MeosFunction{"tboxOverright", overloads874},
-         MeosFunction{"tboxRight", overloads875},
-         MeosFunction{"tboxRound", overloads876},
-         MeosFunction{"tboxSame", overloads877},
-         MeosFunction{"tboxUnion", overloads878},
-         MeosFunction{"tboxes", overloads879},
-         MeosFunction{"tcbuffer", overloads880},
-         MeosFunction{"tcbufferFromBinary", overloads881},
-         MeosFunction{"tcbufferFromEWKB", overloads882},
-         MeosFunction{"tcbufferFromEWKT", overloads883},
-         MeosFunction{"tcbufferFromHexEWKB", overloads884},
-         MeosFunction{"tcbufferFromHexWKB", overloads885},
-         MeosFunction{"tcbufferFromMFJSON", overloads886},
-         MeosFunction{"tcbufferFromText", overloads887},
-         MeosFunction{"tcbufferInst", overloads888},
-         MeosFunction{"tcbufferSeq", overloads889},
-         MeosFunction{"tcbufferSeqSet", overloads890},
-         MeosFunction{"tempBasetype", overloads891},
-         MeosFunction{"tempSubtype", overloads892},
-         MeosFunction{"temporalHash", overloads893},
-         MeosFunction{"temporalHashExtended", overloads894},
-         MeosFunction{"temporalInsert", overloads895},
-         MeosFunction{"temporalLowerInc", overloads896},
-         MeosFunction{"temporalMerge", overloads897},
-         MeosFunction{"temporalUpdate", overloads898},
-         MeosFunction{"temporalUpperInc", overloads899},
-         MeosFunction{"textInitcap", overloads900},
-         MeosFunction{"textLower", overloads901},
-         MeosFunction{"textUpper", overloads902},
-         MeosFunction{"textset", overloads903},
-         MeosFunction{"textsetFromBinary", overloads904},
-         MeosFunction{"textsetFromHexWKB", overloads905},
-         MeosFunction{"textsetFromText", overloads906},
-         MeosFunction{"tfloat", overloads907},
-         MeosFunction{"tfloatFromBinary", overloads908},
-         MeosFunction{"tfloatFromHexWKB", overloads909},
-         MeosFunction{"tfloatFromMFJSON", overloads910},
-         MeosFunction{"tfloatFromText", overloads911},
-         MeosFunction{"tfloatInst", overloads912},
-         MeosFunction{"tfloatSeq", overloads913},
-         MeosFunction{"tfloatSeqSet", overloads914},
-         MeosFunction{"tgeogpoint", overloads915},
-         MeosFunction{"tgeogpointFromBinary", overloads916},
-         MeosFunction{"tgeogpointFromEWKB", overloads917},
-         MeosFunction{"tgeogpointFromEWKT", overloads918},
-         MeosFunction{"tgeogpointFromHexEWKB", overloads919},
-         MeosFunction{"tgeogpointFromHexWKB", overloads920},
-         MeosFunction{"tgeogpointFromMFJSON", overloads921},
-         MeosFunction{"tgeogpointFromText", overloads922},
-         MeosFunction{"tgeogpointInst", overloads923},
-         MeosFunction{"tgeogpointSeq", overloads924},
-         MeosFunction{"tgeogpointSeqSet", overloads925},
-         MeosFunction{"tgeography", overloads926},
-         MeosFunction{"tgeographyFromBinary", overloads927},
-         MeosFunction{"tgeographyFromEWKB", overloads928},
-         MeosFunction{"tgeographyFromEWKT", overloads929},
-         MeosFunction{"tgeographyFromHexEWKB", overloads930},
-         MeosFunction{"tgeographyFromHexWKB", overloads931},
-         MeosFunction{"tgeographyFromMFJSON", overloads932},
-         MeosFunction{"tgeographyFromText", overloads933},
-         MeosFunction{"tgeographyInst", overloads934},
-         MeosFunction{"tgeographySeq", overloads935},
-         MeosFunction{"tgeographySeqSet", overloads936},
-         MeosFunction{"tgeometry", overloads937},
-         MeosFunction{"tgeometryFromBinary", overloads938},
-         MeosFunction{"tgeometryFromEWKB", overloads939},
-         MeosFunction{"tgeometryFromEWKT", overloads940},
-         MeosFunction{"tgeometryFromHexEWKB", overloads941},
-         MeosFunction{"tgeometryFromHexWKB", overloads942},
-         MeosFunction{"tgeometryFromMFJSON", overloads943},
-         MeosFunction{"tgeometryFromText", overloads944},
-         MeosFunction{"tgeometryInst", overloads945},
-         MeosFunction{"tgeometrySeq", overloads946},
-         MeosFunction{"tgeometrySeqSet", overloads947},
-         MeosFunction{"tgeompoint", overloads948},
-         MeosFunction{"tgeompointFromBinary", overloads949},
-         MeosFunction{"tgeompointFromEWKB", overloads950},
-         MeosFunction{"tgeompointFromEWKT", overloads951},
-         MeosFunction{"tgeompointFromHexEWKB", overloads952},
-         MeosFunction{"tgeompointFromHexWKB", overloads953},
-         MeosFunction{"tgeompointFromMFJSON", overloads954},
-         MeosFunction{"tgeompointFromText", overloads955},
-         MeosFunction{"tgeompointInst", overloads956},
-         MeosFunction{"tgeompointSeq", overloads957},
-         MeosFunction{"tgeompointSeqSet", overloads958},
-         MeosFunction{"th3AreNeighborCells", overloads959},
-         MeosFunction{"th3CellToCenterChild", overloads960},
-         MeosFunction{"th3CellToChildPos", overloads961},
-         MeosFunction{"th3CellToLocalIj", overloads962},
-         MeosFunction{"th3CellToVertex", overloads963},
-         MeosFunction{"th3CellsToDirectedEdge", overloads964},
-         MeosFunction{"th3ChildPosToCell", overloads965},
-         MeosFunction{"th3DirectedEdgeToBoundary", overloads966},
-         MeosFunction{"th3EdgeLength", overloads967},
-         MeosFunction{"th3GetBaseCellNumber", overloads968},
-         MeosFunction{"th3GetDirectedEdgeDestination", overloads969},
-         MeosFunction{"th3GetDirectedEdgeOrigin", overloads970},
-         MeosFunction{"th3GridDistance", overloads971},
+         MeosFunction{"tGridDistance", overloads828},
+         MeosFunction{"tIntersects", overloads829},
+         MeosFunction{"tLessEqual", overloads830},
+         MeosFunction{"tLessThan", overloads831},
+         MeosFunction{"tMax", overloads832},
+         MeosFunction{"tMaxInc", overloads833},
+         MeosFunction{"tMin", overloads834},
+         MeosFunction{"tMinInc", overloads835},
+         MeosFunction{"tMul", overloads836},
+         MeosFunction{"tNot", overloads837},
+         MeosFunction{"tNotEqual", overloads838},
+         MeosFunction{"tOr", overloads839},
+         MeosFunction{"tSub", overloads840},
+         MeosFunction{"tTouches", overloads841},
+         MeosFunction{"tbigint", overloads842},
+         MeosFunction{"tbigintFromBinary", overloads843},
+         MeosFunction{"tbigintFromHexWKB", overloads844},
+         MeosFunction{"tbigintFromMFJSON", overloads845},
+         MeosFunction{"tbigintFromText", overloads846},
+         MeosFunction{"tbigintInst", overloads847},
+         MeosFunction{"tbigintSeq", overloads848},
+         MeosFunction{"tbigintSeqSet", overloads849},
+         MeosFunction{"tbool", overloads850},
+         MeosFunction{"tboolFromBinary", overloads851},
+         MeosFunction{"tboolFromHexWKB", overloads852},
+         MeosFunction{"tboolFromMFJSON", overloads853},
+         MeosFunction{"tboolFromText", overloads854},
+         MeosFunction{"tboolInst", overloads855},
+         MeosFunction{"tboolSeq", overloads856},
+         MeosFunction{"tboolSeqSet", overloads857},
+         MeosFunction{"tbox", overloads858},
+         MeosFunction{"tboxAdjacent", overloads859},
+         MeosFunction{"tboxAfter", overloads860},
+         MeosFunction{"tboxBefore", overloads861},
+         MeosFunction{"tboxContained", overloads862},
+         MeosFunction{"tboxContains", overloads863},
+         MeosFunction{"tboxFromBinary", overloads864},
+         MeosFunction{"tboxFromHexWKB", overloads865},
+         MeosFunction{"tboxFromText", overloads866},
+         MeosFunction{"tboxHash", overloads867},
+         MeosFunction{"tboxHashExtended", overloads868},
+         MeosFunction{"tboxIntersection", overloads869},
+         MeosFunction{"tboxLeft", overloads870},
+         MeosFunction{"tboxOverafter", overloads871},
+         MeosFunction{"tboxOverbefore", overloads872},
+         MeosFunction{"tboxOverlaps", overloads873},
+         MeosFunction{"tboxOverleft", overloads874},
+         MeosFunction{"tboxOverright", overloads875},
+         MeosFunction{"tboxRight", overloads876},
+         MeosFunction{"tboxRound", overloads877},
+         MeosFunction{"tboxSame", overloads878},
+         MeosFunction{"tboxUnion", overloads879},
+         MeosFunction{"tboxes", overloads880},
+         MeosFunction{"tcbuffer", overloads881},
+         MeosFunction{"tcbufferFromBinary", overloads882},
+         MeosFunction{"tcbufferFromEWKB", overloads883},
+         MeosFunction{"tcbufferFromEWKT", overloads884},
+         MeosFunction{"tcbufferFromHexEWKB", overloads885},
+         MeosFunction{"tcbufferFromHexWKB", overloads886},
+         MeosFunction{"tcbufferFromMFJSON", overloads887},
+         MeosFunction{"tcbufferFromText", overloads888},
+         MeosFunction{"tcbufferInst", overloads889},
+         MeosFunction{"tcbufferSeq", overloads890},
+         MeosFunction{"tcbufferSeqSet", overloads891},
+         MeosFunction{"tempBasetype", overloads892},
+         MeosFunction{"tempSubtype", overloads893},
+         MeosFunction{"temporalHash", overloads894},
+         MeosFunction{"temporalHashExtended", overloads895},
+         MeosFunction{"temporalInsert", overloads896},
+         MeosFunction{"temporalLowerInc", overloads897},
+         MeosFunction{"temporalMerge", overloads898},
+         MeosFunction{"temporalUpdate", overloads899},
+         MeosFunction{"temporalUpperInc", overloads900},
+         MeosFunction{"textInitcap", overloads901},
+         MeosFunction{"textLower", overloads902},
+         MeosFunction{"textUpper", overloads903},
+         MeosFunction{"textset", overloads904},
+         MeosFunction{"textsetFromBinary", overloads905},
+         MeosFunction{"textsetFromHexWKB", overloads906},
+         MeosFunction{"textsetFromText", overloads907},
+         MeosFunction{"tfloat", overloads908},
+         MeosFunction{"tfloatFromBinary", overloads909},
+         MeosFunction{"tfloatFromHexWKB", overloads910},
+         MeosFunction{"tfloatFromMFJSON", overloads911},
+         MeosFunction{"tfloatFromText", overloads912},
+         MeosFunction{"tfloatInst", overloads913},
+         MeosFunction{"tfloatSeq", overloads914},
+         MeosFunction{"tfloatSeqSet", overloads915},
+         MeosFunction{"tgeogpoint", overloads916},
+         MeosFunction{"tgeogpointFromBinary", overloads917},
+         MeosFunction{"tgeogpointFromEWKB", overloads918},
+         MeosFunction{"tgeogpointFromEWKT", overloads919},
+         MeosFunction{"tgeogpointFromHexEWKB", overloads920},
+         MeosFunction{"tgeogpointFromHexWKB", overloads921},
+         MeosFunction{"tgeogpointFromMFJSON", overloads922},
+         MeosFunction{"tgeogpointFromText", overloads923},
+         MeosFunction{"tgeogpointInst", overloads924},
+         MeosFunction{"tgeogpointSeq", overloads925},
+         MeosFunction{"tgeogpointSeqSet", overloads926},
+         MeosFunction{"tgeography", overloads927},
+         MeosFunction{"tgeographyFromBinary", overloads928},
+         MeosFunction{"tgeographyFromEWKB", overloads929},
+         MeosFunction{"tgeographyFromEWKT", overloads930},
+         MeosFunction{"tgeographyFromHexEWKB", overloads931},
+         MeosFunction{"tgeographyFromHexWKB", overloads932},
+         MeosFunction{"tgeographyFromMFJSON", overloads933},
+         MeosFunction{"tgeographyFromText", overloads934},
+         MeosFunction{"tgeographyInst", overloads935},
+         MeosFunction{"tgeographySeq", overloads936},
+         MeosFunction{"tgeographySeqSet", overloads937},
+         MeosFunction{"tgeometry", overloads938},
+         MeosFunction{"tgeometryFromBinary", overloads939},
+         MeosFunction{"tgeometryFromEWKB", overloads940},
+         MeosFunction{"tgeometryFromEWKT", overloads941},
+         MeosFunction{"tgeometryFromHexEWKB", overloads942},
+         MeosFunction{"tgeometryFromHexWKB", overloads943},
+         MeosFunction{"tgeometryFromMFJSON", overloads944},
+         MeosFunction{"tgeometryFromText", overloads945},
+         MeosFunction{"tgeometryInst", overloads946},
+         MeosFunction{"tgeometrySeq", overloads947},
+         MeosFunction{"tgeometrySeqSet", overloads948},
+         MeosFunction{"tgeompoint", overloads949},
+         MeosFunction{"tgeompointFromBinary", overloads950},
+         MeosFunction{"tgeompointFromEWKB", overloads951},
+         MeosFunction{"tgeompointFromEWKT", overloads952},
+         MeosFunction{"tgeompointFromHexEWKB", overloads953},
+         MeosFunction{"tgeompointFromHexWKB", overloads954},
+         MeosFunction{"tgeompointFromMFJSON", overloads955},
+         MeosFunction{"tgeompointFromText", overloads956},
+         MeosFunction{"tgeompointInst", overloads957},
+         MeosFunction{"tgeompointSeq", overloads958},
+         MeosFunction{"tgeompointSeqSet", overloads959},
+         MeosFunction{"th3AreNeighborCells", overloads960},
+         MeosFunction{"th3CellToCenterChild", overloads961},
+         MeosFunction{"th3CellToChildPos", overloads962},
+         MeosFunction{"th3CellToLocalIj", overloads963},
+         MeosFunction{"th3CellToVertex", overloads964},
+         MeosFunction{"th3CellsToDirectedEdge", overloads965},
+         MeosFunction{"th3ChildPosToCell", overloads966},
+         MeosFunction{"th3DirectedEdgeToBoundary", overloads967},
+         MeosFunction{"th3EdgeLength", overloads968},
+         MeosFunction{"th3GetBaseCellNumber", overloads969},
+         MeosFunction{"th3GetDirectedEdgeDestination", overloads970},
+         MeosFunction{"th3GetDirectedEdgeOrigin", overloads971},
          MeosFunction{"th3IsPentagon", overloads972},
          MeosFunction{"th3IsResClassIii", overloads973},
          MeosFunction{"th3LocalIjToCell", overloads974},
@@ -21261,83 +21262,81 @@ std::span<const MeosFunction> meosFunctions()
          MeosFunction{"tquadbinFromHexWKB", overloads1142},
          MeosFunction{"tquadbinFromMFJSON", overloads1143},
          MeosFunction{"tquadbinFromText", overloads1144},
-         MeosFunction{"tquadbinGridDistance", overloads1145},
-         MeosFunction{"tquadbinInst", overloads1146},
-         MeosFunction{"tquadbinSeq", overloads1147},
-         MeosFunction{"tquadbinSeqSet", overloads1148},
-         MeosFunction{"trajectory", overloads1149},
-         MeosFunction{"traversedArea", overloads1150},
-         MeosFunction{"trend", overloads1151},
-         MeosFunction{"trgeometry", overloads1152},
-         MeosFunction{"trgeometryFromBinary", overloads1153},
-         MeosFunction{"trgeometryFromEWKB", overloads1154},
-         MeosFunction{"trgeometryFromEWKT", overloads1155},
-         MeosFunction{"trgeometryFromHexEWKB", overloads1156},
-         MeosFunction{"trgeometryFromHexWKB", overloads1157},
-         MeosFunction{"trgeometryFromMFJSON", overloads1158},
-         MeosFunction{"trgeometryFromText", overloads1159},
-         MeosFunction{"trgeometryInst", overloads1160},
-         MeosFunction{"trgeometrySeq", overloads1161},
-         MeosFunction{"trgeometrySeqSet", overloads1162},
-         MeosFunction{"tri", overloads1163},
-         MeosFunction{"ts2CellToToken", overloads1164},
-         MeosFunction{"ts2GridDistance", overloads1165},
-         MeosFunction{"ts2cell", overloads1166},
-         MeosFunction{"ts2cellFromBinary", overloads1167},
-         MeosFunction{"ts2cellFromEWKB", overloads1168},
-         MeosFunction{"ts2cellFromEWKT", overloads1169},
-         MeosFunction{"ts2cellFromHexEWKB", overloads1170},
-         MeosFunction{"ts2cellFromHexWKB", overloads1171},
-         MeosFunction{"ts2cellFromMFJSON", overloads1172},
-         MeosFunction{"ts2cellFromText", overloads1173},
-         MeosFunction{"ts2cellInst", overloads1174},
-         MeosFunction{"ts2cellSeq", overloads1175},
-         MeosFunction{"ts2cellSeqSet", overloads1176},
-         MeosFunction{"tstzset", overloads1177},
-         MeosFunction{"tstzsetFromBinary", overloads1178},
-         MeosFunction{"tstzsetFromHexWKB", overloads1179},
-         MeosFunction{"tstzsetFromText", overloads1180},
-         MeosFunction{"tstzspan", overloads1181},
-         MeosFunction{"tstzspanFromBinary", overloads1182},
-         MeosFunction{"tstzspanFromHexWKB", overloads1183},
-         MeosFunction{"tstzspanFromText", overloads1184},
-         MeosFunction{"tstzspanset", overloads1185},
-         MeosFunction{"tstzspansetFromBinary", overloads1186},
-         MeosFunction{"tstzspansetFromHexWKB", overloads1187},
-         MeosFunction{"tstzspansetFromText", overloads1188},
-         MeosFunction{"ttext", overloads1189},
-         MeosFunction{"ttextFromBinary", overloads1190},
-         MeosFunction{"ttextFromHexWKB", overloads1191},
-         MeosFunction{"ttextFromMFJSON", overloads1192},
-         MeosFunction{"ttextFromText", overloads1193},
-         MeosFunction{"ttextInst", overloads1194},
-         MeosFunction{"ttextSeq", overloads1195},
-         MeosFunction{"ttextSeqSet", overloads1196},
-         MeosFunction{"twAvg", overloads1197},
-         MeosFunction{"twCentroid", overloads1198},
-         MeosFunction{"unaryUnion", overloads1199},
-         MeosFunction{"uncompactCells", overloads1200},
-         MeosFunction{"upperLeftX", overloads1201},
-         MeosFunction{"upperLeftY", overloads1202},
-         MeosFunction{"valueAtTimestamp", overloads1203},
-         MeosFunction{"valueBins", overloads1204},
-         MeosFunction{"valueBoxes", overloads1205},
-         MeosFunction{"valueN", overloads1206},
-         MeosFunction{"valueSet", overloads1207},
-         MeosFunction{"valueSpan", overloads1208},
-         MeosFunction{"volume", overloads1209},
-         MeosFunction{"weekdays", overloads1210},
-         MeosFunction{"whenTrue", overloads1211},
-         MeosFunction{"width", overloads1212},
-         MeosFunction{"xMax", overloads1213},
-         MeosFunction{"xMaxInc", overloads1214},
-         MeosFunction{"xMin", overloads1215},
-         MeosFunction{"xMinInc", overloads1216},
-         MeosFunction{"yMax", overloads1217},
-         MeosFunction{"yMin", overloads1218},
-         MeosFunction{"yaw", overloads1219},
-         MeosFunction{"zMax", overloads1220},
-         MeosFunction{"zMin", overloads1221}}};
+         MeosFunction{"tquadbinInst", overloads1145},
+         MeosFunction{"tquadbinSeq", overloads1146},
+         MeosFunction{"tquadbinSeqSet", overloads1147},
+         MeosFunction{"trajectory", overloads1148},
+         MeosFunction{"traversedArea", overloads1149},
+         MeosFunction{"trend", overloads1150},
+         MeosFunction{"trgeometry", overloads1151},
+         MeosFunction{"trgeometryFromBinary", overloads1152},
+         MeosFunction{"trgeometryFromEWKB", overloads1153},
+         MeosFunction{"trgeometryFromEWKT", overloads1154},
+         MeosFunction{"trgeometryFromHexEWKB", overloads1155},
+         MeosFunction{"trgeometryFromHexWKB", overloads1156},
+         MeosFunction{"trgeometryFromMFJSON", overloads1157},
+         MeosFunction{"trgeometryFromText", overloads1158},
+         MeosFunction{"trgeometryInst", overloads1159},
+         MeosFunction{"trgeometrySeq", overloads1160},
+         MeosFunction{"trgeometrySeqSet", overloads1161},
+         MeosFunction{"tri", overloads1162},
+         MeosFunction{"ts2CellToToken", overloads1163},
+         MeosFunction{"ts2cell", overloads1164},
+         MeosFunction{"ts2cellFromBinary", overloads1165},
+         MeosFunction{"ts2cellFromEWKB", overloads1166},
+         MeosFunction{"ts2cellFromEWKT", overloads1167},
+         MeosFunction{"ts2cellFromHexEWKB", overloads1168},
+         MeosFunction{"ts2cellFromHexWKB", overloads1169},
+         MeosFunction{"ts2cellFromMFJSON", overloads1170},
+         MeosFunction{"ts2cellFromText", overloads1171},
+         MeosFunction{"ts2cellInst", overloads1172},
+         MeosFunction{"ts2cellSeq", overloads1173},
+         MeosFunction{"ts2cellSeqSet", overloads1174},
+         MeosFunction{"tstzset", overloads1175},
+         MeosFunction{"tstzsetFromBinary", overloads1176},
+         MeosFunction{"tstzsetFromHexWKB", overloads1177},
+         MeosFunction{"tstzsetFromText", overloads1178},
+         MeosFunction{"tstzspan", overloads1179},
+         MeosFunction{"tstzspanFromBinary", overloads1180},
+         MeosFunction{"tstzspanFromHexWKB", overloads1181},
+         MeosFunction{"tstzspanFromText", overloads1182},
+         MeosFunction{"tstzspanset", overloads1183},
+         MeosFunction{"tstzspansetFromBinary", overloads1184},
+         MeosFunction{"tstzspansetFromHexWKB", overloads1185},
+         MeosFunction{"tstzspansetFromText", overloads1186},
+         MeosFunction{"ttext", overloads1187},
+         MeosFunction{"ttextFromBinary", overloads1188},
+         MeosFunction{"ttextFromHexWKB", overloads1189},
+         MeosFunction{"ttextFromMFJSON", overloads1190},
+         MeosFunction{"ttextFromText", overloads1191},
+         MeosFunction{"ttextInst", overloads1192},
+         MeosFunction{"ttextSeq", overloads1193},
+         MeosFunction{"ttextSeqSet", overloads1194},
+         MeosFunction{"twAvg", overloads1195},
+         MeosFunction{"twCentroid", overloads1196},
+         MeosFunction{"unaryUnion", overloads1197},
+         MeosFunction{"uncompactCells", overloads1198},
+         MeosFunction{"upperLeftX", overloads1199},
+         MeosFunction{"upperLeftY", overloads1200},
+         MeosFunction{"valueAtTimestamp", overloads1201},
+         MeosFunction{"valueBins", overloads1202},
+         MeosFunction{"valueBoxes", overloads1203},
+         MeosFunction{"valueN", overloads1204},
+         MeosFunction{"valueSet", overloads1205},
+         MeosFunction{"valueSpan", overloads1206},
+         MeosFunction{"volume", overloads1207},
+         MeosFunction{"weekdays", overloads1208},
+         MeosFunction{"whenTrue", overloads1209},
+         MeosFunction{"width", overloads1210},
+         MeosFunction{"xMax", overloads1211},
+         MeosFunction{"xMaxInc", overloads1212},
+         MeosFunction{"xMin", overloads1213},
+         MeosFunction{"xMinInc", overloads1214},
+         MeosFunction{"yMax", overloads1215},
+         MeosFunction{"yMin", overloads1216},
+         MeosFunction{"yaw", overloads1217},
+         MeosFunction{"zMax", overloads1218},
+         MeosFunction{"zMin", overloads1219}}};
     return functions;
 }
 

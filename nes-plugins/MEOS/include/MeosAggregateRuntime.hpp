@@ -303,8 +303,8 @@ inline int8_t* literal(int8_t* block, const size_t k)
     return block + offset;
 }
 
-/// The memory image of the variable-sized argument at the reference, laid in memory malloc allocates, as
-/// MEOS allocates, which aligns it for any type; none for an empty value
+/// The memory image of the variable-sized argument at the reference, laid in memory malloc allocates, which
+/// aligns it for any type, the binding's own block, freed with std::free; none for an empty value
 inline void* laid(const int8_t* reference)
 {
     const auto length = lengthOf(reference);

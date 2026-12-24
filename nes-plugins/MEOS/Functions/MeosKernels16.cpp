@@ -638,7 +638,7 @@ int8_t* Meos_tne_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = tne_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("tne_text_ttext");
     if (r == nullptr)
     {
@@ -698,7 +698,7 @@ int8_t* Meos_tne_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = tne_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tne_ttext_text");
     if (r == nullptr)
     {

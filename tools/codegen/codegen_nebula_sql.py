@@ -93,10 +93,31 @@ def load_jvm_generator():
     return module
 
 
+# The function freeing a value MEOS returns, which #load_catalog reads from the catalog (#whole_release)
+RELEASE = None
+
+
+def whole_release(cat):
+    """The function MEOS states frees any memory it returns (meos_free): of the releases the catalog's functions
+    state, the one whose one argument is a void * it frees, as MEOS-API's ownership states the release of a
+    caller-owned result of one allocation; a typed releaser (skiplist_free) takes its own type. The run stops
+    where the catalog states none or several."""
+    by_name = {f['name']: f for f in cat['functions']}
+    found = sorted({r for f in cat['functions'] if (r := f.get('release')) in by_name
+                    and [(p['canonical'], p.get('ownership')) for p in by_name[r]['params']] == [('void *', 'freed')]})
+    if len(found) != 1:
+        sys.exit(f'codegen_nebula_sql.py: the catalog states {len(found)} functions freeing any memory MEOS '
+                 f'returns ({", ".join(found)}), where one frees every value the plugin releases')
+    return found[0]
+
+
 def load_catalog(path):
-    """The MEOS catalog."""
+    """The MEOS catalog, and #RELEASE, the function freeing a value MEOS returns, read from it."""
+    global RELEASE
     with open(path) as fh:  # BINDING-HEADER-PARSE-OK: reads meos-idl.json, the catalog itself; no header is read
-        return json.load(fh)
+        cat = json.load(fh)
+    RELEASE = whole_release(cat)
+    return cat
 
 
 def sql_model(cj, cat):
@@ -191,11 +212,11 @@ class TypeLayer:
                     f'{{ return {copy}(static_cast<const {base}*>(laid)); }}));',
                     '    size_t size = 0;',
                     f'    auto* written = {self.encoder_call(enc, "value", out_aux)};',
-                    '    std::free(value);',
+                    f'    {RELEASE}(value);',
                     f'    if (written == nullptr) {{ cannotWrite("{sql}"); }}',
                     ('    auto text = hex(std::as_bytes(std::span{written, size}));' if kind == 'bytes'
                      else '    std::string text{written};'),
-                    '    std::free(written);',
+                    f'    {RELEASE}(written);',
                     '    return text;']
         elif kind == 'bytes':
             # the bytes are the codec's form, the WKB itself
@@ -214,10 +235,10 @@ class TypeLayer:
             out.append(f'    if (value == nullptr) {{ cannotRead("{sql}", text); }}')
         if image:
             size = f'static_cast<size_t>({self.fn(size_fn)["name"]}(value))' if size_fn else f'size_t{{{image["sizeBytes"]}}}'
-            out += [f'    auto carried = image(value, {size});', '    std::free(value);', '    return carried;']
+            out += [f'    auto carried = image(value, {size});', f'    {RELEASE}(value);', '    return carried;']
         else:
             # read to check it, then carried in the codec's form
-            out.append('    std::free(value);' if pointer else '    static_cast<void>(value);')
+            out.append(f'    {RELEASE}(value);' if pointer else '    static_cast<void>(value);')
             out.append('    return bytesOf(std::span{wkb});' if kind == 'bytes'
                        else '    return bytesOf(std::span{terminated});')
         out += ['}', '',
@@ -272,7 +293,7 @@ class TypeLayer:
                     '    [[maybe_unused]] size_t size = 0;',
                     f'    char* written = {self.encoder_call(codec["encoder"], "value", codec["encoderAux"])};',
                     f'    if (written == nullptr) {{ cannotWrite("{sql}"); }}',
-                    '    std::string text{written};', '    std::free(written);', '    return text;', '}', '',
+                    '    std::string text{written};', f'    {RELEASE}(written);', '    return text;', '}', '',
                     f'std::vector<std::byte> {name}FromText(std::string_view text)', '{',
                     '    MEOS::Meos::ensureMeosInitialized();', '    const std::string terminated{text};',
                     f'    {ct} value = {self.decoder_call("text", self.fn(codec["decoder"])["name"], codec["decoderAux"])};',
@@ -409,7 +430,7 @@ std::string textOf(std::span<const std::byte> bytes)
 }
 
 /// The value whose memory image the bytes hold, as the catalog's copy function copies it from the image
-/// laid in memory malloc allocates, as MEOS allocates, which aligns it for any type.
+/// laid in memory malloc allocates, which aligns it for any type; the copy is a value MEOS returns.
 void* fromImage(std::span<const std::byte> bytes, void* (*copy)(const void*))
 {
     void* laid = std::malloc(bytes.size());
@@ -714,7 +735,7 @@ class FunctionLayer:
                 self.t.fn(dec)
                 pre.append(f'    auto* d{k} = {dec}(MeosRuntime::text({a}).c_str());')
                 pre.append(f'    if (d{k} == nullptr)\n' + no_value('@NONE@'))
-                post.append(f'    std::free(d{k});')
+                post.append(f'    {RELEASE}(d{k});')
                 return f'd{k}'
             return None
         if sql == 'text':
@@ -724,7 +745,7 @@ class FunctionLayer:
             if ctype in ('text*', 'const text*'):
                 self.t.fn('cstring_to_text')
                 pre.append(f'    text* t{k} = cstring_to_text(s{k}.c_str());')
-                post.append(f'    std::free(t{k});')
+                post.append(f'    {RELEASE}(t{k});')
                 return f't{k}'
             if ctype in self.m.enum_parser:
                 parser = self.t.fn(self.m.enum_parser[ctype])['name']
@@ -888,17 +909,17 @@ class FunctionLayer:
             if kind == 'bytes' and not rc.endswith('*'):
                 call = self.t.encoder_call(enc, 'r', out_aux)
                 return ['    size_t size = 0;', f'    auto* w = {call};',
-                        '    auto* answer = MeosRuntime::bytes(w, size);', '    std::free(w);',
+                        '    auto* answer = MeosRuntime::bytes(w, size);', f'    {RELEASE}(w);',
                         '    return answer;'], none
             if kind != 'bytes' and rc.endswith('*'):
                 call = self.t.encoder_call(enc, 'r', out_aux)
                 return ['    if (r == nullptr)\n' + no_value(ABSENT), '    size_t size = 0;', f'    char* w = {call};',
-                        '    std::free(r);', '    return MeosRuntime::string(w);'], none
+                        f'    {released(f)}(r);', '    return MeosRuntime::string(w);'], none
             return None
         if sql == 'bytea' and rc == 'uint8_t*' and length is not None:
             # the WKB a writer answers, its length in its size out-parameter, as JMEOS's #_ret reads it
             return ['    if (r == nullptr)\n' + no_value(ABSENT), f'    auto* answer = MeosRuntime::bytes(r, {length});',
-                    '    std::free(r);', '    return answer;'], none
+                    f'    {released(f)}(r);', '    return answer;'], none
         if sql == 'text':
             if rc == 'char*':
                 return ['    return MeosRuntime::string(r);'], none
@@ -908,7 +929,7 @@ class FunctionLayer:
             if rc == 'text*':
                 self.t.fn('text_out')
                 return ['    if (r == nullptr)\n' + no_value(ABSENT), '    size_t size = 0;',
-                        '    char* w = text_out(r, &size);', '    std::free(r);', '    return MeosRuntime::string(w);'], none
+                        '    char* w = text_out(r, &size);', f'    {released(f)}(r);', '    return MeosRuntime::string(w);'], none
             return None
         if sql == 'timestamptz' and rc == 'TimestampTz':
             return ['    return MeosRuntime::number<uint64_t>(out, MeosRuntime::milliseconds(r));'], \
@@ -952,7 +973,7 @@ class FunctionLayer:
             if ctype in ('text*', 'const text*'):
                 self.t.fn('cstring_to_text')
                 pre.append(f'    text* t{k} = cstring_to_text({literal});')
-                post.append(f'    std::free(t{k});')
+                post.append(f'    {RELEASE}(t{k});')
                 return f't{k}'
             if ctype in self.m.enum_parser:
                 return f'{self.t.fn(self.m.enum_parser[ctype])["name"]}({literal})'
@@ -1177,13 +1198,13 @@ class FunctionLayer:
                     pre.append(f'    auto* {t} = {c["name"]}({e});')
                     casted.append(t)
                     pre.append(f'    if ({t} == nullptr)\n' + no_value('@NONE@'))
-                    post.insert(0, f'    std::free({t});')
+                    post.insert(0, f'    {RELEASE}({t});')
                     e = t
                 # a step reading this argument answers no value after freeing the earlier casts
                 held = casted[:len(casted) - len(chain)] if e is not None else casted
                 for i in range(start, len(pre)):
                     if held:
-                        frees = ''.join(f'        std::free({c});\n' for c in reversed(held))
+                        frees = ''.join(f'        {RELEASE}({c});\n' for c in reversed(held))
                         pre[i] = pre[i].replace('        return @NONE@;', frees + '        return @NONE@;')
             if e is None:
                 return f'composition operand {p["name"]}'
@@ -1343,19 +1364,20 @@ class AggregateLayer:
             if not ctype.endswith('*'):
                 return None
             if sql in self.m.image:
-                decode = f'{at} = MeosRuntime::laid({src});'
+                # the binding's own copy of the image
+                decode, release = f'{at} = MeosRuntime::laid({src});', 'std::free'
             elif kind != 'bytes':
-                # carried as the codec's string, decoded for the call
+                # carried as the codec's string, decoded for the call into a value MEOS returns
                 self.t.fn(dec)
-                decode = f'{at} = {dec}(MeosRuntime::text({src}).c_str());'
+                decode, release = f'{at} = {dec}(MeosRuntime::text({src}).c_str());', RELEASE
             else:
                 return None
-            return (f'void* a{k};', decode + skip, f'static_cast<{base}*>({at})', f'std::free({at});', 'VARSIZED')
+            return (f'void* a{k};', decode + skip, f'static_cast<{base}*>({at})', f'{release}({at});', 'VARSIZED')
         if sql == 'text':
             if ctype in ('text*', 'const text*'):
                 self.t.fn('cstring_to_text')
                 return (f'text* a{k};', f'{at} = cstring_to_text(MeosRuntime::text({src}).c_str());', at,
-                        f'std::free({at});', 'VARSIZED')
+                        f'{RELEASE}({at});', 'VARSIZED')
             if ctype == 'const char*':
                 return (f'char* a{k};', f'{at} = strdup(MeosRuntime::text({src}).c_str());', at, f'std::free({at});',
                         'VARSIZED')
@@ -1376,7 +1398,7 @@ class AggregateLayer:
             reader = self.t.fn(enc['decoders']['text'])['name']
             aux = ''.join(f', {literal(x)}' for x in (enc.get('decoderAux') or {}).get('text') or [])
             return (f'{base}* a{k};', f'{at} = {reader}(MeosRuntime::text({src}).c_str(){aux});' + skip, at,
-                    f'std::free({at});', 'VARSIZED')
+                    f'{RELEASE}({at});', 'VARSIZED')
         return None
 
     def entry(self, a):
@@ -1495,13 +1517,14 @@ class AggregateLayer:
     def release(self, stc, ff, keeps):
         """The statement releasing a state `s` of the C type stc without its result: the free of its type, else
         the free of the one block of memory a value of a type with a copy is, else as its final releases it, a
-        final consuming its state"""
+        final consuming its state; a state and the answer of a final are values MEOS returns, freed with
+        meos_free"""
         free = self.method(stc, 'free')
         if free:
             return f'{free}(static_cast<{stc}>(s))'
         if ff and not keeps and not self.method(stc, 'copy'):
-            return f'std::free({ff["name"]}(static_cast<{c_spelling(ff["params"][0]["canonical"])}>(s)))'
-        return 'std::free(s)'
+            return f'{RELEASE}({ff["name"]}(static_cast<{c_spelling(ff["params"][0]["canonical"])}>(s)))'
+        return f'{RELEASE}(s)'
 
     def build(self, functions):
         """Every entry of the catalog's `aggregates` section, one overload per name and argument types, as
@@ -1622,6 +1645,12 @@ def formatted(path, text):
 BINDING = 'MobilityNebula'
 
 
+def released(f):
+    """The function freeing the result of f: the release the catalog states for it, #RELEASE where it states
+    none"""
+    return f.get('release') or RELEASE
+
+
 def binding_sources():
     """The two files of the version pair of this binding under its own name, beside meosVersion and
     meosFullVersion of the catalog, as MobilityDuck's binding_version writes mobilityduckVersion:
@@ -1630,11 +1659,12 @@ def binding_sources():
     ``<BINDING>Kernels.cpp``, their kernels and registration, which answer ``MobilityNebula`` and
     the ``MOBILITYNEBULA_VERSION`` the plugin's CMake states, then the string of
     meos_full_version. tools/codegen/templates holds their source, the name written @BINDING@,
-    @BINDING_UPPER@, @bindingCamel@, @Bindinglower@ and @bindinglower@."""
+    @BINDING_UPPER@, @bindingCamel@, @Bindinglower@ and @bindinglower@, and the function freeing what
+    meos_full_version answers @release@ (#RELEASE)."""
     lower = BINDING.lower()
     names = {'@BINDING_UPPER@': BINDING.upper(), '@BINDING@': BINDING,
              '@bindingCamel@': BINDING[0].lower() + BINDING[1:],
-             '@Bindinglower@': lower.capitalize(), '@bindinglower@': lower}
+             '@Bindinglower@': lower.capitalize(), '@bindinglower@': lower, '@release@': RELEASE}
     sources = {}
     for name, template in ((f'{BINDING}Functions.cpp', 'binding_functions.cpp.tmpl'),
                            (f'{BINDING}Kernels.cpp', 'binding_kernels.cpp.tmpl')):

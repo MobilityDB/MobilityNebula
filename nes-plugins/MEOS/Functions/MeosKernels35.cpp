@@ -1942,7 +1942,7 @@ int8_t* Meos_quadbin_as_wkb_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -1964,7 +1964,7 @@ int8_t* Meos_quadbin_as_wkb_0_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -1979,7 +1979,7 @@ int8_t* Meos_quadbin_from_hexwkb_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -1998,7 +1998,7 @@ int8_t* Meos_quadbin_from_wkb_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -2013,7 +2013,7 @@ int8_t* Meos_quadbin_in_1(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -2027,7 +2027,7 @@ int8_t* Meos_bigint_to_quadbin_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -2249,7 +2249,7 @@ int8_t* Meos_quadbin_tile_to_cell_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* 
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -2298,7 +2298,7 @@ int8_t* Meos_quadbin_cell_to_parent_0(int8_t* a0, int8_t* a1, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -2318,7 +2318,7 @@ int8_t* Meos_quadbin_cell_sibling_0(int8_t* a0, int8_t* a1, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -2337,7 +2337,7 @@ int8_t* Meos_geo_to_quadbin_cell_0(int8_t* a0, int8_t* a1, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -2782,7 +2782,7 @@ int8_t* Meos_quadbinset_end_value_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -2801,7 +2801,7 @@ int8_t* Meos_quadbinset_start_value_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -2826,7 +2826,7 @@ int8_t* Meos_quadbinset_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -3188,7 +3188,7 @@ int8_t* Meos_tquadbin_start_value_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -3207,7 +3207,7 @@ int8_t* Meos_tquadbin_end_value_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -3226,7 +3226,7 @@ int8_t* Meos_tquadbin_value_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -3251,7 +3251,7 @@ int8_t* Meos_tquadbin_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -3277,7 +3277,7 @@ int8_t* Meos_tquadbin_value_at_timestamptz_0(int8_t* a0, int8_t* a1, int8_t* out
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -3909,7 +3909,7 @@ int8_t* Meos_raquet_as_wkb_1(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -3931,7 +3931,7 @@ int8_t* Meos_raquet_as_wkb_1_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -4122,7 +4122,7 @@ int8_t* Meos_raquet_quadbin_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = quadbin_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 
@@ -4222,7 +4222,7 @@ int8_t* Meos_raquet_pixels_0(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -4319,7 +4319,7 @@ int8_t* Meos_raster_as_gdal_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, in
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -4351,7 +4351,7 @@ int8_t* Meos_raster_as_tiff_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -4382,7 +4382,7 @@ int8_t* Meos_raster_as_png_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -4413,7 +4413,7 @@ int8_t* Meos_raster_as_jpeg_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -4489,7 +4489,7 @@ int8_t* Meos_raster_as_wkb_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -4511,7 +4511,7 @@ int8_t* Meos_raster_as_wkb_0_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -4955,7 +4955,7 @@ int8_t* Meos_raster_band_pixels_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 
@@ -4977,7 +4977,7 @@ int8_t* Meos_raster_band_pixels_0_1(int8_t* a0, int8_t* out)
         return MeosRuntime::absent();
     }
     auto* answer = MeosRuntime::bytes(r, length0);
-    std::free(r);
+    meos_free(r);
     return answer;
 }
 

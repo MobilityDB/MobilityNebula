@@ -104,7 +104,7 @@ int8_t* Meos_always_ge_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = always_ge_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("always_ge_ttext_text");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -241,7 +241,7 @@ int8_t* Meos_always_gt_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = always_gt_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("always_gt_text_ttext");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -314,7 +314,7 @@ int8_t* Meos_always_gt_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = always_gt_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("always_gt_ttext_text");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -451,7 +451,7 @@ int8_t* Meos_always_le_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = always_le_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("always_le_text_ttext");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -524,7 +524,7 @@ int8_t* Meos_always_le_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = always_le_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("always_le_ttext_text");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -661,7 +661,7 @@ int8_t* Meos_always_lt_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = always_lt_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("always_lt_text_ttext");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -734,7 +734,7 @@ int8_t* Meos_always_lt_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = always_lt_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("always_lt_ttext_text");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -922,7 +922,7 @@ int8_t* Meos_always_ne_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = always_ne_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("always_ne_text_ttext");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -995,7 +995,7 @@ int8_t* Meos_always_ne_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = always_ne_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("always_ne_ttext_text");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -1620,7 +1620,7 @@ int8_t* Meos_ever_eq_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ever_eq_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("ever_eq_text_ttext");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -1693,7 +1693,7 @@ int8_t* Meos_ever_eq_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = ever_eq_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("ever_eq_ttext_text");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -1830,7 +1830,7 @@ int8_t* Meos_ever_ge_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ever_ge_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("ever_ge_text_ttext");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -1903,7 +1903,7 @@ int8_t* Meos_ever_ge_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = ever_ge_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("ever_ge_ttext_text");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2040,7 +2040,7 @@ int8_t* Meos_ever_gt_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ever_gt_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("ever_gt_text_ttext");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2113,7 +2113,7 @@ int8_t* Meos_ever_gt_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = ever_gt_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("ever_gt_ttext_text");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2250,7 +2250,7 @@ int8_t* Meos_ever_le_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ever_le_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("ever_le_text_ttext");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2323,7 +2323,7 @@ int8_t* Meos_ever_le_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = ever_le_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("ever_le_ttext_text");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2460,7 +2460,7 @@ int8_t* Meos_ever_lt_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ever_lt_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("ever_lt_text_ttext");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2533,7 +2533,7 @@ int8_t* Meos_ever_lt_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = ever_lt_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("ever_lt_ttext_text");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2721,7 +2721,7 @@ int8_t* Meos_ever_ne_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = ever_ne_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("ever_ne_text_ttext");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -2794,7 +2794,7 @@ int8_t* Meos_ever_ne_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = ever_ne_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("ever_ne_ttext_text");
     return MeosRuntime::number<bool>(out, r == 1);
 }
@@ -3843,7 +3843,7 @@ int8_t* Meos_teq_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = teq_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("teq_text_ttext");
     if (r == nullptr)
     {
@@ -3903,7 +3903,7 @@ int8_t* Meos_teq_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = teq_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("teq_ttext_text");
     if (r == nullptr)
     {
@@ -4078,7 +4078,7 @@ int8_t* Meos_tge_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = tge_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("tge_text_ttext");
     if (r == nullptr)
     {
@@ -4157,7 +4157,7 @@ int8_t* Meos_tge_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = tge_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tge_ttext_text");
     if (r == nullptr)
     {
@@ -4332,7 +4332,7 @@ int8_t* Meos_tgt_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = tgt_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("tgt_text_ttext");
     if (r == nullptr)
     {
@@ -4411,7 +4411,7 @@ int8_t* Meos_tgt_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = tgt_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tgt_ttext_text");
     if (r == nullptr)
     {
@@ -4586,7 +4586,7 @@ int8_t* Meos_tle_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = tle_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("tle_text_ttext");
     if (r == nullptr)
     {
@@ -4665,7 +4665,7 @@ int8_t* Meos_tle_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = tle_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tle_ttext_text");
     if (r == nullptr)
     {
@@ -4840,7 +4840,7 @@ int8_t* Meos_tlt_text_ttext_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = tlt_text_ttext(t0, static_cast<Temporal*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("tlt_text_ttext");
     if (r == nullptr)
     {
@@ -4919,7 +4919,7 @@ int8_t* Meos_tlt_ttext_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = tlt_ttext_text(static_cast<Temporal*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("tlt_ttext_text");
     if (r == nullptr)
     {

@@ -3949,7 +3949,7 @@ int8_t* Meos_ttext_end_value_0(int8_t* a0, int8_t* out)
     }
     size_t size = 0;
     char* w = text_out(r, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 
@@ -3971,7 +3971,7 @@ int8_t* Meos_ttext_max_value_0(int8_t* a0, int8_t* out)
     }
     size_t size = 0;
     char* w = text_out(r, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 
@@ -3993,7 +3993,7 @@ int8_t* Meos_ttext_min_value_0(int8_t* a0, int8_t* out)
     }
     size_t size = 0;
     char* w = text_out(r, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 
@@ -4015,7 +4015,7 @@ int8_t* Meos_ttext_start_value_0(int8_t* a0, int8_t* out)
     }
     size_t size = 0;
     char* w = text_out(r, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 
@@ -4037,7 +4037,7 @@ int8_t* Meos_ttext_value_0(int8_t* a0, int8_t* out)
     }
     size_t size = 0;
     char* w = text_out(r, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 
@@ -4066,7 +4066,7 @@ int8_t* Meos_ttext_value_at_timestamptz_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     size_t size = 0;
     char* w = text_out(r, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 
@@ -4094,7 +4094,7 @@ int8_t* Meos_ttext_value_n_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     size_t size = 0;
     char* w = text_out(r, &size);
-    std::free(r);
+    meos_free(r);
     return MeosRuntime::string(w);
 }
 

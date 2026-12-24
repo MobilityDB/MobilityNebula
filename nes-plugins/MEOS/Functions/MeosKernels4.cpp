@@ -531,7 +531,7 @@ int8_t* Meos_left_set_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = left_set_text(static_cast<Set*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("left_set_text");
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
@@ -1012,7 +1012,7 @@ int8_t* Meos_left_text_set_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = left_text_set(t0, static_cast<Set*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("left_text_set");
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
@@ -1479,7 +1479,7 @@ int8_t* Meos_overleft_set_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = overleft_set_text(static_cast<Set*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("overleft_set_text");
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
@@ -1960,7 +1960,7 @@ int8_t* Meos_overleft_text_set_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = overleft_text_set(t0, static_cast<Set*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("overleft_text_set");
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
@@ -2259,7 +2259,7 @@ int8_t* Meos_overright_set_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = overright_set_text(static_cast<Set*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("overright_set_text");
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
@@ -2740,7 +2740,7 @@ int8_t* Meos_overright_text_set_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = overright_text_set(t0, static_cast<Set*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("overright_text_set");
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
@@ -3039,7 +3039,7 @@ int8_t* Meos_right_set_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = right_set_text(static_cast<Set*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("right_set_text");
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
@@ -3520,7 +3520,7 @@ int8_t* Meos_right_text_set_0(int8_t* a0, int8_t* a1, int8_t* out)
     }
     meos_errno_reset();
     auto r = right_text_set(t0, static_cast<Set*>(v1.get()));
-    std::free(t0);
+    meos_free(t0);
     MeosRuntime::raised("right_text_set");
     return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
@@ -4438,7 +4438,7 @@ int8_t* Meos_intersection_set_text_0(int8_t* a0, int8_t* a1, int8_t* out)
     text* t1 = cstring_to_text(s1.c_str());
     meos_errno_reset();
     auto r = intersection_set_text(static_cast<Set*>(v0.get()), t1);
-    std::free(t1);
+    meos_free(t1);
     MeosRuntime::raised("intersection_set_text");
     if (r == nullptr)
     {

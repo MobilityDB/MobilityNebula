@@ -66,8 +66,8 @@ inline const int8_t* contentOf(const int8_t* reference)
     return argument.content;
 }
 
-/// A MEOS value carried as its memory image, laid in memory malloc allocates, as MEOS allocates, which
-/// aligns it for any type; an empty value is no value
+/// A MEOS value carried as its memory image, laid in memory malloc allocates, which aligns it for any type,
+/// the binding's own block, freed with std::free; an empty value is no value
 class Value
 {
 public:
@@ -161,7 +161,7 @@ inline int8_t* image(void* value, const size_t size)
         return absent();
     }
     auto* answer = bytes(value, size);
-    std::free(value);
+    meos_free(value);
     return answer;
 }
 
@@ -173,7 +173,7 @@ inline int8_t* string(char* value)
         return absent();
     }
     auto* answer = bytes(value, std::strlen(value));
-    std::free(value);
+    meos_free(value);
     return answer;
 }
 
@@ -226,7 +226,7 @@ public:
         }
         for (void* value : read)
         {
-            std::free(value);
+            meos_free(value);
         }
     }
 
@@ -253,7 +253,7 @@ public:
 
     /// The C array of the values the reader makes of each element, a string, as MEOS takes an array of texts
     /// (text **, each made by the reader the catalog states for the element, text_in), as JMEOS's
-    /// MeosSqlRuntime#texts makes them; the values are freed with the array
+    /// MeosSqlRuntime#texts makes them; the values, which MEOS returns, are freed with meos_free with the array
     template <typename Reader>
     [[nodiscard]] void** texts(Reader reader)
     {
@@ -307,9 +307,9 @@ int8_t* array(void** values, const int count, Size size)
         carried.resize(at + sizeof(length) + length);
         std::memcpy(carried.data() + at, &length, sizeof(length));
         std::memcpy(carried.data() + at + sizeof(length), values[i], length);
-        std::free(values[i]);
+        meos_free(values[i]);
     }
-    std::free(values);
+    meos_free(values);
     return bytes(carried.data(), carried.size());
 }
 
@@ -333,7 +333,7 @@ inline int8_t* structs(void* values, const int count, const size_t size)
         std::memcpy(carried.data() + at, &length, sizeof(length));
         std::memcpy(carried.data() + at + sizeof(length), static_cast<const std::byte*>(values) + i * size, length);
     }
-    std::free(values);
+    meos_free(values);
     return bytes(carried.data(), carried.size());
 }
 
@@ -361,10 +361,10 @@ int8_t* texts(void** values, const int count, Writer write)
         {
             std::memcpy(carried.data() + at + sizeof(length), written, length);
         }
-        std::free(written);
-        std::free(values[i]);
+        meos_free(written);
+        meos_free(values[i]);
     }
-    std::free(values);
+    meos_free(values);
     return bytes(carried.data(), carried.size());
 }
 
@@ -393,9 +393,9 @@ int8_t* encoded(T* values, const int count, Encoder encode)
         {
             std::memcpy(carried.data() + at + sizeof(length), written, length);
         }
-        std::free(written);
+        meos_free(written);
     }
-    std::free(values);
+    meos_free(values);
     return bytes(carried.data(), carried.size());
 }
 

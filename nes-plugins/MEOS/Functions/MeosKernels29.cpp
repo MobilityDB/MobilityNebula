@@ -5579,7 +5579,7 @@ int8_t* Meos_h3index_in_0(int8_t* a0, int8_t* out)
     size_t size = 0;
     auto* w = h3index_as_wkb(r, 4, &size);
     auto* answer = MeosRuntime::bytes(w, size);
-    std::free(w);
+    meos_free(w);
     return answer;
 }
 

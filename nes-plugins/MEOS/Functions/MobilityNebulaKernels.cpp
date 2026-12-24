@@ -45,18 +45,10 @@ namespace
 /// The version of MobilityNebula, the MEOS line its plugin implements, as the plugin's CMake states it
 constexpr const char* mobilityNebulaVersion = "MobilityNebula " MOBILITYNEBULA_VERSION;
 
-/// A copy of a string the caller frees, as #MeosRuntime::string frees the string MEOS answers
-char* copied(const std::string& value)
-{
-    auto* copy = static_cast<char*>(std::malloc(value.size() + 1));
-    std::memcpy(copy, value.c_str(), value.size() + 1);
-    return copy;
-}
-
 int8_t* Mobilitynebula_version_0(int8_t* out)
 {
     static_cast<void>(out);
-    return MeosRuntime::string(copied(mobilityNebulaVersion));
+    return MeosRuntime::bytes(mobilityNebulaVersion, std::strlen(mobilityNebulaVersion));
 }
 
 int8_t* Mobilitynebula_full_version_0(int8_t* out)
@@ -68,8 +60,8 @@ int8_t* Mobilitynebula_full_version_0(int8_t* out)
     auto* meos = meos_full_version(&length0);
     MeosRuntime::raised("meos_full_version");
     std::string full = std::string{mobilityNebulaVersion} + ", " + std::string{meos};
-    std::free(meos);
-    return MeosRuntime::string(copied(full));
+    meos_free(meos);
+    return MeosRuntime::bytes(full.data(), full.size());
 }
 
 void describe(PluginDescriptor& descriptor)

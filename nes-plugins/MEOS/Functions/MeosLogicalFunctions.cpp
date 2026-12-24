@@ -3230,7 +3230,9 @@ constexpr std::array<std::string_view, 2> arguments96_4{"TCBUFFER", "INT32"};
 constexpr std::array<std::string_view, 1> arguments96_5{"TCBUFFER"};
 constexpr std::array<std::string_view, 2> arguments96_6{"CBUFFER", "INT32"};
 constexpr std::array<std::string_view, 1> arguments96_7{"CBUFFER"};
-constexpr std::array<MeosOverload, 8> overloads96{
+constexpr std::array<std::string_view, 2> arguments96_8{"CBUFFER_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments96_9{"CBUFFER_ARRAY"};
+constexpr std::array<MeosOverload, 10> overloads96{
     MeosOverload{arguments96_0, "CBUFFERSET", "Meos_set_round_0", false},
     MeosOverload{arguments96_1, "CBUFFERSET", "Meos_set_round_0_1", false},
     MeosOverload{arguments96_2, "TCBUFFER_ARRAY", "Meos_temparr_round_0", false},
@@ -3238,7 +3240,9 @@ constexpr std::array<MeosOverload, 8> overloads96{
     MeosOverload{arguments96_4, "TCBUFFER", "Meos_temporal_round_0", false},
     MeosOverload{arguments96_5, "TCBUFFER", "Meos_temporal_round_0_1", false},
     MeosOverload{arguments96_6, "CBUFFER", "Meos_cbuffer_round_0", false},
-    MeosOverload{arguments96_7, "CBUFFER", "Meos_cbuffer_round_0_1", false}};
+    MeosOverload{arguments96_7, "CBUFFER", "Meos_cbuffer_round_0_1", false},
+    MeosOverload{arguments96_8, "CBUFFER_ARRAY", "Meos_cbufferarr_round_0", false},
+    MeosOverload{arguments96_9, "CBUFFER_ARRAY", "Meos_cbufferarr_round_0_1", false}};
 constexpr std::array<std::string_view, 2> arguments97_0{"CBUFFER", "CBUFFER"};
 constexpr std::array<MeosOverload, 1> overloads97{MeosOverload{arguments97_0, "BOOLEAN", "Meos_touches_cbuffer_cbuffer_0", true}};
 constexpr std::array<std::string_view, 2> arguments98_0{"CBUFFERSET", "INT32"};
@@ -9250,7 +9254,9 @@ constexpr std::array<std::string_view, 2> arguments541_4{"TPOSE", "INT32"};
 constexpr std::array<std::string_view, 1> arguments541_5{"TPOSE"};
 constexpr std::array<std::string_view, 2> arguments541_6{"POSE", "INT32"};
 constexpr std::array<std::string_view, 1> arguments541_7{"POSE"};
-constexpr std::array<MeosOverload, 8> overloads541{
+constexpr std::array<std::string_view, 2> arguments541_8{"POSE_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments541_9{"POSE_ARRAY"};
+constexpr std::array<MeosOverload, 10> overloads541{
     MeosOverload{arguments541_0, "POSESET", "Meos_set_round_4", false},
     MeosOverload{arguments541_1, "POSESET", "Meos_set_round_4_1", false},
     MeosOverload{arguments541_2, "TPOSE_ARRAY", "Meos_temparr_round_6", false},
@@ -9258,7 +9264,9 @@ constexpr std::array<MeosOverload, 8> overloads541{
     MeosOverload{arguments541_4, "TPOSE", "Meos_temporal_round_6", false},
     MeosOverload{arguments541_5, "TPOSE", "Meos_temporal_round_6_1", false},
     MeosOverload{arguments541_6, "POSE", "Meos_pose_round_0", false},
-    MeosOverload{arguments541_7, "POSE", "Meos_pose_round_0_1", false}};
+    MeosOverload{arguments541_7, "POSE", "Meos_pose_round_0_1", false},
+    MeosOverload{arguments541_8, "POSE_ARRAY", "Meos_posearr_round_0", false},
+    MeosOverload{arguments541_9, "POSE_ARRAY", "Meos_posearr_round_0_1", false}};
 constexpr std::array<std::string_view, 2> arguments542_0{"POSESET", "INT32"};
 constexpr std::array<std::string_view, 2> arguments542_1{"TPOSE", "INT32"};
 constexpr std::array<std::string_view, 2> arguments542_2{"POSE", "INT32"};

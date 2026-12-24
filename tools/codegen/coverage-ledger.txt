@@ -7036,6 +7036,8 @@ out parameters	tdisjoint_tgeoarr_tgeoarr tDisjointPairs(tgeometry[], tgeometry[]
 out parameters	tdisjoint_tgeoarr_tgeoarr tDisjointPairs(tgeompoint[], tgeompoint[])
 generated	tdisjoint_trgeometry_geo tDisjoint(trgeometry, geometry)
 generated	tdisjoint_trgeometry_trgeometry tDisjoint(trgeometry, trgeometry)
+generated	tdistance_tbigint_bigint tDistance(bigint, tbigint)
+generated	tdistance_tbigint_bigint tDistance(tbigint, bigint)
 generated	tdistance_tcbuffer_cbuffer tDistance(cbuffer, tcbuffer)
 generated	tdistance_tcbuffer_cbuffer tDistance(tcbuffer, cbuffer)
 generated	tdistance_tcbuffer_geo tDistance(geometry, tcbuffer)

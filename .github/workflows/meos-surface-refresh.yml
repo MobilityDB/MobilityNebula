@@ -51,7 +51,6 @@ jobs:
         uses: MobilityDB/MEOS-API/.github/actions/refresh-binding@master
         with:
           token: ${{ secrets.MEOS_AUTOBUMP_TOKEN || secrets.GITHUB_TOKEN }}
-          branch: tooling/refresh-meos-plugin
           base: main
           title: Advance the MEOS commit and regenerate the MEOS plugin
           body: |

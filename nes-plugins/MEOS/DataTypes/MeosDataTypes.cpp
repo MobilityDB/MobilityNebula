@@ -45,6 +45,7 @@ extern "C" {
 #include <DataTypes/ExtensionType.hpp>
 #include <ErrorHandling.hpp>
 #include <MEOSWrapper.hpp>
+#include <MeosKernelRuntime.hpp>
 #include <MeosRegistration.hpp>
 
 namespace
@@ -144,7 +145,9 @@ std::vector<std::byte> image(const void* value, const size_t size)
 /// The text of the array the bytes carry (its number of elements, then each element after its length) in the form
 /// PostgreSQL's array_out writes a one-dimensional array: the texts element writes, in braces, separated by commas,
 /// a text quoted where it is empty, is NULL or holds a brace, a comma, a double quote, a backslash or white space,
-/// each double quote and backslash in it escaped by a backslash. No bytes are no value, written as the empty text.
+/// each double quote and backslash in it escaped by a backslash; a NULL element, whose length is NULL_ELEMENT, is
+/// written NULL, and the elements of a two-dimensional array, whose number of rows follows them, are written row by
+/// row, each row in braces of its own. No bytes are no value, written as the empty text.
 std::string arrayToText(std::span<const std::byte> bytes, std::string (*element)(std::span<const std::byte>))
 {
     if (bytes.empty())
@@ -154,35 +157,61 @@ std::string arrayToText(std::span<const std::byte> bytes, std::string (*element)
     uint32_t count = 0;
     std::memcpy(&count, bytes.data(), sizeof(count));
     size_t at = sizeof(count);
-    std::string text{"{"};
+    std::vector<std::string> texts;
+    texts.reserve(count);
     for (uint32_t i = 0; i < count; ++i)
     {
         uint32_t size = 0;
         std::memcpy(&size, bytes.data() + at, sizeof(size));
         at += sizeof(size);
+        if (size == NES::MeosRuntime::NULL_ELEMENT)
+        {
+            texts.emplace_back("NULL");
+            continue;
+        }
         const auto written = element(bytes.subspan(at, size));
         at += size;
-        if (i > 0)
-        {
-            text += ',';
-        }
         const bool quoted = written.empty() or strcasecmp(written.c_str(), "NULL") == 0
             or written.find_first_of("{},\"\\ \t\n\r\v\f") != std::string::npos;
         if (not quoted)
         {
-            text += written;
+            texts.push_back(written);
             continue;
         }
-        text += '"';
+        std::string escaped{'"'};
         for (const char c : written)
         {
             if (c == '"' or c == '\\')
             {
-                text += '\\';
+                escaped += '\\';
             }
-            text += c;
+            escaped += c;
         }
-        text += '"';
+        escaped += '"';
+        texts.push_back(escaped);
+    }
+    uint32_t rows = 0;
+    if (at < bytes.size())
+    {
+        std::memcpy(&rows, bytes.data() + at, sizeof(rows));
+    }
+    const size_t columns = rows == 0 ? 0 : count / rows;
+    std::string text{"{"};
+    for (size_t i = 0; i < texts.size(); ++i)
+    {
+        if (i > 0)
+        {
+            text += ',';
+        }
+        if (rows > 0 and i % columns == 0)
+        {
+            text += '{';
+        }
+        text += texts[i];
+        if (rows > 0 and (i + 1) % columns == 0)
+        {
+            text += '}';
+        }
     }
     text += '}';
     return text;
@@ -191,8 +220,11 @@ std::string arrayToText(std::span<const std::byte> bytes, std::string (*element)
 /// The bytes of the array of `type` the text states in the form PostgreSQL's array_in reads a one-dimensional
 /// array (braces around elements separated by commas, an element quoted in double quotes or not, a backslash
 /// escaping the character after it, the white space around an unquoted element dropped), each element read by
-/// element; an array of MEOS values holds no NULL.
-std::vector<std::byte> arrayFromText(std::string_view text, std::string_view type, std::vector<std::byte> (*element)(std::string_view))
+/// element. An array of a SQL scalar (`scalar`) may hold NULL, carried as the length NULL_ELEMENT and no bytes, and
+/// have two dimensions, its rows in braces of their own and as long as one another, their number following the
+/// elements; an array of MEOS values has neither.
+std::vector<std::byte>
+arrayFromText(std::string_view text, std::string_view type, std::vector<std::byte> (*element)(std::string_view), const bool scalar = false)
 {
     const auto space = [](const char c) { return c == ' ' or c == '\t' or c == '\n' or c == '\r' or c == '\v' or c == '\f'; };
     size_t at = 0;
@@ -203,85 +235,120 @@ std::vector<std::byte> arrayFromText(std::string_view text, std::string_view typ
             ++at;
         }
     };
-    skip();
-    if (at == text.size() or text[at] != '{')
-    {
-        cannotRead(type, text);
-    }
-    ++at;
-    std::vector<std::byte> carried(sizeof(uint32_t));
-    uint32_t count = 0;
-    skip();
-    bool closed = at < text.size() and text[at] == '}';
-    if (closed)
-    {
-        ++at;
-    }
-    while (not closed)
+    const auto open = [&]
     {
         skip();
-        std::string value;
-        if (at < text.size() and text[at] == '"')
-        {
-            ++at;
-            while (at < text.size() and text[at] != '"')
-            {
-                if (text[at] == '\\')
-                {
-                    ++at;
-                }
-                if (at < text.size())
-                {
-                    value += text[at++];
-                }
-            }
-            if (at == text.size())
-            {
-                cannotRead(type, text);
-            }
-            ++at;
-            skip();
-        }
-        else
-        {
-            size_t kept = 0;
-            while (at < text.size() and text[at] != ',' and text[at] != '}')
-            {
-                if (text[at] == '{' or text[at] == '"')
-                {
-                    cannotRead(type, text);
-                }
-                if (text[at] == '\\' and at + 1 < text.size())
-                {
-                    ++at;
-                    value += text[at++];
-                    kept = value.size();
-                    continue;
-                }
-                value += text[at++];
-                if (not space(value.back()))
-                {
-                    kept = value.size();
-                }
-            }
-            value.resize(kept);
-            if (value.empty() or strcasecmp(value.c_str(), "NULL") == 0)
-            {
-                cannotRead(type, text);
-            }
-        }
-        if (at == text.size() or (text[at] != ',' and text[at] != '}'))
+        if (at == text.size() or text[at] != '{')
         {
             cannotRead(type, text);
         }
-        closed = text[at++] == '}';
-        const auto bytes = element(value);
-        const auto size = static_cast<uint32_t>(bytes.size());
-        const auto from = carried.size();
-        carried.resize(from + sizeof(size) + size);
-        std::memcpy(carried.data() + from, &size, sizeof(size));
-        std::memcpy(carried.data() + from + sizeof(size), bytes.data(), size);
-        ++count;
+        ++at;
+    };
+    std::vector<std::byte> carried(sizeof(uint32_t));
+    uint32_t count = 0;
+    // The elements up to the brace closing them
+    const auto elements = [&]
+    {
+        skip();
+        bool closed = at < text.size() and text[at] == '}';
+        if (closed)
+        {
+            ++at;
+        }
+        while (not closed)
+        {
+            skip();
+            std::string value;
+            bool null = false;
+            if (at < text.size() and text[at] == '"')
+            {
+                ++at;
+                while (at < text.size() and text[at] != '"')
+                {
+                    if (text[at] == '\\')
+                    {
+                        ++at;
+                    }
+                    if (at < text.size())
+                    {
+                        value += text[at++];
+                    }
+                }
+                if (at == text.size())
+                {
+                    cannotRead(type, text);
+                }
+                ++at;
+                skip();
+            }
+            else
+            {
+                size_t kept = 0;
+                while (at < text.size() and text[at] != ',' and text[at] != '}')
+                {
+                    if (text[at] == '{' or text[at] == '"')
+                    {
+                        cannotRead(type, text);
+                    }
+                    if (text[at] == '\\' and at + 1 < text.size())
+                    {
+                        ++at;
+                        value += text[at++];
+                        kept = value.size();
+                        continue;
+                    }
+                    value += text[at++];
+                    if (not space(value.back()))
+                    {
+                        kept = value.size();
+                    }
+                }
+                value.resize(kept);
+                null = strcasecmp(value.c_str(), "NULL") == 0;
+                if (value.empty() or (null and not scalar))
+                {
+                    cannotRead(type, text);
+                }
+            }
+            if (at == text.size() or (text[at] != ',' and text[at] != '}'))
+            {
+                cannotRead(type, text);
+            }
+            closed = text[at++] == '}';
+            const auto bytes = null ? std::vector<std::byte>{} : element(value);
+            const auto size = null ? NES::MeosRuntime::NULL_ELEMENT : static_cast<uint32_t>(bytes.size());
+            const auto from = carried.size();
+            carried.resize(from + sizeof(size) + bytes.size());
+            std::memcpy(carried.data() + from, &size, sizeof(size));
+            std::memcpy(carried.data() + from + sizeof(size), bytes.data(), bytes.size());
+            ++count;
+        }
+    };
+    open();
+    skip();
+    uint32_t rows = 0;
+    if (scalar and at < text.size() and text[at] == '{')
+    {
+        uint32_t columns = 0;
+        bool closed = false;
+        while (not closed)
+        {
+            const auto before = count;
+            open();
+            elements();
+            columns = rows == 0 ? count : columns;
+            skip();
+            if (count == before or count - before != columns or at == text.size() or (text[at] != ',' and text[at] != '}'))
+            {
+                cannotRead(type, text);
+            }
+            closed = text[at++] == '}';
+            ++rows;
+        }
+    }
+    else
+    {
+        elements();
     }
     skip();
     if (at != text.size())
@@ -289,6 +356,12 @@ std::vector<std::byte> arrayFromText(std::string_view text, std::string_view typ
         cannotRead(type, text);
     }
     std::memcpy(carried.data(), &count, sizeof(count));
+    if (rows > 0)
+    {
+        const auto from = carried.size();
+        carried.resize(from + sizeof(rows));
+        std::memcpy(carried.data() + from, &rows, sizeof(rows));
+    }
     return carried;
 }
 
@@ -3459,7 +3532,7 @@ std::string BigintArrayToText(std::span<const std::byte> bytes)
 
 std::vector<std::byte> BigintArrayFromText(std::string_view text)
 {
-    return arrayFromText(text, "bigint[]", BigintElementFromText);
+    return arrayFromText(text, "bigint[]", BigintElementFromText, true);
 }
 
 constexpr ExtensionType BigintArrayType{.name = "BIGINT_ARRAY", .fromText = BigintArrayFromText};
@@ -3495,7 +3568,7 @@ std::string BooleanArrayToText(std::span<const std::byte> bytes)
 
 std::vector<std::byte> BooleanArrayFromText(std::string_view text)
 {
-    return arrayFromText(text, "boolean[]", BooleanElementFromText);
+    return arrayFromText(text, "boolean[]", BooleanElementFromText, true);
 }
 
 constexpr ExtensionType BooleanArrayType{.name = "BOOLEAN_ARRAY", .fromText = BooleanArrayFromText};
@@ -3531,7 +3604,7 @@ std::string DateArrayToText(std::span<const std::byte> bytes)
 
 std::vector<std::byte> DateArrayFromText(std::string_view text)
 {
-    return arrayFromText(text, "date[]", DateElementFromText);
+    return arrayFromText(text, "date[]", DateElementFromText, true);
 }
 
 constexpr ExtensionType DateArrayType{.name = "DATE_ARRAY", .fromText = DateArrayFromText};
@@ -3567,7 +3640,7 @@ std::string DoublePrecisionArrayToText(std::span<const std::byte> bytes)
 
 std::vector<std::byte> DoublePrecisionArrayFromText(std::string_view text)
 {
-    return arrayFromText(text, "double precision[]", DoublePrecisionElementFromText);
+    return arrayFromText(text, "double precision[]", DoublePrecisionElementFromText, true);
 }
 
 constexpr ExtensionType DoublePrecisionArrayType{.name = "DOUBLE_PRECISION_ARRAY", .fromText = DoublePrecisionArrayFromText};
@@ -3603,7 +3676,7 @@ std::string FloatArrayToText(std::span<const std::byte> bytes)
 
 std::vector<std::byte> FloatArrayFromText(std::string_view text)
 {
-    return arrayFromText(text, "float[]", FloatElementFromText);
+    return arrayFromText(text, "float[]", FloatElementFromText, true);
 }
 
 constexpr ExtensionType FloatArrayType{.name = "FLOAT_ARRAY", .fromText = FloatArrayFromText};
@@ -3639,7 +3712,7 @@ std::string IntegerArrayToText(std::span<const std::byte> bytes)
 
 std::vector<std::byte> IntegerArrayFromText(std::string_view text)
 {
-    return arrayFromText(text, "integer[]", IntegerElementFromText);
+    return arrayFromText(text, "integer[]", IntegerElementFromText, true);
 }
 
 constexpr ExtensionType IntegerArrayType{.name = "INTEGER_ARRAY", .fromText = IntegerArrayFromText};
@@ -3662,7 +3735,7 @@ std::string TextArrayToText(std::span<const std::byte> bytes)
 
 std::vector<std::byte> TextArrayFromText(std::string_view text)
 {
-    return arrayFromText(text, "text[]", TextElementFromText);
+    return arrayFromText(text, "text[]", TextElementFromText, true);
 }
 
 constexpr ExtensionType TextArrayType{.name = "TEXT_ARRAY", .fromText = TextArrayFromText};
@@ -3698,7 +3771,7 @@ std::string TimestamptzArrayToText(std::span<const std::byte> bytes)
 
 std::vector<std::byte> TimestamptzArrayFromText(std::string_view text)
 {
-    return arrayFromText(text, "timestamptz[]", TimestamptzElementFromText);
+    return arrayFromText(text, "timestamptz[]", TimestamptzElementFromText, true);
 }
 
 constexpr ExtensionType TimestamptzArrayType{.name = "TIMESTAMPTZ_ARRAY", .fromText = TimestamptzArrayFromText};

@@ -20,6 +20,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <limits>
+#include <memory>
 #include <string>
 #include <vector>
 #include <ErrorHandling.hpp>
@@ -185,9 +186,13 @@ int8_t* number(int8_t* out, const T value)
     return none();
 }
 
+/// The length an array states for a NULL element, which carries no bytes
+constexpr uint32_t NULL_ELEMENT = std::numeric_limits<uint32_t>::max();
+
 /// An array of MEOS values, as MobilityFlink's ARRAY of a value class carries it: the number of elements, then
 /// each element's memory image after its length. Each element is laid in memory malloc allocates, as a Value
-/// lays its value, and the C array of their addresses is the one MEOS takes beside its length.
+/// lays its value, and the C array of their addresses is the one MEOS takes beside its length. An array of a SQL
+/// scalar with a NULL element or of two dimensions, which a Grid reads, is an error here.
 class Array
 {
 public:
@@ -207,11 +212,19 @@ public:
             uint32_t size = 0;
             std::memcpy(&size, at, sizeof(size));
             at += sizeof(size);
+            if (size == NULL_ELEMENT)
+            {
+                refuse("The array must not contain NULL values");
+            }
             void* laid = std::malloc(size);
             std::memcpy(laid, at, size);
             at += size;
             elements.push_back(laid);
             sizes.push_back(size);
+        }
+        if (at != contentOf(reference) + length)
+        {
+            refuse("The array must have one dimension");
         }
     }
 
@@ -220,10 +233,7 @@ public:
 
     ~Array()
     {
-        for (void* element : elements)
-        {
-            std::free(element);
-        }
+        release();
         for (void* value : read)
         {
             meos_free(value);
@@ -281,11 +291,109 @@ public:
     }
 
 private:
+    void release()
+    {
+        for (void* element : elements)
+        {
+            std::free(element);
+        }
+        elements.clear();
+    }
+
+    /// Raises the error of an array the function does not take, the elements laid freed here, since the destructor
+    /// of an object whose constructor throws does not run
+    [[noreturn]] void refuse(const char* reason)
+    {
+        release();
+        throw ArithmeticalError("{}", reason);
+    }
+
     uint32_t length;
     std::vector<void*> elements;
     std::vector<uint32_t> sizes;
     std::vector<std::byte> laid;
     std::vector<void*> read;
+};
+
+/// An array of a SQL scalar of one or two dimensions, an array of one dimension being a single row, as MobilityDB's
+/// raster_block_extract reads the values and the flags of a block of pixels. The bytes are those an Array reads, the
+/// number of rows after the elements of a two-dimensional one.
+class Grid
+{
+public:
+    explicit Grid(const int8_t* reference) : length(lengthOf(reference))
+    {
+        if (length == 0)
+        {
+            return;
+        }
+        const int8_t* at = contentOf(reference);
+        const int8_t* end = at + length;
+        uint32_t count = 0;
+        std::memcpy(&count, at, sizeof(count));
+        at += sizeof(count);
+        if (count == 0)
+        {
+            throw ArithmeticalError("An array of values of a block has one or two dimensions, not 0");
+        }
+        elements.reserve(count);
+        sizes.reserve(count);
+        for (uint32_t i = 0; i < count; ++i)
+        {
+            uint32_t size = 0;
+            std::memcpy(&size, at, sizeof(size));
+            at += sizeof(size);
+            elements.push_back(at);
+            sizes.push_back(size);
+            at += size == NULL_ELEMENT ? 0 : size;
+        }
+        if (at != end)
+        {
+            std::memcpy(&height, at, sizeof(height));
+        }
+    }
+
+    /// An array carried in no bytes is no value
+    [[nodiscard]] bool empty() const { return length == 0; }
+
+    [[nodiscard]] int rows() const { return static_cast<int>(height); }
+
+    [[nodiscard]] int columns() const { return count() / rows(); }
+
+    [[nodiscard]] int count() const { return static_cast<int>(elements.size()); }
+
+    /// The elements row by row, each the size of the C value MEOS reads, a NULL one laid as zeros
+    [[nodiscard]] void* values(const size_t size)
+    {
+        laid.assign(elements.size() * size, std::byte{0});
+        for (size_t i = 0; i < elements.size(); ++i)
+        {
+            if (sizes[i] != NULL_ELEMENT)
+            {
+                std::memcpy(laid.data() + i * size, elements[i], std::min<size_t>(size, sizes[i]));
+            }
+        }
+        return laid.data();
+    }
+
+    /// The C array true for each NULL element
+    [[nodiscard]] const bool* nulls()
+    {
+        missing = std::make_unique<bool[]>(elements.size());
+        for (size_t i = 0; i < elements.size(); ++i)
+        {
+            missing[i] = sizes[i] == NULL_ELEMENT;
+        }
+        return missing.get();
+    }
+
+private:
+    uint32_t length;
+    uint32_t height = 1;
+    std::vector<const int8_t*> elements;
+    std::vector<uint32_t> sizes;
+    std::vector<std::byte> laid;
+    std::unique_ptr<bool[]> missing;
 };
 
 /// The answer of the array of count values MEOS allocated, each written as the memory image of its size, then

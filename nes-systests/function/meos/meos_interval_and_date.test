@@ -1,0 +1,75 @@
+# name: MEOS_IntervalAndDate
+# description: An interval and a date carried under their SQL names, each a field, a typed constant, an argument and an answer of a MEOS function, read and written as the text interval_in, interval_out, date_in and date_out read and write: an interval keeps its months, days and time apart. The answers are those of libmeos over the same values, in UTC: temporal_duration, tstzspan_duration, datespan_duration, distance_span_timestamptz, tstzspan_shift, temporal_shift_time, temporal_scale_time, temporal_tsample, temporal_tprecision, datespan_lower, datespan_upper, dateset_start_value, dateset_value_n (no second element answered NULL), before_date_span, distance_span_date and union_set_date; 2024-01-01 and 2024-01-03 are 1704067200000 and 1704240000000 ms. A text that states no date, and an element of an array that states no integer, is refused.
+# groups: [Function, MEOS]
+CREATE LOGICAL SOURCE vals(id UINT32, step INTERVAL, born DATE, temp VARSIZED, period VARSIZED, dspan VARSIZED, dates VARSIZED, origin UINT64, late UINT64);
+CREATE PHYSICAL SOURCE FOR vals TYPE File SET('|' AS INPUT_FORMATTER.FIELD_DELIMITER);
+ATTACH INLINE
+1|1 mon 2 days 03:04:05.5|2024-01-15|[1@2024-01-01 00:00:00+00, 3@2024-01-03 00:00:00+00]|[2024-01-01 00:00:00+00, 2024-01-02 06:00:00+00]|[2024-02-01, 2024-02-29]|{2024-02-29, 2024-03-15}|1704067200000|1704240000000
+2|12 hours|2024-02-29|[1@2024-01-01 00:00:00+00, 3@2024-01-03 00:00:00+00]|[2024-01-01 00:00:00+00, 2024-01-02 06:00:00+00]|[2024-02-01, 2024-02-29]|{2024-02-29}|1704067200000|1704240000000
+
+CREATE SINK carried(id UINT32, step INTERVAL, born DATE) TYPE File;
+SELECT id, step, born FROM vals INTO carried;
+----
+1,1 mon 2 days 03:04:05.5,2024-01-15
+2,12:00:00,2024-02-29
+
+CREATE SINK intervals(id UINT32, whole INTERVAL, period INTERVAL, width INTERVAL, apart INTERVAL) TYPE File;
+SELECT id, duration(tfloatFromText(temp), BOOLEAN(FALSE)) AS whole, duration(tstzspanFromText(period)) AS period,
+       duration(datespanFromText(dspan)) AS width, spanDistance(late, tstzspanFromText(period)) AS apart
+FROM vals INTO intervals;
+----
+1,2 days,1 day 06:00:00,29 days,18:00:00
+2,2 days,1 day 06:00:00,29 days,18:00:00
+
+CREATE SINK dates(id UINT32, low DATE, high DATE, first DATE, second DATE, before BOOLEAN, apart INT32) TYPE File;
+SELECT id, spanLower(datespanFromText(dspan)) AS low, spanUpper(datespanFromText(dspan)) AS high,
+       startValue(datesetFromText(dates)) AS first, valueN(datesetFromText(dates), INT32(2)) AS second,
+       spanBefore(born, datespanFromText(dspan)) AS before, spanDistance(born, datespanFromText(dspan)) AS apart
+FROM vals INTO dates;
+----
+1,2024-02-01,2024-03-01,2024-02-29,2024-03-15,true,17
+2,2024-02-01,2024-03-01,2024-02-29,NULL,false,0
+
+CREATE SINK moved(id UINT32) TYPE File;
+SELECT id FROM vals
+WHERE id == UINT32(1)
+  AND asText(shiftTime(tfloatFromText(temp), step), INT32(15)) == VARSIZED('[1@2024-02-03 03:04:05.5+00, 3@2024-02-05 03:04:05.5+00]')
+  AND asText(shift(tstzspanFromText(period), INTERVAL('1 day'))) == VARSIZED('[2024-01-02 00:00:00+00, 2024-01-03 06:00:00+00]')
+  AND asText(tsample(tfloatFromText(temp), INTERVAL('1 day'), origin, VARSIZED('discrete')), INT32(15)) == VARSIZED('{1@2024-01-01 00:00:00+00, 2@2024-01-02 00:00:00+00, 3@2024-01-03 00:00:00+00}')
+  AND asText(tprecision(tfloatFromText(temp), INTERVAL('1 day'), origin), INT32(15)) == VARSIZED('[1.5@2024-01-01 00:00:00+00, 2.5@2024-01-02 00:00:00+00, 3@2024-01-03 00:00:00+00]')
+  AND asText(setUnion(datesetFromText(dates), DATE('2024-01-15'))) == VARSIZED('{2024-01-15, 2024-02-29, 2024-03-15}')
+INTO moved;
+----
+1
+
+CREATE LOGICAL SOURCE halves(id UINT32, step INTERVAL, temp VARSIZED);
+CREATE PHYSICAL SOURCE FOR halves TYPE File SET('|' AS INPUT_FORMATTER.FIELD_DELIMITER);
+ATTACH INLINE
+2|12 hours|[1@2024-01-01 00:00:00+00, 3@2024-01-03 00:00:00+00]
+
+CREATE SINK scaled(id UINT32) TYPE File;
+SELECT id FROM halves
+WHERE asText(scaleTime(tfloatFromText(temp), step), INT32(15)) == VARSIZED('[1@2024-01-01 00:00:00+00, 3@2024-01-01 12:00:00+00]')
+INTO scaled;
+----
+2
+
+CREATE LOGICAL SOURCE no_day(id UINT32, born DATE);
+CREATE PHYSICAL SOURCE FOR no_day TYPE File SET('|' AS INPUT_FORMATTER.FIELD_DELIMITER);
+ATTACH INLINE
+1|2024-02-30
+
+CREATE SINK no_day_out(id UINT32, born DATE) TYPE File;
+SELECT id, born FROM no_day INTO no_day_out;
+----
+ERROR 4000 # cannot format source data
+
+CREATE LOGICAL SOURCE no_integer(id UINT32, ints INTEGER_ARRAY);
+CREATE PHYSICAL SOURCE FOR no_integer TYPE File SET('|' AS INPUT_FORMATTER.FIELD_DELIMITER);
+ATTACH INLINE
+1|{1,two}
+
+CREATE SINK no_integer_out(id UINT32, ints INTEGER_ARRAY) TYPE File;
+SELECT id, ints FROM no_integer INTO no_integer_out;
+----
+ERROR 4000 # cannot format source data

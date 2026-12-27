@@ -37,6 +37,7 @@ extern "C" {
 #include <meos_raster.h>
 #include <pg_float.h>
 #include <pg_int.h>
+#include <pg_interval.h>
 #include <meos_h3.h>
 #include <meos_s2cell.h>
 }
@@ -602,6 +603,43 @@ std::vector<std::byte> CbuffersetFromText(std::string_view text)
 
 constexpr ExtensionType CbuffersetType{.name = "CBUFFERSET", .fromText = CbuffersetFromText};
 
+/* date: C type DateADT, carried as its C value, read and written as its text string */
+std::string DateToText(std::span<const std::byte> bytes)
+{
+    if (bytes.empty())
+    {
+        return {};
+    }
+    MEOS::Meos::ensureMeosInitialized();
+    DateADT value{};
+    std::memcpy(&value, bytes.data(), std::min(bytes.size(), sizeof(value)));
+    [[maybe_unused]] size_t size = 0;
+    char* written = date_out(value, &size);
+    if (written == nullptr)
+    {
+        cannotWrite("date");
+    }
+    std::string text{written};
+    meos_free(written);
+    return text;
+}
+
+std::vector<std::byte> DateFromText(std::string_view text)
+{
+    MEOS::Meos::ensureMeosInitialized();
+    const std::string terminated{text};
+    meos_errno_reset();
+    const DateADT value = date_in(terminated.c_str());
+    if (meos_errno() != 0)
+    {
+        meos_errno_reset();
+        cannotRead("date", text);
+    }
+    return image(&value, sizeof(value));
+}
+
+constexpr ExtensionType DateType{.name = "DATE", .fromText = DateFromText};
+
 /* dateset: C type Set, carried as its memory image (set_copy / set_mem_size), read and written as the hex of its WKB */
 std::string DatesetToText(std::span<const std::byte> bytes)
 {
@@ -1033,6 +1071,44 @@ std::vector<std::byte> H3indexsetFromText(std::string_view text)
 }
 
 constexpr ExtensionType H3indexsetType{.name = "H3INDEXSET", .fromText = H3indexsetFromText};
+
+/* interval: C type Interval, carried as its memory image (interval_copy / 16 bytes), read and written as its text string */
+std::string IntervalToText(std::span<const std::byte> bytes)
+{
+    if (bytes.empty())
+    {
+        return {};
+    }
+    MEOS::Meos::ensureMeosInitialized();
+    auto* value = static_cast<Interval*>(
+        fromImage(bytes, [](const void* laid) -> void* { return interval_copy(static_cast<const Interval*>(laid)); }));
+    size_t size = 0;
+    auto* written = interval_out(value, &size);
+    meos_free(value);
+    if (written == nullptr)
+    {
+        cannotWrite("interval");
+    }
+    std::string text{written};
+    meos_free(written);
+    return text;
+}
+
+std::vector<std::byte> IntervalFromText(std::string_view text)
+{
+    MEOS::Meos::ensureMeosInitialized();
+    const std::string terminated{text};
+    auto value = interval_in(terminated.c_str(), -1);
+    if (value == nullptr)
+    {
+        cannotRead("interval", text);
+    }
+    auto carried = image(value, size_t{16});
+    meos_free(value);
+    return carried;
+}
+
+constexpr ExtensionType IntervalType{.name = "INTERVAL", .fromText = IntervalFromText};
 
 /* intset: C type Set, carried as its memory image (set_copy / set_mem_size), read and written as the hex of its WKB */
 std::string IntsetToText(std::span<const std::byte> bytes)
@@ -3504,6 +3580,7 @@ constexpr ExtensionType TtextArrayType{.name = "TTEXT_ARRAY", .fromText = TtextA
 /* bigint[]: an array of bigint, each element carried as its C value (int64_t), read and written by int64_in and int64_out */
 std::string BigintElementToText(std::span<const std::byte> bytes)
 {
+    MEOS::Meos::ensureMeosInitialized();
     int64_t value{};
     std::memcpy(&value, bytes.data(), std::min(bytes.size(), sizeof(value)));
     [[maybe_unused]] size_t size = 0;
@@ -3521,7 +3598,13 @@ std::vector<std::byte> BigintElementFromText(std::string_view text)
 {
     MEOS::Meos::ensureMeosInitialized();
     const std::string terminated{text};
-    int64_t value = int64_in(terminated.c_str());
+    meos_errno_reset();
+    const int64_t value = int64_in(terminated.c_str());
+    if (meos_errno() != 0)
+    {
+        meos_errno_reset();
+        cannotRead("bigint", text);
+    }
     return image(&value, sizeof(value));
 }
 
@@ -3540,6 +3623,7 @@ constexpr ExtensionType BigintArrayType{.name = "BIGINT_ARRAY", .fromText = Bigi
 /* boolean[]: an array of boolean, each element carried as its C value (bool), read and written by bool_in and bool_out */
 std::string BooleanElementToText(std::span<const std::byte> bytes)
 {
+    MEOS::Meos::ensureMeosInitialized();
     bool value{};
     std::memcpy(&value, bytes.data(), std::min(bytes.size(), sizeof(value)));
     [[maybe_unused]] size_t size = 0;
@@ -3557,7 +3641,13 @@ std::vector<std::byte> BooleanElementFromText(std::string_view text)
 {
     MEOS::Meos::ensureMeosInitialized();
     const std::string terminated{text};
-    bool value = bool_in(terminated.c_str());
+    meos_errno_reset();
+    const bool value = bool_in(terminated.c_str());
+    if (meos_errno() != 0)
+    {
+        meos_errno_reset();
+        cannotRead("boolean", text);
+    }
     return image(&value, sizeof(value));
 }
 
@@ -3576,6 +3666,7 @@ constexpr ExtensionType BooleanArrayType{.name = "BOOLEAN_ARRAY", .fromText = Bo
 /* date[]: an array of date, each element carried as its C value (DateADT), read and written by date_in and date_out */
 std::string DateElementToText(std::span<const std::byte> bytes)
 {
+    MEOS::Meos::ensureMeosInitialized();
     DateADT value{};
     std::memcpy(&value, bytes.data(), std::min(bytes.size(), sizeof(value)));
     [[maybe_unused]] size_t size = 0;
@@ -3593,7 +3684,13 @@ std::vector<std::byte> DateElementFromText(std::string_view text)
 {
     MEOS::Meos::ensureMeosInitialized();
     const std::string terminated{text};
-    DateADT value = date_in(terminated.c_str());
+    meos_errno_reset();
+    const DateADT value = date_in(terminated.c_str());
+    if (meos_errno() != 0)
+    {
+        meos_errno_reset();
+        cannotRead("date", text);
+    }
     return image(&value, sizeof(value));
 }
 
@@ -3612,6 +3709,7 @@ constexpr ExtensionType DateArrayType{.name = "DATE_ARRAY", .fromText = DateArra
 /* double precision[]: an array of double precision, each element carried as its C value (double), read and written by float8_in and float8_out */
 std::string DoublePrecisionElementToText(std::span<const std::byte> bytes)
 {
+    MEOS::Meos::ensureMeosInitialized();
     double value{};
     std::memcpy(&value, bytes.data(), std::min(bytes.size(), sizeof(value)));
     [[maybe_unused]] size_t size = 0;
@@ -3629,7 +3727,13 @@ std::vector<std::byte> DoublePrecisionElementFromText(std::string_view text)
 {
     MEOS::Meos::ensureMeosInitialized();
     const std::string terminated{text};
-    double value = float8_in(terminated.c_str());
+    meos_errno_reset();
+    const double value = float8_in(terminated.c_str());
+    if (meos_errno() != 0)
+    {
+        meos_errno_reset();
+        cannotRead("double precision", text);
+    }
     return image(&value, sizeof(value));
 }
 
@@ -3648,6 +3752,7 @@ constexpr ExtensionType DoublePrecisionArrayType{.name = "DOUBLE_PRECISION_ARRAY
 /* float[]: an array of float, each element carried as its C value (double), read and written by float8_in and float8_out */
 std::string FloatElementToText(std::span<const std::byte> bytes)
 {
+    MEOS::Meos::ensureMeosInitialized();
     double value{};
     std::memcpy(&value, bytes.data(), std::min(bytes.size(), sizeof(value)));
     [[maybe_unused]] size_t size = 0;
@@ -3665,7 +3770,13 @@ std::vector<std::byte> FloatElementFromText(std::string_view text)
 {
     MEOS::Meos::ensureMeosInitialized();
     const std::string terminated{text};
-    double value = float8_in(terminated.c_str());
+    meos_errno_reset();
+    const double value = float8_in(terminated.c_str());
+    if (meos_errno() != 0)
+    {
+        meos_errno_reset();
+        cannotRead("float", text);
+    }
     return image(&value, sizeof(value));
 }
 
@@ -3684,6 +3795,7 @@ constexpr ExtensionType FloatArrayType{.name = "FLOAT_ARRAY", .fromText = FloatA
 /* integer[]: an array of integer, each element carried as its C value (int32_t), read and written by int32_in and int32_out */
 std::string IntegerElementToText(std::span<const std::byte> bytes)
 {
+    MEOS::Meos::ensureMeosInitialized();
     int32_t value{};
     std::memcpy(&value, bytes.data(), std::min(bytes.size(), sizeof(value)));
     [[maybe_unused]] size_t size = 0;
@@ -3701,7 +3813,13 @@ std::vector<std::byte> IntegerElementFromText(std::string_view text)
 {
     MEOS::Meos::ensureMeosInitialized();
     const std::string terminated{text};
-    int32_t value = int32_in(terminated.c_str());
+    meos_errno_reset();
+    const int32_t value = int32_in(terminated.c_str());
+    if (meos_errno() != 0)
+    {
+        meos_errno_reset();
+        cannotRead("integer", text);
+    }
     return image(&value, sizeof(value));
 }
 
@@ -3743,6 +3861,7 @@ constexpr ExtensionType TextArrayType{.name = "TEXT_ARRAY", .fromText = TextArra
 /* timestamptz[]: an array of timestamptz, each element carried as its C value (TimestampTz), read and written by timestamptz_in and timestamptz_out */
 std::string TimestamptzElementToText(std::span<const std::byte> bytes)
 {
+    MEOS::Meos::ensureMeosInitialized();
     TimestampTz value{};
     std::memcpy(&value, bytes.data(), std::min(bytes.size(), sizeof(value)));
     [[maybe_unused]] size_t size = 0;
@@ -3760,7 +3879,13 @@ std::vector<std::byte> TimestamptzElementFromText(std::string_view text)
 {
     MEOS::Meos::ensureMeosInitialized();
     const std::string terminated{text};
-    TimestampTz value = timestamptz_in(terminated.c_str(), -1);
+    meos_errno_reset();
+    const TimestampTz value = timestamptz_in(terminated.c_str(), -1);
+    if (meos_errno() != 0)
+    {
+        meos_errno_reset();
+        cannotRead("timestamptz", text);
+    }
     return image(&value, sizeof(value));
 }
 
@@ -3783,7 +3908,7 @@ namespace NES
 
 std::span<const MeosType> meosTypes()
 {
-    static constexpr std::array<MeosType, 122> types{
+    static constexpr std::array<MeosType, 124> types{
         {MeosType{&BigintsetType, BigintsetToText},
          MeosType{&BigintspanType, BigintspanToText},
          MeosType{&BigintspansetType, BigintspansetToText},
@@ -3791,6 +3916,7 @@ std::span<const MeosType> meosTypes()
          MeosType{&Box3dType, Box3dToText},
          MeosType{&CbufferType, CbufferToText},
          MeosType{&CbuffersetType, CbuffersetToText},
+         MeosType{&DateType, DateToText},
          MeosType{&DatesetType, DatesetToText},
          MeosType{&DatespanType, DatespanToText},
          MeosType{&DatespansetType, DatespansetToText},
@@ -3803,6 +3929,7 @@ std::span<const MeosType> meosTypes()
          MeosType{&GeomsetType, GeomsetToText},
          MeosType{&H3indexType, H3indexToText},
          MeosType{&H3indexsetType, H3indexsetToText},
+         MeosType{&IntervalType, IntervalToText},
          MeosType{&IntsetType, IntsetToText},
          MeosType{&IntspanType, IntspanToText},
          MeosType{&IntspansetType, IntspansetToText},

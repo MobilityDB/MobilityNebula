@@ -124,7 +124,30 @@ def sql_model(cj, cat):
     """JMEOS's SqlModel over the catalog. Where Flink binds the symbols of the JMEOS jar, NebulaStream
     calls libmeos itself, so the functions it may call are the public ones of the catalog."""
     callable_fns = {f['name']: {'ret': '', 'arg_types': []} for f in cat['functions'] if f.get('api') != 'internal'}
-    return cj.SqlModel(cat, callable_fns)
+    m = cj.SqlModel(cat, callable_fns)
+    host_types(m, cat)
+    return m
+
+
+def host_types(m, cat):
+    """Gives the model a codec for each SQL type MEOS-API leaves to the host (typeEncodings[C].bindingScope),
+    for which Flink and Spark have a type of their own and NebulaStream has none, an interval and a date: the
+    text codec the catalog states for its C type, the type carried as its memory image where the catalog states
+    one, else, for a type passed by value, as its C value. A timestamptz is NebulaStream's own timestamp
+    (FunctionLayer.nes_type)."""
+    for sql, e in cat['sqlTypes'].items():
+        ctype = e.get('cType') or (e.get('element') or {}).get('cType')
+        enc = cat['typeEncodings'].get(ctype) or {}
+        if sql in m.codec or sql == 'timestamptz' or enc.get('bindingScope') != 'host':
+            continue
+        if 'image' in enc:
+            m.image[sql] = enc['image']
+        elif (e.get('element') or e).get('byValue'):
+            m.sql_byvalue.add(sql)
+        else:
+            sys.exit(f'codegen_nebula_sql.py: the catalog states no form to carry the type {sql} in')
+        m.codec[sql] = ('text', enc['in'], enc['out'], enc['in_aux'], enc['out_aux'])
+        m.sql_cbase[sql] = ctype
 
 
 def c_spelling(canonical):
@@ -165,6 +188,10 @@ class TypeLayer:
         self.headers.add(f['file'])
         return f
 
+    def value_type(self, sql):
+        """The C type the text reader of `sql` answers"""
+        return c_spelling(self.by_name[self.m.codec[sql][1]]['returnType']['canonical'])
+
     def encoder_call(self, enc, value, aux):
         """The call of the codec's encoder on `value`: its stated trailing inputs, the WKB variant a
         writer taking one beside the value reads, and the length it answers in `size`."""
@@ -195,8 +222,9 @@ class TypeLayer:
         pointer = ctype.endswith('*')
         name = ident(sql)
         size_fn = image and image.get('size')
+        by_value = kind != 'bytes' and not pointer
         carried = (f'memory image ({image["copy"]} / {size_fn or str(image["sizeBytes"]) + " bytes"})' if image
-                   else f'{kind} form ({dec} / {enc})')
+                   else 'C value' if by_value else f'{kind} form ({dec} / {enc})')
         text = 'the hex of its WKB' if kind == 'bytes' else f'its {kind} string'
         out = [f'/* {sql}: C type {self.m.sql_cbase[sql]}, carried as its {carried}, read and written as {text} */']
 
@@ -218,6 +246,8 @@ class TypeLayer:
                      else '    std::string text{written};'),
                     f'    {RELEASE}(written);',
                     '    return text;']
+        elif by_value:
+            out += self.value_to_text(sql, ctype, enc, out_aux)
         elif kind == 'bytes':
             # the bytes are the codec's form, the WKB itself
             out.append('    return hex(bytes);')
@@ -230,13 +260,16 @@ class TypeLayer:
         out += [f'std::vector<std::byte> {name}FromText(std::string_view text)', '{',
                 '    MEOS::Meos::ensureMeosInitialized();']
         out.append('    const auto wkb = unhex(text);' if kind == 'bytes' else '    const std::string terminated{text};')
-        out.append(f'    auto value = {self.decoder_call(kind, dec, in_aux)};')
+        if by_value:
+            out += self.value_from_text(sql, ctype, dec, in_aux)
+        else:
+            out.append(f'    auto value = {self.decoder_call(kind, dec, in_aux)};')
         if pointer:
             out.append(f'    if (value == nullptr) {{ cannotRead("{sql}", text); }}')
         if image:
             size = f'static_cast<size_t>({self.fn(size_fn)["name"]}(value))' if size_fn else f'size_t{{{image["sizeBytes"]}}}'
             out += [f'    auto carried = image(value, {size});', f'    {RELEASE}(value);', '    return carried;']
-        else:
+        elif not by_value:
             # read to check it, then carried in the codec's form
             out.append(f'    {RELEASE}(value);' if pointer else '    static_cast<void>(value);')
             out.append('    return bytesOf(std::span{wkb});' if kind == 'bytes'
@@ -245,6 +278,25 @@ class TypeLayer:
                 f'constexpr ExtensionType {name}Type{{.name = "{sql.upper()}", .fromText = {name}FromText}};',
                 '']
         return '\n'.join(out)
+
+    def value_to_text(self, sql, ctype, encoder, aux):
+        """The statements writing the text of the C value of type `ctype` the bytes carry, which #source and
+        #scalar_array_source share"""
+        return ['    MEOS::Meos::ensureMeosInitialized();', f'    {ctype} value{{}};',
+                '    std::memcpy(&value, bytes.data(), std::min(bytes.size(), sizeof(value)));',
+                '    [[maybe_unused]] size_t size = 0;',
+                f'    char* written = {self.encoder_call(encoder, "value", aux)};',
+                f'    if (written == nullptr) {{ cannotWrite("{sql}"); }}',
+                '    std::string text{written};', f'    {RELEASE}(written);', '    return text;']
+
+    def value_from_text(self, sql, ctype, decoder, aux):
+        """The statements answering the bytes of the C value of type `ctype` the text `terminated` states, as
+        #value_to_text writes it. A reader of a value has no answer apart for a text it refuses (date_in answers
+        infinity), so the error it reports is the test"""
+        return ['    meos_errno_reset();',
+                f'    const {ctype} value = {self.decoder_call("text", self.fn(decoder)["name"], aux)};',
+                f'    if (meos_errno() != 0) {{ meos_errno_reset(); cannotRead("{sql}", text); }}',
+                '    return image(&value, sizeof(value));']
 
     def bytea_source(self):
         """The C++ of the extension type of `bytea`, the WKB a reader takes and a writer answers, as JMEOS's
@@ -280,7 +332,7 @@ class TypeLayer:
         array of a MEOS type: each element carried as the C value it is laid in (text as its string), read and
         written in PostgreSQL's array text form by the codec the catalog's sqlTypes[sql].element states
         (int32_in and int32_out for integer), as JMEOS's #_array_arg reads each element of a Flink ARRAY. The
-        type has no element type, since no extension type stands for a SQL scalar."""
+        type states no element type, since UNNEST reads no NULL element, which an array of a SQL scalar may hold."""
         name = ident(sql) + 'Element'
         ct = el['cType']
         codec = el['codec']
@@ -288,16 +340,10 @@ class TypeLayer:
                f'{codec["decoder"]} and {codec["encoder"]} */']
         if el['byValue']:
             out += [f'std::string {name}ToText(std::span<const std::byte> bytes)', '{',
-                    f'    {ct} value{{}};',
-                    '    std::memcpy(&value, bytes.data(), std::min(bytes.size(), sizeof(value)));',
-                    '    [[maybe_unused]] size_t size = 0;',
-                    f'    char* written = {self.encoder_call(codec["encoder"], "value", codec["encoderAux"])};',
-                    f'    if (written == nullptr) {{ cannotWrite("{sql}"); }}',
-                    '    std::string text{written};', f'    {RELEASE}(written);', '    return text;', '}', '',
+                    *self.value_to_text(sql, ct, codec['encoder'], codec['encoderAux']), '}', '',
                     f'std::vector<std::byte> {name}FromText(std::string_view text)', '{',
                     '    MEOS::Meos::ensureMeosInitialized();', '    const std::string terminated{text};',
-                    f'    {ct} value = {self.decoder_call("text", self.fn(codec["decoder"])["name"], codec["decoderAux"])};',
-                    '    return image(&value, sizeof(value));', '}', '']
+                    *self.value_from_text(sql, ct, codec['decoder'], codec['decoderAux']), '}', '']
         else:
             # a text is carried as its string, which the reader of its element makes a text of when a function
             # takes it (MeosRuntime::Array#texts)
@@ -803,6 +849,8 @@ class FunctionLayer:
             if kind == 'bytes' and not ctype.endswith('*'):
                 self.t.fn(dec)
                 return f'{dec}(v{k}.bytes(), v{k}.size())'
+            if kind != 'bytes' and sql in self.m.sql_byvalue:
+                return f'*static_cast<const {ctype}*>(v{k}.get())' if ctype == self.t.value_type(sql) else None
             if kind != 'bytes' and ctype.endswith('*'):
                 # carried as the codec's string, decoded for the call
                 self.t.fn(dec)
@@ -1004,6 +1052,10 @@ class FunctionLayer:
                 return ['    size_t size = 0;', f'    auto* w = {call};',
                         '    auto* answer = MeosRuntime::bytes(w, size);', f'    {RELEASE}(w);',
                         '    return answer;'], none
+            if kind != 'bytes' and sql in self.m.sql_byvalue:
+                if rc != self.t.value_type(sql):
+                    return None
+                return self.null_guard(f, rc) + ['    return MeosRuntime::bytes(&r, sizeof(r));'], none
             if kind != 'bytes' and rc.endswith('*'):
                 call = self.t.encoder_call(enc, 'r', out_aux)
                 return ['    if (r == nullptr)\n' + no_value(ABSENT), '    size_t size = 0;', f'    char* w = {call};',
@@ -1488,8 +1540,15 @@ class AggregateLayer:
         at = f'row.a{k}'
         # a value the call reads none of skips the row, releasing what the row's earlier arguments hold
         skip = f'\n        if ({at} == nullptr)\n        {{\n@RELEASE@            return false;\n        }}'
-        if sql in self.m.codec:
+        # a literal of a C type the catalog reads from text (typeEncodings[C].in: an interval) is read by it below
+        if sql in self.m.codec and not (k > 0 and self.m.codec[sql][0] == 'text'):
             kind, dec = self.m.codec[sql][:2]
+            if kind == 'text' and sql in self.m.sql_byvalue:
+                if ctype != self.t.value_type(sql):
+                    return None
+                return (f'{ctype} a{k};', f'const MeosRuntime::Value v{k}{{{src}}};\n        if (v{k}.empty())\n'
+                        f'        {{\n@RELEASE@            return false;\n        }}\n'
+                        f'        {at} = *static_cast<const {ctype}*>(v{k}.get());', at, '', 'VARSIZED')
             if not ctype.endswith('*') and kind == 'bytes' and sql in self.m.sql_byvalue:
                 # a value carried by value (a cell) is read by the decoder of its bytes codec into the C value
                 # the call takes, as FunctionLayer.argument reads one (h3index_union_transfn takes uint64_t)

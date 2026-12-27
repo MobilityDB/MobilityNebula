@@ -4291,6 +4291,48 @@ int8_t* Meos_raster_rescale_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(raster_mem_size(static_cast<const struct Raster*>(static_cast<const void*>(r)))));
 }
 
+int8_t* Meos_raster_dump_values_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    bool* nulls = nullptr;
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = raster_dump_values(
+        static_cast<Raster*>(v0.get()),
+        static_cast<int>(MeosRuntime::number<int32_t>(a1)),
+        static_cast<bool>(MeosRuntime::number<bool>(a2)),
+        &nulls,
+        &length0);
+    MeosRuntime::raised("raster_dump_values");
+    return MeosRuntime::grid(
+        r, nulls, static_cast<int>(length0), r == nullptr ? 0 : raster_width(static_cast<Raster*>(v0.get())), sizeof(double));
+}
+
+int8_t* Meos_raster_dump_values_0_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    bool* nulls = nullptr;
+    int length0 = 0;
+    meos_errno_reset();
+    auto r = raster_dump_values(
+        static_cast<Raster*>(v0.get()), static_cast<int>(MeosRuntime::number<int32_t>(a1)), static_cast<bool>(true), &nulls, &length0);
+    MeosRuntime::raised("raster_dump_values");
+    return MeosRuntime::grid(
+        r, nulls, static_cast<int>(length0), r == nullptr ? 0 : raster_width(static_cast<Raster*>(v0.get())), sizeof(double));
+}
+
 int8_t* Meos_raster_summary_stats_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
 {
     MeosRuntime::initialized();
@@ -5610,49 +5652,6 @@ int8_t* Meos_sub_raster_float_0(int8_t* a0, int8_t* a1, int8_t* out)
         return MeosRuntime::absent();
     }
     return MeosRuntime::image(r, static_cast<size_t>(raster_mem_size(static_cast<const struct Raster*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_sub_raster_raster_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = sub_raster_raster(static_cast<Raster*>(v0.get()), static_cast<Raster*>(v1.get()));
-    MeosRuntime::raised("sub_raster_raster");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(raster_mem_size(static_cast<const struct Raster*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_raster_same_alignment_0(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    const MeosRuntime::Value v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    const MeosRuntime::Value v1{a1};
-    if (v1.empty())
-    {
-        return MeosRuntime::number<bool>(out, bool{});
-    }
-    meos_errno_reset();
-    auto r = raster_same_alignment(static_cast<Raster*>(v0.get()), static_cast<Raster*>(v1.get()));
-    MeosRuntime::raised("raster_same_alignment");
-    return MeosRuntime::number<bool>(out, static_cast<bool>(r));
 }
 
 void describe(PluginDescriptor& descriptor)
@@ -8525,6 +8524,34 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
+            .key = "Meos_raster_dump_values_0",
+            .entry = std::any{PhysicalFunctionRegistry::EntryType{
+                [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+                {
+                    return MeosPhysicalFunction(
+                        MeosKernel{&Meos_raster_dump_values_0},
+                        {DataType::Type::VARSIZED, DataType::Type::INT32, DataType::Type::BOOLEAN},
+                        DataType::Type::VARSIZED,
+                        true,
+                        std::move(arguments.childFunctions));
+                }}}});
+    descriptor.entries.push_back(
+        EntryProvision{
+            .registryClassName = "PhysicalFunctionRegistry",
+            .key = "Meos_raster_dump_values_0_2",
+            .entry = std::any{PhysicalFunctionRegistry::EntryType{
+                [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+                {
+                    return MeosPhysicalFunction(
+                        MeosKernel{&Meos_raster_dump_values_0_2},
+                        {DataType::Type::VARSIZED, DataType::Type::INT32},
+                        DataType::Type::VARSIZED,
+                        true,
+                        std::move(arguments.childFunctions));
+                }}}});
+    descriptor.entries.push_back(
+        EntryProvision{
+            .registryClassName = "PhysicalFunctionRegistry",
             .key = "Meos_raster_summary_stats_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
@@ -9293,34 +9320,6 @@ void describe(PluginDescriptor& descriptor)
                         {DataType::Type::VARSIZED, DataType::Type::FLOAT64},
                         DataType::Type::VARSIZED,
                         true,
-                        std::move(arguments.childFunctions));
-                }}}});
-    descriptor.entries.push_back(
-        EntryProvision{
-            .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_sub_raster_raster_0",
-            .entry = std::any{PhysicalFunctionRegistry::EntryType{
-                [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-                {
-                    return MeosPhysicalFunction(
-                        MeosKernel{&Meos_sub_raster_raster_0},
-                        {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                        DataType::Type::VARSIZED,
-                        true,
-                        std::move(arguments.childFunctions));
-                }}}});
-    descriptor.entries.push_back(
-        EntryProvision{
-            .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_raster_same_alignment_0",
-            .entry = std::any{PhysicalFunctionRegistry::EntryType{
-                [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-                {
-                    return MeosPhysicalFunction(
-                        MeosKernel{&Meos_raster_same_alignment_0},
-                        {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
-                        DataType::Type::BOOLEAN,
-                        false,
                         std::move(arguments.childFunctions));
                 }}}});
 }

@@ -445,6 +445,41 @@ inline int8_t* structs(void* values, const int count, const size_t size)
     return bytes(carried.data(), carried.size());
 }
 
+/// The answer of the contiguous C array of count values MEOS allocated for an array of two dimensions of a SQL
+/// scalar, each row as long as columns, an element NULL where nulls is true, in the bytes a Grid reads; the two C
+/// arrays are then freed
+inline int8_t* grid(void* values, bool* nulls, const int count, const int columns, const size_t size)
+{
+    if (values == nullptr or columns <= 0)
+    {
+        meos_free(nulls);
+        meos_free(values);
+        return absent();
+    }
+    std::vector<std::byte> carried(sizeof(uint32_t));
+    const auto n = static_cast<uint32_t>(count);
+    std::memcpy(carried.data(), &n, sizeof(n));
+    for (int i = 0; i < count; ++i)
+    {
+        const bool missing = nulls != nullptr and nulls[i];
+        const auto length = missing ? NULL_ELEMENT : static_cast<uint32_t>(size);
+        const auto at = carried.size();
+        carried.resize(at + sizeof(length) + (missing ? 0 : size));
+        std::memcpy(carried.data() + at, &length, sizeof(length));
+        if (not missing)
+        {
+            std::memcpy(carried.data() + at + sizeof(length), static_cast<const std::byte*>(values) + i * size, size);
+        }
+    }
+    const auto rows = static_cast<uint32_t>(count / columns);
+    const auto at = carried.size();
+    carried.resize(at + sizeof(rows));
+    std::memcpy(carried.data() + at, &rows, sizeof(rows));
+    meos_free(nulls);
+    meos_free(values);
+    return bytes(carried.data(), carried.size());
+}
+
 /// The answer of the array of count texts MEOS allocated (text **), each carried as the string the writer gives
 /// it, as Array#Texts reads one back, then freed with the array itself, as JMEOS's #_setret_column reads text_out
 /// of each element of a text array

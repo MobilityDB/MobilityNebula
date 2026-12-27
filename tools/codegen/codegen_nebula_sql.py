@@ -1003,6 +1003,20 @@ class FunctionLayer:
                     f'[](void* v) -> char* {{ size_t size = 0; return {call}; }});']
         return None
 
+    def grid_answer(self, sql, f, laid, length, passed):
+        """The statements answering an array result `r` of a SQL scalar whose layout the wrapper gives beyond the C
+        array (`laid`, the signature's arrayShape), and the answer of no value; None where no rule answers it: an
+        element is NULL where the array `nulls` is true, and the elements are cut into rows of the length the
+        function of `rowLength` answers for the parameters it names, read in the call as `passed`, as JMEOS's
+        #_array_shape_overload answers dumpValues"""
+        el, rc, row = self.elements.get(sql[:-2]), f['returnType']['canonical'], laid.get('rowLength')
+        if el is None or not el['byValue'] or not self.lays(rc, el) or not self.cj._single_pointer(rc) \
+                or length is None or not laid.get('nulls') or not row or not set(row['args']) <= set(passed):
+            return None
+        width = f'{self.t.fn(row["call"])["name"]}({", ".join(passed[a] for a in row["args"])})'
+        return [f'    return MeosRuntime::grid(r, nulls, static_cast<int>({length}), r == nullptr ? 0 : {width}, '
+                f'sizeof({self.cj._base(rc)}));'], 'MeosRuntime::none()'
+
     def answer(self, sql, f, length=None):
         """The statements answering the result `r` of SQL type `sql`, and the answer of no value; None
         where no rule answers it. An array answer (shape.arrayReturn) holds `length` values."""
@@ -1154,7 +1168,9 @@ class FunctionLayer:
                                 and f['params'][-1]['name'] == outs[0]['name']) else None
         if value_out:
             outs = []
-        if [p for p in outs if c_spelling(p['canonical']) != 'size_t*' and p['name'] != returned]:
+        # the array true for each NULL element of an array answer (the signature's arrayShape), which the answer reads
+        nulls = (sig.get('arrayShape') or {}).get('nulls') if returned else None
+        if [p for p in outs if c_spelling(p['canonical']) != 'size_t*' and p['name'] not in (returned, nulls)]:
             return 'out parameters'
         # the length of an input array (shape.inputArrays) is read off the array, as #_inputs reads it
         # but the WKB a reader takes, which SqlModel.visible folds with its length into one value (#_byte_arrays)
@@ -1211,7 +1227,7 @@ class FunctionLayer:
         for variant in self.cj._default_variants(args, defaults, len(args), arity):
             left = len(variant) if variant else 0
             why = self.emit(f, idx, name, args, types, rtype, ret, vis, outs, bound, walk, variant or [], left,
-                            arrays, counts, value_out, arity is not None) or why
+                            arrays, counts, value_out, arity is not None, sig.get('arrayShape')) or why
         return why
 
     def null_default_calls(self, f, idx, name, args, ret, bound, sig, defaults):
@@ -1225,12 +1241,13 @@ class FunctionLayer:
             yield dargs[:arity], self.signature(f, idx, name, dargs, ret, dbound, dsig, ddef, arity)
 
     def emit(self, f, idx, name, args, types, rtype, ret, vis, outs, bound, walk, variant, left, arrays, counts,
-             value_out=None, shorter=False):
+             value_out=None, shorter=False, laid=None):
         """The overload and kernel of the call of signature `idx` of f leaving its last `left` arguments to
         the defaults `variant`, as JMEOS's #_sql_overloads emits one eval per call; or the reason it is
         left out. The answer of a bool+result function is the value written to its out parameter
         `value_out`, answered as a result of the type it points to, or no value where the call answers
-        false, as JMEOS's #_ret reads it"""
+        false, as JMEOS's #_ret reads it. An array answer whose layout the wrapper gives beyond the C array
+        (`laid`, the signature's arrayShape) is answered by #grid_answer"""
         stated = len(args) - left
         nes_args = tuple(t for t, _ in types[:stated])
         if any(o[0] == nes_args for o in self.overloads.get(name, [])):
@@ -1264,9 +1281,17 @@ class FunctionLayer:
                 if counts[p['name']] not in passed:
                     return f'array {counts[p["name"]]} not passed'
                 call[i] = f'v{passed[counts[p["name"]]]}.count()'
-        for j, p in enumerate(outs):
-            pre.append(f'    {c_spelling(p["canonical"])[:-1]} length{j} = 0;')
-            call.append(f'&length{j}')
+        nulls = (laid or {}).get('nulls')
+        lengths = 0
+        for p in outs:
+            ctype = c_spelling(p['canonical'])[:-1]
+            if p['name'] == nulls:
+                pre.append(f'    {ctype} nulls = nullptr;')
+                call.append('&nulls')
+                continue
+            pre.append(f'    {ctype} length{lengths} = 0;')
+            call.append(f'&length{lengths}')
+            lengths += 1
         if value_out:
             pre.append(f'    {c_spelling(value_out["canonical"])[:-1]} value{{}};')
             call.append('&value')
@@ -1280,7 +1305,8 @@ class FunctionLayer:
         if value_out:
             canonical = value_out['canonical'].rstrip()
             pointed = dict(f, returnType=dict(f['returnType'], canonical=canonical[:-1].rstrip()))
-        got = self.answer(ret, pointed or f, length)
+        got = (self.grid_answer(ret, f, laid, length, dict(zip((p['name'] for p in vis), call))) if laid
+               else self.answer(ret, pointed or f, length))
         if got is None:
             return f'result {ret} as {c_spelling(f["returnType"]["canonical"])}'
         answer, none = got
@@ -1303,7 +1329,8 @@ class FunctionLayer:
             body.append(f'    MeosRuntime::raised("{f["name"]}");')
         body += answer
         body.append('}')
-        none_answered = self.answers_none(f, value_out)
+        # a raster of no pixel has no array of them
+        none_answered = self.answers_none(f, value_out) or bool(laid)
         self.kernels.append((key, '\n'.join(body), [pt for _, pt in types[:stated]], rtype[1], none_answered))
         self.overloads.setdefault(name, []).append((nes_args, rtype[0], key, none_answered))
         return None

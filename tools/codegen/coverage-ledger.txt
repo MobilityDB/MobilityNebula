@@ -5361,7 +5361,7 @@ generated	raster_clip clip(raster, integer[], geometry)
 generated	raster_clip clip(raster, integer[], geometry, float[], boolean, boolean)
 no SQL function	raster_copy
 out parameters	raster_dump_as_polygons dumpAsPolygons(raster, integer, boolean)
-out parameters	raster_dump_values dumpValues(raster, integer, boolean)
+generated	raster_dump_values dumpValues(raster, integer, boolean)
 no SQL function	raster_eq
 generated	raster_from_gdal rasterFromGDALRaster(bytea, integer)
 generated	raster_from_hexwkb rasterFromHexWKB(text)

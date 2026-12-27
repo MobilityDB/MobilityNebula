@@ -26,6 +26,7 @@
 #include <DataTypes/DataTypeProvider.hpp>
 #include <DataTypes/ExtensionType.hpp>
 #include <DataTypes/UnboundField.hpp>
+#include <Functions/ConstantValueLogicalFunction.hpp>
 #include <Identifiers/Identifier.hpp>
 #include <Identifiers/Identifiers.hpp>
 #include <Operators/SelectionLogicalOperator.hpp>
@@ -390,6 +391,39 @@ TEST_F(StatementBinderTest, ColumnOfAnExtensionType)
     EXPECT_EQ(DataTypeProvider::provideDataType("TESTPOINT").extension, &Point);
 
     EXPECT_FALSE(binder->parseAndBindSingle(R"(CREATE LOGICAL SOURCE "unknownSource" ("pos" NoSuchType))").has_value());
+}
+
+/// A literal in a call by the name of a type a plugin adds is a typed constant of that type, as one of a built-in type is,
+/// and a literal in an expression there is none
+TEST_F(StatementBinderTest, TypedConstantOfAnExtensionType)
+{
+    static constexpr ExtensionType Line{.name = "TESTLINE"};
+    /// A second registration of the same name, by a rerun of the suite in one process, keeps the first
+    [[maybe_unused]] const bool added = DataTypeRegistry::instance().addEntry(
+        std::string{Line.name},
+        [](const DataTypeRegistryArguments arguments)
+        {
+            DataType dataType{DataType::Type::VARSIZED, arguments.nullable};
+            dataType.extension = &Line;
+            return dataType;
+        });
+
+    const auto statement = binder->parseAndBindSingle("SELECT a FROM inputStream WHERE b == TestLine('1 2') INTO outputStream");
+    ASSERT_TRUE(statement.has_value());
+    ASSERT_TRUE(std::holds_alternative<QueryStatement>(*statement));
+
+    const auto plan = std::get<QueryStatement>(*statement).plan;
+    const auto selectionOperators = getOperatorByType<SelectionLogicalOperator>(plan);
+    ASSERT_EQ(selectionOperators.size(), 1);
+
+    const auto operands = selectionOperators.front()->getPredicate().getChildren();
+    ASSERT_EQ(operands.size(), 2);
+    const auto constant = operands.back().tryGetAs<ConstantValueLogicalFunction>();
+    ASSERT_TRUE(constant.has_value());
+    EXPECT_EQ(constant->get().getConstantValue(), "1 2");
+    EXPECT_EQ(constant->get().getDataType().extension, &Line);
+
+    EXPECT_FALSE(binder->parseAndBindSingle("SELECT a FROM inputStream WHERE b == TestLine(a + 1) INTO outputStream").has_value());
 }
 
 TEST_F(StatementBinderTest, AnonymousSinkQuery)

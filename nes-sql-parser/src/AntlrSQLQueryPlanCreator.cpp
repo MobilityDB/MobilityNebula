@@ -206,6 +206,9 @@ static LogicalFunction createLogicalBinaryFunction(LogicalFunction leftFunction,
 namespace
 {
 
+/// Whether the constant is in the argument of a type constructor. The name of a built-in type is a typeDefinition; the name
+/// of a type a plugin registers is an identifier, which the grammar reads as a functionName, so a call by such a name is a
+/// constructor when the constant is its one argument, and a function call otherwise.
 bool isInsideDataTypeConstructorArgument(antlr4::ParserRuleContext* context)
 {
     for (auto* parent = dynamic_cast<antlr4::ParserRuleContext*>(context->parent); parent != nullptr;
@@ -213,7 +216,9 @@ bool isInsideDataTypeConstructorArgument(antlr4::ParserRuleContext* context)
     {
         if (auto* const functionCall = dynamic_cast<AntlrSQLParser::FunctionCallContext*>(parent))
         {
-            return functionCall->typeDefinition() != nullptr;
+            return functionCall->typeDefinition() != nullptr
+                or (functionCall->argument.size() == 1 and functionCall->argument.front()->getText() == context->getText()
+                    and DataTypeProvider::tryProvideDataType(toUpperCase(functionCall->children[0]->getText())).has_value());
         }
     }
     return false;

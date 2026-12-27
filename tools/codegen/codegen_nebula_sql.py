@@ -1085,6 +1085,10 @@ class FunctionLayer:
         # leaves it out: its type's portable reader and writer are other signatures
         if sig.get('typeSupport'):
             return 'type support'
+        # a step of an aggregate (the signature's aggregateSupport: its transition, combine, final, serialize or
+        # deserialize function), which no query calls: AggregateLayer builds the aggregate from it
+        if sig.get('aggregateSupport'):
+            return 'aggregate support'
         vis, outs = self.m.visible(f)
         shape = f.get('shape') or {}
         # an out parameter answering the length of the result is passed a length the call ignores, but for

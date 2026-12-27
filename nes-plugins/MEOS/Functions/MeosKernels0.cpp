@@ -33,6 +33,7 @@ extern "C" {
 #include <meos_quadbin.h>
 #include <meos_raster.h>
 #include <meos_rgeo.h>
+#include <pg_timestamp.h>
 #include <meos_h3.h>
 #include <meos_s2cell.h>
 }
@@ -4358,6 +4359,87 @@ int8_t* Meos_dateset_make_0(int8_t* a0, int8_t* out)
     return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
 }
 
+int8_t* Meos_datespan_make_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = datespan_make(
+        *static_cast<const DateADT*>(v0.get()),
+        *static_cast<const DateADT*>(v1.get()),
+        static_cast<bool>(MeosRuntime::number<bool>(a2)),
+        static_cast<bool>(MeosRuntime::number<bool>(a3)));
+    MeosRuntime::raised("datespan_make");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, size_t{24});
+}
+
+int8_t* Meos_datespan_make_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = datespan_make(
+        *static_cast<const DateADT*>(v0.get()),
+        *static_cast<const DateADT*>(v1.get()),
+        static_cast<bool>(MeosRuntime::number<bool>(a2)),
+        static_cast<bool>(false));
+    MeosRuntime::raised("datespan_make");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, size_t{24});
+}
+
+int8_t* Meos_datespan_make_0_2(int8_t* a0, int8_t* a1, int8_t* out)
+{
+    MeosRuntime::initialized();
+    static_cast<void>(out);
+    const MeosRuntime::Value v0{a0};
+    if (v0.empty())
+    {
+        return MeosRuntime::none();
+    }
+    const MeosRuntime::Value v1{a1};
+    if (v1.empty())
+    {
+        return MeosRuntime::none();
+    }
+    meos_errno_reset();
+    auto r = datespan_make(
+        *static_cast<const DateADT*>(v0.get()), *static_cast<const DateADT*>(v1.get()), static_cast<bool>(true), static_cast<bool>(false));
+    MeosRuntime::raised("datespan_make");
+    if (r == nullptr)
+    {
+        return MeosRuntime::absent();
+    }
+    return MeosRuntime::image(r, size_t{24});
+}
+
 int8_t* Meos_floatset_make_0(int8_t* a0, int8_t* out)
 {
     MeosRuntime::initialized();
@@ -4484,62 +4566,6 @@ int8_t* Meos_intspan_make_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
         return MeosRuntime::absent();
     }
     return MeosRuntime::image(r, size_t{24});
-}
-
-int8_t* Meos_intspan_make_0_2(int8_t* a0, int8_t* a1, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    meos_errno_reset();
-    auto r = intspan_make(
-        static_cast<int32_t>(MeosRuntime::number<int32_t>(a0)),
-        static_cast<int32_t>(MeosRuntime::number<int32_t>(a1)),
-        static_cast<bool>(true),
-        static_cast<bool>(false));
-    MeosRuntime::raised("intspan_make");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, size_t{24});
-}
-
-int8_t* Meos_spanset_make_0(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = spanset_make(static_cast<Span*>(v0.structs(24)), v0.count());
-    MeosRuntime::raised("spanset_make");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
-}
-
-int8_t* Meos_spanset_make_1(int8_t* a0, int8_t* out)
-{
-    MeosRuntime::initialized();
-    static_cast<void>(out);
-    MeosRuntime::Array v0{a0};
-    if (v0.empty())
-    {
-        return MeosRuntime::none();
-    }
-    meos_errno_reset();
-    auto r = spanset_make(static_cast<Span*>(v0.structs(24)), v0.count());
-    MeosRuntime::raised("spanset_make");
-    if (r == nullptr)
-    {
-        return MeosRuntime::absent();
-    }
-    return MeosRuntime::image(r, static_cast<size_t>(spanset_mem_size(static_cast<const SpanSet*>(static_cast<const void*>(r)))));
 }
 
 void describe(PluginDescriptor& descriptor)
@@ -7899,6 +7925,48 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "PhysicalFunctionRegistry",
+            .key = "Meos_datespan_make_0",
+            .entry = std::any{PhysicalFunctionRegistry::EntryType{
+                [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+                {
+                    return MeosPhysicalFunction(
+                        MeosKernel{&Meos_datespan_make_0},
+                        {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN, DataType::Type::BOOLEAN},
+                        DataType::Type::VARSIZED,
+                        false,
+                        std::move(arguments.childFunctions));
+                }}}});
+    descriptor.entries.push_back(
+        EntryProvision{
+            .registryClassName = "PhysicalFunctionRegistry",
+            .key = "Meos_datespan_make_0_3",
+            .entry = std::any{PhysicalFunctionRegistry::EntryType{
+                [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+                {
+                    return MeosPhysicalFunction(
+                        MeosKernel{&Meos_datespan_make_0_3},
+                        {DataType::Type::VARSIZED, DataType::Type::VARSIZED, DataType::Type::BOOLEAN},
+                        DataType::Type::VARSIZED,
+                        false,
+                        std::move(arguments.childFunctions));
+                }}}});
+    descriptor.entries.push_back(
+        EntryProvision{
+            .registryClassName = "PhysicalFunctionRegistry",
+            .key = "Meos_datespan_make_0_2",
+            .entry = std::any{PhysicalFunctionRegistry::EntryType{
+                [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
+                {
+                    return MeosPhysicalFunction(
+                        MeosKernel{&Meos_datespan_make_0_2},
+                        {DataType::Type::VARSIZED, DataType::Type::VARSIZED},
+                        DataType::Type::VARSIZED,
+                        false,
+                        std::move(arguments.childFunctions));
+                }}}});
+    descriptor.entries.push_back(
+        EntryProvision{
+            .registryClassName = "PhysicalFunctionRegistry",
             .key = "Meos_floatset_make_0",
             .entry = std::any{PhysicalFunctionRegistry::EntryType{
                 [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
@@ -7990,48 +8058,6 @@ void describe(PluginDescriptor& descriptor)
                     return MeosPhysicalFunction(
                         MeosKernel{&Meos_intspan_make_0_3},
                         {DataType::Type::INT32, DataType::Type::INT32, DataType::Type::BOOLEAN},
-                        DataType::Type::VARSIZED,
-                        false,
-                        std::move(arguments.childFunctions));
-                }}}});
-    descriptor.entries.push_back(
-        EntryProvision{
-            .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_intspan_make_0_2",
-            .entry = std::any{PhysicalFunctionRegistry::EntryType{
-                [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-                {
-                    return MeosPhysicalFunction(
-                        MeosKernel{&Meos_intspan_make_0_2},
-                        {DataType::Type::INT32, DataType::Type::INT32},
-                        DataType::Type::VARSIZED,
-                        false,
-                        std::move(arguments.childFunctions));
-                }}}});
-    descriptor.entries.push_back(
-        EntryProvision{
-            .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_spanset_make_0",
-            .entry = std::any{PhysicalFunctionRegistry::EntryType{
-                [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-                {
-                    return MeosPhysicalFunction(
-                        MeosKernel{&Meos_spanset_make_0},
-                        {DataType::Type::VARSIZED},
-                        DataType::Type::VARSIZED,
-                        false,
-                        std::move(arguments.childFunctions));
-                }}}});
-    descriptor.entries.push_back(
-        EntryProvision{
-            .registryClassName = "PhysicalFunctionRegistry",
-            .key = "Meos_spanset_make_1",
-            .entry = std::any{PhysicalFunctionRegistry::EntryType{
-                [](PhysicalFunctionRegistryArguments arguments) -> PhysicalFunction
-                {
-                    return MeosPhysicalFunction(
-                        MeosKernel{&Meos_spanset_make_1},
-                        {DataType::Type::VARSIZED},
                         DataType::Type::VARSIZED,
                         false,
                         std::move(arguments.childFunctions));

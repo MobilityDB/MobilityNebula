@@ -9437,7 +9437,7 @@ struct MeosAggregate_setUnionAgg_28Ops
 {
     struct Row
     {
-        TimestampTz a0;
+        DateADT a0;
     };
 
     static constexpr bool GATHERS = false;
@@ -9447,11 +9447,16 @@ struct MeosAggregate_setUnionAgg_28Ops
     static bool Read(Row& row, int8_t* a0, int8_t* block)
     {
         static_cast<void>(block);
-        row.a0 = MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a0));
+        const MeosRuntime::Value v0{a0};
+        if (v0.empty())
+        {
+            return false;
+        }
+        row.a0 = *static_cast<const DateADT*>(v0.get());
         return true;
     }
 
-    static void* Transition(void* s, Row& row) { return timestamptz_union_transfn(static_cast<Set*>(s), row.a0); }
+    static void* Transition(void* s, Row& row) { return date_union_transfn(static_cast<Set*>(s), row.a0); }
 
     static void Free(Row& row) { static_cast<void>(row); }
 
@@ -9486,7 +9491,7 @@ struct MeosAggregate_setUnionAgg_29Ops
 {
     struct Row
     {
-        void* a0;
+        TimestampTz a0;
     };
 
     static constexpr bool GATHERS = false;
@@ -9496,17 +9501,13 @@ struct MeosAggregate_setUnionAgg_29Ops
     static bool Read(Row& row, int8_t* a0, int8_t* block)
     {
         static_cast<void>(block);
-        row.a0 = MeosRuntime::laid(a0);
-        if (row.a0 == nullptr)
-        {
-            return false;
-        }
+        row.a0 = MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a0));
         return true;
     }
 
-    static void* Transition(void* s, Row& row) { return set_union_transfn(static_cast<Set*>(s), static_cast<Set*>(row.a0)); }
+    static void* Transition(void* s, Row& row) { return timestamptz_union_transfn(static_cast<Set*>(s), row.a0); }
 
-    static void Free(Row& row) { std::free(row.a0); }
+    static void Free(Row& row) { static_cast<void>(row); }
 
     static void* Final(void* s) { return set_union_finalfn(static_cast<Set*>(s)); }
 
@@ -9799,6 +9800,59 @@ constexpr MeosAggregateKernels MeosAggregate_setUnionAgg_34Kernels{
     &MeosAggregate_setUnionAgg_34::Combine,
     &MeosAggregate_setUnionAgg_34::Finish,
     MeosAggregate_setUnionAgg_34::StateSize};
+
+struct MeosAggregate_setUnionAgg_35Ops
+{
+    struct Row
+    {
+        void* a0;
+    };
+
+    static constexpr bool GATHERS = false;
+    static constexpr bool HAS_FINAL = true;
+    static constexpr bool KEEPS = false;
+
+    static bool Read(Row& row, int8_t* a0, int8_t* block)
+    {
+        static_cast<void>(block);
+        row.a0 = MeosRuntime::laid(a0);
+        if (row.a0 == nullptr)
+        {
+            return false;
+        }
+        return true;
+    }
+
+    static void* Transition(void* s, Row& row) { return set_union_transfn(static_cast<Set*>(s), static_cast<Set*>(row.a0)); }
+
+    static void Free(Row& row) { std::free(row.a0); }
+
+    static void* Final(void* s) { return set_union_finalfn(static_cast<Set*>(s)); }
+
+    static void Release(void* s) { meos_free(s); }
+
+    static int8_t* Write(void* v, int8_t* out)
+    {
+        auto* r = static_cast<Set*>(v);
+        static_cast<void>(out);
+        if (r == nullptr)
+        {
+            return MeosRuntime::absent();
+        }
+        return MeosRuntime::image(r, static_cast<size_t>(set_mem_size(static_cast<const Set*>(static_cast<const void*>(r)))));
+    }
+
+    static int64_t Order(const Row&) { return 0; }
+};
+
+constexpr std::array<DataType::Type, 0> MeosAggregate_setUnionAgg_35Literals{};
+using MeosAggregate_setUnionAgg_35 = MeosRuntime::MeosAggregate<MeosAggregate_setUnionAgg_35Ops>;
+constexpr MeosAggregateKernels MeosAggregate_setUnionAgg_35Kernels{
+    &MeosAggregate_setUnionAgg_35::Initialize,
+    &MeosAggregate_setUnionAgg_35::Update,
+    &MeosAggregate_setUnionAgg_35::Combine,
+    &MeosAggregate_setUnionAgg_35::Finish,
+    MeosAggregate_setUnionAgg_35::StateSize};
 
 struct MeosAggregate_extent_17Ops
 {
@@ -10216,7 +10270,7 @@ struct MeosAggregate_extent_25Ops
 {
     struct Row
     {
-        TimestampTz a0;
+        DateADT a0;
     };
 
     static constexpr bool GATHERS = false;
@@ -10226,11 +10280,16 @@ struct MeosAggregate_extent_25Ops
     static bool Read(Row& row, int8_t* a0, int8_t* block)
     {
         static_cast<void>(block);
-        row.a0 = MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a0));
+        const MeosRuntime::Value v0{a0};
+        if (v0.empty())
+        {
+            return false;
+        }
+        row.a0 = *static_cast<const DateADT*>(v0.get());
         return true;
     }
 
-    static void* Transition(void* s, Row& row) { return timestamptz_extent_transfn(static_cast<Span*>(s), row.a0); }
+    static void* Transition(void* s, Row& row) { return date_extent_transfn(static_cast<Span*>(s), row.a0); }
 
     static void Free(Row& row) { static_cast<void>(row); }
 
@@ -10265,7 +10324,7 @@ struct MeosAggregate_extent_26Ops
 {
     struct Row
     {
-        void* a0;
+        TimestampTz a0;
     };
 
     static constexpr bool GATHERS = false;
@@ -10275,17 +10334,13 @@ struct MeosAggregate_extent_26Ops
     static bool Read(Row& row, int8_t* a0, int8_t* block)
     {
         static_cast<void>(block);
-        row.a0 = MeosRuntime::laid(a0);
-        if (row.a0 == nullptr)
-        {
-            return false;
-        }
+        row.a0 = MeosRuntime::timestamptz(MeosRuntime::number<uint64_t>(a0));
         return true;
     }
 
-    static void* Transition(void* s, Row& row) { return set_extent_transfn(static_cast<Span*>(s), static_cast<Set*>(row.a0)); }
+    static void* Transition(void* s, Row& row) { return timestamptz_extent_transfn(static_cast<Span*>(s), row.a0); }
 
-    static void Free(Row& row) { std::free(row.a0); }
+    static void Free(Row& row) { static_cast<void>(row); }
 
     static void* Final(void* s) { return s; }
 
@@ -10548,7 +10603,7 @@ struct MeosAggregate_extent_31Ops
         return true;
     }
 
-    static void* Transition(void* s, Row& row) { return spanset_extent_transfn(static_cast<Span*>(s), static_cast<SpanSet*>(row.a0)); }
+    static void* Transition(void* s, Row& row) { return set_extent_transfn(static_cast<Span*>(s), static_cast<Set*>(row.a0)); }
 
     static void Free(Row& row) { std::free(row.a0); }
 
@@ -10790,6 +10845,59 @@ constexpr MeosAggregateKernels MeosAggregate_extent_35Kernels{
     &MeosAggregate_extent_35::Combine,
     &MeosAggregate_extent_35::Finish,
     MeosAggregate_extent_35::StateSize};
+
+struct MeosAggregate_extent_36Ops
+{
+    struct Row
+    {
+        void* a0;
+    };
+
+    static constexpr bool GATHERS = false;
+    static constexpr bool HAS_FINAL = false;
+    static constexpr bool KEEPS = false;
+
+    static bool Read(Row& row, int8_t* a0, int8_t* block)
+    {
+        static_cast<void>(block);
+        row.a0 = MeosRuntime::laid(a0);
+        if (row.a0 == nullptr)
+        {
+            return false;
+        }
+        return true;
+    }
+
+    static void* Transition(void* s, Row& row) { return spanset_extent_transfn(static_cast<Span*>(s), static_cast<SpanSet*>(row.a0)); }
+
+    static void Free(Row& row) { std::free(row.a0); }
+
+    static void* Final(void* s) { return s; }
+
+    static void Release(void* s) { meos_free(s); }
+
+    static int8_t* Write(void* v, int8_t* out)
+    {
+        auto* r = static_cast<Span*>(v);
+        static_cast<void>(out);
+        if (r == nullptr)
+        {
+            return MeosRuntime::absent();
+        }
+        return MeosRuntime::image(r, size_t{24});
+    }
+
+    static int64_t Order(const Row&) { return 0; }
+};
+
+constexpr std::array<DataType::Type, 0> MeosAggregate_extent_36Literals{};
+using MeosAggregate_extent_36 = MeosRuntime::MeosAggregate<MeosAggregate_extent_36Ops>;
+constexpr MeosAggregateKernels MeosAggregate_extent_36Kernels{
+    &MeosAggregate_extent_36::Initialize,
+    &MeosAggregate_extent_36::Update,
+    &MeosAggregate_extent_36::Combine,
+    &MeosAggregate_extent_36::Finish,
+    MeosAggregate_extent_36::StateSize};
 
 struct MeosAggregate_spanUnionAgg_0Ops
 {
@@ -11321,7 +11429,7 @@ constexpr MeosAggregateKernels MeosAggregate_spansetUnionAgg_4Kernels{
     &MeosAggregate_spansetUnionAgg_4::Finish,
     MeosAggregate_spansetUnionAgg_4::StateSize};
 
-struct MeosAggregate_extent_36Ops
+struct MeosAggregate_extent_37Ops
 {
     struct Row
     {
@@ -11360,59 +11468,6 @@ struct MeosAggregate_extent_36Ops
             return MeosRuntime::absent();
         }
         return MeosRuntime::image(r, size_t{56});
-    }
-
-    static int64_t Order(const Row&) { return 0; }
-};
-
-constexpr std::array<DataType::Type, 0> MeosAggregate_extent_36Literals{};
-using MeosAggregate_extent_36 = MeosRuntime::MeosAggregate<MeosAggregate_extent_36Ops>;
-constexpr MeosAggregateKernels MeosAggregate_extent_36Kernels{
-    &MeosAggregate_extent_36::Initialize,
-    &MeosAggregate_extent_36::Update,
-    &MeosAggregate_extent_36::Combine,
-    &MeosAggregate_extent_36::Finish,
-    MeosAggregate_extent_36::StateSize};
-
-struct MeosAggregate_extent_37Ops
-{
-    struct Row
-    {
-        void* a0;
-    };
-
-    static constexpr bool GATHERS = false;
-    static constexpr bool HAS_FINAL = false;
-    static constexpr bool KEEPS = false;
-
-    static bool Read(Row& row, int8_t* a0, int8_t* block)
-    {
-        static_cast<void>(block);
-        row.a0 = MeosRuntime::laid(a0);
-        if (row.a0 == nullptr)
-        {
-            return false;
-        }
-        return true;
-    }
-
-    static void* Transition(void* s, Row& row) { return temporal_extent_transfn(static_cast<Span*>(s), static_cast<Temporal*>(row.a0)); }
-
-    static void Free(Row& row) { std::free(row.a0); }
-
-    static void* Final(void* s) { return s; }
-
-    static void Release(void* s) { meos_free(s); }
-
-    static int8_t* Write(void* v, int8_t* out)
-    {
-        auto* r = static_cast<Span*>(v);
-        static_cast<void>(out);
-        if (r == nullptr)
-        {
-            return MeosRuntime::absent();
-        }
-        return MeosRuntime::image(r, size_t{24});
     }
 
     static int64_t Order(const Row&) { return 0; }
@@ -11502,7 +11557,7 @@ struct MeosAggregate_extent_39Ops
         return true;
     }
 
-    static void* Transition(void* s, Row& row) { return tnumber_extent_transfn(static_cast<TBox*>(s), static_cast<Temporal*>(row.a0)); }
+    static void* Transition(void* s, Row& row) { return temporal_extent_transfn(static_cast<Span*>(s), static_cast<Temporal*>(row.a0)); }
 
     static void Free(Row& row) { std::free(row.a0); }
 
@@ -11512,13 +11567,13 @@ struct MeosAggregate_extent_39Ops
 
     static int8_t* Write(void* v, int8_t* out)
     {
-        auto* r = static_cast<TBox*>(v);
+        auto* r = static_cast<Span*>(v);
         static_cast<void>(out);
         if (r == nullptr)
         {
             return MeosRuntime::absent();
         }
-        return MeosRuntime::image(r, size_t{56});
+        return MeosRuntime::image(r, size_t{24});
     }
 
     static int64_t Order(const Row&) { return 0; }
@@ -11638,6 +11693,59 @@ constexpr MeosAggregateKernels MeosAggregate_extent_41Kernels{
     &MeosAggregate_extent_41::Combine,
     &MeosAggregate_extent_41::Finish,
     MeosAggregate_extent_41::StateSize};
+
+struct MeosAggregate_extent_42Ops
+{
+    struct Row
+    {
+        void* a0;
+    };
+
+    static constexpr bool GATHERS = false;
+    static constexpr bool HAS_FINAL = false;
+    static constexpr bool KEEPS = false;
+
+    static bool Read(Row& row, int8_t* a0, int8_t* block)
+    {
+        static_cast<void>(block);
+        row.a0 = MeosRuntime::laid(a0);
+        if (row.a0 == nullptr)
+        {
+            return false;
+        }
+        return true;
+    }
+
+    static void* Transition(void* s, Row& row) { return tnumber_extent_transfn(static_cast<TBox*>(s), static_cast<Temporal*>(row.a0)); }
+
+    static void Free(Row& row) { std::free(row.a0); }
+
+    static void* Final(void* s) { return s; }
+
+    static void Release(void* s) { meos_free(s); }
+
+    static int8_t* Write(void* v, int8_t* out)
+    {
+        auto* r = static_cast<TBox*>(v);
+        static_cast<void>(out);
+        if (r == nullptr)
+        {
+            return MeosRuntime::absent();
+        }
+        return MeosRuntime::image(r, size_t{56});
+    }
+
+    static int64_t Order(const Row&) { return 0; }
+};
+
+constexpr std::array<DataType::Type, 0> MeosAggregate_extent_42Literals{};
+using MeosAggregate_extent_42 = MeosRuntime::MeosAggregate<MeosAggregate_extent_42Ops>;
+constexpr MeosAggregateKernels MeosAggregate_extent_42Kernels{
+    &MeosAggregate_extent_42::Initialize,
+    &MeosAggregate_extent_42::Update,
+    &MeosAggregate_extent_42::Combine,
+    &MeosAggregate_extent_42::Finish,
+    MeosAggregate_extent_42::StateSize};
 
 struct MeosAggregate_tCount_15Ops
 {
@@ -17509,7 +17617,7 @@ void describe(PluginDescriptor& descriptor)
                 {
                     return meosAggregation(
                         std::move(arguments),
-                        DataType::Type::UINT64,
+                        DataType::Type::VARSIZED,
                         MeosAggregate_setUnionAgg_28Literals,
                         MeosAggregate_setUnionAgg_28Kernels);
                 }}}});
@@ -17522,7 +17630,7 @@ void describe(PluginDescriptor& descriptor)
                 {
                     return meosAggregation(
                         std::move(arguments),
-                        DataType::Type::VARSIZED,
+                        DataType::Type::UINT64,
                         MeosAggregate_setUnionAgg_29Literals,
                         MeosAggregate_setUnionAgg_29Kernels);
                 }}}});
@@ -17590,6 +17698,19 @@ void describe(PluginDescriptor& descriptor)
                         DataType::Type::VARSIZED,
                         MeosAggregate_setUnionAgg_34Literals,
                         MeosAggregate_setUnionAgg_34Kernels);
+                }}}});
+    descriptor.entries.push_back(
+        EntryProvision{
+            .registryClassName = "AggregationPhysicalFunctionRegistry",
+            .key = "MeosAggregate_setUnionAgg_35",
+            .entry = std::any{AggregationPhysicalFunctionRegistry::EntryType{
+                [](AggregationPhysicalFunctionRegistryArguments arguments) -> AggregationPhysicalFunctionRegistryReturnType
+                {
+                    return meosAggregation(
+                        std::move(arguments),
+                        DataType::Type::VARSIZED,
+                        MeosAggregate_setUnionAgg_35Literals,
+                        MeosAggregate_setUnionAgg_35Kernels);
                 }}}});
     descriptor.entries.push_back(
         EntryProvision{
@@ -17679,7 +17800,7 @@ void describe(PluginDescriptor& descriptor)
                 [](AggregationPhysicalFunctionRegistryArguments arguments) -> AggregationPhysicalFunctionRegistryReturnType
                 {
                     return meosAggregation(
-                        std::move(arguments), DataType::Type::UINT64, MeosAggregate_extent_25Literals, MeosAggregate_extent_25Kernels);
+                        std::move(arguments), DataType::Type::VARSIZED, MeosAggregate_extent_25Literals, MeosAggregate_extent_25Kernels);
                 }}}});
     descriptor.entries.push_back(
         EntryProvision{
@@ -17689,7 +17810,7 @@ void describe(PluginDescriptor& descriptor)
                 [](AggregationPhysicalFunctionRegistryArguments arguments) -> AggregationPhysicalFunctionRegistryReturnType
                 {
                     return meosAggregation(
-                        std::move(arguments), DataType::Type::VARSIZED, MeosAggregate_extent_26Literals, MeosAggregate_extent_26Kernels);
+                        std::move(arguments), DataType::Type::UINT64, MeosAggregate_extent_26Literals, MeosAggregate_extent_26Kernels);
                 }}}});
     descriptor.entries.push_back(
         EntryProvision{
@@ -17780,6 +17901,16 @@ void describe(PluginDescriptor& descriptor)
                 {
                     return meosAggregation(
                         std::move(arguments), DataType::Type::VARSIZED, MeosAggregate_extent_35Literals, MeosAggregate_extent_35Kernels);
+                }}}});
+    descriptor.entries.push_back(
+        EntryProvision{
+            .registryClassName = "AggregationPhysicalFunctionRegistry",
+            .key = "MeosAggregate_extent_36",
+            .entry = std::any{AggregationPhysicalFunctionRegistry::EntryType{
+                [](AggregationPhysicalFunctionRegistryArguments arguments) -> AggregationPhysicalFunctionRegistryReturnType
+                {
+                    return meosAggregation(
+                        std::move(arguments), DataType::Type::VARSIZED, MeosAggregate_extent_36Literals, MeosAggregate_extent_36Kernels);
                 }}}});
     descriptor.entries.push_back(
         EntryProvision{
@@ -17914,16 +18045,6 @@ void describe(PluginDescriptor& descriptor)
     descriptor.entries.push_back(
         EntryProvision{
             .registryClassName = "AggregationPhysicalFunctionRegistry",
-            .key = "MeosAggregate_extent_36",
-            .entry = std::any{AggregationPhysicalFunctionRegistry::EntryType{
-                [](AggregationPhysicalFunctionRegistryArguments arguments) -> AggregationPhysicalFunctionRegistryReturnType
-                {
-                    return meosAggregation(
-                        std::move(arguments), DataType::Type::VARSIZED, MeosAggregate_extent_36Literals, MeosAggregate_extent_36Kernels);
-                }}}});
-    descriptor.entries.push_back(
-        EntryProvision{
-            .registryClassName = "AggregationPhysicalFunctionRegistry",
             .key = "MeosAggregate_extent_37",
             .entry = std::any{AggregationPhysicalFunctionRegistry::EntryType{
                 [](AggregationPhysicalFunctionRegistryArguments arguments) -> AggregationPhysicalFunctionRegistryReturnType
@@ -17970,6 +18091,16 @@ void describe(PluginDescriptor& descriptor)
                 {
                     return meosAggregation(
                         std::move(arguments), DataType::Type::VARSIZED, MeosAggregate_extent_41Literals, MeosAggregate_extent_41Kernels);
+                }}}});
+    descriptor.entries.push_back(
+        EntryProvision{
+            .registryClassName = "AggregationPhysicalFunctionRegistry",
+            .key = "MeosAggregate_extent_42",
+            .entry = std::any{AggregationPhysicalFunctionRegistry::EntryType{
+                [](AggregationPhysicalFunctionRegistryArguments arguments) -> AggregationPhysicalFunctionRegistryReturnType
+                {
+                    return meosAggregation(
+                        std::move(arguments), DataType::Type::VARSIZED, MeosAggregate_extent_42Literals, MeosAggregate_extent_42Kernels);
                 }}}});
     descriptor.entries.push_back(
         EntryProvision{

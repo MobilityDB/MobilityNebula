@@ -231,7 +231,8 @@ constexpr std::array<std::string_view, 0> literals2_38{};
 constexpr std::array<std::string_view, 0> literals2_39{};
 constexpr std::array<std::string_view, 0> literals2_40{};
 constexpr std::array<std::string_view, 0> literals2_41{};
-constexpr std::array<MeosAggregateOverload, 42> overloads2{
+constexpr std::array<std::string_view, 0> literals2_42{};
+constexpr std::array<MeosAggregateOverload, 43> overloads2{
     MeosAggregateOverload{"TCBUFFER", literals2_0, "STBOX", "MeosAggregate_extent_0"},
     MeosAggregateOverload{"STBOX", literals2_1, "STBOX", "MeosAggregate_extent_1"},
     MeosAggregateOverload{"TGEOMETRY", literals2_2, "STBOX", "MeosAggregate_extent_2"},
@@ -257,23 +258,24 @@ constexpr std::array<MeosAggregateOverload, 42> overloads2{
     MeosAggregateOverload{"INT32", literals2_22, "INTSPAN", "MeosAggregate_extent_22"},
     MeosAggregateOverload{"INT64", literals2_23, "BIGINTSPAN", "MeosAggregate_extent_23"},
     MeosAggregateOverload{"FLOAT64", literals2_24, "FLOATSPAN", "MeosAggregate_extent_24"},
-    MeosAggregateOverload{"UINT64", literals2_25, "TSTZSPAN", "MeosAggregate_extent_25"},
-    MeosAggregateOverload{"INTSET", literals2_26, "INTSPAN", "MeosAggregate_extent_26"},
-    MeosAggregateOverload{"BIGINTSET", literals2_27, "BIGINTSPAN", "MeosAggregate_extent_27"},
-    MeosAggregateOverload{"FLOATSET", literals2_28, "FLOATSPAN", "MeosAggregate_extent_28"},
-    MeosAggregateOverload{"DATESET", literals2_29, "DATESPAN", "MeosAggregate_extent_29"},
-    MeosAggregateOverload{"TSTZSET", literals2_30, "TSTZSPAN", "MeosAggregate_extent_30"},
-    MeosAggregateOverload{"INTSPANSET", literals2_31, "INTSPAN", "MeosAggregate_extent_31"},
-    MeosAggregateOverload{"BIGINTSPANSET", literals2_32, "BIGINTSPAN", "MeosAggregate_extent_32"},
-    MeosAggregateOverload{"FLOATSPANSET", literals2_33, "FLOATSPAN", "MeosAggregate_extent_33"},
-    MeosAggregateOverload{"DATESPANSET", literals2_34, "DATESPAN", "MeosAggregate_extent_34"},
-    MeosAggregateOverload{"TSTZSPANSET", literals2_35, "TSTZSPAN", "MeosAggregate_extent_35"},
-    MeosAggregateOverload{"TBOX", literals2_36, "TBOX", "MeosAggregate_extent_36"},
-    MeosAggregateOverload{"TBOOL", literals2_37, "TSTZSPAN", "MeosAggregate_extent_37"},
-    MeosAggregateOverload{"TTEXT", literals2_38, "TSTZSPAN", "MeosAggregate_extent_38"},
-    MeosAggregateOverload{"TINT", literals2_39, "TBOX", "MeosAggregate_extent_39"},
-    MeosAggregateOverload{"TBIGINT", literals2_40, "TBOX", "MeosAggregate_extent_40"},
-    MeosAggregateOverload{"TFLOAT", literals2_41, "TBOX", "MeosAggregate_extent_41"}};
+    MeosAggregateOverload{"DATE", literals2_25, "DATESPAN", "MeosAggregate_extent_25"},
+    MeosAggregateOverload{"UINT64", literals2_26, "TSTZSPAN", "MeosAggregate_extent_26"},
+    MeosAggregateOverload{"INTSET", literals2_27, "INTSPAN", "MeosAggregate_extent_27"},
+    MeosAggregateOverload{"BIGINTSET", literals2_28, "BIGINTSPAN", "MeosAggregate_extent_28"},
+    MeosAggregateOverload{"FLOATSET", literals2_29, "FLOATSPAN", "MeosAggregate_extent_29"},
+    MeosAggregateOverload{"DATESET", literals2_30, "DATESPAN", "MeosAggregate_extent_30"},
+    MeosAggregateOverload{"TSTZSET", literals2_31, "TSTZSPAN", "MeosAggregate_extent_31"},
+    MeosAggregateOverload{"INTSPANSET", literals2_32, "INTSPAN", "MeosAggregate_extent_32"},
+    MeosAggregateOverload{"BIGINTSPANSET", literals2_33, "BIGINTSPAN", "MeosAggregate_extent_33"},
+    MeosAggregateOverload{"FLOATSPANSET", literals2_34, "FLOATSPAN", "MeosAggregate_extent_34"},
+    MeosAggregateOverload{"DATESPANSET", literals2_35, "DATESPAN", "MeosAggregate_extent_35"},
+    MeosAggregateOverload{"TSTZSPANSET", literals2_36, "TSTZSPAN", "MeosAggregate_extent_36"},
+    MeosAggregateOverload{"TBOX", literals2_37, "TBOX", "MeosAggregate_extent_37"},
+    MeosAggregateOverload{"TBOOL", literals2_38, "TSTZSPAN", "MeosAggregate_extent_38"},
+    MeosAggregateOverload{"TTEXT", literals2_39, "TSTZSPAN", "MeosAggregate_extent_39"},
+    MeosAggregateOverload{"TINT", literals2_40, "TBOX", "MeosAggregate_extent_40"},
+    MeosAggregateOverload{"TBIGINT", literals2_41, "TBOX", "MeosAggregate_extent_41"},
+    MeosAggregateOverload{"TFLOAT", literals2_42, "TBOX", "MeosAggregate_extent_42"}};
 constexpr std::array<std::string_view, 0> literals3_0{};
 constexpr std::array<std::string_view, 0> literals3_1{};
 constexpr std::array<std::string_view, 0> literals3_2{};
@@ -366,7 +368,8 @@ constexpr std::array<std::string_view, 0> literals6_31{};
 constexpr std::array<std::string_view, 0> literals6_32{};
 constexpr std::array<std::string_view, 0> literals6_33{};
 constexpr std::array<std::string_view, 0> literals6_34{};
-constexpr std::array<MeosAggregateOverload, 35> overloads6{
+constexpr std::array<std::string_view, 0> literals6_35{};
+constexpr std::array<MeosAggregateOverload, 36> overloads6{
     MeosAggregateOverload{"CBUFFER", literals6_0, "CBUFFERSET", "MeosAggregate_setUnionAgg_0"},
     MeosAggregateOverload{"CBUFFERSET", literals6_1, "CBUFFERSET", "MeosAggregate_setUnionAgg_1"},
     MeosAggregateOverload{"GEOMETRY", literals6_2, "GEOMSET", "MeosAggregate_setUnionAgg_2"},
@@ -395,13 +398,14 @@ constexpr std::array<MeosAggregateOverload, 35> overloads6{
     MeosAggregateOverload{"INT64", literals6_25, "BIGINTSET", "MeosAggregate_setUnionAgg_25"},
     MeosAggregateOverload{"FLOAT64", literals6_26, "FLOATSET", "MeosAggregate_setUnionAgg_26"},
     MeosAggregateOverload{"VARSIZED", literals6_27, "TEXTSET", "MeosAggregate_setUnionAgg_27"},
-    MeosAggregateOverload{"UINT64", literals6_28, "TSTZSET", "MeosAggregate_setUnionAgg_28"},
-    MeosAggregateOverload{"INTSET", literals6_29, "INTSET", "MeosAggregate_setUnionAgg_29"},
-    MeosAggregateOverload{"BIGINTSET", literals6_30, "BIGINTSET", "MeosAggregate_setUnionAgg_30"},
-    MeosAggregateOverload{"FLOATSET", literals6_31, "FLOATSET", "MeosAggregate_setUnionAgg_31"},
-    MeosAggregateOverload{"TEXTSET", literals6_32, "TEXTSET", "MeosAggregate_setUnionAgg_32"},
-    MeosAggregateOverload{"DATESET", literals6_33, "DATESET", "MeosAggregate_setUnionAgg_33"},
-    MeosAggregateOverload{"TSTZSET", literals6_34, "TSTZSET", "MeosAggregate_setUnionAgg_34"}};
+    MeosAggregateOverload{"DATE", literals6_28, "DATESET", "MeosAggregate_setUnionAgg_28"},
+    MeosAggregateOverload{"UINT64", literals6_29, "TSTZSET", "MeosAggregate_setUnionAgg_29"},
+    MeosAggregateOverload{"INTSET", literals6_30, "INTSET", "MeosAggregate_setUnionAgg_30"},
+    MeosAggregateOverload{"BIGINTSET", literals6_31, "BIGINTSET", "MeosAggregate_setUnionAgg_31"},
+    MeosAggregateOverload{"FLOATSET", literals6_32, "FLOATSET", "MeosAggregate_setUnionAgg_32"},
+    MeosAggregateOverload{"TEXTSET", literals6_33, "TEXTSET", "MeosAggregate_setUnionAgg_33"},
+    MeosAggregateOverload{"DATESET", literals6_34, "DATESET", "MeosAggregate_setUnionAgg_34"},
+    MeosAggregateOverload{"TSTZSET", literals6_35, "TSTZSET", "MeosAggregate_setUnionAgg_35"}};
 constexpr std::array<std::string_view, 0> literals7_0{};
 constexpr std::array<std::string_view, 0> literals7_1{};
 constexpr std::array<std::string_view, 0> literals7_2{};

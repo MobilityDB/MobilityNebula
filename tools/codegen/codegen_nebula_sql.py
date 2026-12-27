@@ -982,10 +982,11 @@ class FunctionLayer:
             return f'static_cast<{ctype}>({literal.rstrip("L")})'
         return None
 
-    def signature(self, f, idx, name, args, ret, bound, sig, defaults):
+    def signature(self, f, idx, name, args, ret, bound, sig, defaults, arity=None):
         """The overloads and kernels of one SQL signature of f: the call stating every argument and each
         shorter call its trailing defaults allow, as JMEOS's #_default_variants derives them, its arguments
-        paired with the C parameters as #_inputs pairs them; or the reason the signature is left out"""
+        paired with the C parameters as #_inputs pairs them; or the reason the signature is left out. A
+        signature a NULL default derives (#null_default_calls) is the call of `arity` arguments alone"""
         # a function a type's CREATE TYPE binds, which the dialect never names (the signature's typeSupport,
         # rule 3 of MobilityDB's doc/contributing/io/00-INDEX.md), as JMEOS's codegen_spark_udfs.type_support
         # leaves it out: its type's portable reader and writer are other signatures
@@ -1009,7 +1010,15 @@ class FunctionLayer:
         # the length of an input array (shape.inputArrays) is read off the array, as #_inputs reads it
         # but the WKB a reader takes, which SqlModel.visible folds with its length into one value (#_byte_arrays)
         folded = self.cj._byte_arrays(f)
+        bound = {k: v for k, v in (bound or {}).items() if k in {p['name'] for p in vis}}
         arrays = {a['param']: a for a in shape.get('inputArrays') or [] if a['param'] not in folded}
+        # an array the wrapper binds to NULL is no argument, and its length, where the wrapper binds none, is
+        # the 0 it leaves in it (raster_as_tiff takes no options and the count 0)
+        for a in [a for a in arrays.values() if bound.get(a['param']) == 'NULL']:
+            del arrays[a['param']]
+            length = (a.get('lengthFrom') or {}).get('name')
+            if length not in {(o.get('lengthFrom') or {}).get('name') for o in arrays.values()}:
+                bound.setdefault(length, '0')
         counts = {}
         for a in arrays.values():
             lf = a.get('lengthFrom') or {}
@@ -1025,7 +1034,6 @@ class FunctionLayer:
             return 'arity'
         if name.upper() in self.taken:
             return f'name {name} is a NebulaStream function'
-        bound = {k: v for k, v in (bound or {}).items() if k in {p['name'] for p in vis}}
         walk = [i for i, p in enumerate(vis) if p['name'] not in bound and p['name'] not in counts]
         order = sig.get('sqlArgParams') or (f.get('shape') or {}).get('sqlArgParams')
         if order:
@@ -1035,14 +1043,24 @@ class FunctionLayer:
         if len(walk) != len(args):
             return 'arity mismatch'
         why = None
-        for variant in self.cj._default_variants(args, defaults, len(args)):
+        for variant in self.cj._default_variants(args, defaults, len(args), arity):
             left = len(variant) if variant else 0
             why = self.emit(f, idx, name, args, types, rtype, ret, vis, outs, bound, walk, variant or [], left,
-                            arrays, counts, value_out) or why
+                            arrays, counts, value_out, arity is not None) or why
         return why
 
+    def null_default_calls(self, f, idx, name, args, ret, bound, sig, defaults):
+        """Each call of one SQL signature of f leaving an argument to a NULL default, with the reason it is
+        left out, None where it is generated: the parameters the argument feeds take what the wrapper passes
+        for it, the catalog's nullDefaultBinds, as JMEOS's #_null_default_signatures derives the calls and
+        its #_sql_overloads walks them: asTIFF(raster) passes no options and the SRID 0"""
+        order = sig.get('sqlArgParams') or (f.get('shape') or {}).get('sqlArgParams')
+        for arity, dsig, dargs, ddef, dbound in self.cj._null_default_signatures(
+                dict(sig, sqlArgParams=order) if order else sig, args, defaults or [], bound or {}):
+            yield dargs[:arity], self.signature(f, idx, name, dargs, ret, dbound, dsig, ddef, arity)
+
     def emit(self, f, idx, name, args, types, rtype, ret, vis, outs, bound, walk, variant, left, arrays, counts,
-             value_out=None):
+             value_out=None, shorter=False):
         """The overload and kernel of the call of signature `idx` of f leaving its last `left` arguments to
         the defaults `variant`, as JMEOS's #_sql_overloads emits one eval per call; or the reason it is
         left out. The answer of a bool+result function is the value written to its out parameter
@@ -1099,7 +1117,7 @@ class FunctionLayer:
             return f'result {ret} as {c_spelling(f["returnType"]["canonical"])}'
         answer, none = got
         self.t.fn(f['name'])
-        key = f'Meos_{f["name"]}_{idx}' + (f'_{stated}' if left else '')
+        key = f'Meos_{f["name"]}_{idx}' + (f'_{stated}' if left or shorter else '')
         params = ', '.join(f'int8_t* a{k}' for k in range(stated))
         body = [f'int8_t* {key}({params + ", " if params else ""}int8_t* out)', '{', '    MeosRuntime::initialized();']
         if 'MeosRuntime::number<' not in ''.join(answer) + none:
@@ -1253,6 +1271,10 @@ class FunctionLayer:
                 self.fates.append((f'{f["name"]} {name}({", ".join(map(str, args))})', why or 'generated'))
                 if why:
                     self.leave(why)
+                for stated, why in self.null_default_calls(f, idx, name, args, ret, bound, sig, defaults):
+                    self.fates.append((f'{f["name"]} {name}({", ".join(map(str, stated))})', why or 'generated'))
+                    if why:
+                        self.leave(why)
         for n, comp in enumerate(self.cat.get('compositions') or []):
             why = self.composition(n, comp)
             self.fates.append((f'composition {comp["sqlName"]}({", ".join(map(str, comp.get("args") or []))})',

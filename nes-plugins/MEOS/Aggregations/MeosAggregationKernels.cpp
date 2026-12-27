@@ -7838,6 +7838,63 @@ constexpr MeosAggregateKernels MeosAggregate_appendSequenceAgg_12Kernels{
     &MeosAggregate_appendSequenceAgg_12::Finish,
     MeosAggregate_appendSequenceAgg_12::StateSize};
 
+struct MeosAggregate_sameAlignmentAgg_0Ops
+{
+    struct Row
+    {
+        void* a0;
+    };
+
+    static constexpr bool GATHERS = false;
+    static constexpr bool HAS_FINAL = true;
+    static constexpr bool KEEPS = false;
+
+    static bool Read(Row& row, int8_t* a0, int8_t* block)
+    {
+        static_cast<void>(block);
+        row.a0 = MeosRuntime::laid(a0);
+        if (row.a0 == nullptr)
+        {
+            return false;
+        }
+        return true;
+    }
+
+    static void* Transition(void* s, Row& row)
+    {
+        return raster_same_alignment_transfn(static_cast<RasterAlignState*>(s), static_cast<Raster*>(row.a0));
+    }
+
+    static void Free(Row& row) { std::free(row.a0); }
+
+    static void* Final(void* s)
+    {
+        auto* v = static_cast<bool*>(std::malloc(sizeof(bool)));
+        *v = raster_same_alignment_finalfn(static_cast<RasterAlignState*>(s));
+        return v;
+    }
+
+    static void Release(void* s) { static_cast<void>(raster_same_alignment_finalfn(static_cast<RasterAlignState*>(s))); }
+
+    static int8_t* Write(void* v, int8_t* out)
+    {
+        const bool r = *static_cast<bool*>(v);
+        std::free(v);
+        return MeosRuntime::number<bool>(out, static_cast<bool>(r));
+    }
+
+    static int64_t Order(const Row&) { return 0; }
+};
+
+constexpr std::array<DataType::Type, 0> MeosAggregate_sameAlignmentAgg_0Literals{};
+using MeosAggregate_sameAlignmentAgg_0 = MeosRuntime::MeosAggregate<MeosAggregate_sameAlignmentAgg_0Ops>;
+constexpr MeosAggregateKernels MeosAggregate_sameAlignmentAgg_0Kernels{
+    &MeosAggregate_sameAlignmentAgg_0::Initialize,
+    &MeosAggregate_sameAlignmentAgg_0::Update,
+    &MeosAggregate_sameAlignmentAgg_0::Combine,
+    &MeosAggregate_sameAlignmentAgg_0::Finish,
+    MeosAggregate_sameAlignmentAgg_0::StateSize};
+
 struct MeosAggregate_rasterUnion_0Ops
 {
     struct Row
@@ -17261,6 +17318,19 @@ void describe(PluginDescriptor& descriptor)
                         DataType::Type::VARSIZED,
                         MeosAggregate_appendSequenceAgg_12Literals,
                         MeosAggregate_appendSequenceAgg_12Kernels);
+                }}}});
+    descriptor.entries.push_back(
+        EntryProvision{
+            .registryClassName = "AggregationPhysicalFunctionRegistry",
+            .key = "MeosAggregate_sameAlignmentAgg_0",
+            .entry = std::any{AggregationPhysicalFunctionRegistry::EntryType{
+                [](AggregationPhysicalFunctionRegistryArguments arguments) -> AggregationPhysicalFunctionRegistryReturnType
+                {
+                    return meosAggregation(
+                        std::move(arguments),
+                        DataType::Type::VARSIZED,
+                        MeosAggregate_sameAlignmentAgg_0Literals,
+                        MeosAggregate_sameAlignmentAgg_0Kernels);
                 }}}});
     descriptor.entries.push_back(
         EntryProvision{

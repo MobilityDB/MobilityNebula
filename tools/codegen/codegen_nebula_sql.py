@@ -1655,7 +1655,9 @@ class AggregateLayer:
         stc = c_spelling(params[0]['canonical'])
         res = ff or tf
         rc = c_spelling(res['returnType']['canonical'])
-        if not rc.endswith('*'):
+        # a final answering a value (bool) has its answer carried to Write in a block of its own
+        by_value = bool(ff) and rc in C_NUMBER
+        if not rc.endswith('*') and not by_value:
             return f'result {rc}'
         answer = self.f.answer(ret, res)
         if answer is None:
@@ -1677,14 +1679,18 @@ class AggregateLayer:
              f'        return {tf["name"]}({cast(tf, 0)}(s){"".join(", " + c for c in call)});', '    }',
              '    static void Free(Row& row)', '    {',
              *((f'        {f}' for f in frees) if frees else ['        static_cast<void>(row);']), '    }']
-        if ff:
+        if by_value:
+            L += ['    static void* Final(void* s)', '    {', f'        auto* v = static_cast<{rc}*>(std::malloc(sizeof({rc})));',
+                  f'        *v = {ff["name"]}({cast(ff, 0)}(s));', '        return v;', '    }']
+        elif ff:
             L += ['    static void* Final(void* s)', '    {', f'        return {ff["name"]}({cast(ff, 0)}(s));', '    }']
         else:
             L += ['    static void* Final(void* s)', '    {', '        return s;', '    }']
         L += ['    static void Release(void* s)', '    {', f'        {self.release(stc, ff, keeps)};', '    }']
         body = [line.replace('\n', '\n    ') for line in lines]
         L += ['    static int8_t* Write(void* v, int8_t* out)', '    {',
-              f'        auto* r = static_cast<{rc.replace("const ", "")}>(v);']
+              *([f'        const {rc} r = *static_cast<{rc}*>(v);', '        std::free(v);'] if by_value else
+                [f'        auto* r = static_cast<{rc.replace("const ", "")}>(v);'])]
         if 'MeosRuntime::number<' not in ''.join(lines):
             L.append('        static_cast<void>(out);')
         L += [f'    {line}' for line in body]
@@ -1720,7 +1726,8 @@ class AggregateLayer:
         if free:
             return f'{free}(static_cast<{stc}>(s))'
         if ff and not keeps and not self.method(stc, 'copy'):
-            return f'{RELEASE}({ff["name"]}(static_cast<{c_spelling(ff["params"][0]["canonical"])}>(s)))'
+            final = f'{ff["name"]}(static_cast<{c_spelling(ff["params"][0]["canonical"])}>(s))'
+            return f'{RELEASE}({final})' if ff['returnType']['canonical'].endswith('*') else f'static_cast<void>({final})'
         return f'{RELEASE}(s)'
 
     def build(self, functions):

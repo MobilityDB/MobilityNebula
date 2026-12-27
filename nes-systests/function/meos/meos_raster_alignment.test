@@ -1,0 +1,35 @@
+# name: MEOS_RasterAlignment
+# description: sameAlignmentAgg, the sameAlignment aggregate under the name the catalog states for the engines, answers over a window whether its rasters lie on one grid. Every raster has cells of 1 by 1 and its upper left corner at (x, 2). In the first window the corners are one and four cells away from the first, so the rasters share its grid; in the second, one corner is half a cell away; the third window has one raster, which lies on its own grid. The answers are those of the function sameAlignment(raster, raster) over the same pairs, which the second query states.
+# groups: [Aggregation, MEOS, Raster]
+CREATE LOGICAL SOURCE corners(x FLOAT64, ts UINT64);
+CREATE PHYSICAL SOURCE FOR corners TYPE File SET('|' AS INPUT_FORMATTER.FIELD_DELIMITER);
+ATTACH INLINE
+0.0|1000
+1.0|2000
+4.0|3000
+0.0|61000
+0.5|62000
+0.5|121000
+
+CREATE SINK aligned(start UINT64 NOT NULL, end UINT64 NOT NULL, aligned BOOLEAN) TYPE File;
+SELECT start, end, sameAlignmentAgg(rast) AS aligned
+FROM (SELECT makeEmptyRaster(INT32(2), INT32(2), x, FLOAT64(2.0), FLOAT64(1.0), FLOAT64(-1.0),
+        FLOAT64(0.0), FLOAT64(0.0), INT32(4326)) AS rast, ts
+      FROM corners)
+WINDOW TUMBLING(ts, size 1 minute) INTO aligned;
+----
+0,60000,true
+60000,120000,false
+120000,180000,true
+
+CREATE SINK pairs(x FLOAT64, aligned BOOLEAN) TYPE File;
+SELECT x, sameAlignment(
+    makeEmptyRaster(INT32(2), INT32(2), FLOAT64(0.0), FLOAT64(2.0), FLOAT64(1.0), FLOAT64(-1.0), FLOAT64(0.0), FLOAT64(0.0), INT32(4326)),
+    makeEmptyRaster(INT32(2), INT32(2), x, FLOAT64(2.0), FLOAT64(1.0), FLOAT64(-1.0), FLOAT64(0.0), FLOAT64(0.0), INT32(4326))) AS aligned
+FROM corners WHERE ts < UINT64(63000) INTO pairs;
+----
+0.0,true
+1.0,true
+4.0,true
+0.0,true
+0.5,false

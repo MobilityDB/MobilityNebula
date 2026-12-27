@@ -311,7 +311,7 @@ class TypeLayer:
         out += [f'std::string {arr}ArrayToText(std::span<const std::byte> bytes)', '{',
                 f'    return arrayToText(bytes, {name}ToText);', '}', '',
                 f'std::vector<std::byte> {arr}ArrayFromText(std::string_view text)', '{',
-                f'    return arrayFromText(text, "{sql}[]", {name}FromText);', '}', '',
+                f'    return arrayFromText(text, "{sql}[]", {name}FromText, true);', '}', '',
                 f'constexpr ExtensionType {arr}ArrayType{{.name = "{array_name(sql)}", .fromText = {arr}ArrayFromText}};',
                 '']
         return '\n'.join(out)
@@ -352,6 +352,7 @@ extern "C" {
 #include <DataTypes/ExtensionType.hpp>
 #include <MEOSWrapper.hpp>
 #include <ErrorHandling.hpp>
+#include <MeosKernelRuntime.hpp>
 #include <MeosRegistration.hpp>
 
 namespace
@@ -451,7 +452,9 @@ std::vector<std::byte> image(const void* value, const size_t size)
 /// The text of the array the bytes carry (its number of elements, then each element after its length) in the form
 /// PostgreSQL's array_out writes a one-dimensional array: the texts element writes, in braces, separated by commas,
 /// a text quoted where it is empty, is NULL or holds a brace, a comma, a double quote, a backslash or white space,
-/// each double quote and backslash in it escaped by a backslash. No bytes are no value, written as the empty text.
+/// each double quote and backslash in it escaped by a backslash; a NULL element, whose length is NULL_ELEMENT, is
+/// written NULL, and the elements of a two-dimensional array, whose number of rows follows them, are written row by
+/// row, each row in braces of its own. No bytes are no value, written as the empty text.
 std::string arrayToText(std::span<const std::byte> bytes, std::string (*element)(std::span<const std::byte>))
 {
     if (bytes.empty())
@@ -461,35 +464,61 @@ std::string arrayToText(std::span<const std::byte> bytes, std::string (*element)
     uint32_t count = 0;
     std::memcpy(&count, bytes.data(), sizeof(count));
     size_t at = sizeof(count);
-    std::string text{"{"};
+    std::vector<std::string> texts;
+    texts.reserve(count);
     for (uint32_t i = 0; i < count; ++i)
     {
         uint32_t size = 0;
         std::memcpy(&size, bytes.data() + at, sizeof(size));
         at += sizeof(size);
+        if (size == NES::MeosRuntime::NULL_ELEMENT)
+        {
+            texts.emplace_back("NULL");
+            continue;
+        }
         const auto written = element(bytes.subspan(at, size));
         at += size;
-        if (i > 0)
-        {
-            text += ',';
-        }
         const bool quoted = written.empty() or strcasecmp(written.c_str(), "NULL") == 0
             or written.find_first_of("{},\"\\ \t\n\r\v\f") != std::string::npos;
         if (not quoted)
         {
-            text += written;
+            texts.push_back(written);
             continue;
         }
-        text += '"';
+        std::string escaped{'"'};
         for (const char c : written)
         {
             if (c == '"' or c == '\\')
             {
-                text += '\\';
+                escaped += '\\';
             }
-            text += c;
+            escaped += c;
         }
-        text += '"';
+        escaped += '"';
+        texts.push_back(escaped);
+    }
+    uint32_t rows = 0;
+    if (at < bytes.size())
+    {
+        std::memcpy(&rows, bytes.data() + at, sizeof(rows));
+    }
+    const size_t columns = rows == 0 ? 0 : count / rows;
+    std::string text{"{"};
+    for (size_t i = 0; i < texts.size(); ++i)
+    {
+        if (i > 0)
+        {
+            text += ',';
+        }
+        if (rows > 0 and i % columns == 0)
+        {
+            text += '{';
+        }
+        text += texts[i];
+        if (rows > 0 and (i + 1) % columns == 0)
+        {
+            text += '}';
+        }
     }
     text += '}';
     return text;
@@ -498,8 +527,11 @@ std::string arrayToText(std::span<const std::byte> bytes, std::string (*element)
 /// The bytes of the array of `type` the text states in the form PostgreSQL's array_in reads a one-dimensional
 /// array (braces around elements separated by commas, an element quoted in double quotes or not, a backslash
 /// escaping the character after it, the white space around an unquoted element dropped), each element read by
-/// element; an array of MEOS values holds no NULL.
-std::vector<std::byte> arrayFromText(std::string_view text, std::string_view type, std::vector<std::byte> (*element)(std::string_view))
+/// element. An array of a SQL scalar (`scalar`) may hold NULL, carried as the length NULL_ELEMENT and no bytes, and
+/// have two dimensions, its rows in braces of their own and as long as one another, their number following the
+/// elements; an array of MEOS values has neither.
+std::vector<std::byte>
+arrayFromText(std::string_view text, std::string_view type, std::vector<std::byte> (*element)(std::string_view), const bool scalar = false)
 {
     const auto space = [](const char c) { return c == ' ' or c == '\t' or c == '\n' or c == '\r' or c == '\v' or c == '\f'; };
     size_t at = 0;
@@ -510,85 +542,120 @@ std::vector<std::byte> arrayFromText(std::string_view text, std::string_view typ
             ++at;
         }
     };
-    skip();
-    if (at == text.size() or text[at] != '{')
-    {
-        cannotRead(type, text);
-    }
-    ++at;
-    std::vector<std::byte> carried(sizeof(uint32_t));
-    uint32_t count = 0;
-    skip();
-    bool closed = at < text.size() and text[at] == '}';
-    if (closed)
-    {
-        ++at;
-    }
-    while (not closed)
+    const auto open = [&]
     {
         skip();
-        std::string value;
-        if (at < text.size() and text[at] == '"')
-        {
-            ++at;
-            while (at < text.size() and text[at] != '"')
-            {
-                if (text[at] == '\\')
-                {
-                    ++at;
-                }
-                if (at < text.size())
-                {
-                    value += text[at++];
-                }
-            }
-            if (at == text.size())
-            {
-                cannotRead(type, text);
-            }
-            ++at;
-            skip();
-        }
-        else
-        {
-            size_t kept = 0;
-            while (at < text.size() and text[at] != ',' and text[at] != '}')
-            {
-                if (text[at] == '{' or text[at] == '"')
-                {
-                    cannotRead(type, text);
-                }
-                if (text[at] == '\\' and at + 1 < text.size())
-                {
-                    ++at;
-                    value += text[at++];
-                    kept = value.size();
-                    continue;
-                }
-                value += text[at++];
-                if (not space(value.back()))
-                {
-                    kept = value.size();
-                }
-            }
-            value.resize(kept);
-            if (value.empty() or strcasecmp(value.c_str(), "NULL") == 0)
-            {
-                cannotRead(type, text);
-            }
-        }
-        if (at == text.size() or (text[at] != ',' and text[at] != '}'))
+        if (at == text.size() or text[at] != '{')
         {
             cannotRead(type, text);
         }
-        closed = text[at++] == '}';
-        const auto bytes = element(value);
-        const auto size = static_cast<uint32_t>(bytes.size());
-        const auto from = carried.size();
-        carried.resize(from + sizeof(size) + size);
-        std::memcpy(carried.data() + from, &size, sizeof(size));
-        std::memcpy(carried.data() + from + sizeof(size), bytes.data(), size);
-        ++count;
+        ++at;
+    };
+    std::vector<std::byte> carried(sizeof(uint32_t));
+    uint32_t count = 0;
+    // The elements up to the brace closing them
+    const auto elements = [&]
+    {
+        skip();
+        bool closed = at < text.size() and text[at] == '}';
+        if (closed)
+        {
+            ++at;
+        }
+        while (not closed)
+        {
+            skip();
+            std::string value;
+            bool null = false;
+            if (at < text.size() and text[at] == '"')
+            {
+                ++at;
+                while (at < text.size() and text[at] != '"')
+                {
+                    if (text[at] == '\\')
+                    {
+                        ++at;
+                    }
+                    if (at < text.size())
+                    {
+                        value += text[at++];
+                    }
+                }
+                if (at == text.size())
+                {
+                    cannotRead(type, text);
+                }
+                ++at;
+                skip();
+            }
+            else
+            {
+                size_t kept = 0;
+                while (at < text.size() and text[at] != ',' and text[at] != '}')
+                {
+                    if (text[at] == '{' or text[at] == '"')
+                    {
+                        cannotRead(type, text);
+                    }
+                    if (text[at] == '\\' and at + 1 < text.size())
+                    {
+                        ++at;
+                        value += text[at++];
+                        kept = value.size();
+                        continue;
+                    }
+                    value += text[at++];
+                    if (not space(value.back()))
+                    {
+                        kept = value.size();
+                    }
+                }
+                value.resize(kept);
+                null = strcasecmp(value.c_str(), "NULL") == 0;
+                if (value.empty() or (null and not scalar))
+                {
+                    cannotRead(type, text);
+                }
+            }
+            if (at == text.size() or (text[at] != ',' and text[at] != '}'))
+            {
+                cannotRead(type, text);
+            }
+            closed = text[at++] == '}';
+            const auto bytes = null ? std::vector<std::byte>{} : element(value);
+            const auto size = null ? NES::MeosRuntime::NULL_ELEMENT : static_cast<uint32_t>(bytes.size());
+            const auto from = carried.size();
+            carried.resize(from + sizeof(size) + bytes.size());
+            std::memcpy(carried.data() + from, &size, sizeof(size));
+            std::memcpy(carried.data() + from + sizeof(size), bytes.data(), bytes.size());
+            ++count;
+        }
+    };
+    open();
+    skip();
+    uint32_t rows = 0;
+    if (scalar and at < text.size() and text[at] == '{')
+    {
+        uint32_t columns = 0;
+        bool closed = false;
+        while (not closed)
+        {
+            const auto before = count;
+            open();
+            elements();
+            columns = rows == 0 ? count : columns;
+            skip();
+            if (count == before or count - before != columns or at == text.size() or (text[at] != ',' and text[at] != '}'))
+            {
+                cannotRead(type, text);
+            }
+            closed = text[at++] == '}';
+            ++rows;
+        }
+    }
+    else
+    {
+        elements();
     }
     skip();
     if (at != text.size())
@@ -596,6 +663,12 @@ std::vector<std::byte> arrayFromText(std::string_view text, std::string_view typ
         cannotRead(type, text);
     }
     std::memcpy(carried.data(), &count, sizeof(count));
+    if (rows > 0)
+    {
+        const auto from = carried.size();
+        carried.resize(from + sizeof(rows));
+        std::memcpy(carried.data() + from, &rows, sizeof(rows));
+    }
     return carried;
 }
 
@@ -845,6 +918,26 @@ class FunctionLayer:
         pre.append(f'    if (v{k}.empty())\n' + no_value('@NONE@'))
         return call
 
+    def grid_argument(self, k, sql, st, vis, call, pre):
+        """The C array of the values of an array argument k of one or two dimensions, or None, with the parameters
+        its shape `st` (the signature's inputShape) names filled in `call`: its rows and columns, the number of its
+        elements, and the C array true for each NULL element, or no such array where a NULL element is the value
+        `nullElement`, as JMEOS's #_input_shape_overload passes setValues its values and its flags"""
+        at = {p['name']: i for i, p in enumerate(vis)}
+        p = vis[at[st['values']]]
+        el = self.elements.get(sql[:-2])
+        # a NULL element is laid as zeros, the 0 or false the wrapper passes for it
+        if el is None or not el['byValue'] or not self.lays(p['canonical'], el) \
+                or not self.cj._single_pointer(p['canonical']) or st.get('nullElement') not in (None, 'false') \
+                or bool(st.get('nulls')) == bool(st.get('nullElement')):
+            return None
+        pre.append(f'    MeosRuntime::Grid v{k}{{a{k}}};')
+        pre.append(f'    if (v{k}.empty())\n' + no_value('@NONE@'))
+        for x in ('rows', 'columns', 'count', 'nulls'):
+            if st.get(x):
+                call[at[st[x]]] = f'v{k}.{x}()'
+        return f'static_cast<{c_spelling(p["canonical"])}>(v{k}.values(sizeof({self.cj._base(p["canonical"])})))'
+
     def scalar_array_answer(self, el, f, length):
         """The statements answering an array result `r` of a SQL scalar whose element is `el`, or None: the
         contiguous C values MEOS answers (TimestampTz *), each carried as its C value, or its texts (text **),
@@ -1019,8 +1112,23 @@ class FunctionLayer:
             length = (a.get('lengthFrom') or {}).get('name')
             if length not in {(o.get('lengthFrom') or {}).get('name') for o in arrays.values()}:
                 bound.setdefault(length, '0')
+        # an array whose layout the wrapper reads beyond the C array (the signature's inputShape) fills the
+        # parameters its shape names, as JMEOS's #_input_shape_overload fills them
+        names = {p['name'] for p in vis}
+        laid = set()
+        for k, st in (sig.get('inputShape') or {}).items():
+            if not st.get('rows') or int(k) >= len(args) or not args[int(k)].endswith('[]'):
+                continue
+            filled = [st[x] for x in ('rows', 'columns', 'count', 'nulls') if st.get(x)]
+            if not {st['values'], *filled} <= names:
+                return 'array arguments'
+            arrays[st['values']] = {'param': st['values'], 'grid': st}
+            laid |= set(filled)
+        arrays = {n: a for n, a in arrays.items() if n not in laid}
         counts = {}
         for a in arrays.values():
+            if a.get('grid'):
+                continue
             lf = a.get('lengthFrom') or {}
             if lf.get('kind') != 'param' or lf.get('name') not in {p['name'] for p in vis}:
                 return 'array arguments'
@@ -1034,7 +1142,8 @@ class FunctionLayer:
             return 'arity'
         if name.upper() in self.taken:
             return f'name {name} is a NebulaStream function'
-        walk = [i for i, p in enumerate(vis) if p['name'] not in bound and p['name'] not in counts]
+        walk = [i for i, p in enumerate(vis) if p['name'] not in bound and p['name'] not in counts
+                and p['name'] not in laid]
         order = sig.get('sqlArgParams') or (f.get('shape') or {}).get('sqlArgParams')
         if order:
             at = {p['name']: i for i, p in enumerate(vis)}
@@ -1081,7 +1190,10 @@ class FunctionLayer:
         for k, (i, sql) in enumerate(zip(walk, args)):
             if sql.endswith('[]') != (vis[i]['name'] in arrays):
                 return f'array argument {sql} as {c_spelling(vis[i]["canonical"])}'
-            if vis[i]['name'] in arrays:
+            grid = (arrays.get(vis[i]['name']) or {}).get('grid')
+            if grid and k < stated:
+                e = self.grid_argument(k, sql, grid, vis, call, pre)
+            elif vis[i]['name'] in arrays:
                 e = self.array_argument(k, sql, vis[i], pre) if k < stated else None
             elif k < stated:
                 e = self.argument(k, sql, vis[i], pre, post)

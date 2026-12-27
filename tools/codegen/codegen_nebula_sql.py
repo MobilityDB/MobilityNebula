@@ -733,6 +733,11 @@ arrayFromText(std::string_view text, std::string_view type, std::vector<std::byt
 # `expandSpace($1::stbox, $2)`) becomes one overload as well, its kernel calling the casts and then the
 # call, as codegen_jvm._composition_overload builds its eval for Flink and Spark.
 
+# The text a default of a type read from text quotes in the literal of JMEOS's #_default_literal, a call of its
+# runtime (timestamptzIn("2000-01-03")), and the MEOS reader and its trailing arguments where the literal calls
+# one itself (geom_in("Point(0 0 0)", -1))
+QUOTED_DEFAULT = re.compile(r'(?:GeneratedFunctions\.(?P<reader>\w+))?\((?P<text>"(?:[^"\\]|\\.)*")(?P<aux>[^()]*)\)')
+
 # The NebulaStream data type of each SQL scalar type, and the C type of the slot it is written in
 SQL_SCALAR = {
     'boolean': ('BOOLEAN', 'bool'), 'smallint': ('INT16', 'int16_t'), 'integer': ('INT32', 'int32_t'),
@@ -1124,7 +1129,10 @@ class FunctionLayer:
 
     def default_argument(self, k, sql, p, literal, pre, post):
         """The C expression passing the default `literal` to parameter p for an argument of SQL type `sql` a
-        shorter call leaves out; the literal is the one JMEOS's #_default_literal writes"""
+        shorter call leaves out; the literal is the one JMEOS's #_default_literal writes. A default of a type
+        read from text (the time origin '2000-01-03', the space origin 'Point(0 0 0)') is read from the text
+        the literal quotes, by the MEOS function the literal names, else by the one the catalog states for the
+        C type (typeEncodings[C].in)"""
         ctype = c_spelling(p['canonical'])
         if sql == 'text':
             if ctype == 'const char*':
@@ -1139,7 +1147,22 @@ class FunctionLayer:
             return None
         if sql in SQL_SCALAR and ctype in C_NUMBER:
             return f'static_cast<{ctype}>({literal.rstrip("L")})'
-        return None
+        quoted = QUOTED_DEFAULT.search(literal)
+        if quoted is None:
+            return None
+        base = ctype.replace('const ', '').rstrip('*').strip()
+        enc = self.m.cat['typeEncodings'].get(base) or {}
+        reader = quoted['reader'] or enc.get('in')
+        if reader is None or c_spelling(self.t.fn(reader)['returnType']['canonical']) != ctype.replace('const ', ''):
+            return None
+        aux = quoted['aux'] if quoted['reader'] else ''.join(f', {a["default"]}' for a in enc['in_aux'])
+        call = f'{reader}({quoted["text"]}{aux})'
+        if not ctype.endswith('*'):
+            return call
+        pre.append(f'    auto* d{k} = {call};')
+        pre.append(f'    if (d{k} == nullptr)\n' + no_value('@NONE@'))
+        post.append(f'    {RELEASE}(d{k});')
+        return f'd{k}'
 
     def signature(self, f, idx, name, args, ret, bound, sig, defaults, arity=None):
         """The overloads and kernels of one SQL signature of f: the call stating every argument and each
@@ -1224,7 +1247,7 @@ class FunctionLayer:
         if len(walk) != len(args):
             return 'arity mismatch'
         why = None
-        for variant in self.cj._default_variants(args, defaults, len(args), arity):
+        for variant in self.cj._default_variants(args, defaults, len(args), arity, self.m):
             left = len(variant) if variant else 0
             why = self.emit(f, idx, name, args, types, rtype, ret, vis, outs, bound, walk, variant or [], left,
                             arrays, counts, value_out, arity is not None, sig.get('arrayShape')) or why
@@ -1376,7 +1399,7 @@ class FunctionLayer:
             return 'array arguments'
         by_param = {o.get('param'): o for o in operands}
         why = None
-        for variant in self.cj._default_variants(args, comp.get('argDefaults') or [], len(args)):
+        for variant in self.cj._default_variants(args, comp.get('argDefaults') or [], len(args), m=self.m):
             left = len(variant) if variant else 0
             why = self.emit_composition(n, comp, f, name, args, types, rtype, vis, outs, by_param,
                                         variant or [], left) or why

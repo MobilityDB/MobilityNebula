@@ -56,6 +56,10 @@ Usage:
   codegen_jvm.py --engine kafka --catalog meos-idl.json --jar JMEOS.jar --out DIR
   codegen_jvm.py --engine flink-sql --catalog meos-idl.json --jar JMEOS.jar --out DIR
   codegen_jvm.py --engine spark-sql --catalog meos-idl.json --jar JMEOS.jar --out DIR
+
+Each engine binding also names itself, ``--binding MobilitySpark``, ``--binding
+MobilityFlink`` or ``--binding MobilityKafka``, and the run then writes its version pair, ``<binding>Version``
+(#write_binding_version), from that name.
 """
 import argparse
 import json
@@ -310,17 +314,40 @@ def is_type_support(f):
     return any(s.get('typeSupport') for s in (f or {}).get('sqlSignatures') or [])
 
 
-def emit_portable(r, prop):
+def portable_key(r, n):
+    """The Java signature of the method under portable name `n` of row `r`: the name and the
+    Java types of its parameters, which is what one class may hold once."""
+    return n, tuple(t for (t, _) in r['java_params'])
+
+
+def ambiguous_portable(rows):
+    """The portable methods (#portable_key) more than one function of a class's `rows` would
+    carry. A pointer of every C type is a jnr.ffi.Pointer in Java, so geoarr_as_text(GSERIALIZED
+    **, int, int) and tspatialarr_as_text(Temporal **, int, int) would both be asText(Pointer,
+    int, int): such a name cannot say which function it calls, so it is emitted for neither, and
+    each is reached under its C name (#emit_method), as the SQL surfaces register one overload
+    per argument types (#run_flink_sql's `seen`), whose types, unlike these, keep the C type."""
+    held = defaultdict(set)
+    for r in rows:
+        for n in portable_io_names(r.get('cat')):
+            held[portable_key(r, n)].add(r['name'])
+    return {k for k, names in held.items() if len(names) > 1}
+
+
+def emit_portable(r, prop, ambiguous=frozenset()):
     """A method under each portable input or output name of the row's function
-    (#portable_io_names). For a type support function (#is_type_support), which has no
-    C-named method, the method calls MEOS under the guards #emit_body writes; otherwise it
-    forwards to the C-named method beside it, whose guards it keeps."""
+    (#portable_io_names) but those the class cannot hold once (#ambiguous_portable). For a
+    type support function (#is_type_support), which has no C-named method, the method calls
+    MEOS under the guards #emit_body writes; otherwise it forwards to the C-named method beside
+    it, whose guards it keeps."""
     args = ', '.join(f'{short_type(t)} {n}' for (t, n) in r['java_params'])
     call_args = ', '.join(n for (t, n) in r['java_params'])
     ret = short_type(r['java_ret'])
     ret_stmt = '' if ret == 'void' else 'return '
     L = []
     for n in portable_io_names(r.get('cat')):
+        if portable_key(r, n) in ambiguous:
+            continue
         L += ['    /**',
               f'     * {{@code {n}}}, the portable name of MEOS {{@code {r["name"]}}}.',
               '     */']
@@ -356,10 +383,10 @@ def emit_body(r, prop, name):
             '    }', '']
 
 
-def emit_method(r, prop):
+def emit_method(r, prop, ambiguous=frozenset()):
     fname = r['name']
     if is_type_support(r.get('cat')):
-        return emit_portable(r, prop)
+        return emit_portable(r, prop, ambiguous)
     L = ['    /**',
          f'     * MEOS {{@code {fname}}}.']
     if r.get('oo_class'):
@@ -376,7 +403,7 @@ def emit_method(r, prop):
     fold = folded_nxn(r)
     if fold:
         L += emit_folded(r, fold, prop)
-    L += emit_portable(r, prop)
+    L += emit_portable(r, prop, ambiguous)
     return L
 
 
@@ -399,10 +426,53 @@ def emit_class(cls, rows, pkg, prop, banner):
           f'    private {cls}() {{ /* utility */ }}', '']
     if any((folded_nxn(r) or {}).get('periods') for r in rows):
         L += PAIRS_HOLDER
+    ambiguous = ambiguous_portable(rows)
     for r in sorted(rows, key=lambda r: r['name']):
-        L += emit_method(r, prop)
+        L += emit_method(r, prop, ambiguous)
     L.append('}')
     return '\n'.join(L) + '\n'
+
+
+# The doc comment #emit_portable writes above each method under a portable name, which names the
+# MEOS function the method calls.
+PORTABLE_DOC = re.compile(r'\{@code (\w+)\}, the portable name of MEOS \{@code (\w+)\}\.')
+
+# The header of the ledger of #check_facade_gaps.
+FACADE_GAPS_HEADER = ('# The portable input and output names of the catalog\'s functions the MeosOps*\n'
+                      '# facades (flink, kafka) do not carry, one per line, class.name(Java\n'
+                      '# parameters), with the reason and the functions the name stands for.\n'
+                      '# Written by codegen_jvm.py --engine flink --rebaseline; a name missing\n'
+                      '# from it fails the run of either engine, and so does a name it lists\n'
+                      '# that the facades carry again. Each function stays reached by its C name.\n')
+
+
+def check_facade_gaps(args, by_class, out_dir):
+    """The ledger of the portable names the facades do not carry, an outcome invariant as
+    #check_sql_gaps states one for the SQL surfaces, through the same #check_ledger. The names
+    each class should carry are those of #portable_io_names for each function it forwards; the
+    names it carries are read off the sources written to `out_dir` (#PORTABLE_DOC), so a name
+    lost by any cause is seen, not only one #ambiguous_portable leaves out. A name a class does
+    not carry for a function is an entry `Class.name(Java parameters)`, its reason
+    `java-signature: <functions>` where two functions of the class would take it with one Java
+    signature, else `not emitted: <functions>`. A stale entry fails the run as a new one does."""
+    gaps = {}
+    for cls, crows in sorted(by_class.items()):
+        src = (out_dir / f'{cls}.java').read_text()
+        carried = set(PORTABLE_DOC.findall(src))
+        ambiguous = ambiguous_portable(crows)
+        missing = defaultdict(list)
+        for r in crows:
+            for n in portable_io_names(r.get('cat')):
+                if (n, r['name']) not in carried:
+                    missing[portable_key(r, n)].append(r['name'])
+        for (n, params), names in missing.items():
+            why = 'java-signature' if (n, params) in ambiguous else 'not emitted'
+            sig = ', '.join(short_type(t) for t in params)
+            gaps[f'{cls}.{n}({sig})'] = f'{why}: {", ".join(sorted(names))}'
+    check_ledger(args.gaps, args.rebaseline, gaps, FACADE_GAPS_HEADER, 'portable names',
+                 'portable names the facades do not carry and the ledger does not list; '
+                 'give each its own Java signature or record it with --rebaseline:',
+                 'ledger portable names are carried or gone', stale_fails=True)
 
 
 def runtime_src(pkg, prop):
@@ -434,20 +504,15 @@ public final class MeosOpsRuntime {{
     }}
 
     /* ── native memory ─────────────────────────────────────────────────────────
-     * MEOS standalone allocates through the hook installed by
-     * meos_initialize_allocator, whose default is libc malloc, so a returned
-     * pointer is a libc-heap pointer that the system free accepts.  A JNR Pointer
-     * is a raw address the Java GC does not track, so every owned return is freed
-     * explicitly.  jffi's MemoryIO.freeMemory calls that system free; jffi is the
-     * native layer jnr-ffi runs on, so it shares the classloader of every MEOS call
-     * inside the engines and needs no internal JDK API. */
-    private static final com.kenai.jffi.MemoryIO IO = com.kenai.jffi.MemoryIO.getInstance();
+     * A value a GeneratedFunctions wrapper returns is released by the cleaner when
+     * its Pointer is collected; a value released here is released at once, through
+     * GeneratedFunctions.release, which takes it from the cleaner, so it is released
+     * once.  Any other MEOS allocation, an element of an array a result holds, is
+     * released by the free MEOS allocates for. */
 
-    /** Free a native pointer owned by the caller.  Null-safe. */
+    /** Release a native value owned by the caller, once.  Null-safe. */
     public static void free(jnr.ffi.Pointer p) {{
-        if (p != null) {{
-            IO.freeMemory(p.address());
-        }}
+        GeneratedFunctions.release(p);
     }}
 
     /* ── NxN array marshalling ─────────────────────────────────────────────────
@@ -560,6 +625,9 @@ def run_facades(args):
         (out_dir / f'{cls}.java').write_text(
             emit_class(cls, crows, args.package, prop, banner))
 
+    if args.gaps:
+        check_facade_gaps(args, by_class, out_dir)
+
     n_seq = sum(1 for r in rows if r['seq'])
     n_oo = sum(1 for c in by_class if c not in class_headers)
     n_free = len(class_headers)
@@ -605,6 +673,7 @@ WKB_VARIANT = 4
 # helper writing the C array.
 SQL_ARRAY_SCALAR = {
     ('integer', 'int'): ('Integer', 'ints'),
+    ('integer', 'int32'): ('Integer', 'ints'), ('integer', 'int32_t'): ('Integer', 'ints'),
     ('bigint', 'int64'): ('Long', 'longs'), ('bigint', 'int64_t'): ('Long', 'longs'),
     ('float', 'double'): ('Double', 'doubles'),
     ('double precision', 'double'): ('Double', 'doubles'),
@@ -655,7 +724,7 @@ def _single_pointer(t):
 
 
 # The byte size of each scalar C type a catalog struct field takes, as
-# ObjectLayerGenerator#structSize sizes them for the 64-bit targets the bindings ship for.
+# ObjectClassGenerator#structSize sizes them for the 64-bit targets the bindings ship for.
 SCALAR_BYTES = {'bool': 1, 'char': 1, 'int8': 1, 'int8_t': 1, 'uint8': 1, 'uint8_t': 1,
                 'short': 2, 'int16': 2, 'int16_t': 2, 'uint16': 2, 'uint16_t': 2,
                 'int': 4, 'int32': 4, 'int32_t': 4, 'uint32': 4, 'uint32_t': 4, 'float': 4,
@@ -896,8 +965,10 @@ class SqlModel:
                 self.enum_parser[rt] = names[0]
 
 
-def _default_literal(sql, lit):
-    """The Java literal for a SQL default, or None when it is not a plain constant."""
+def _default_literal(sql, lit, m=None):
+    """The Java literal for a SQL default, or None when it is not a plain constant: a time
+    literal is the call reading it (#MeosSqlRuntime.timestamptzIn), and so is, in the surface
+    of the model `m`, a geometry or a geography (#MeosSqlRuntime.valueIn)."""
     if lit is None:
         return None
     v = lit.strip()
@@ -905,6 +976,17 @@ def _default_literal(sql, lit):
         v = v[1:-1]
         if sql in ('text', 'cstring'):
             return json.dumps(v)
+        # A time literal is read by the MEOS parser, in the time zone of MEOS for a timestamp,
+        # as MobilityDB reads the default in the session time zone.
+        reader = {'timestamptz': 'timestamptzIn', 'date': 'dateIn',
+                  'interval': 'durationIn'}.get(sql)
+        if reader:
+            return f'MeosSqlRuntime.{reader}({json.dumps(v)})'
+        # The space origin 'Point(0 0 0)' of the boxes and tiles, read by the input function of its type.
+        reader = {'geometry': 'geom_in', 'geography': 'geog_in'}.get(sql)
+        if reader and m is not None and sql in m.value_class:
+            return (f'MeosSqlRuntime.valueIn(functions.GeneratedFunctions.{reader}({json.dumps(v)}, -1), '
+                    f'{m.pkg}.types.{m.value_class[sql]}::encode)')
     try:
         if sql in ('integer', 'smallint'):
             return str(int(v))
@@ -976,26 +1058,19 @@ def _arg(m, sql, p, jt, name, temps):
     return None
 
 
-# The by-value guards a PG wrapper returns NULL on, as the catalog states them
-# (`shape.nullableResult`, read from the wrapper's `if (<guard>) PG_RETURN_NULL();`), each as the
-# Java test of `_r`. No JMEOS generator read the field before; this is the map MobilityDuck's
-# generator keeps as SCALAR_NULL_GUARD, beside the three-valued branch of #_ret. The distance
-# sentinel of distance_sentinel is the maximum of the type the C function answers in.
-_SENTINEL_GUARD = {'if (result == DBL_MAX)': 'max',
-                   'if (datum_eq(result, distance_sentinel(basetype), basetype))': 'max',
-                   'if (result < 0)': 'neg'}
-_JAVA_MAX = {'int': 'Integer.MAX_VALUE', 'long': 'Long.MAX_VALUE', 'double': 'Double.MAX_VALUE'}
-
-
+# The Java test on the by-value result `_r` under which a MEOS function has no answer, by the
+# encoding the catalog states for it (`shape.noAnswer`), as MobilityDuck's tools/codegen_duck_udfs.py
+# keeps NO_ANSWER_TEST: a signed number answering a negative one (the three-valued predicates, the
+# measures and the distances), a cell identifier answering 0. An SRID answering SRID_INVALID has no
+# test here: the catalog's macros state no value for SRID_INVALID, defined as an expression.
 def _null_guard(f, jt):
-    """The statement returning NULL where the PG wrapper does for a by-value result, or None; the
-    statements are those #_ret returns."""
-    kind = _SENTINEL_GUARD.get((f.get('shape') or {}).get('nullableResult'))
-    if kind == 'max' and jt in _JAVA_MAX:
-        return [f'if (_r == {_JAVA_MAX[jt]}) return null;']
-    if kind == 'neg' and jt in ('int', 'long', 'short'):
-        return ['if (_r < 0) return null;']
-    return None
+    """The statement returning NULL where MEOS has no answer for a by-value result, or None: the
+    comparison and evaluated value the catalog states in shape.noAnswerTest; the statements are
+    those #_ret returns."""
+    test = (f.get('shape') or {}).get('noAnswerTest')
+    if test is None or jt not in ('int', 'long', 'short', 'double'):
+        return None
+    return [f"if (_r {test['op']} {test['value']}) return null;"]
 
 
 def _ret(m, sql, f, jt, outs):
@@ -1023,6 +1098,8 @@ def _ret(m, sql, f, jt, outs):
                      'try { return GeneratedFunctions.text_out(_r); }',
                      'finally { MeosSqlRuntime.freeResult(_r, _in); }'])
         read = {('integer', 'int *'): ('Integer', '_r.getInt(0)'),
+                ('integer', 'int32 *'): ('Integer', '_r.getInt(0)'),
+                ('integer', 'int32_t *'): ('Integer', '_r.getInt(0)'),
                 ('float', 'double *'): ('Double', '_r.getDouble(0)'),
                 ('bigint', 'int64 *'): ('Long', '_r.getLongLong(0)'),
                 ('bigint', 'int64_t *'): ('Long', '_r.getLongLong(0)'),
@@ -1351,7 +1428,9 @@ def _emit_eval(ov, defaults=None):
 # the Java read of element {i} of the array at {p}.
 SETRET_SCALAR = {
     ('int', 'integer'): ('Integer', '{p}.getInt((long) {i} * 4L)'),
+    ('int32', 'integer'): ('Integer', '{p}.getInt((long) {i} * 4L)'),
     ('int32_t', 'integer'): ('Integer', '{p}.getInt((long) {i} * 4L)'),
+    ('uint32', 'integer'): ('Integer', '{p}.getInt((long) {i} * 4L)'),
     ('uint32_t', 'integer'): ('Integer', '{p}.getInt((long) {i} * 4L)'),
     ('int64', 'bigint'): ('Long', '{p}.getLongLong((long) {i} * 8L)'),
     ('int64_t', 'bigint'): ('Long', '{p}.getLongLong((long) {i} * 8L)'),
@@ -1384,12 +1463,14 @@ def _setret_column(m, f, col, layout):
         return {'integer': ('Integer', None, '(_i + 1)', False),
                 'bigint': ('Long', None, '((long) _i + 1L)', False)}.get(sql)
     if src == 'return':
-        arr = _norm(f['returnType']['canonical'])
+        raw = f['returnType']['canonical']
+        arr = _norm(raw)
     else:
         p = next((p for p in f['params'] if p['name'] == src), None)
         if p is None or not _norm(p['canonical']).endswith('**'):
             return None
-        arr = _norm(p['canonical'])[:-1].strip()
+        raw = p['canonical']
+        arr = _norm(raw)[:-1].strip()
     if not arr.endswith('*'):
         return None
     elem = arr[:-1].strip()
@@ -1436,6 +1517,13 @@ def _setret_column(m, f, col, layout):
                     f'{m.pkg}.types.{vc}.encode(MeosSqlRuntime.at({{a}}, _i))', True)
         if b == 'text' and sql == 'text' and 'text_out' in m.jmeos:
             return ('String', src, 'GeneratedFunctions.text_out(MeosSqlRuntime.at({a}, _i))', True)
+        if b == 'char' and sql in ('text', 'cstring'):
+            # A C string each, as a writer of an array answers one per value it reads
+            # (temparr_out, geoarr_as_text): read as the text it holds, NULL for a null
+            # pointer, and each freed after, as MobilityDuck frees them; a constant string
+            # (const char **) is MEOS's own and freed by nobody
+            return ('String', src, 'MeosSqlRuntime.cstring(MeosSqlRuntime.at({a}, _i))',
+                    not raw.lstrip().startswith('const '))
         return None
     hit = SETRET_SCALAR.get((elem, sql))
     if hit:
@@ -1491,7 +1579,7 @@ def _signature_overload(m, f, sig, args, ret, jsig, bound, layout):
     return ov, why, False
 
 
-def _default_variants(sargs, sdef, nparams, arity=None):
+def _default_variants(sargs, sdef, nparams, arity=None, m=None):
     """The defaults each shorter call of a signature passes, as #_emit_eval takes them: None
     for the call stating every argument, then the Java literals of the trailing SQL defaults
     a call leaves out, one more each time, while each is a plain constant (#_default_literal).
@@ -1500,7 +1588,7 @@ def _default_variants(sargs, sdef, nparams, arity=None):
     defaults = (list(sdef) + [None] * len(sargs))[:len(sargs)]
     variants = [None]
     for k in range(1, len(sargs) + 1):
-        lits = [_default_literal(sargs[len(sargs) - k + j], defaults[len(sargs) - k + j])
+        lits = [_default_literal(sargs[len(sargs) - k + j], defaults[len(sargs) - k + j], m)
                 for j in range(k)]
         if any(x is None for x in lits):
             break
@@ -1561,6 +1649,11 @@ def _sql_overloads(m, cat, jmeos, layout, skipped, keep):
             # A type support function is plumbing the dialect never names (#is_type_support):
             # the engine reaches its MEOS function through the portable signatures beside it
             if sig.get('typeSupport'):
+                continue
+            # A step of an aggregate (the signature's aggregateSupport: its transition, combine,
+            # final, serialize or deserialize function) is one no query calls: the engine builds
+            # the aggregate from it
+            if sig.get('aggregateSupport'):
                 continue
             ov, why, isset = _signature_overload(m, f, sig, sargs, sret, jsig, sbound, layout)
             yield sqlname, sargs, sdef, ov, why, isset, None
@@ -2174,15 +2267,28 @@ def _array_shape_overload(m, f, sig, jsig, bound):
     return (params, temps, cls, body, etype), None
 
 
-def _aux_literal(a):
-    """The Java literal of the value the catalog states for a trailing input: a number as
-    written, a string quoted, and null where it states none (geo_as_hexewkb's endian, which
-    MEOS reads as the machine's byte order). #_default_literal renders a SQL default, the
-    text a signature carries; this renders the value a codec's aux carries."""
+def _aux_literal(a, jt=None):
+    """The Java literal of the value the catalog states for a trailing input passed to a jar
+    parameter of type `jt`: a string quoted, null where it states none, and a number as
+    written, cast to a byte or a short and suffixed for a long as #_bound_literal writes it
+    (geo_as_hexewkb's uint8_t variant is a jar byte). #_default_literal renders a SQL default,
+    the text a signature carries; this renders the value a codec's aux carries."""
     v = a.get('default', 0)
     if v is None:
         return 'null'
-    return json.dumps(v) if isinstance(v, str) else str(v)
+    if isinstance(v, str):
+        return json.dumps(v)
+    if jt in ('short', 'byte'):
+        return f'({jt}) {v}'
+    return f'{v}L' if jt == 'long' else str(v)
+
+
+def _aux_literals(m, fn, aux):
+    """The trailing arguments of the codec function `fn`, each typed by the jar parameter it
+    takes: the value comes first, so aux k is jar parameter k + 1."""
+    jts = (m.jmeos.get(fn) or {}).get('arg_types') or []
+    return ''.join(', ' + _aux_literal(a, jts[k + 1] if k + 1 < len(jts) else None)
+                   for k, a in enumerate(aux))
 
 
 def _codec_aux(m, sql):
@@ -2191,12 +2297,12 @@ def _codec_aux(m, sql):
     extended WKB variant a WKB or byte writer takes. The Flink value (#_value_class_src) and
     the Spark one (#_spark_value_class_src) call the same codec, so both read it here."""
     kind, dec, enc, in_aux, out_aux = m.codec[sql]
-    daux = ''.join(', ' + _aux_literal(a) for a in in_aux)
+    daux = _aux_literals(m, dec, in_aux)
     # The variant goes to a writer whose jar signature takes it beside the value: a writer of
     # pgPointCloud's own WKB (pcpoint_as_hexwkb) takes the value alone.
     takes_variant = len((m.jmeos.get(enc) or {}).get('arg_types') or []) > 1
     eaux = f', (byte) {WKB_VARIANT}' if kind in ('wkb', 'bytes') and not out_aux \
-        and takes_variant else ''.join(', ' + _aux_literal(a) for a in out_aux)
+        and takes_variant else _aux_literals(m, enc, out_aux)
     return kind, dec, enc, daux, eaux
 
 
@@ -2345,8 +2451,10 @@ _FLINK_RUNTIME_DOC = '''/* AUTO-GENERATED by tools/codegen_jvm.py — do not edi
 _RUNTIME_FIELDS = '''    private static final jnr.ffi.Runtime RUNTIME = jnr.ffi.Runtime.getSystemRuntime();
     private static final String NULL_ELEMENT = "null array element not allowed in this context";
 
-    /** jffi's MemoryIO frees through the system free, which MEOS allocates with; jffi is the
-     * native layer jnr-ffi runs on and needs no internal JDK API. */
+    /** jffi's MemoryIO allocates through the system malloc, which MEOS allocates with; jffi
+     * is the native layer jnr-ffi runs on and needs no internal JDK API.  A value MEOS
+     * allocated is released through GeneratedFunctions.release, which releases a value a
+     * wrapper returned once, taking it from the cleaner that releases it when collected. */
     private static final com.kenai.jffi.MemoryIO IO = com.kenai.jffi.MemoryIO.getInstance();
 
     private MeosSqlRuntime() { }
@@ -2382,20 +2490,16 @@ _FLINK_INFERENCE = '''    /** The overloads of one function as a single flat alt
     }
 
 '''
-_RUNTIME_CORE = '''    /** Free each value MEOS allocated.  Null-safe. */
+_RUNTIME_CORE = '''    /** Free each value MEOS allocated, once.  Null-safe. */
     public static void free(Pointer[] ps) {
         for (Pointer p : ps) {
-            if (p != null) {
-                IO.freeMemory(p.address());
-            }
+            functions.GeneratedFunctions.release(p);
         }
     }
 
-    /** Free a value MEOS allocated.  Null-safe. */
+    /** Free a value MEOS allocated, once.  Null-safe. */
     public static void free(Pointer p) {
-        if (p != null) {
-            IO.freeMemory(p.address());
-        }
+        functions.GeneratedFunctions.release(p);
     }
 
     /** The value whose memory image b holds, as copy duplicates it from the image laid in
@@ -2461,13 +2565,13 @@ _RUNTIME_CORE = '''    /** Free each value MEOS allocated.  Null-safe. */
                 return;
             }
         }
-        IO.freeMemory(r.address());
+        functions.GeneratedFunctions.release(r);
     }
 
     /** Free a result unless it is one of the inputs, which the caller frees. */
     public static void freeResult(Pointer r, Inputs in) {
         if (!in.holds(r)) {
-            IO.freeMemory(r.address());
+            functions.GeneratedFunctions.release(r);
         }
     }
 
@@ -2551,7 +2655,7 @@ _RUNTIME_CORE = '''    /** Free each value MEOS allocated.  Null-safe. */
         public void free() {
             for (int i = 0; i < n; i++) {
                 if (owned[i] != null) {
-                    IO.freeMemory(owned[i].address());
+                    functions.GeneratedFunctions.release(owned[i]);
                 }
             }
             n = 0;
@@ -2688,27 +2792,58 @@ _RUNTIME_CORE = '''    /** Free each value MEOS allocated.  Null-safe. */
 
     /** The TimestampTz MEOS reads, through the cast of JMEOS. */
     public static long micros(java.time.Instant t) {
-        return utils.TimestampTzConverter.toTimestampTz(t.atOffset(java.time.ZoneOffset.UTC));
+        return functions.MeosConvert.toTimestampTz(t.atOffset(java.time.ZoneOffset.UTC));
     }
 
     public static int dateAdt(java.time.LocalDate d) {
-        return utils.ConversionUtils.date_to_date_adt(d);
+        return functions.MeosConvert.toDateADT(d);
     }
 
     public static java.time.LocalDate date(int d) {
-        return utils.ConversionUtils.date_adt_to_date(d);
+        return functions.MeosConvert.toLocalDate(d);
     }
 
     public static java.time.Instant timestamptz(long t) {
-        return utils.TimestampTzConverter.toOffsetDateTime(t).toInstant();
+        return functions.MeosConvert.toOffsetDateTime(t).toInstant();
     }
 
     public static Pointer interval(java.time.Duration d) {
-        return utils.ConversionUtils.timedelta_to_interval(d);
+        return functions.MeosConvert.toInterval(d);
     }
 
     public static java.time.Duration duration(Pointer p) {
-        return utils.ConversionUtils.interval_to_timedelta(p);
+        return functions.MeosConvert.toDuration(p);
+    }
+
+    /** The timestamp a SQL literal states, read by the MEOS parser in its time zone, as
+     * MobilityDB reads a default such as the time origin '2000-01-03'. */
+    public static java.time.Instant timestamptzIn(String s) {
+        return functions.GeneratedFunctions.timestamptz_in(s, -1).toInstant();
+    }
+
+    /** The date a SQL literal states, read by the MEOS parser. */
+    public static java.time.LocalDate dateIn(String s) {
+        return date(functions.GeneratedFunctions.date_in(s));
+    }
+
+    /** The value MEOS read from a SQL literal, such as the space origin 'Point(0 0 0)', in the
+     * class `encode` writes, the MEOS value freed. */
+    public static <T> T valueIn(Pointer p, java.util.function.Function<Pointer, T> encode) {
+        try {
+            return encode.apply(p);
+        } finally {
+            free(p);
+        }
+    }
+
+    /** The interval a SQL literal states, read by the MEOS parser. */
+    public static java.time.Duration durationIn(String s) {
+        Pointer p = functions.GeneratedFunctions.interval_in(s, -1);
+        try {
+            return duration(p);
+        } finally {
+            free(p);
+        }
     }
 }
 '''
@@ -2840,7 +2975,7 @@ def run_flink_sql(args):
         if ov is None:
             skipped[why.split('/')[0]] += 1
             continue
-        for dv in _default_variants(sargs, sdef, len(ov[0]), arity):
+        for dv in _default_variants(sargs, sdef, len(ov[0]), arity, m):
             shown = ov[0] if dv is None else ov[0][:len(ov[0]) - len(dv)]
             key = tuple(t for t, _ in shown)
             if key in seen[sqlname]:
@@ -2932,9 +3067,9 @@ def run_flink_sql(args):
 def check_sql_gaps(args, cat, jmeos, keep, m):
     """The ledger of the public SQL functions a typed SQL surface does not reach. A function `keep` admits (a public
     function with its SQL name) the jar exposes, with a signature that is no type support
-    function (#is_type_support), is reached when a class the engine wrote under --out calls it,
-    or when each of its signatures that is no type support function is an overload the engine
-    registers through another function (#_sql_overloads of model `m`): one SQL signature with two
+    function (#is_type_support) and no step of an aggregate (its aggregateSupport), is reached
+    when a class the engine wrote under --out calls it, or when each such signature of it is an
+    overload the engine registers through another function (#_sql_overloads of model `m`): one SQL signature with two
     C functions behind it, of which the surface needs one.
     It is out of the surface by the catalog's own statement when its `network` reasons say it is
     internal, lifecycle or index. Every other function not reached is a gap: --gaps names the
@@ -2954,7 +3089,8 @@ def check_sql_gaps(args, cat, jmeos, keep, m):
         if not keep(f) or nm not in jmeos or nm in reached:
             continue
         sigs = [(n, tuple(a)) for s, (n, a, _, _, _) in
-                zip(f.get('sqlSignatures') or [], m.signatures(f)) if not s.get('typeSupport')]
+                zip(f.get('sqlSignatures') or [], m.signatures(f))
+                if not s.get('typeSupport') and not s.get('aggregateSupport')]
         if not sigs or all(key in registered for key in sigs):
             continue
         why = [r.strip() for r in ((f.get('network') or {}).get('reason') or '').split(';')
@@ -2962,34 +3098,53 @@ def check_sql_gaps(args, cat, jmeos, keep, m):
         if any(r in ('internal', 'lifecycle', 'index') for r in why):
             continue
         gaps[nm] = '; '.join(why) or 'not emitted'
-    if args.rebaseline:
-        with open(args.gaps, 'w') as fh:
-            fh.write('# The public SQL functions the generated typed SQL surfaces (spark-sql,\n'
-                     '# flink-sql) do not reach, one per line with the reason the catalog\n'
-                     '# states. Written by codegen_jvm.py --rebaseline; a function missing from\n'
-                     '# it fails the run of either engine, and the two engines reach the same\n'
-                     '# functions. The ledger only shrinks, as types get their mappings.\n')
+    check_ledger(args.gaps, args.rebaseline, gaps, SQL_GAPS_HEADER, 'functions',
+                 'public SQL functions the surface does not reach and the ledger does not list; '
+                 'map their types or record them with --rebaseline:',
+                 'ledger functions are reached or gone')
+
+
+# The header of the ledger of #check_sql_gaps.
+SQL_GAPS_HEADER = ('# The public SQL functions the generated typed SQL surfaces (spark-sql,\n'
+                   '# flink-sql) do not reach, one per line with the reason the catalog\n'
+                   '# states. Written by codegen_jvm.py --rebaseline; a function missing from\n'
+                   '# it fails the run of either engine, and the two engines reach the same\n'
+                   '# functions. The ledger only shrinks, as types get their mappings.\n')
+
+
+def check_ledger(path, rebaseline, gaps, header, noun, new_msg, stale_msg, stale_fails=False):
+    """The outcome invariant of a generated surface: `gaps` ({entry: reason}) is what the
+    surface leaves out, and the ledger at `path` (a `header` of comment lines, then one
+    `entry<TAB>reason` line each) is what it is known to leave out. --rebaseline (`rebaseline`)
+    rewrites the ledger from `gaps`. Otherwise an entry of `gaps` the ledger does not list fails
+    the run, and a ledger entry `gaps` no longer holds is stale: a notice, or with `stale_fails`
+    a failure, so a ledger that stops describing the surface is refused as a new gap is. It
+    serves the ledger of the SQL surfaces (#check_sql_gaps) and that of the facades' portable
+    names (#check_facade_gaps)."""
+    if rebaseline:
+        with open(path, 'w') as fh:
+            fh.write(header)
             for nm in sorted(gaps):
                 fh.write(f'{nm}\t{gaps[nm]}\n')
-        print(f'  gaps ledger rewritten: {len(gaps)} functions')
+        print(f'  gaps ledger rewritten: {len(gaps)} {noun}')
         return
     known = set()
-    if Path(args.gaps).exists():
-        for line in open(args.gaps):
+    if Path(path).exists():
+        for line in open(path):
             if line.strip() and not line.startswith('#'):
                 known.add(line.split('\t')[0].strip())
     new = sorted(set(gaps) - known)
     stale = sorted(known - set(gaps))
     if stale:
-        print(f'  NOTICE: {len(stale)} ledger functions are reached or gone, shrink it with '
-              f'--rebaseline: {", ".join(stale[:20])}')
+        print(f'  {"ERROR" if stale_fails else "NOTICE"}: {len(stale)} {stale_msg}, shrink it '
+              f'with --rebaseline: {", ".join(stale[:20])}')
     if new:
-        print(f'  ERROR: {len(new)} public SQL functions the surface does not reach and the '
-              'ledger does not list; map their types or record them with --rebaseline:')
+        print(f'  ERROR: {len(new)} {new_msg}')
         for nm in new:
             print(f'     {nm}\t{gaps[nm]}')
+    if new or (stale and stale_fails):
         sys.exit(1)
-    print(f'  gaps ledger: {len(gaps)} functions, none new')
+    print(f'  gaps ledger: {len(gaps)} {noun}, none new')
 
 
 # ───────────────────────── spark-sql: the typed Spark SQL surface ─────────────────────────
@@ -3317,11 +3472,14 @@ def _spark_planning(arity):
 # appendInstantAgg builds a sequence from instants, as tsequence_make does from an array, and
 # appendSequenceAgg a sequence set from sequences, as tsequenceset_make does. Its transition
 # accepts a value only after those already folded in time (ensure_tinstant_increasing_time), as
-# the constructor accepts an array only in that order (ensure_increasing_timestamps), so the one
-# order that answers is time. Neither engine hands the rows of a group in an order, and each
-# joins partial aggregates, so both gather the rows of a group, a partial joining another by
-# taking its rows, and fold them at the end ordered by the start timestamp of their first
-# argument: the answer PostgreSQL gives over the same rows ordered by time.
+# the constructor accepts an array only in that order (ensure_increasing_timestamps). Every binding
+# folds the rows as MobilityDB does, in the order they reach the aggregate: the caller states the
+# order, and MEOS refuses a value earlier than those already folded. Neither engine takes an order
+# in the call of a grouped aggregate, so a query states it through the array constructor
+# (tgeompointSeq(array_sort(collect_list(struct(t, inst))).inst)) or an OVER (... ORDER BY ...)
+# window. Each engine joins partial aggregates and no combine joins two of these, so both keep the
+# rows of a group, a partial joining another by taking its rows; Flink folds each row as it
+# arrives, Spark when it finishes, both in the order the rows were taken.
 
 # The roles of one aggregate overload over a MEOS state, shared by both surfaces. A combine
 # answers in the place of its first state, returning it or freeing it for a larger one
@@ -3333,8 +3491,6 @@ def _spark_planning(arity):
 _AGGREGATE_ROLES = '''package {pkg};
 
 import java.io.Serializable;
-import java.time.OffsetDateTime;
-import java.util.Arrays;
 import java.util.List;
 import jnr.ffi.Pointer;
 
@@ -3342,7 +3498,7 @@ import jnr.ffi.Pointer;
  * The roles of one aggregate of the catalog over its MEOS state: the transition folding a value
  * into the state, the combine joining two partial states, the final answering the result, and the
  * writing of a state as bytes and its reading back. An aggregate with no combine gathers its rows
- * and folds them in the order of the start timestamp of their first argument. */
+ * and folds them in the order they were gathered. */
 public final class MeosAggregate implements Serializable {{
 
     /** The transition: the state with the arguments of one row folded in, each of the class
@@ -3378,12 +3534,6 @@ public final class MeosAggregate implements Serializable {{
         Object apply(Object result);
     }}
 
-    /** The start timestamp of the first argument of a row, the order the rows of an aggregate
-     * with no combine are folded in. */
-    public interface Order extends Serializable {{
-        OffsetDateTime apply(Object[] values);
-    }}
-
     private final Transition transition;
     private final Combine combine;
     private final Final fin;
@@ -3391,13 +3541,11 @@ public final class MeosAggregate implements Serializable {{
     private final Write write;
     private final Read read;
     private final Make make;
-    private final Order order;
 
     /** fin is null when the aggregate states no final function: its result is its state; keeps
-     * is true when the final keeps its state. combine is null when the aggregate states none, and
-     * order then gives the order its gathered rows are folded in. */
+     * is true when the final keeps its state. combine is null when the aggregate states none. */
     public MeosAggregate(Transition transition, Combine combine, Final fin, boolean keeps,
-            Write write, Read read, Make make, Order order) {{
+            Write write, Read read, Make make) {{
         this.transition = transition;
         this.combine = combine;
         this.fin = fin;
@@ -3405,7 +3553,6 @@ public final class MeosAggregate implements Serializable {{
         this.write = write;
         this.read = read;
         this.make = make;
-        this.order = order;
     }}
 
     /** The state with the arguments of one row folded in; the state given is the transition's to
@@ -3420,21 +3567,13 @@ public final class MeosAggregate implements Serializable {{
         return combine == null;
     }}
 
-    /** The state with the gathered rows folded in, in the order of the start timestamp of their
-     * first argument; rows with the same timestamp keep the order they were gathered in. */
+    /** The state with the gathered rows folded in, in the order they were gathered, as MobilityDB
+     * folds the rows of a group in the order the query hands them. */
     public Pointer fold(List<Object[]> rows) {{
-        int n = rows.size();
-        OffsetDateTime[] keys = new OffsetDateTime[n];
-        Integer[] at = new Integer[n];
-        for (int i = 0; i < n; i++) {{
-            keys[i] = order.apply(rows.get(i));
-            at[i] = i;
-        }}
-        Arrays.sort(at, (x, y) -> keys[x].toInstant().compareTo(keys[y].toInstant()));
         Pointer state = null;
         try {{
-            for (Integer i : at) {{
-                state = step(state, rows.get(i));
+            for (Object[] row : rows) {{
+                state = step(state, row);
             }}
         }} catch (RuntimeException e) {{
             release(state);
@@ -3515,22 +3654,22 @@ _AGG_ARGUMENT = {'java.time.Duration', 'String', 'Double', 'Integer', 'Boolean'}
 # integers, floats, texts, dates and timestamps setUnion, extent and tCount fold.
 _AGG_BASE = {'Integer', 'Long', 'Double', 'String', 'java.time.LocalDate', 'java.time.Instant'}
 
-# The MEOS function answering the start timestamp of a temporal value, the order an aggregate with
-# no combine folds its rows in: the instant of a temporal instant, the lower bound of a sequence.
-_ORDER_KEY = 'temporal_start_timestamptz'
 
 
 # The engine class and the read off a pointer of each scalar C type a field of a structure the
 # final of an aggregate answers may have, at offset {o} (#_agg_result): an unsigned 32-bit count
 # is read into a long, as PostgreSQL keeps it in a bigint.
-_STRUCT_FIELD = {'int': ('Integer', 'p.getInt({o}L)'), 'int32_t': ('Integer', 'p.getInt({o}L)'),
+_STRUCT_FIELD = {'int': ('Integer', 'p.getInt({o}L)'), 'int32': ('Integer', 'p.getInt({o}L)'),
+                 'int32_t': ('Integer', 'p.getInt({o}L)'),
+                 'uint32': ('Long', 'Integer.toUnsignedLong(p.getInt({o}L))'),
                  'uint32_t': ('Long', 'Integer.toUnsignedLong(p.getInt({o}L))'),
                  'int64': ('Long', 'p.getLongLong({o}L)'), 'int64_t': ('Long', 'p.getLongLong({o}L)'),
                  'double': ('Double', 'p.getDouble({o}L)'), 'bool': ('Boolean', 'p.getByte({o}L) != 0')}
 
 # How MeosSqlRuntime.struct writes each of those C types from a row (#_arg): i a 32-bit integer,
 # l a 64-bit one, d a double, b a bool.
-_STRUCT_PUT = {'int': 'i', 'int32_t': 'i', 'uint32_t': 'i', 'int64': 'l', 'int64_t': 'l',
+_STRUCT_PUT = {'int': 'i', 'int32': 'i', 'int32_t': 'i', 'uint32': 'i', 'uint32_t': 'i',
+               'int64': 'l', 'int64_t': 'l',
                'double': 'd', 'bool': 'b'}
 
 
@@ -3594,8 +3733,7 @@ def _catalog_aggregates(m, cat, jmeos):
     the aggregate names reads it (its boundArgs and sqlArgParams), states a transition, and its
     state is either internal with a serialize and a deserialize function or of a SQL type the
     surface holds, each role a MEOS function of the jar. An aggregate stating no combine folds
-    its gathered rows in the order of the start timestamp of its first argument
-    (temporal_start_timestamptz), which the jar then carries. A final taking its state const
+    its gathered rows in the order they were gathered. A final taking its state const
     keeps it. Each engine holds one function per name regardless of case, so an aggregate whose
     name a function also holds is carried under the name the catalog states for it,
     `altSqlName` (mergeAgg, tMinAgg, tAndAgg), every other one under its own."""
@@ -3607,9 +3745,6 @@ def _catalog_aggregates(m, cat, jmeos):
         # function also holds its MobilityDB name, is the catalog's `altSqlName` (mergeAgg).
         name = a.get('altSqlName') or a['sqlName']
         if not args:
-            continue
-        if not meos('combine') and (jmeos.get(_ORDER_KEY) or {}).get('ret') != 'java.time.OffsetDateTime':
-            left[f'no combine and no {_ORDER_KEY} in jar'] += 1
             continue
         stype, ret = _deployed_type(a['stype']), _deployed_type(a['ret'])
         if stype == 'internal':
@@ -3682,23 +3817,15 @@ def _transition_src(k, ov):
     L += ['        try {',
           f'            return GeneratedFunctions.{ov["transition"]}(state, {", ".join(call)});',
           '        } finally {', '            MeosSqlRuntime.free(_in);', '        }', '    }', '']
-    if ov['gathers']:
-        fc, _ = params[0]
-        L += [f'    static java.time.OffsetDateTime o{k}(Object[] values) {{',
-              f'        Pointer p = (({fc}) values[0]).decode();',
-              '        try {',
-              f'            return GeneratedFunctions.{_ORDER_KEY}(p);',
-              '        } finally {', '            MeosSqlRuntime.free(p);', '        }', '    }', '']
     return L
 
 
 def _roles_src(cls, k, ov, indent='        '):
-    """The MeosAggregate of overload k of the aggregate class cls, over the transition and the
-    order key #_transition_src writes."""
+    """The MeosAggregate of overload k of the aggregate class cls, over the transition
+    #_transition_src writes."""
     comb, fin, keeps, write, read, make = ov['roles']
-    order = f'{cls}::o{k}' if ov['gathers'] else 'null'
     return (f'{indent}new MeosAggregate({cls}::t{k}, {comb}, {fin}, {keeps},\n'
-            f'{indent}    {write}, {read}, {make}, {order})')
+            f'{indent}    {write}, {read}, {make})')
 
 
 # The Flink accumulator of every aggregate: the bytes of its state and the overload that wrote
@@ -3724,7 +3851,8 @@ import org.apache.flink.table.types.DataType;
 /* AUTO-GENERATED by tools/codegen_jvm.py — do not edit by hand.
  * The accumulator of an aggregate: the bytes of its MEOS state, as MeosAggregate#write writes
  * them, and the overload that wrote them; Flink holds no native state between two calls. An
- * aggregate with no combine holds the rows it gathers instead (MeosAggregate#gathers). */
+ * aggregate with no combine folds each row into the state as it arrives, and also keeps the rows,
+ * which is how two partial states join when no combine joins them (MeosAggregate#gathers). */
 public final class MeosAggState {{
 
     /** The Flink SQL type of an accumulator. */
@@ -3734,7 +3862,7 @@ public final class MeosAggState {{
     int overload = -1;
     ArrayList<Object[]> rows;
 
-    /** Fold the arguments of one row into the state, by the roles of overload k, or gather them
+    /** Fold the arguments of one row into the state, by the roles of overload k, keeping the row
      * when the aggregate has no combine; a row with a null argument is skipped. */
     public void add(MeosAggregate[] roles, int k, Object... values) {{
         for (Object v : values) {{
@@ -3749,7 +3877,6 @@ public final class MeosAggState {{
                 rows = new ArrayList<>();
             }}
             rows.add(values.clone());
-            return;
         }}
         Pointer s = r.step(r.read(state), values);
         try {{
@@ -3759,8 +3886,10 @@ public final class MeosAggState {{
         }}
     }}
 
-    /** Join the partial states of others into this one; gathered rows join by being taken. */
+    /** Join the partial states of others into this one; the rows of an aggregate with no combine
+     * join by being taken, and the state is folded again over them in the order they were taken. */
     public void merge(MeosAggregate[] roles, Iterable<MeosAggState> others) {{
+        boolean taken = false;
         for (MeosAggState o : others) {{
             if (o.rows != null) {{
                 if (rows == null) {{
@@ -3768,6 +3897,7 @@ public final class MeosAggState {{
                 }}
                 rows.addAll(o.rows);
                 overload = o.overload;
+                taken = true;
                 continue;
             }}
             if (o.state == null) {{
@@ -3786,14 +3916,19 @@ public final class MeosAggState {{
                 r.release(s);
             }}
         }}
+        if (taken) {{
+            MeosAggregate r = roles[overload];
+            Pointer s = r.fold(rows);
+            try {{
+                state = r.write(s);
+            }} finally {{
+                r.release(s);
+            }}
+        }}
     }}
 
-    /** The result over the state, or over the gathered rows folded in order, null over no
-     * value. */
+    /** The result over the state, null over no value. */
     public Object value(MeosAggregate[] roles) {{
-        if (rows != null) {{
-            return roles[overload].finish(roles[overload].fold(rows));
-        }}
         return state == null ? null : roles[overload].finish(roles[overload].read(state));
     }}
 
@@ -4309,7 +4444,7 @@ def run_spark_sql(args):
         if ret is None:
             skipped['spark:ret'] += 1
             continue
-        for dv in _default_variants(sargs, sdef, len(ov[0]), arity):
+        for dv in _default_variants(sargs, sdef, len(ov[0]), arity, m):
             shown = ov[0] if dv is None else ov[0][:len(ov[0]) - len(dv)]
             key = tuple(t for t, _ in shown)
             if key in seen[sqlname]:
@@ -4409,6 +4544,104 @@ def run_spark_sql(args):
 
 # ───────────────────────── entry point ─────────────────────────
 
+def binding_version_src(binding, pkg, engine):
+    """The Java source of ``<binding>Version``: the version pair of the engine binding under its
+    own name, beside the version pair of the MEOS it links (``GeneratedFunctions.meos_version``
+    and ``meos_full_version``, generated from the catalog), as JMEOS's FunctionsGenerator
+    writes ``JmeosVersion`` and MobilityDuck's ``binding_version`` writes
+    ``mobilityduckVersion``. From the binding's name come the class, the static
+    ``<binding lower-cased>Version()`` and ``<binding lower-cased>FullVersion()``, the resource
+    ``/<binding lower-cased>/version.properties`` the engine's build writes its project version
+    into, and the text they answer, ``<binding> <version>``. For ``flink-sql`` the class also
+    holds the two as Flink scalar functions of the same SQL names and their ``registerAll``,
+    which the engine's module calls beside ``MobilityFlinkSql.registerAll``; for ``spark-sql``
+    the ``registerAll`` registers them on a Spark session through ``MeosSqlRuntime.register``,
+    as ``MobilitySparkSql.registerAll`` registers the generated functions."""
+    flink_sql, spark_sql = engine == 'flink-sql', engine == 'spark-sql'
+    lower = binding.lower()
+    version, full = f'{lower}Version', f'{lower}FullVersion'
+    cls = f'{binding}Version'
+    imports = ['import functions.GeneratedFunctions;', 'import java.io.IOException;',
+               'import java.io.InputStream;', 'import java.io.UncheckedIOException;',
+               'import java.util.Properties;']
+    if flink_sql:
+        imports += ['import org.apache.flink.table.api.TableEnvironment;',
+                    'import org.apache.flink.table.functions.ScalarFunction;']
+    if spark_sql:
+        imports += ['import org.apache.spark.sql.SparkSession;',
+                    'import org.apache.spark.sql.types.DataType;',
+                    'import org.apache.spark.sql.types.DataTypes;']
+    out = [f'package {pkg};', '', *imports, '',
+           '/* AUTO-GENERATED by tools/codegen_jvm.py --binding — do not edit by hand.',
+           f' * The version of {binding}, under its own name, beside the version of the MEOS',
+           ' * library it links under MEOS\'s name: GeneratedFunctions.meos_version and',
+           ' * meos_full_version, generated from the catalog. */',
+           f'public final class {cls} {{', '',
+           '    /** The resource the build writes the project version into. */',
+           f'    private static final String RESOURCE = "/{lower}/version.properties";', '',
+           f'    private {cls}() {{ }}', '',
+           f'    /** Returns "{binding}" and the version of the project the jar is built from. */',
+           f'    public static String {version}() {{',
+           '        Properties properties = new Properties();',
+           f'        try (InputStream in = {cls}.class.getResourceAsStream(RESOURCE)) {{',
+           '            if (in == null) {',
+           f'                throw new IllegalStateException("{binding} is built without " + RESOURCE);',
+           '            }',
+           '            properties.load(in);',
+           '        } catch (IOException e) {',
+           '            throw new UncheckedIOException(e);',
+           '        }',
+           f'        return "{binding} " + properties.getProperty("version");',
+           '    }', '',
+           '    /**',
+           f'     * Returns the version of {binding} followed by the string of',
+           '     * GeneratedFunctions.meos_full_version: the MEOS library it links and MEOS\'s dependencies.',
+           '     */',
+           f'    public static String {full}() {{',
+           f'        return {version}() + ", " + GeneratedFunctions.meos_full_version();',
+           '    }']
+    if flink_sql:
+        for name, call, what in ((version, version, f'the version of {binding}'),
+                                 (full, full, f'the version of {binding} and of the MEOS it links')):
+            out += ['', f'    /** {name}(): {what}. */',
+                    f'    public static final class {name[0].upper() + name[1:]} extends ScalarFunction {{',
+                    '        public String eval() {',
+                    f'            return {call}();',
+                    '        }',
+                    '    }']
+        out += ['', f'    /** Registers {version}() and {full}() on a table environment. */',
+                '    public static void registerAll(TableEnvironment tEnv) {',
+                f'        tEnv.createTemporaryFunction("{version}", {version[0].upper() + version[1:]}.class);',
+                f'        tEnv.createTemporaryFunction("{full}", {full[0].upper() + full[1:]}.class);',
+                '    }']
+    if spark_sql:
+        out += ['', f'    /** Registers {version}() and {full}() on a session. */',
+                '    public static void registerAll(SparkSession spark) {']
+        for name in (version, full):
+            out += [f'        MeosSqlRuntime.register(spark, "{name}", new MeosSqlRuntime.Overload(',
+                    f'                new DataType[] {{}}, DataTypes.StringType, a -> {name}()));']
+        out.append('    }')
+    out.append('}')
+    return '\n'.join(out) + '\n'
+
+
+def write_binding_version(args):
+    """Write ``<binding>Version.java`` (#binding_version_src) into the package
+    ``--binding-package`` names, else the engine's own: the SQL package for ``flink-sql`` and
+    ``spark-sql``, the facade package for ``flink`` and ``kafka``. A jar that binds no
+    ``meos_full_version`` stops the run, as FunctionsGenerator stops on a catalog binding none."""
+    if 'meos_full_version' not in parse_jmeos_signatures(args.jar):
+        raise SystemExit('codegen_jvm: the jar binds no meos_full_version, which '
+                         f'{args.binding}Version calls')
+    pkg = args.binding_package or {'flink-sql': SQL_PKG,
+                                   'spark-sql': SPARK_SQL_PKG}.get(args.engine, args.package)
+    out_dir = Path(args.out) / 'src/main/java' / pkg.replace('.', '/')
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f'{args.binding}Version.java'
+    path.write_text(binding_version_src(args.binding, pkg, args.engine))
+    print(f'{args.engine}: {path.name} into {out_dir}')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -4420,9 +4653,14 @@ def main():
     ap.add_argument('--package', default='org.mobilitydb.meos',
                     help='facade package (flink/kafka only)')
     ap.add_argument('--gaps', help='spark-sql and flink-sql: the ledger of unreached '
-                                   'public functions')
-    ap.add_argument('--rebaseline', action='store_true',
-                    help='spark-sql and flink-sql: rewrite --gaps')
+                                   'public functions; flink and kafka: the ledger of the '
+                                   'portable names the facades do not carry')
+    ap.add_argument('--rebaseline', action='store_true', help='rewrite --gaps')
+    ap.add_argument('--binding', help='the name of the engine binding, MobilitySpark, '
+                                      'MobilityFlink or MobilityKafka: also write its version pair, '
+                                      '<binding>Version (#write_binding_version)')
+    ap.add_argument('--binding-package', help='the package of <binding>Version, when it is '
+                                              'not the engine\'s own')
     args = ap.parse_args()
 
     if args.engine == 'flink-sql':
@@ -4431,6 +4669,8 @@ def main():
         run_spark_sql(args)
     else:
         run_facades(args)
+    if args.binding:
+        write_binding_version(args)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,42 @@
+# name: MEOS_DefaultArguments
+# description: A call that leaves its trailing arguments to their SQL defaults answers what the call that writes them answers, for a default read from text: the time origin '2000-01-03' of a timestamp (946857600000 ms) and of a date, the space origin 'Point(0 0 0)' of a geometry and the duration '0 minutes' of an interval. The fixed answers are those of the grid from these origins: the tile of size 3 around POINT(4 4) is (3,3),(6,6), and the bin of two days around 2024-01-16, 8779 days after 2000-01-03, starts on 2024-01-15.
+# groups: [Function, MEOS]
+CREATE LOGICAL SOURCE vals(id UINT32, born DATE, instant UINT64, trip VARSIZED, temp VARSIZED);
+CREATE PHYSICAL SOURCE FOR vals TYPE File SET('|' AS INPUT_FORMATTER.FIELD_DELIMITER);
+ATTACH INLINE
+1|2024-01-16|1705363200000|[Point(0 0)@2024-01-01 00:00:00+00, Point(6 6)@2024-01-02 00:00:00+00, Point(6 6)@2024-01-04 00:00:00+00]|[1@2024-01-01 00:00:00+00, 3@2024-01-03 00:00:00+00]
+
+CREATE SINK bins(id UINT32, bin VARSIZED, same BOOLEAN) TYPE File;
+SELECT id, asText(getBin(born, INTERVAL('2 days'))) AS bin,
+       asText(getBin(born, INTERVAL('2 days'))) == asText(getBin(born, INTERVAL('2 days'), DATE('2000-01-03'))) AS same
+FROM vals INTO bins;
+----
+1,[2024-01-15, 2024-01-17),true
+
+CREATE SINK tiles(id UINT32, tile VARSIZED, same BOOLEAN, moved BOOLEAN) TYPE File;
+SELECT id, asText(getSpaceTile(geometryFromText(VARSIZED('Point(4 4)')), FLOAT64(3)), INT32(15)) AS tile,
+       asText(getSpaceTile(geometryFromText(VARSIZED('Point(4 4)')), FLOAT64(3)), INT32(15))
+         == asText(getSpaceTile(geometryFromText(VARSIZED('Point(4 4)')), FLOAT64(3), geometryFromText(VARSIZED('Point(0 0 0)'))), INT32(15)) AS same,
+       asText(getSpaceTile(geometryFromText(VARSIZED('Point(4 4)')), FLOAT64(3)), INT32(15))
+         == asText(getSpaceTile(geometryFromText(VARSIZED('Point(4 4)')), FLOAT64(3), geometryFromText(VARSIZED('Point(1 1 1)'))), INT32(15)) AS moved
+FROM vals INTO tiles;
+----
+1,STBOX X((3,3),(6,6)),true,false
+
+CREATE SINK times(id UINT32) TYPE File;
+SELECT id FROM vals
+WHERE tprecision(instant, INTERVAL('2 days')) == UINT64(1705276800000)
+  AND tprecision(instant, INTERVAL('2 days')) == tprecision(instant, INTERVAL('2 days'), UINT64(946857600000))
+  AND asText(getStboxTimeTile(instant, INTERVAL('2 days')), INT32(15)) == asText(getStboxTimeTile(instant, INTERVAL('2 days'), UINT64(946857600000)), INT32(15))
+  AND asText(tprecision(tfloatFromText(temp), INTERVAL('1 day')), INT32(15)) == VARSIZED('[1.5@2024-01-01 00:00:00+00, 2.5@2024-01-02 00:00:00+00, 3@2024-01-03 00:00:00+00]')
+  AND asText(tsample(tfloatFromText(temp), INTERVAL('1 day')), INT32(15)) == asText(tsample(tfloatFromText(temp), INTERVAL('1 day'), UINT64(946857600000), VARSIZED('discrete')), INT32(15))
+INTO times;
+----
+1
+
+CREATE SINK stopped(id UINT32, same BOOLEAN) TYPE File;
+SELECT id, asText(stops(tgeompointFromText(trip), FLOAT64(1)), INT32(15))
+             == asText(stops(tgeompointFromText(trip), FLOAT64(1), INTERVAL('0 minutes')), INT32(15)) AS same
+FROM vals INTO stopped;
+----
+1,true

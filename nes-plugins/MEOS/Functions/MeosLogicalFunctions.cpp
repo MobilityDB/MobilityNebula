@@ -6843,9 +6843,9 @@ constexpr std::array<MeosOverload, 1> overloads340{MeosOverload{arguments340_0, 
 constexpr std::array<std::string_view, 2> arguments341_0{"JSONB", "JSONB"};
 constexpr std::array<MeosOverload, 1> overloads341{MeosOverload{arguments341_0, "JSONB", "Meos_jsonb_concat_0", false}};
 constexpr std::array<std::string_view, 2> arguments342_0{"JSONB", "JSONB"};
-constexpr std::array<MeosOverload, 1> overloads342{MeosOverload{arguments342_0, "BOOLEAN", "Meos_jsonb_contained_0", false}};
+constexpr std::array<MeosOverload, 1> overloads342{MeosOverload{arguments342_0, "BOOLEAN", "Meos_contained_jsonb_jsonb_0", false}};
 constexpr std::array<std::string_view, 2> arguments343_0{"JSONB", "JSONB"};
-constexpr std::array<MeosOverload, 1> overloads343{MeosOverload{arguments343_0, "BOOLEAN", "Meos_jsonb_contains_0", false}};
+constexpr std::array<MeosOverload, 1> overloads343{MeosOverload{arguments343_0, "BOOLEAN", "Meos_contains_jsonb_jsonb_0", false}};
 constexpr std::array<std::string_view, 2> arguments344_0{"JSONB", "VARSIZED"};
 constexpr std::array<MeosOverload, 1> overloads344{MeosOverload{arguments344_0, "JSONB", "Meos_jsonb_delete_0", false}};
 constexpr std::array<std::string_view, 2> arguments345_0{"JSONB", "TEXT_ARRAY"};

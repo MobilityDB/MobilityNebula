@@ -28,3 +28,24 @@ WHERE asText(setMake(getValues(setMake(times)))) == VARSIZED('{"2024-01-01 00:00
 INTO times;
 ----
 1
+
+# An array holding a NULL element is refused, as MobilityDB refuses one: null array element not allowed in this context
+CREATE LOGICAL SOURCE with_null(id UINT32, ints INTEGER_ARRAY);
+CREATE PHYSICAL SOURCE FOR with_null TYPE File SET('|' AS INPUT_FORMATTER.FIELD_DELIMITER);
+ATTACH INLINE
+1|{3,NULL,2}
+
+CREATE SINK no_set(id UINT32) TYPE File;
+SELECT id FROM with_null WHERE asText(setMake(ints)) == VARSIZED('{2, 3}') INTO no_set;
+----
+ERROR 3013
+
+CREATE LOGICAL SOURCE with_null_text(id UINT32, words TEXT_ARRAY);
+CREATE PHYSICAL SOURCE FOR with_null_text TYPE File SET('|' AS INPUT_FORMATTER.FIELD_DELIMITER);
+ATTACH INLINE
+1|{b,NULL}
+
+CREATE SINK no_text_set(id UINT32) TYPE File;
+SELECT id FROM with_null_text WHERE asText(setMake(words)) == VARSIZED('{"b"}') INTO no_text_set;
+----
+ERROR 3013

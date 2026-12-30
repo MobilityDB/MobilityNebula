@@ -917,7 +917,7 @@ int8_t* Meos_raster_as_gdal_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, in
         return MeosRuntime::none();
     }
     const std::string s1 = MeosRuntime::text(a1);
-    MeosRuntime::Array v2{a2};
+    MeosRuntime::Array v2{a2, true};
     if (v2.empty())
     {
         return MeosRuntime::none();
@@ -951,7 +951,7 @@ int8_t* Meos_raster_as_gdal_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
         return MeosRuntime::none();
     }
     const std::string s1 = MeosRuntime::text(a1);
-    MeosRuntime::Array v2{a2};
+    MeosRuntime::Array v2{a2, true};
     if (v2.empty())
     {
         return MeosRuntime::none();
@@ -1007,7 +1007,7 @@ int8_t* Meos_raster_as_tiff_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1039,7 +1039,7 @@ int8_t* Meos_raster_as_tiff_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1093,7 +1093,7 @@ int8_t* Meos_raster_as_png_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1146,7 +1146,7 @@ int8_t* Meos_raster_as_jpeg_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();

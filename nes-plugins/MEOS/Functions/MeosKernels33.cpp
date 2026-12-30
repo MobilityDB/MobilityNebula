@@ -862,7 +862,7 @@ int8_t* Meos_jsonbset_delete_array_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -908,7 +908,7 @@ int8_t* Meos_jsonbset_exists_array_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -934,7 +934,7 @@ int8_t* Meos_jsonbset_exists_array_1(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -960,7 +960,7 @@ int8_t* Meos_jsonbset_set_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -994,7 +994,7 @@ int8_t* Meos_jsonbset_set_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1028,7 +1028,7 @@ int8_t* Meos_jsonbset_set_lax_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, 
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1066,7 +1066,7 @@ int8_t* Meos_jsonbset_set_lax_0_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1103,7 +1103,7 @@ int8_t* Meos_jsonbset_set_lax_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* ou
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1361,7 +1361,7 @@ int8_t* Meos_jsonbset_delete_path_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1388,7 +1388,7 @@ int8_t* Meos_jsonbset_extract_path_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t*
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1417,7 +1417,7 @@ int8_t* Meos_jsonbset_extract_path_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1445,7 +1445,7 @@ int8_t* Meos_jsonbset_extract_path_text_0(int8_t* a0, int8_t* a1, int8_t* a2, in
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1474,7 +1474,7 @@ int8_t* Meos_jsonbset_extract_path_text_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1502,7 +1502,7 @@ int8_t* Meos_jsonbset_insert_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, i
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -1536,7 +1536,7 @@ int8_t* Meos_jsonbset_insert_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -2807,7 +2807,7 @@ int8_t* Meos_tjson_extract_path_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* ou
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -2836,7 +2836,7 @@ int8_t* Meos_tjson_extract_path_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -3070,7 +3070,7 @@ int8_t* Meos_tjsonb_delete_array_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -3116,7 +3116,7 @@ int8_t* Meos_tjsonb_delete_path_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -3165,7 +3165,7 @@ int8_t* Meos_tjsonb_exists_all_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -3192,7 +3192,7 @@ int8_t* Meos_tjsonb_exists_any_0(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -3219,7 +3219,7 @@ int8_t* Meos_tjsonb_extract_path_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* o
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -3248,7 +3248,7 @@ int8_t* Meos_tjsonb_extract_path_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -3276,7 +3276,7 @@ int8_t* Meos_tjsonb_extract_path_text_0(int8_t* a0, int8_t* a1, int8_t* a2, int8
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -3305,7 +3305,7 @@ int8_t* Meos_tjsonb_extract_path_text_0_2(int8_t* a0, int8_t* a1, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -4022,7 +4022,7 @@ int8_t* Meos_tjsonb_set_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, int8_t
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -4056,7 +4056,7 @@ int8_t* Meos_tjsonb_set_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -4090,7 +4090,7 @@ int8_t* Meos_tjsonb_set_lax_0(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, in
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -4128,7 +4128,7 @@ int8_t* Meos_tjsonb_set_lax_0_4(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* a3, 
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();
@@ -4165,7 +4165,7 @@ int8_t* Meos_tjsonb_set_lax_0_3(int8_t* a0, int8_t* a1, int8_t* a2, int8_t* out)
     {
         return MeosRuntime::none();
     }
-    MeosRuntime::Array v1{a1};
+    MeosRuntime::Array v1{a1, true};
     if (v1.empty())
     {
         return MeosRuntime::none();

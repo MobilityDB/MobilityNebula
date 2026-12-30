@@ -1,5 +1,5 @@
 # name: MEOS_ScalarArrays
-# description: Arrays of SQL scalars passed to and answered by MEOS functions, each read and written in PostgreSQL's array text form by the reader and the writer the catalog states for its element: setMake makes a set of integers, floats, texts or timestamps from an array of them, and getValues answers the values of a set as an array. The answers are libmeos's over the same values (intset_make, floatset_make, textset_make and tstzset_make over the values int32_in, float8_in, text_in and timestamptz_in read, written back by int32_out, float8_out with 15 digits and text_out), in UTC.
+# description: Arrays of SQL scalars passed to and answered by MEOS functions, each read and written in PostgreSQL's array text form by the reader and the writer the catalog states for its element: setMake makes a set of integers, floats, texts or timestamps from an array of them, and getValues answers the values of a set as an array. The answers are libmeos's over the same values (intset_make, floatset_make, textset_make and tstzset_make over the values int32_in, float8_in, text_in and timestamptz_in read, written back by int32_out, float8_out with 15 digits and text_out), in UTC. An array holding a NULL element is an error, but for the arrays of texts whose NULL elements MEOS reads, the keys of jsonbDeleteArray and jsonbExistsAny, whose answers are MobilityDB's.
 # groups: [Function, MEOS]
 CREATE LOGICAL SOURCE scalars(id UINT32, ints INTEGER_ARRAY, nums FLOAT_ARRAY, words TEXT_ARRAY, times TIMESTAMPTZ_ARRAY);
 CREATE PHYSICAL SOURCE FOR scalars TYPE File SET('|' AS INPUT_FORMATTER.FIELD_DELIMITER);
@@ -49,3 +49,21 @@ CREATE SINK no_text_set(id UINT32) TYPE File;
 SELECT id FROM with_null_text WHERE asText(setMake(words)) == VARSIZED('{"b"}') INTO no_text_set;
 ----
 ERROR 3013
+
+# An array of texts whose NULL elements MEOS reads keeps them, as in MobilityDB: a NULL key names no key of the object
+CREATE LOGICAL SOURCE null_keys(id UINT32, doc JSONB, words TEXT_ARRAY);
+CREATE PHYSICAL SOURCE FOR null_keys TYPE File SET('|' AS INPUT_FORMATTER.FIELD_DELIMITER);
+ATTACH INLINE
+1|{"a": 1, "b": 2}|{a,NULL}
+2|{"a": 1, "b": 2}|{NULL}
+
+CREATE SINK kept(id UINT32, doc JSONB) TYPE File;
+SELECT id, jsonbDeleteArray(doc, words) AS doc FROM null_keys INTO kept;
+----
+1,{"b": 2}
+2,{"a": 1, "b": 2}
+
+CREATE SINK found(id UINT32) TYPE File;
+SELECT id FROM null_keys WHERE jsonbExistsAny(doc, words) INTO found;
+----
+1

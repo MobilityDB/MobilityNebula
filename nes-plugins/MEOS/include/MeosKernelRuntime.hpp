@@ -191,12 +191,13 @@ constexpr uint32_t NULL_ELEMENT = std::numeric_limits<uint32_t>::max();
 
 /// An array of MEOS values, as MobilityFlink's ARRAY of a value class carries it: the number of elements, then
 /// each element's memory image after its length. Each element is laid in memory malloc allocates, as a Value
-/// lays its value, and the C array of their addresses is the one MEOS takes beside its length. An array of a SQL
-/// scalar with a NULL element or of two dimensions, which a Grid reads, is an error here.
+/// lays its value, and the C array of their addresses is the one MEOS takes beside its length. A NULL element of an
+/// array of a SQL scalar is an error, but where MEOS reads one (nullableElements of the catalog), whose address is
+/// null. An array of two dimensions, which a Grid reads, is an error here.
 class Array
 {
 public:
-    explicit Array(const int8_t* reference) : length(lengthOf(reference))
+    explicit Array(const int8_t* reference, const bool nullableElements = false) : length(lengthOf(reference))
     {
         if (length == 0)
         {
@@ -214,7 +215,13 @@ public:
             at += sizeof(size);
             if (size == NULL_ELEMENT)
             {
-                refuse("null array element not allowed in this context");
+                if (!nullableElements)
+                {
+                    refuse("null array element not allowed in this context");
+                }
+                elements.push_back(nullptr);
+                sizes.push_back(size);
+                continue;
             }
             void* laid = std::malloc(size);
             std::memcpy(laid, at, size);
@@ -236,7 +243,10 @@ public:
         release();
         for (void* value : read)
         {
-            meos_free(value);
+            if (value != nullptr)
+            {
+                meos_free(value);
+            }
         }
     }
 
@@ -263,12 +273,18 @@ public:
 
     /// The C array of the values the reader makes of each element, a string, as MEOS takes an array of texts
     /// (text **, each made by the reader the catalog states for the element, text_in), as JMEOS's
-    /// MeosSqlRuntime#texts makes them; the values, which MEOS returns, are freed with meos_free with the array
+    /// MeosSqlRuntime#texts makes them; the values, which MEOS returns, are freed with meos_free with the array. A
+    /// NULL element is a null pointer
     template <typename Reader>
     [[nodiscard]] void** texts(Reader reader)
     {
         for (size_t i = 0; i < elements.size(); ++i)
         {
+            if (sizes[i] == NULL_ELEMENT)
+            {
+                read.push_back(nullptr);
+                continue;
+            }
             const std::string terminated(static_cast<const char*>(elements[i]), sizes[i]);
             read.push_back(reader(terminated.c_str()));
         }

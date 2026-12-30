@@ -954,8 +954,9 @@ class FunctionLayer:
         """The C array of the values of an array argument k of a SQL scalar whose element is `el`, or None: the
         contiguous C values MEOS reads (int *, TimestampTz *), as JMEOS's #_array_arg passes an array of scalars,
         or the texts the reader of the element makes (text **), released after the call, as it passes a text
-        array"""
+        array, a NULL element the null pointer where the catalog states MEOS reads one (nullableElements)"""
         ctype = c_spelling(p['canonical'])
+        nulls = ''
         if not self.lays(p['canonical'], el):
             return None
         if el['byValue'] and self.cj._single_pointer(p['canonical']):
@@ -965,9 +966,10 @@ class FunctionLayer:
             dec = self.t.fn(el['codec']['decoder'])['name']
             call = (f'static_cast<{ctype}>(static_cast<void*>(v{k}.texts([](const char* s) '
                     f'{{ return static_cast<void*>({dec}(s)); }})))')
+            nulls = ', true' if p.get('nullableElements') else ''
         else:
             return None
-        pre.append(f'    MeosRuntime::Array v{k}{{a{k}}};')
+        pre.append(f'    MeosRuntime::Array v{k}{{a{k}{nulls}}};')
         pre.append(f'    if (v{k}.empty())\n' + no_value('@NONE@'))
         return call
 

@@ -6444,8 +6444,10 @@ no SQL function	span_sortkey
 no SQL function	span_stats_bounds
 no SQL function	span_stats_deserialize
 no SQL function	span_stats_free
+no SQL function	span_stats_joinsel
 no SQL function	span_stats_lengths
 no SQL function	span_stats_make
+no SQL function	span_stats_sel
 no SQL function	span_stats_serialize
 generated	span_to_spanset spanset(bigintspan)
 generated	span_to_spanset spanset(datespan)
@@ -9012,6 +9014,14 @@ generated	temporal_start_timestamptz startTimestamp(tquadbin)
 generated	temporal_start_timestamptz startTimestamp(trgeometry)
 generated	temporal_start_timestamptz startTimestamp(ts2cell)
 generated	temporal_start_timestamptz startTimestamp(ttext)
+no SQL function	temporal_stats_deserialize
+no SQL function	temporal_stats_free
+no SQL function	temporal_stats_joinsel
+no SQL function	temporal_stats_make
+no SQL function	temporal_stats_sel
+no SQL function	temporal_stats_serialize
+no SQL function	temporal_stats_time
+no SQL function	temporal_stats_value
 generated	temporal_stops stops(tcbuffer, float, interval)
 generated	temporal_stops stops(tfloat, float, interval)
 generated	temporal_stops stops(tfloat, interval)

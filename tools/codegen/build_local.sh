@@ -32,7 +32,8 @@
 #   NES_CCACHE_DIR       the shared compiler cache (default: ~/.cache/ccache-nes)
 #   NES_CCACHE_MAXSIZE   its size limit (default: 20G)
 #   BUILD_DIR            the build directory in the repository (default: cmake-build-local)
-#   JOBS                 parallel compile jobs (default: the cores of the machine)
+#   JOBS                 parallel compile jobs and unit tests, and system-test runs up to four, each
+#                        of which holds about 1 GB (default: the cores of the machine)
 #   TESTS                the tests run after a build of every target, as container-build.yml's steps
 #                        run them: "all" (default) runs the unit tests (-LE "Systest|DockerCompose"),
 #                        then the system tests (-L Systest); "unit" the first alone; "none" neither
@@ -111,7 +112,7 @@ if [ "$rc" -eq 0 ] && [ "$TESTS" != "none" ]; then
 fi
 if [ "$rc" -eq 0 ] && [ "$TESTS" = "all" ]; then
   ./.nix/nix-run.sh bash -c "source .github/.env/test-none.env; ctest --test-dir '$BUILD_DIR' --no-tests=error \
-    -j4 -L Systest -R '${SYSTESTS:-.}' --output-on-failure --timeout 4800" || rc=$?
+    -j'$((JOBS < 4 ? JOBS : 4))' -L Systest -R '${SYSTESTS:-.}' --output-on-failure --timeout 4800" || rc=$?
   echo "### SYSTEST EXIT=$rc"
 fi
 exit "$rc"

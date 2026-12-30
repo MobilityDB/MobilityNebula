@@ -3020,6 +3020,7 @@ generated	geo_as_hexewkb asHexEWKB(geography, text)
 generated	geo_as_hexewkb asHexEWKB(geometry, text)
 generated	geo_as_hexwkb asHexWKB(geography, text)
 generated	geo_as_hexwkb asHexWKB(geometry, text)
+no SQL function	geo_as_svg
 generated	geo_as_text asText(geography, integer)
 generated	geo_as_text asText(geometry, integer)
 generated	geo_as_wkb asBinary(geography, text)

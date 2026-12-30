@@ -214,7 +214,7 @@ public:
             at += sizeof(size);
             if (size == NULL_ELEMENT)
             {
-                refuse("The array must not contain NULL values");
+                refuse("null array element not allowed in this context");
             }
             void* laid = std::malloc(size);
             std::memcpy(laid, at, size);

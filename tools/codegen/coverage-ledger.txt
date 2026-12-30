@@ -3027,7 +3027,7 @@ generated	geo_as_wkb asBinary(geography, text)
 generated	geo_as_wkb asBinary(geometry, text)
 generated	geo_centroid centroid(geography, boolean)
 generated	geo_centroid centroid(geometry)
-result integer[] as uint32_t*	geo_cluster_dbscan clusterDBSCAN(geometry[], float, integer)
+generated	geo_cluster_dbscan clusterDBSCAN(geometry[], float, integer)
 generated	geo_cluster_intersecting clusterIntersecting(geometry[])
 generated	geo_cluster_kmeans clusterKMeans(geometry[], integer)
 generated	geo_cluster_within clusterWithin(geometry[], float)
@@ -3101,6 +3101,12 @@ generated	geo_split_n_stboxes splitNStboxes(geography, integer)
 generated	geo_split_n_stboxes splitNStboxes(geometry, integer)
 generated	geo_srid SRID(geography)
 generated	geo_srid SRID(geometry)
+no SQL function	geo_stats_deserialize
+no SQL function	geo_stats_free
+no SQL function	geo_stats_joinsel
+no SQL function	geo_stats_make
+no SQL function	geo_stats_sel
+no SQL function	geo_stats_serialize
 generated	geo_stboxes stboxes(geography)
 generated	geo_stboxes stboxes(geometry)
 generated	geo_timestamptz_to_stbox stbox(geography, timestamptz)
@@ -3708,10 +3714,13 @@ generated	left_tspatial_tspatial stboxLeft(tpose, tpose)
 generated	left_tspatial_tspatial stboxLeft(tposechain, tposechain)
 generated	left_tspatial_tspatial stboxLeft(tquadbin, tquadbin)
 generated	left_tspatial_tspatial stboxLeft(trgeometry, trgeometry)
+generated	line_interpolate_point lineInterpolatePoint(geography, float, boolean)
 generated	line_interpolate_point lineInterpolatePoint(geometry, float)
+generated	line_locate_point lineLocatePoint(geography, geography, boolean)
 generated	line_locate_point lineLocatePoint(geometry, geometry)
 no SQL function	line_num_points
 generated	line_point_n pointN(geometry, integer)
+generated	line_substring lineSubstring(geography, float, float, boolean)
 generated	line_substring lineSubstring(geometry, float, float)
 no SQL function	lt_date_date
 no SQL function	lt_date_timestamp
@@ -10425,6 +10434,7 @@ generated	tpoint_to_geomeas geometry(tgeompoint)
 same argument types as an earlier signature	tpoint_to_geomeas geometry(tgeompoint, boolean)
 generated	tpoint_trajectory trajectory(tgeogpoint, boolean)
 generated	tpoint_trajectory trajectory(tgeompoint, boolean)
+generated	tpoint_twcentroid twCentroid(tgeogpoint)
 generated	tpoint_twcentroid twCentroid(tgeompoint)
 generated	tpointcloud_merge_each_n_tpcboxes mergeEachNTpcboxes(tpcpatch, integer)
 generated	tpointcloud_merge_each_n_tpcboxes mergeEachNTpcboxes(tpcpoint, integer)
@@ -10821,6 +10831,13 @@ generated	tspatial_srid SRID(tpcpoint)
 generated	tspatial_srid SRID(tpose)
 generated	tspatial_srid SRID(tposechain)
 generated	tspatial_srid SRID(trgeometry)
+no SQL function	tspatial_stats_deserialize
+no SQL function	tspatial_stats_free
+no SQL function	tspatial_stats_histogram
+no SQL function	tspatial_stats_joinsel
+no SQL function	tspatial_stats_make
+no SQL function	tspatial_stats_sel
+no SQL function	tspatial_stats_serialize
 generated	tspatial_to_stbox stbox(tcbuffer)
 generated	tspatial_to_stbox stbox(tgeogpoint)
 generated	tspatial_to_stbox stbox(tgeography)

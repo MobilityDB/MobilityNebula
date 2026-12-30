@@ -461,6 +461,36 @@ inline int8_t* structs(void* values, const int count, const size_t size)
     return bytes(carried.data(), carried.size());
 }
 
+/// The answer of the contiguous C array of count values MEOS allocated for an array of a SQL scalar carried as a T,
+/// an element NULL where it is the value missing (clusterDBSCAN answers UINT32_MAX for a noise point), the others
+/// converted to T; the C array is then freed
+template <typename T, typename V>
+int8_t* scalars(V* values, const int count, const V missing)
+{
+    if (values == nullptr)
+    {
+        return absent();
+    }
+    std::vector<std::byte> carried(sizeof(uint32_t));
+    const auto n = static_cast<uint32_t>(count);
+    std::memcpy(carried.data(), &n, sizeof(n));
+    for (int i = 0; i < count; ++i)
+    {
+        const bool noValue = values[i] == missing;
+        const auto length = noValue ? NULL_ELEMENT : static_cast<uint32_t>(sizeof(T));
+        const auto at = carried.size();
+        carried.resize(at + sizeof(length) + (noValue ? 0 : sizeof(T)));
+        std::memcpy(carried.data() + at, &length, sizeof(length));
+        if (not noValue)
+        {
+            const auto value = static_cast<T>(values[i]);
+            std::memcpy(carried.data() + at + sizeof(length), &value, sizeof(T));
+        }
+    }
+    meos_free(values);
+    return bytes(carried.data(), carried.size());
+}
+
 /// The answer of the contiguous C array of count values MEOS allocated for an array of two dimensions of a SQL
 /// scalar, each row as long as columns, an element NULL where nulls is true, in the bytes a Grid reads; the two C
 /// arrays are then freed

@@ -213,6 +213,32 @@ jobs:
             export LD_LIBRARY_PATH="$PWD/.meos/lib"
             ctest --test-dir build --no-tests=error -j -L Systest --output-on-failure --output-junit build/junit-systest.xml --timeout 4800 ${ADDITIONAL_CTEST_ARGS}
 
+      # What a machine needs to run the engine without building it, all from this run: the embedded REPL
+      # without its debug symbols, the libmeos and the libh3 it links, the reference systems libmeos reads
+      # under the prefix it is built for, which MEOS_ROOT names, and the MobilityDB commit they come from. The other libraries are packages of Ubuntu 26.04, the
+      # distribution of the CI image: libgdal38, libproj25, libjson-c5 and proj-data. The demo of
+      # MobilityDB-workshop runs this engine beside those of MobilityFlink and MobilityKafka.
+      - name: Collect the runtime
+        run: |
+          prefix="${MEOS_ROOT:-$PWD/.meos}"
+          runtime="$RUNNER_TEMP/runtime"
+          rm -rf "$runtime"
+          mkdir -p "$runtime/lib" "$runtime/share"
+          strip --strip-all -o "$runtime/nes-repl-embedded" build/nes-frontend/apps/nes-repl-embedded
+          cp "$prefix/lib/libmeos.so" "$prefix/lib/libh3.so.1" "$runtime/lib/"
+          cp "$prefix/share/spatial_ref_sys.csv" "$runtime/share/"
+          cp nes-plugins/MEOS/MEOS_COMMIT "$runtime/"
+          echo "$prefix" > "$runtime/MEOS_ROOT"
+          ls -lR "$runtime"
+
+      - name: Keep the runtime
+        uses: actions/upload-artifact@v7
+        with:
+          name: mobilitynebula-runtime-linux_amd64
+          path: ${{ runner.temp }}/runtime
+          if-no-files-found: error
+          retention-days: 90
+
       # Saved after a passing or a failing build, since a failing build is the one a developer reruns
       # and an implicit post-job save would skip it; a cancelled run holds a partial cache and saves none.
       - name: Save the local compiler cache

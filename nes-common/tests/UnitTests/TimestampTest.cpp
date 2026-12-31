@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <Time/Timestamp.hpp>
 #include <gtest/gtest.h>
+#include <BaseUnitTest.hpp>
 
 namespace NES
 {
@@ -37,9 +38,9 @@ TEST(TimestampTest, ArithmeticSaturates)
 #ifndef NO_ASSERT
 TEST(TimestampDeathTest, ArithmeticOnInvalidTimestampFails)
 {
-    EXPECT_DEATH_IF_SUPPORTED((void)(Timestamp{Timestamp::INVALID_VALUE} + 10), ".*");
-    EXPECT_DEATH_IF_SUPPORTED((void)(Timestamp{Timestamp::INVALID_VALUE} - 10), ".*");
-    EXPECT_DEATH_IF_SUPPORTED((void)(Timestamp{25} - Timestamp{Timestamp::INVALID_VALUE}), ".*");
+    EXPECT_DEATH_DEBUG((void)(Timestamp{Timestamp::INVALID_VALUE} + 10), ".*");
+    EXPECT_DEATH_DEBUG((void)(Timestamp{Timestamp::INVALID_VALUE} - 10), ".*");
+    EXPECT_DEATH_DEBUG((void)(Timestamp{25} - Timestamp{Timestamp::INVALID_VALUE}), ".*");
 }
 #endif
 

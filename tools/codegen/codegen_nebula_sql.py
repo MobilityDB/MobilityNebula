@@ -1015,8 +1015,14 @@ class FunctionLayer:
         array (`laid`, the signature's arrayShape), and the answer of no value; None where no rule answers it: an
         element is NULL where the array `nulls` is true, and the elements are cut into rows of the length the
         function of `rowLength` answers for the parameters it names, read in the call as `passed`, as JMEOS's
-        #_array_shape_overload answers dumpValues"""
+        #_array_shape_overload answers dumpValues; or an element is NULL where it is the value `nullElement`, the
+        others converted to the C type of the SQL scalar, as the wrapper of clusterDBSCAN answers a noise point"""
         el, rc, row = self.elements.get(sql[:-2]), f['returnType']['canonical'], laid.get('rowLength')
+        if el is not None and el['byValue'] and set(laid) == {'nullElement'} and length is not None \
+                and self.cj._single_pointer(rc) and self.cj._base(rc) in C_NUMBER:
+            base = self.cj._base(rc)
+            return [f'    return MeosRuntime::scalars<{el["cType"]}>(r, static_cast<int>({length}), '
+                    f'static_cast<{base}>({laid["nullElement"]}));'], 'MeosRuntime::none()'
         if el is None or not el['byValue'] or not self.lays(rc, el) or not self.cj._single_pointer(rc) \
                 or length is None or not laid.get('nulls') or not row or not set(row['args']) <= set(passed):
             return None

@@ -991,8 +991,12 @@ class FunctionLayer:
     def scalar_array_answer(self, el, f, length):
         """The statements answering an array result `r` of a SQL scalar whose element is `el`, or None: the
         contiguous C values MEOS answers (TimestampTz *), each carried as its C value, or its texts (text **),
-        each carried as the string the writer of the element gives it, as JMEOS's #_setret_column reads them"""
+        each carried as the string the writer of the element gives it, as JMEOS's #_setret_column reads them; a
+        text MEOS answers as its string (char **, the asText of an array) is carried as it is"""
         rc = f['returnType']['canonical']
+        if not el['byValue'] and c_spelling(rc) == 'char**':
+            return [f'    return MeosRuntime::texts(static_cast<void**>(static_cast<void*>(r)), static_cast<int>({length}), '
+                    '[](void* v) { return static_cast<char*>(v); });']
         if not self.lays(rc, el):
             return None
         if el['byValue'] and self.cj._single_pointer(rc):

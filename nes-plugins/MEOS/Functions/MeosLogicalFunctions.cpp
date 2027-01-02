@@ -1633,123 +1633,187 @@ constexpr std::array<MeosOverload, 68> overloads26{
     MeosOverload{arguments26_65, "BYTEA", "Meos_pose_as_ewkb_0_1", false},
     MeosOverload{arguments26_66, "BYTEA", "Meos_posechain_as_ewkb_0", false},
     MeosOverload{arguments26_67, "BYTEA", "Meos_posechain_as_ewkb_0_1", false}};
-constexpr std::array<std::string_view, 2> arguments27_0{"GEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_1{"GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments27_2{"GEOGRAPHY", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_3{"GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments27_4{"CBUFFERSET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_5{"CBUFFERSET"};
-constexpr std::array<std::string_view, 2> arguments27_6{"GEOMSET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_7{"GEOMSET"};
-constexpr std::array<std::string_view, 2> arguments27_8{"GEOGSET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_9{"GEOGSET"};
-constexpr std::array<std::string_view, 1> arguments27_10{"H3INDEXSET"};
-constexpr std::array<std::string_view, 2> arguments27_11{"NPOINTSET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_12{"NPOINTSET"};
-constexpr std::array<std::string_view, 1> arguments27_13{"PCPOINTSET"};
-constexpr std::array<std::string_view, 1> arguments27_14{"PCPATCHSET"};
-constexpr std::array<std::string_view, 2> arguments27_15{"POSESET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_16{"POSESET"};
-constexpr std::array<std::string_view, 2> arguments27_17{"POSECHAINSET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_18{"POSECHAINSET"};
-constexpr std::array<std::string_view, 1> arguments27_19{"QUADBINSET"};
-constexpr std::array<std::string_view, 1> arguments27_20{"S2CELLSET"};
-constexpr std::array<std::string_view, 2> arguments27_21{"STBOX", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_22{"STBOX"};
-constexpr std::array<std::string_view, 2> arguments27_23{"TCBUFFER", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_24{"TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments27_25{"TGEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_26{"TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments27_27{"TGEOGRAPHY", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_28{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments27_29{"TGEOMPOINT", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_30{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments27_31{"TGEOGPOINT", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_32{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 1> arguments27_33{"TH3INDEX"};
-constexpr std::array<std::string_view, 2> arguments27_34{"TNPOINT", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_35{"TNPOINT"};
-constexpr std::array<std::string_view, 1> arguments27_36{"TPCPOINT"};
-constexpr std::array<std::string_view, 1> arguments27_37{"TPCPATCH"};
-constexpr std::array<std::string_view, 2> arguments27_38{"TPOSE", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_39{"TPOSE"};
-constexpr std::array<std::string_view, 2> arguments27_40{"TPOSECHAIN", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_41{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments27_42{"TQUADBIN"};
-constexpr std::array<std::string_view, 1> arguments27_43{"TS2CELL"};
-constexpr std::array<std::string_view, 2> arguments27_44{"CBUFFER", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_45{"CBUFFER"};
-constexpr std::array<std::string_view, 2> arguments27_46{"NPOINT", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_47{"NPOINT"};
-constexpr std::array<std::string_view, 2> arguments27_48{"NSEGMENT", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_49{"NSEGMENT"};
-constexpr std::array<std::string_view, 2> arguments27_50{"TPCBOX", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_51{"TPCBOX"};
-constexpr std::array<std::string_view, 2> arguments27_52{"POSE", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_53{"POSE"};
-constexpr std::array<std::string_view, 2> arguments27_54{"POSECHAIN", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_55{"POSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments27_56{"TRGEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 1> arguments27_57{"TRGEOMETRY"};
-constexpr std::array<MeosOverload, 58> overloads27{
-    MeosOverload{arguments27_0, "VARSIZED", "Meos_geo_as_ewkt_0", false},
-    MeosOverload{arguments27_1, "VARSIZED", "Meos_geo_as_ewkt_0_1", false},
-    MeosOverload{arguments27_2, "VARSIZED", "Meos_geo_as_ewkt_1", false},
-    MeosOverload{arguments27_3, "VARSIZED", "Meos_geo_as_ewkt_1_1", false},
-    MeosOverload{arguments27_4, "VARSIZED", "Meos_spatialset_as_ewkt_0", false},
-    MeosOverload{arguments27_5, "VARSIZED", "Meos_spatialset_as_ewkt_0_1", false},
-    MeosOverload{arguments27_6, "VARSIZED", "Meos_spatialset_as_ewkt_1", false},
-    MeosOverload{arguments27_7, "VARSIZED", "Meos_spatialset_as_ewkt_1_1", false},
-    MeosOverload{arguments27_8, "VARSIZED", "Meos_spatialset_as_ewkt_2", false},
-    MeosOverload{arguments27_9, "VARSIZED", "Meos_spatialset_as_ewkt_2_1", false},
-    MeosOverload{arguments27_10, "VARSIZED", "Meos_spatialset_as_ewkt_3", false},
-    MeosOverload{arguments27_11, "VARSIZED", "Meos_spatialset_as_ewkt_4", false},
-    MeosOverload{arguments27_12, "VARSIZED", "Meos_spatialset_as_ewkt_4_1", false},
-    MeosOverload{arguments27_13, "VARSIZED", "Meos_spatialset_as_ewkt_5", false},
-    MeosOverload{arguments27_14, "VARSIZED", "Meos_spatialset_as_ewkt_6", false},
-    MeosOverload{arguments27_15, "VARSIZED", "Meos_spatialset_as_ewkt_7", false},
-    MeosOverload{arguments27_16, "VARSIZED", "Meos_spatialset_as_ewkt_7_1", false},
-    MeosOverload{arguments27_17, "VARSIZED", "Meos_spatialset_as_ewkt_8", false},
-    MeosOverload{arguments27_18, "VARSIZED", "Meos_spatialset_as_ewkt_8_1", false},
-    MeosOverload{arguments27_19, "VARSIZED", "Meos_spatialset_as_ewkt_9", false},
-    MeosOverload{arguments27_20, "VARSIZED", "Meos_spatialset_as_ewkt_10", false},
-    MeosOverload{arguments27_21, "VARSIZED", "Meos_stbox_out_1", false},
-    MeosOverload{arguments27_22, "VARSIZED", "Meos_stbox_out_1_1", false},
-    MeosOverload{arguments27_23, "VARSIZED", "Meos_tspatial_as_ewkt_0", false},
-    MeosOverload{arguments27_24, "VARSIZED", "Meos_tspatial_as_ewkt_0_1", false},
-    MeosOverload{arguments27_25, "VARSIZED", "Meos_tspatial_as_ewkt_1", false},
-    MeosOverload{arguments27_26, "VARSIZED", "Meos_tspatial_as_ewkt_1_1", false},
-    MeosOverload{arguments27_27, "VARSIZED", "Meos_tspatial_as_ewkt_2", false},
-    MeosOverload{arguments27_28, "VARSIZED", "Meos_tspatial_as_ewkt_2_1", false},
-    MeosOverload{arguments27_29, "VARSIZED", "Meos_tspatial_as_ewkt_3", false},
-    MeosOverload{arguments27_30, "VARSIZED", "Meos_tspatial_as_ewkt_3_1", false},
-    MeosOverload{arguments27_31, "VARSIZED", "Meos_tspatial_as_ewkt_4", false},
-    MeosOverload{arguments27_32, "VARSIZED", "Meos_tspatial_as_ewkt_4_1", false},
-    MeosOverload{arguments27_33, "VARSIZED", "Meos_tspatial_as_ewkt_5", false},
-    MeosOverload{arguments27_34, "VARSIZED", "Meos_tspatial_as_ewkt_6", false},
-    MeosOverload{arguments27_35, "VARSIZED", "Meos_tspatial_as_ewkt_6_1", false},
-    MeosOverload{arguments27_36, "VARSIZED", "Meos_tspatial_as_ewkt_7", false},
-    MeosOverload{arguments27_37, "VARSIZED", "Meos_tspatial_as_ewkt_8", false},
-    MeosOverload{arguments27_38, "VARSIZED", "Meos_tspatial_as_ewkt_9", false},
-    MeosOverload{arguments27_39, "VARSIZED", "Meos_tspatial_as_ewkt_9_1", false},
-    MeosOverload{arguments27_40, "VARSIZED", "Meos_tspatial_as_ewkt_10", false},
-    MeosOverload{arguments27_41, "VARSIZED", "Meos_tspatial_as_ewkt_10_1", false},
-    MeosOverload{arguments27_42, "VARSIZED", "Meos_tspatial_as_ewkt_11", false},
-    MeosOverload{arguments27_43, "VARSIZED", "Meos_tspatial_as_ewkt_12", false},
-    MeosOverload{arguments27_44, "VARSIZED", "Meos_cbuffer_as_ewkt_0", false},
-    MeosOverload{arguments27_45, "VARSIZED", "Meos_cbuffer_as_ewkt_0_1", false},
-    MeosOverload{arguments27_46, "VARSIZED", "Meos_npoint_as_ewkt_0", false},
-    MeosOverload{arguments27_47, "VARSIZED", "Meos_npoint_as_ewkt_0_1", false},
-    MeosOverload{arguments27_48, "VARSIZED", "Meos_nsegment_as_ewkt_0", false},
-    MeosOverload{arguments27_49, "VARSIZED", "Meos_nsegment_as_ewkt_0_1", false},
-    MeosOverload{arguments27_50, "VARSIZED", "Meos_tpcbox_out_1", false},
-    MeosOverload{arguments27_51, "VARSIZED", "Meos_tpcbox_out_1_1", false},
-    MeosOverload{arguments27_52, "VARSIZED", "Meos_pose_as_ewkt_0", false},
-    MeosOverload{arguments27_53, "VARSIZED", "Meos_pose_as_ewkt_0_1", false},
-    MeosOverload{arguments27_54, "VARSIZED", "Meos_posechain_as_ewkt_0", false},
-    MeosOverload{arguments27_55, "VARSIZED", "Meos_posechain_as_ewkt_0_1", false},
-    MeosOverload{arguments27_56, "VARSIZED", "Meos_trgeometry_as_ewkt_0", false},
-    MeosOverload{arguments27_57, "VARSIZED", "Meos_trgeometry_as_ewkt_0_1", false}};
+constexpr std::array<std::string_view, 2> arguments27_0{"GEOMETRY_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_1{"GEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_2{"GEOGRAPHY_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_3{"GEOGRAPHY_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_4{"GEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_5{"GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments27_6{"GEOGRAPHY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_7{"GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments27_8{"CBUFFERSET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_9{"CBUFFERSET"};
+constexpr std::array<std::string_view, 2> arguments27_10{"GEOMSET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_11{"GEOMSET"};
+constexpr std::array<std::string_view, 2> arguments27_12{"GEOGSET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_13{"GEOGSET"};
+constexpr std::array<std::string_view, 1> arguments27_14{"H3INDEXSET"};
+constexpr std::array<std::string_view, 2> arguments27_15{"NPOINTSET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_16{"NPOINTSET"};
+constexpr std::array<std::string_view, 1> arguments27_17{"PCPOINTSET"};
+constexpr std::array<std::string_view, 1> arguments27_18{"PCPATCHSET"};
+constexpr std::array<std::string_view, 2> arguments27_19{"POSESET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_20{"POSESET"};
+constexpr std::array<std::string_view, 2> arguments27_21{"POSECHAINSET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_22{"POSECHAINSET"};
+constexpr std::array<std::string_view, 1> arguments27_23{"QUADBINSET"};
+constexpr std::array<std::string_view, 1> arguments27_24{"S2CELLSET"};
+constexpr std::array<std::string_view, 2> arguments27_25{"STBOX", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_26{"STBOX"};
+constexpr std::array<std::string_view, 2> arguments27_27{"TCBUFFER", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_28{"TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments27_29{"TGEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_30{"TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments27_31{"TGEOGRAPHY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_32{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments27_33{"TGEOMPOINT", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_34{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments27_35{"TGEOGPOINT", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_36{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 1> arguments27_37{"TH3INDEX"};
+constexpr std::array<std::string_view, 2> arguments27_38{"TNPOINT", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_39{"TNPOINT"};
+constexpr std::array<std::string_view, 1> arguments27_40{"TPCPOINT"};
+constexpr std::array<std::string_view, 1> arguments27_41{"TPCPATCH"};
+constexpr std::array<std::string_view, 2> arguments27_42{"TPOSE", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_43{"TPOSE"};
+constexpr std::array<std::string_view, 2> arguments27_44{"TPOSECHAIN", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_45{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 1> arguments27_46{"TQUADBIN"};
+constexpr std::array<std::string_view, 1> arguments27_47{"TS2CELL"};
+constexpr std::array<std::string_view, 2> arguments27_48{"TCBUFFER_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_49{"TCBUFFER_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_50{"TGEOMETRY_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_51{"TGEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_52{"TGEOGRAPHY_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_53{"TGEOGRAPHY_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_54{"TGEOMPOINT_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_55{"TGEOMPOINT_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_56{"TGEOGPOINT_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_57{"TGEOGPOINT_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_58{"TNPOINT_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_59{"TNPOINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments27_60{"TPCPOINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments27_61{"TPCPATCH_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_62{"TPOSE_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_63{"TPOSE_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_64{"TPOSECHAIN_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_65{"TPOSECHAIN_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_66{"TRGEOMETRY_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_67{"TRGEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_68{"CBUFFER", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_69{"CBUFFER"};
+constexpr std::array<std::string_view, 2> arguments27_70{"CBUFFER_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_71{"CBUFFER_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_72{"NPOINT", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_73{"NPOINT"};
+constexpr std::array<std::string_view, 2> arguments27_74{"NPOINT_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_75{"NPOINT_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_76{"NSEGMENT", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_77{"NSEGMENT"};
+constexpr std::array<std::string_view, 2> arguments27_78{"TPCBOX", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_79{"TPCBOX"};
+constexpr std::array<std::string_view, 2> arguments27_80{"POSE", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_81{"POSE"};
+constexpr std::array<std::string_view, 2> arguments27_82{"POSE_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_83{"POSE_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_84{"POSECHAIN_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_85{"POSECHAIN_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments27_86{"POSECHAIN", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_87{"POSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments27_88{"TRGEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments27_89{"TRGEOMETRY"};
+constexpr std::array<MeosOverload, 90> overloads27{
+    MeosOverload{arguments27_0, "TEXT_ARRAY", "Meos_geoarr_as_ewkt_0", false},
+    MeosOverload{arguments27_1, "TEXT_ARRAY", "Meos_geoarr_as_ewkt_0_1", false},
+    MeosOverload{arguments27_2, "TEXT_ARRAY", "Meos_geoarr_as_ewkt_1", false},
+    MeosOverload{arguments27_3, "TEXT_ARRAY", "Meos_geoarr_as_ewkt_1_1", false},
+    MeosOverload{arguments27_4, "VARSIZED", "Meos_geo_as_ewkt_0", false},
+    MeosOverload{arguments27_5, "VARSIZED", "Meos_geo_as_ewkt_0_1", false},
+    MeosOverload{arguments27_6, "VARSIZED", "Meos_geo_as_ewkt_1", false},
+    MeosOverload{arguments27_7, "VARSIZED", "Meos_geo_as_ewkt_1_1", false},
+    MeosOverload{arguments27_8, "VARSIZED", "Meos_spatialset_as_ewkt_0", false},
+    MeosOverload{arguments27_9, "VARSIZED", "Meos_spatialset_as_ewkt_0_1", false},
+    MeosOverload{arguments27_10, "VARSIZED", "Meos_spatialset_as_ewkt_1", false},
+    MeosOverload{arguments27_11, "VARSIZED", "Meos_spatialset_as_ewkt_1_1", false},
+    MeosOverload{arguments27_12, "VARSIZED", "Meos_spatialset_as_ewkt_2", false},
+    MeosOverload{arguments27_13, "VARSIZED", "Meos_spatialset_as_ewkt_2_1", false},
+    MeosOverload{arguments27_14, "VARSIZED", "Meos_spatialset_as_ewkt_3", false},
+    MeosOverload{arguments27_15, "VARSIZED", "Meos_spatialset_as_ewkt_4", false},
+    MeosOverload{arguments27_16, "VARSIZED", "Meos_spatialset_as_ewkt_4_1", false},
+    MeosOverload{arguments27_17, "VARSIZED", "Meos_spatialset_as_ewkt_5", false},
+    MeosOverload{arguments27_18, "VARSIZED", "Meos_spatialset_as_ewkt_6", false},
+    MeosOverload{arguments27_19, "VARSIZED", "Meos_spatialset_as_ewkt_7", false},
+    MeosOverload{arguments27_20, "VARSIZED", "Meos_spatialset_as_ewkt_7_1", false},
+    MeosOverload{arguments27_21, "VARSIZED", "Meos_spatialset_as_ewkt_8", false},
+    MeosOverload{arguments27_22, "VARSIZED", "Meos_spatialset_as_ewkt_8_1", false},
+    MeosOverload{arguments27_23, "VARSIZED", "Meos_spatialset_as_ewkt_9", false},
+    MeosOverload{arguments27_24, "VARSIZED", "Meos_spatialset_as_ewkt_10", false},
+    MeosOverload{arguments27_25, "VARSIZED", "Meos_stbox_out_1", false},
+    MeosOverload{arguments27_26, "VARSIZED", "Meos_stbox_out_1_1", false},
+    MeosOverload{arguments27_27, "VARSIZED", "Meos_tspatial_as_ewkt_0", false},
+    MeosOverload{arguments27_28, "VARSIZED", "Meos_tspatial_as_ewkt_0_1", false},
+    MeosOverload{arguments27_29, "VARSIZED", "Meos_tspatial_as_ewkt_1", false},
+    MeosOverload{arguments27_30, "VARSIZED", "Meos_tspatial_as_ewkt_1_1", false},
+    MeosOverload{arguments27_31, "VARSIZED", "Meos_tspatial_as_ewkt_2", false},
+    MeosOverload{arguments27_32, "VARSIZED", "Meos_tspatial_as_ewkt_2_1", false},
+    MeosOverload{arguments27_33, "VARSIZED", "Meos_tspatial_as_ewkt_3", false},
+    MeosOverload{arguments27_34, "VARSIZED", "Meos_tspatial_as_ewkt_3_1", false},
+    MeosOverload{arguments27_35, "VARSIZED", "Meos_tspatial_as_ewkt_4", false},
+    MeosOverload{arguments27_36, "VARSIZED", "Meos_tspatial_as_ewkt_4_1", false},
+    MeosOverload{arguments27_37, "VARSIZED", "Meos_tspatial_as_ewkt_5", false},
+    MeosOverload{arguments27_38, "VARSIZED", "Meos_tspatial_as_ewkt_6", false},
+    MeosOverload{arguments27_39, "VARSIZED", "Meos_tspatial_as_ewkt_6_1", false},
+    MeosOverload{arguments27_40, "VARSIZED", "Meos_tspatial_as_ewkt_7", false},
+    MeosOverload{arguments27_41, "VARSIZED", "Meos_tspatial_as_ewkt_8", false},
+    MeosOverload{arguments27_42, "VARSIZED", "Meos_tspatial_as_ewkt_9", false},
+    MeosOverload{arguments27_43, "VARSIZED", "Meos_tspatial_as_ewkt_9_1", false},
+    MeosOverload{arguments27_44, "VARSIZED", "Meos_tspatial_as_ewkt_10", false},
+    MeosOverload{arguments27_45, "VARSIZED", "Meos_tspatial_as_ewkt_10_1", false},
+    MeosOverload{arguments27_46, "VARSIZED", "Meos_tspatial_as_ewkt_11", false},
+    MeosOverload{arguments27_47, "VARSIZED", "Meos_tspatial_as_ewkt_12", false},
+    MeosOverload{arguments27_48, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_0", false},
+    MeosOverload{arguments27_49, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_0_1", false},
+    MeosOverload{arguments27_50, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_1", false},
+    MeosOverload{arguments27_51, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_1_1", false},
+    MeosOverload{arguments27_52, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_2", false},
+    MeosOverload{arguments27_53, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_2_1", false},
+    MeosOverload{arguments27_54, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_3", false},
+    MeosOverload{arguments27_55, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_3_1", false},
+    MeosOverload{arguments27_56, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_4", false},
+    MeosOverload{arguments27_57, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_4_1", false},
+    MeosOverload{arguments27_58, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_5", false},
+    MeosOverload{arguments27_59, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_5_1", false},
+    MeosOverload{arguments27_60, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_6", false},
+    MeosOverload{arguments27_61, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_7", false},
+    MeosOverload{arguments27_62, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_8", false},
+    MeosOverload{arguments27_63, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_8_1", false},
+    MeosOverload{arguments27_64, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_9", false},
+    MeosOverload{arguments27_65, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_9_1", false},
+    MeosOverload{arguments27_66, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_10", false},
+    MeosOverload{arguments27_67, "TEXT_ARRAY", "Meos_tspatialarr_as_ewkt_10_1", false},
+    MeosOverload{arguments27_68, "VARSIZED", "Meos_cbuffer_as_ewkt_0", false},
+    MeosOverload{arguments27_69, "VARSIZED", "Meos_cbuffer_as_ewkt_0_1", false},
+    MeosOverload{arguments27_70, "TEXT_ARRAY", "Meos_cbufferarr_as_ewkt_0", false},
+    MeosOverload{arguments27_71, "TEXT_ARRAY", "Meos_cbufferarr_as_ewkt_0_1", false},
+    MeosOverload{arguments27_72, "VARSIZED", "Meos_npoint_as_ewkt_0", false},
+    MeosOverload{arguments27_73, "VARSIZED", "Meos_npoint_as_ewkt_0_1", false},
+    MeosOverload{arguments27_74, "TEXT_ARRAY", "Meos_npointarr_as_ewkt_0", false},
+    MeosOverload{arguments27_75, "TEXT_ARRAY", "Meos_npointarr_as_ewkt_0_1", false},
+    MeosOverload{arguments27_76, "VARSIZED", "Meos_nsegment_as_ewkt_0", false},
+    MeosOverload{arguments27_77, "VARSIZED", "Meos_nsegment_as_ewkt_0_1", false},
+    MeosOverload{arguments27_78, "VARSIZED", "Meos_tpcbox_out_1", false},
+    MeosOverload{arguments27_79, "VARSIZED", "Meos_tpcbox_out_1_1", false},
+    MeosOverload{arguments27_80, "VARSIZED", "Meos_pose_as_ewkt_0", false},
+    MeosOverload{arguments27_81, "VARSIZED", "Meos_pose_as_ewkt_0_1", false},
+    MeosOverload{arguments27_82, "TEXT_ARRAY", "Meos_posearr_as_ewkt_0", false},
+    MeosOverload{arguments27_83, "TEXT_ARRAY", "Meos_posearr_as_ewkt_0_1", false},
+    MeosOverload{arguments27_84, "TEXT_ARRAY", "Meos_posechainarr_as_ewkt_0", false},
+    MeosOverload{arguments27_85, "TEXT_ARRAY", "Meos_posechainarr_as_ewkt_0_1", false},
+    MeosOverload{arguments27_86, "VARSIZED", "Meos_posechain_as_ewkt_0", false},
+    MeosOverload{arguments27_87, "VARSIZED", "Meos_posechain_as_ewkt_0_1", false},
+    MeosOverload{arguments27_88, "VARSIZED", "Meos_trgeometry_as_ewkt_0", false},
+    MeosOverload{arguments27_89, "VARSIZED", "Meos_trgeometry_as_ewkt_0_1", false}};
 constexpr std::array<std::string_view, 4> arguments28_0{"RASTER", "VARSIZED", "TEXT_ARRAY", "INT32"};
 constexpr std::array<std::string_view, 3> arguments28_1{"RASTER", "VARSIZED", "TEXT_ARRAY"};
 constexpr std::array<std::string_view, 2> arguments28_2{"RASTER", "VARSIZED"};
@@ -2401,62 +2465,101 @@ constexpr std::array<std::string_view, 1> arguments40_33{"TBIGINT"};
 constexpr std::array<std::string_view, 2> arguments40_34{"TFLOAT", "INT32"};
 constexpr std::array<std::string_view, 1> arguments40_35{"TFLOAT"};
 constexpr std::array<std::string_view, 1> arguments40_36{"TTEXT"};
-constexpr std::array<std::string_view, 2> arguments40_37{"GEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_38{"GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments40_39{"GEOGRAPHY", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_40{"GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments40_41{"CBUFFERSET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_42{"CBUFFERSET"};
-constexpr std::array<std::string_view, 2> arguments40_43{"GEOMSET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_44{"GEOMSET"};
-constexpr std::array<std::string_view, 2> arguments40_45{"GEOGSET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_46{"GEOGSET"};
-constexpr std::array<std::string_view, 2> arguments40_47{"NPOINTSET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_48{"NPOINTSET"};
-constexpr std::array<std::string_view, 1> arguments40_49{"PCPOINTSET"};
-constexpr std::array<std::string_view, 1> arguments40_50{"PCPATCHSET"};
-constexpr std::array<std::string_view, 2> arguments40_51{"POSESET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_52{"POSESET"};
-constexpr std::array<std::string_view, 2> arguments40_53{"POSECHAINSET", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_54{"POSECHAINSET"};
-constexpr std::array<std::string_view, 2> arguments40_55{"STBOX", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_56{"STBOX"};
-constexpr std::array<std::string_view, 2> arguments40_57{"TCBUFFER", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_58{"TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments40_59{"TGEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_60{"TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments40_61{"TGEOGRAPHY", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_62{"TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments40_63{"TGEOMPOINT", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_64{"TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments40_65{"TGEOGPOINT", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_66{"TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments40_67{"TNPOINT", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_68{"TNPOINT"};
-constexpr std::array<std::string_view, 2> arguments40_69{"TPOSE", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_70{"TPOSE"};
-constexpr std::array<std::string_view, 2> arguments40_71{"TPOSECHAIN", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_72{"TPOSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments40_73{"CBUFFER", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_74{"CBUFFER"};
-constexpr std::array<std::string_view, 1> arguments40_75{"H3INDEX"};
-constexpr std::array<std::string_view, 1> arguments40_76{"JSONB"};
-constexpr std::array<std::string_view, 1> arguments40_77{"JSONPATH"};
-constexpr std::array<std::string_view, 2> arguments40_78{"NPOINT", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_79{"NPOINT"};
-constexpr std::array<std::string_view, 2> arguments40_80{"NSEGMENT", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_81{"NSEGMENT"};
-constexpr std::array<std::string_view, 2> arguments40_82{"TPCBOX", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_83{"TPCBOX"};
-constexpr std::array<std::string_view, 2> arguments40_84{"POSE", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_85{"POSE"};
-constexpr std::array<std::string_view, 2> arguments40_86{"POSECHAIN", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_87{"POSECHAIN"};
-constexpr std::array<std::string_view, 1> arguments40_88{"QUADBIN"};
-constexpr std::array<std::string_view, 2> arguments40_89{"TRGEOMETRY", "INT32"};
-constexpr std::array<std::string_view, 1> arguments40_90{"TRGEOMETRY"};
-constexpr std::array<std::string_view, 1> arguments40_91{"S2CELL"};
-constexpr std::array<MeosOverload, 92> overloads40{
+constexpr std::array<std::string_view, 1> arguments40_37{"TJSONB_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments40_38{"TPCPOINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments40_39{"TPCPATCH_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments40_40{"TBOOL_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments40_41{"TINT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments40_42{"TBIGINT_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_43{"TFLOAT_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_44{"TFLOAT_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments40_45{"TTEXT_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_46{"GEOMETRY_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_47{"GEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_48{"GEOGRAPHY_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_49{"GEOGRAPHY_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_50{"GEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_51{"GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments40_52{"GEOGRAPHY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_53{"GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments40_54{"CBUFFERSET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_55{"CBUFFERSET"};
+constexpr std::array<std::string_view, 2> arguments40_56{"GEOMSET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_57{"GEOMSET"};
+constexpr std::array<std::string_view, 2> arguments40_58{"GEOGSET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_59{"GEOGSET"};
+constexpr std::array<std::string_view, 2> arguments40_60{"NPOINTSET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_61{"NPOINTSET"};
+constexpr std::array<std::string_view, 1> arguments40_62{"PCPOINTSET"};
+constexpr std::array<std::string_view, 1> arguments40_63{"PCPATCHSET"};
+constexpr std::array<std::string_view, 2> arguments40_64{"POSESET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_65{"POSESET"};
+constexpr std::array<std::string_view, 2> arguments40_66{"POSECHAINSET", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_67{"POSECHAINSET"};
+constexpr std::array<std::string_view, 2> arguments40_68{"STBOX", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_69{"STBOX"};
+constexpr std::array<std::string_view, 2> arguments40_70{"TCBUFFER", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_71{"TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments40_72{"TGEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_73{"TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments40_74{"TGEOGRAPHY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_75{"TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments40_76{"TGEOMPOINT", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_77{"TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments40_78{"TGEOGPOINT", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_79{"TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments40_80{"TNPOINT", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_81{"TNPOINT"};
+constexpr std::array<std::string_view, 2> arguments40_82{"TPOSE", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_83{"TPOSE"};
+constexpr std::array<std::string_view, 2> arguments40_84{"TPOSECHAIN", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_85{"TPOSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments40_86{"TCBUFFER_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_87{"TCBUFFER_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_88{"TGEOMETRY_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_89{"TGEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_90{"TGEOGRAPHY_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_91{"TGEOGRAPHY_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_92{"TGEOMPOINT_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_93{"TGEOMPOINT_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_94{"TGEOGPOINT_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_95{"TGEOGPOINT_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_96{"TNPOINT_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_97{"TNPOINT_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_98{"TPOSE_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_99{"TPOSE_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_100{"TPOSECHAIN_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_101{"TPOSECHAIN_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_102{"TRGEOMETRY_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_103{"TRGEOMETRY_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_104{"CBUFFER", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_105{"CBUFFER"};
+constexpr std::array<std::string_view, 2> arguments40_106{"CBUFFER_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_107{"CBUFFER_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments40_108{"H3INDEX"};
+constexpr std::array<std::string_view, 1> arguments40_109{"JSONB"};
+constexpr std::array<std::string_view, 1> arguments40_110{"JSONPATH"};
+constexpr std::array<std::string_view, 2> arguments40_111{"NPOINT", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_112{"NPOINT"};
+constexpr std::array<std::string_view, 2> arguments40_113{"NPOINT_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_114{"NPOINT_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_115{"NSEGMENT", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_116{"NSEGMENT"};
+constexpr std::array<std::string_view, 2> arguments40_117{"TPCBOX", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_118{"TPCBOX"};
+constexpr std::array<std::string_view, 2> arguments40_119{"POSE", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_120{"POSE"};
+constexpr std::array<std::string_view, 2> arguments40_121{"POSE_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_122{"POSE_ARRAY"};
+constexpr std::array<std::string_view, 2> arguments40_123{"POSECHAIN", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_124{"POSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments40_125{"POSECHAIN_ARRAY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_126{"POSECHAIN_ARRAY"};
+constexpr std::array<std::string_view, 1> arguments40_127{"QUADBIN"};
+constexpr std::array<std::string_view, 2> arguments40_128{"TRGEOMETRY", "INT32"};
+constexpr std::array<std::string_view, 1> arguments40_129{"TRGEOMETRY"};
+constexpr std::array<std::string_view, 1> arguments40_130{"S2CELL"};
+constexpr std::array<MeosOverload, 131> overloads40{
     MeosOverload{arguments40_0, "VARSIZED", "Meos_set_out_18", false},
     MeosOverload{arguments40_1, "VARSIZED", "Meos_set_out_19", false},
     MeosOverload{arguments40_2, "VARSIZED", "Meos_set_out_20", false},
@@ -2494,61 +2597,100 @@ constexpr std::array<MeosOverload, 92> overloads40{
     MeosOverload{arguments40_34, "VARSIZED", "Meos_temporal_out_28", false},
     MeosOverload{arguments40_35, "VARSIZED", "Meos_temporal_out_28_1", false},
     MeosOverload{arguments40_36, "VARSIZED", "Meos_temporal_out_29", false},
-    MeosOverload{arguments40_37, "VARSIZED", "Meos_geo_as_text_0", false},
-    MeosOverload{arguments40_38, "VARSIZED", "Meos_geo_as_text_0_1", false},
-    MeosOverload{arguments40_39, "VARSIZED", "Meos_geo_as_text_1", false},
-    MeosOverload{arguments40_40, "VARSIZED", "Meos_geo_as_text_1_1", false},
-    MeosOverload{arguments40_41, "VARSIZED", "Meos_spatialset_as_text_0", false},
-    MeosOverload{arguments40_42, "VARSIZED", "Meos_spatialset_as_text_0_1", false},
-    MeosOverload{arguments40_43, "VARSIZED", "Meos_spatialset_as_text_1", false},
-    MeosOverload{arguments40_44, "VARSIZED", "Meos_spatialset_as_text_1_1", false},
-    MeosOverload{arguments40_45, "VARSIZED", "Meos_spatialset_as_text_2", false},
-    MeosOverload{arguments40_46, "VARSIZED", "Meos_spatialset_as_text_2_1", false},
-    MeosOverload{arguments40_47, "VARSIZED", "Meos_spatialset_as_text_3", false},
-    MeosOverload{arguments40_48, "VARSIZED", "Meos_spatialset_as_text_3_1", false},
-    MeosOverload{arguments40_49, "VARSIZED", "Meos_spatialset_as_text_4", false},
-    MeosOverload{arguments40_50, "VARSIZED", "Meos_spatialset_as_text_5", false},
-    MeosOverload{arguments40_51, "VARSIZED", "Meos_spatialset_as_text_6", false},
-    MeosOverload{arguments40_52, "VARSIZED", "Meos_spatialset_as_text_6_1", false},
-    MeosOverload{arguments40_53, "VARSIZED", "Meos_spatialset_as_text_7", false},
-    MeosOverload{arguments40_54, "VARSIZED", "Meos_spatialset_as_text_7_1", false},
-    MeosOverload{arguments40_55, "VARSIZED", "Meos_stbox_as_text_0", false},
-    MeosOverload{arguments40_56, "VARSIZED", "Meos_stbox_as_text_0_1", false},
-    MeosOverload{arguments40_57, "VARSIZED", "Meos_tspatial_as_text_0", false},
-    MeosOverload{arguments40_58, "VARSIZED", "Meos_tspatial_as_text_0_1", false},
-    MeosOverload{arguments40_59, "VARSIZED", "Meos_tspatial_as_text_1", false},
-    MeosOverload{arguments40_60, "VARSIZED", "Meos_tspatial_as_text_1_1", false},
-    MeosOverload{arguments40_61, "VARSIZED", "Meos_tspatial_as_text_2", false},
-    MeosOverload{arguments40_62, "VARSIZED", "Meos_tspatial_as_text_2_1", false},
-    MeosOverload{arguments40_63, "VARSIZED", "Meos_tspatial_as_text_3", false},
-    MeosOverload{arguments40_64, "VARSIZED", "Meos_tspatial_as_text_3_1", false},
-    MeosOverload{arguments40_65, "VARSIZED", "Meos_tspatial_as_text_4", false},
-    MeosOverload{arguments40_66, "VARSIZED", "Meos_tspatial_as_text_4_1", false},
-    MeosOverload{arguments40_67, "VARSIZED", "Meos_tspatial_as_text_5", false},
-    MeosOverload{arguments40_68, "VARSIZED", "Meos_tspatial_as_text_5_1", false},
-    MeosOverload{arguments40_69, "VARSIZED", "Meos_tspatial_as_text_6", false},
-    MeosOverload{arguments40_70, "VARSIZED", "Meos_tspatial_as_text_6_1", false},
-    MeosOverload{arguments40_71, "VARSIZED", "Meos_tspatial_as_text_7", false},
-    MeosOverload{arguments40_72, "VARSIZED", "Meos_tspatial_as_text_7_1", false},
-    MeosOverload{arguments40_73, "VARSIZED", "Meos_cbuffer_as_text_0", false},
-    MeosOverload{arguments40_74, "VARSIZED", "Meos_cbuffer_as_text_0_1", false},
-    MeosOverload{arguments40_75, "VARSIZED", "Meos_h3index_out_0", false},
-    MeosOverload{arguments40_76, "VARSIZED", "Meos_jsonb_to_text_0", false},
-    MeosOverload{arguments40_77, "VARSIZED", "Meos_jsonpath_out_0", false},
-    MeosOverload{arguments40_78, "VARSIZED", "Meos_npoint_as_text_0", false},
-    MeosOverload{arguments40_79, "VARSIZED", "Meos_npoint_as_text_0_1", false},
-    MeosOverload{arguments40_80, "VARSIZED", "Meos_nsegment_as_text_0", false},
-    MeosOverload{arguments40_81, "VARSIZED", "Meos_nsegment_as_text_0_1", false},
-    MeosOverload{arguments40_82, "VARSIZED", "Meos_tpcbox_as_text_0", false},
-    MeosOverload{arguments40_83, "VARSIZED", "Meos_tpcbox_as_text_0_1", false},
-    MeosOverload{arguments40_84, "VARSIZED", "Meos_pose_as_text_0", false},
-    MeosOverload{arguments40_85, "VARSIZED", "Meos_pose_as_text_0_1", false},
-    MeosOverload{arguments40_86, "VARSIZED", "Meos_posechain_as_text_0", false},
-    MeosOverload{arguments40_87, "VARSIZED", "Meos_posechain_as_text_0_1", false},
-    MeosOverload{arguments40_88, "VARSIZED", "Meos_quadbin_out_1", false},
-    MeosOverload{arguments40_89, "VARSIZED", "Meos_trgeometry_as_text_0", false},
-    MeosOverload{arguments40_90, "VARSIZED", "Meos_trgeometry_as_text_0_1", false},
-    MeosOverload{arguments40_91, "VARSIZED", "Meos_s2cell_out_1", false}};
+    MeosOverload{arguments40_37, "TEXT_ARRAY", "Meos_temparr_out_0", false},
+    MeosOverload{arguments40_38, "TEXT_ARRAY", "Meos_temparr_out_1", false},
+    MeosOverload{arguments40_39, "TEXT_ARRAY", "Meos_temparr_out_2", false},
+    MeosOverload{arguments40_40, "TEXT_ARRAY", "Meos_temparr_out_3", false},
+    MeosOverload{arguments40_41, "TEXT_ARRAY", "Meos_temparr_out_4", false},
+    MeosOverload{arguments40_42, "TEXT_ARRAY", "Meos_temparr_out_5", false},
+    MeosOverload{arguments40_43, "TEXT_ARRAY", "Meos_temparr_out_6", false},
+    MeosOverload{arguments40_44, "TEXT_ARRAY", "Meos_temparr_out_6_1", false},
+    MeosOverload{arguments40_45, "TEXT_ARRAY", "Meos_temparr_out_7", false},
+    MeosOverload{arguments40_46, "TEXT_ARRAY", "Meos_geoarr_as_text_0", false},
+    MeosOverload{arguments40_47, "TEXT_ARRAY", "Meos_geoarr_as_text_0_1", false},
+    MeosOverload{arguments40_48, "TEXT_ARRAY", "Meos_geoarr_as_text_1", false},
+    MeosOverload{arguments40_49, "TEXT_ARRAY", "Meos_geoarr_as_text_1_1", false},
+    MeosOverload{arguments40_50, "VARSIZED", "Meos_geo_as_text_0", false},
+    MeosOverload{arguments40_51, "VARSIZED", "Meos_geo_as_text_0_1", false},
+    MeosOverload{arguments40_52, "VARSIZED", "Meos_geo_as_text_1", false},
+    MeosOverload{arguments40_53, "VARSIZED", "Meos_geo_as_text_1_1", false},
+    MeosOverload{arguments40_54, "VARSIZED", "Meos_spatialset_as_text_0", false},
+    MeosOverload{arguments40_55, "VARSIZED", "Meos_spatialset_as_text_0_1", false},
+    MeosOverload{arguments40_56, "VARSIZED", "Meos_spatialset_as_text_1", false},
+    MeosOverload{arguments40_57, "VARSIZED", "Meos_spatialset_as_text_1_1", false},
+    MeosOverload{arguments40_58, "VARSIZED", "Meos_spatialset_as_text_2", false},
+    MeosOverload{arguments40_59, "VARSIZED", "Meos_spatialset_as_text_2_1", false},
+    MeosOverload{arguments40_60, "VARSIZED", "Meos_spatialset_as_text_3", false},
+    MeosOverload{arguments40_61, "VARSIZED", "Meos_spatialset_as_text_3_1", false},
+    MeosOverload{arguments40_62, "VARSIZED", "Meos_spatialset_as_text_4", false},
+    MeosOverload{arguments40_63, "VARSIZED", "Meos_spatialset_as_text_5", false},
+    MeosOverload{arguments40_64, "VARSIZED", "Meos_spatialset_as_text_6", false},
+    MeosOverload{arguments40_65, "VARSIZED", "Meos_spatialset_as_text_6_1", false},
+    MeosOverload{arguments40_66, "VARSIZED", "Meos_spatialset_as_text_7", false},
+    MeosOverload{arguments40_67, "VARSIZED", "Meos_spatialset_as_text_7_1", false},
+    MeosOverload{arguments40_68, "VARSIZED", "Meos_stbox_as_text_0", false},
+    MeosOverload{arguments40_69, "VARSIZED", "Meos_stbox_as_text_0_1", false},
+    MeosOverload{arguments40_70, "VARSIZED", "Meos_tspatial_as_text_0", false},
+    MeosOverload{arguments40_71, "VARSIZED", "Meos_tspatial_as_text_0_1", false},
+    MeosOverload{arguments40_72, "VARSIZED", "Meos_tspatial_as_text_1", false},
+    MeosOverload{arguments40_73, "VARSIZED", "Meos_tspatial_as_text_1_1", false},
+    MeosOverload{arguments40_74, "VARSIZED", "Meos_tspatial_as_text_2", false},
+    MeosOverload{arguments40_75, "VARSIZED", "Meos_tspatial_as_text_2_1", false},
+    MeosOverload{arguments40_76, "VARSIZED", "Meos_tspatial_as_text_3", false},
+    MeosOverload{arguments40_77, "VARSIZED", "Meos_tspatial_as_text_3_1", false},
+    MeosOverload{arguments40_78, "VARSIZED", "Meos_tspatial_as_text_4", false},
+    MeosOverload{arguments40_79, "VARSIZED", "Meos_tspatial_as_text_4_1", false},
+    MeosOverload{arguments40_80, "VARSIZED", "Meos_tspatial_as_text_5", false},
+    MeosOverload{arguments40_81, "VARSIZED", "Meos_tspatial_as_text_5_1", false},
+    MeosOverload{arguments40_82, "VARSIZED", "Meos_tspatial_as_text_6", false},
+    MeosOverload{arguments40_83, "VARSIZED", "Meos_tspatial_as_text_6_1", false},
+    MeosOverload{arguments40_84, "VARSIZED", "Meos_tspatial_as_text_7", false},
+    MeosOverload{arguments40_85, "VARSIZED", "Meos_tspatial_as_text_7_1", false},
+    MeosOverload{arguments40_86, "TEXT_ARRAY", "Meos_tspatialarr_as_text_0", false},
+    MeosOverload{arguments40_87, "TEXT_ARRAY", "Meos_tspatialarr_as_text_0_1", false},
+    MeosOverload{arguments40_88, "TEXT_ARRAY", "Meos_tspatialarr_as_text_1", false},
+    MeosOverload{arguments40_89, "TEXT_ARRAY", "Meos_tspatialarr_as_text_1_1", false},
+    MeosOverload{arguments40_90, "TEXT_ARRAY", "Meos_tspatialarr_as_text_2", false},
+    MeosOverload{arguments40_91, "TEXT_ARRAY", "Meos_tspatialarr_as_text_2_1", false},
+    MeosOverload{arguments40_92, "TEXT_ARRAY", "Meos_tspatialarr_as_text_3", false},
+    MeosOverload{arguments40_93, "TEXT_ARRAY", "Meos_tspatialarr_as_text_3_1", false},
+    MeosOverload{arguments40_94, "TEXT_ARRAY", "Meos_tspatialarr_as_text_4", false},
+    MeosOverload{arguments40_95, "TEXT_ARRAY", "Meos_tspatialarr_as_text_4_1", false},
+    MeosOverload{arguments40_96, "TEXT_ARRAY", "Meos_tspatialarr_as_text_5", false},
+    MeosOverload{arguments40_97, "TEXT_ARRAY", "Meos_tspatialarr_as_text_5_1", false},
+    MeosOverload{arguments40_98, "TEXT_ARRAY", "Meos_tspatialarr_as_text_6", false},
+    MeosOverload{arguments40_99, "TEXT_ARRAY", "Meos_tspatialarr_as_text_6_1", false},
+    MeosOverload{arguments40_100, "TEXT_ARRAY", "Meos_tspatialarr_as_text_7", false},
+    MeosOverload{arguments40_101, "TEXT_ARRAY", "Meos_tspatialarr_as_text_7_1", false},
+    MeosOverload{arguments40_102, "TEXT_ARRAY", "Meos_tspatialarr_as_text_8", false},
+    MeosOverload{arguments40_103, "TEXT_ARRAY", "Meos_tspatialarr_as_text_8_1", false},
+    MeosOverload{arguments40_104, "VARSIZED", "Meos_cbuffer_as_text_0", false},
+    MeosOverload{arguments40_105, "VARSIZED", "Meos_cbuffer_as_text_0_1", false},
+    MeosOverload{arguments40_106, "TEXT_ARRAY", "Meos_cbufferarr_as_text_0", false},
+    MeosOverload{arguments40_107, "TEXT_ARRAY", "Meos_cbufferarr_as_text_0_1", false},
+    MeosOverload{arguments40_108, "VARSIZED", "Meos_h3index_out_0", false},
+    MeosOverload{arguments40_109, "VARSIZED", "Meos_jsonb_to_text_0", false},
+    MeosOverload{arguments40_110, "VARSIZED", "Meos_jsonpath_out_0", false},
+    MeosOverload{arguments40_111, "VARSIZED", "Meos_npoint_as_text_0", false},
+    MeosOverload{arguments40_112, "VARSIZED", "Meos_npoint_as_text_0_1", false},
+    MeosOverload{arguments40_113, "TEXT_ARRAY", "Meos_npointarr_as_text_0", false},
+    MeosOverload{arguments40_114, "TEXT_ARRAY", "Meos_npointarr_as_text_0_1", false},
+    MeosOverload{arguments40_115, "VARSIZED", "Meos_nsegment_as_text_0", false},
+    MeosOverload{arguments40_116, "VARSIZED", "Meos_nsegment_as_text_0_1", false},
+    MeosOverload{arguments40_117, "VARSIZED", "Meos_tpcbox_as_text_0", false},
+    MeosOverload{arguments40_118, "VARSIZED", "Meos_tpcbox_as_text_0_1", false},
+    MeosOverload{arguments40_119, "VARSIZED", "Meos_pose_as_text_0", false},
+    MeosOverload{arguments40_120, "VARSIZED", "Meos_pose_as_text_0_1", false},
+    MeosOverload{arguments40_121, "TEXT_ARRAY", "Meos_posearr_as_text_0", false},
+    MeosOverload{arguments40_122, "TEXT_ARRAY", "Meos_posearr_as_text_0_1", false},
+    MeosOverload{arguments40_123, "VARSIZED", "Meos_posechain_as_text_0", false},
+    MeosOverload{arguments40_124, "VARSIZED", "Meos_posechain_as_text_0_1", false},
+    MeosOverload{arguments40_125, "TEXT_ARRAY", "Meos_posechainarr_as_text_0", false},
+    MeosOverload{arguments40_126, "TEXT_ARRAY", "Meos_posechainarr_as_text_0_1", false},
+    MeosOverload{arguments40_127, "VARSIZED", "Meos_quadbin_out_1", false},
+    MeosOverload{arguments40_128, "VARSIZED", "Meos_trgeometry_as_text_0", false},
+    MeosOverload{arguments40_129, "VARSIZED", "Meos_trgeometry_as_text_0_1", false},
+    MeosOverload{arguments40_130, "VARSIZED", "Meos_s2cell_out_1", false}};
 constexpr std::array<std::string_view, 2> arguments41_0{"TGEOMPOINT", "FLOATSPAN"};
 constexpr std::array<std::string_view, 2> arguments41_1{"TGEOGPOINT", "FLOATSPAN"};
 constexpr std::array<std::string_view, 2> arguments41_2{"TPOSE", "FLOATSPAN"};

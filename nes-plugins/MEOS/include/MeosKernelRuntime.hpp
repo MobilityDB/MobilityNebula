@@ -528,7 +528,7 @@ inline int8_t* grid(void* values, bool* nulls, const int count, const int column
 
 /// The answer of the array of count texts MEOS allocated (text **), each carried as the string the writer gives
 /// it, as Array#Texts reads one back, then freed with the array itself, as JMEOS's #_setret_column reads text_out
-/// of each element of a text array
+/// of each element of a text array; the writer of an array of strings (char **) gives the element itself
 template <typename Writer>
 int8_t* texts(void** values, const int count, Writer write)
 {
@@ -550,7 +550,10 @@ int8_t* texts(void** values, const int count, Writer write)
         {
             std::memcpy(carried.data() + at + sizeof(length), written, length);
         }
-        meos_free(written);
+        if (written != values[i])
+        {
+            meos_free(written);
+        }
         meos_free(values[i]);
     }
     meos_free(values);

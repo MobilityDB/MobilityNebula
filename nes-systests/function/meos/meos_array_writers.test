@@ -1,0 +1,22 @@
+# name: MEOS_ArrayWriters
+# description: The functions of MEOS writing an array of values as an array of texts: asText and asEWKT over the arrays of the temporal types and of the base types answer one text for each value of the array, with the number of decimal digits given. The answers are MobilityDB's over the same arrays, in UTC.
+# groups: [Function, MEOS]
+CREATE LOGICAL SOURCE written(id UINT32, ints VARSIZED, trip VARSIZED, geoms GEOMETRY_ARRAY);
+CREATE PHYSICAL SOURCE FOR written TYPE File SET('|' AS INPUT_FORMATTER.FIELD_DELIMITER);
+ATTACH INLINE
+1|{1@2024-01-01 00:00:00+00, 2@2024-01-02 00:00:00+00}|SRID=3812;[Point(1.23456 1)@2024-01-01 00:00:00+00, Point(2 2)@2024-01-02 00:00:00+00]|{0101000020E40E000038328FFCC1C0F33F0000000000000040,0102000020E40E00000200000000000000000000000000000000000000000000000000F03F000000000000F03F}
+
+CREATE SINK ints(id UINT32, ints TEXT_ARRAY) TYPE File;
+SELECT id, asText(instants(tintFromText(ints))) AS ints FROM written INTO ints;
+----
+1,{"1@2024-01-01 00:00:00+00","2@2024-01-02 00:00:00+00"}
+
+CREATE SINK points(id UINT32, texts TEXT_ARRAY, ewkts TEXT_ARRAY) TYPE File;
+SELECT id, asText(instants(tgeompointFromText(trip)), INT32(2)) AS texts, asEWKT(instants(tgeompointFromText(trip)), INT32(2)) AS ewkts FROM written INTO points;
+----
+1,{"POINT(1.23 1)@2024-01-01 00:00:00+00","POINT(2 2)@2024-01-02 00:00:00+00"},{"SRID=3812;POINT(1.23 1)@2024-01-01 00:00:00+00","SRID=3812;POINT(2 2)@2024-01-02 00:00:00+00"}
+
+CREATE SINK geoms(id UINT32, texts TEXT_ARRAY, ewkts TEXT_ARRAY) TYPE File;
+SELECT id, asText(geoms) AS texts, asEWKT(geoms, INT32(1)) AS ewkts FROM written INTO geoms;
+----
+1,{"POINT(1.23456 2)","LINESTRING(0 0,1 1)"},{"SRID=3812;POINT(1.2 2)","SRID=3812;LINESTRING(0 0,1 1)"}

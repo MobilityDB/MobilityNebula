@@ -855,3 +855,5 @@ Query compilation traces expression trees at compile time, producing efficient m
 | ArrayAgg | `SELECT ARRAY_AGG(x) FROM s WINDOW TUMBLING(ts, SIZE 5 SEC) INTO sink`               |
 
 `ARRAY_AGG(x)` answers the non-null values of `x` in a window, in the order the window met them, as the array of the type of `x` a plugin declares (a `TGEOMPOINT` gives a `TGEOMPOINT_ARRAY`), which `CROSS JOIN UNNEST` reads back.
+
+`CROSS JOIN UNNEST(array) AS u(x)` gives each record once per element of the array, the element in the field `x`. Where the function answers rows of several columns, the alias names a field for each: `SELECT id, v, t FROM s CROSS JOIN UNNEST(temporalUnnest(speed)) AS u(v, t) INTO sink` gives each value of a `TFLOAT` with the time it holds.

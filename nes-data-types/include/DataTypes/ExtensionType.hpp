@@ -15,6 +15,9 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
+#include <limits>
+#include <span>
 #include <string_view>
 #include <vector>
 
@@ -42,6 +45,14 @@ struct ExtensionType
     /// The type of the elements of an array type, whose values are the number of their elements, then each element after
     /// its length; null for a type of no array.
     const ExtensionType* element = nullptr;
+    /// The names of the data types of the columns of an array of rows, in the order of the columns; empty for any other
+    /// type. Its values are the number of their rows, then the columns of each row one after the other, each after its
+    /// length, a NULL column after the length `nullLength`; a column of a data type of a fixed size holds the bytes of
+    /// that size in either case.
+    std::span<const std::string_view> columns = {};
+
+    /// The length stating that a column of a row is NULL
+    static constexpr uint32_t nullLength = std::numeric_limits<uint32_t>::max();
 };
 
 }

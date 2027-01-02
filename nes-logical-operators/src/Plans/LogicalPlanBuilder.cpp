@@ -100,10 +100,11 @@ LogicalPlan LogicalPlanBuilder::addSelection(LogicalFunction selectionFunction, 
     return promoteOperatorToRoot(queryPlan, SelectionLogicalOperator::create(std::move(selectionFunction)));
 }
 
-LogicalPlan LogicalPlanBuilder::addUnnest(LogicalFunction array, Identifier alias, Identifier element, const LogicalPlan& queryPlan)
+LogicalPlan LogicalPlanBuilder::addUnnest(
+    LogicalFunction array, Identifier alias, std::vector<Identifier> fields, const LogicalPlan& queryPlan)
 {
     NES_TRACE("LogicalPlanBuilder: add unnest operator to query plan");
-    return promoteOperatorToRoot(queryPlan, UnnestLogicalOperator::create(std::move(array), std::move(alias), std::move(element)));
+    return promoteOperatorToRoot(queryPlan, UnnestLogicalOperator::create(std::move(array), std::move(alias), std::move(fields)));
 }
 
 LogicalPlan LogicalPlanBuilder::addInlineTableJoin(

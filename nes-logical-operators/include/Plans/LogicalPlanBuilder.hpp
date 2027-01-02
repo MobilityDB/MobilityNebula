@@ -67,8 +67,9 @@ public:
     /// @return the updated queryPlan
     static LogicalPlan addSelection(LogicalFunction selectionFunction, const LogicalPlan& queryPlan);
 
-    /// CROSS JOIN UNNEST(array) AS alias(element): each record of the plan once per element of its array
-    static LogicalPlan addUnnest(LogicalFunction array, Identifier alias, Identifier element, const LogicalPlan& queryPlan);
+    /// CROSS JOIN UNNEST(array) AS alias(fields): each record of the plan once per element of its array
+    static LogicalPlan
+    addUnnest(LogicalFunction array, Identifier alias, std::vector<Identifier> fields, const LogicalPlan& queryPlan);
 
     /// FROM t, (VALUES ...) AS alias(fields): each record of the plan once per row of the table, its values row after row
     static LogicalPlan

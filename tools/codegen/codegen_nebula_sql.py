@@ -168,6 +168,11 @@ def ident(sql):
     return ''.join(p.capitalize() for p in re.split(r'[_ ]', sql))
 
 
+def rows_ident(name):
+    """The C++ identifier of the type of rows `name`, as #ident spells that of a SQL type"""
+    return ''.join(w.capitalize() for w in name.lower().split('_'))
+
+
 def array_name(sql):
     """The name of the extension type of an array of `sql` (DOUBLE_PRECISION_ARRAY)"""
     return sql.upper().replace(' ', '_') + '_ARRAY'
@@ -359,12 +364,25 @@ class TypeLayer:
                 '']
         return '\n'.join(out)
 
-    def table(self, sqls, arrays=()):
+    def rows_source(self, name, columns):
+        """The C++ of the extension type of the rows a function answers, beside #array_source: the data types of
+        their columns, by which CROSS JOIN UNNEST gives each column in a field of its own"""
+        cpp = rows_ident(name)
+        return '\n'.join([
+            f'/* {name}: rows of {len(columns)} columns, which CROSS JOIN UNNEST gives in a field each */',
+            f'constexpr std::array<std::string_view, {len(columns)}> {cpp}Columns{{'
+            + ', '.join(f'"{c}"' for c in columns) + '};', '',
+            f'std::string {cpp}ToText(std::span<const std::byte>)', '{',
+            f'    throw NES::NotImplemented("a value of type {name} is read by CROSS JOIN UNNEST");', '}', '',
+            f'constexpr ExtensionType {cpp}Type{{.name = "{name}", .columns = {cpp}Columns}};', ''])
+
+    def table(self, sqls, arrays=(), answered=()):
         """The table of the types, each with the functions writing and reading its text, which the plugin
         registers (nes-plugins/MEOS/MeosLogicalRegistration.cpp, MeosPhysicalRegistration.cpp), the arrays
-        #array_source writes among them"""
+        #array_source writes and the rows #rows_source writes among them"""
         rows = [f'    MeosType{{&{ident(sql)}Type, {ident(sql)}ToText}}' for sql in sqls]
         rows += [f'    MeosType{{&{ident(sql)}ArrayType, {ident(sql)}ArrayToText}}' for sql in arrays]
+        rows += [f'    MeosType{{&{rows_ident(name)}Type, {rows_ident(name)}ToText}}' for name in answered]
         count = len(rows)
         rows = ',\n'.join(rows)
         return ['}', '', 'namespace NES', '{', '',
@@ -738,6 +756,8 @@ SQL_SCALAR = {
     'boolean': ('BOOLEAN', 'bool'), 'smallint': ('INT16', 'int16_t'), 'integer': ('INT32', 'int32_t'),
     'bigint': ('INT64', 'int64_t'), 'float': ('FLOAT64', 'double'), 'double precision': ('FLOAT64', 'double'),
 }
+# The C type of the slot of each NebulaStream data type of a fixed size a MEOS function answers, UINT64 a timestamp
+NES_SLOT = {**dict(SQL_SCALAR.values()), 'UINT64': 'uint64_t'}
 # The C types a number is passed as, and those a number answers in
 C_NUMBER = {'bool', 'int', 'int16_t', 'int32_t', 'uint32_t', 'int64_t', 'uint64_t', 'double', 'uint8_t'}
 # The guards of a PG wrapper returning NULL for a null pointer it receives (shape.nullableResult)
@@ -773,6 +793,7 @@ class FunctionLayer:
         # the element of an array of each SQL scalar, its C type and its codec (sqlTypes[<scalar>].element)
         self.elements = {s: e['element'] for s, e in (cat.get('sqlTypes') or {}).items() if e.get('element')}
         self.scalar_arrays = set()   # the SQL scalars an array of which some signature carries
+        self.rows = {}               # the type of the rows some signature answers -> the data types of their columns
 
     def leave(self, why):
         self.left[why] = self.left.get(why, 0) + 1
@@ -1113,6 +1134,100 @@ class FunctionLayer:
                 f'MeosRuntime::number<{slot}>(out, {slot}{{}})'
         return None
 
+    def column(self, f, col, sources, one=False, restored=None):
+        """The data type of one column of the rows f answers and the statement writing its value of row i in `rows`,
+        or the reason it cannot be read, as JMEOS's #_setret_column reads it: the ordinal of the row, or the
+        element i of the array `sources` names for the C value the column is read from, a field of it, or the
+        element of a group; each value is answered as a function answering it is (#answer). The one row of `one` holds
+        an element of the array, or the whole value an out-parameter takes. The column a composition restores
+        (`restored`) is the argument of the call, @RAW@, at the time of the value of the row"""
+        sql = col['type']
+        nes = self.nes_type(sql)
+        why = f'column {sql} of {col["from"]}'
+        if nes is None:
+            return None, why
+        if col['from'] == 'ordinal':
+            ctype, value = 'int', 'i + 1'
+        else:
+            if col['from'] not in sources:
+                return None, why
+            raw, array = sources[col['from']]
+            ctype, value = (raw, array) if one and 'element' not in col else (raw.rstrip()[:-1].rstrip(), f'{array}[i]')
+            if one and 'element' in col:
+                value = f'{array}[{col["element"]}]'
+            elif 'element' in col:
+                group = ((f.get('shape') or {}).get('arrayReturn') or {}).get('groupSize')
+                if not group:
+                    return None, why
+                value = f'{array}[(i * {group}) + {col["element"]}]' + (f' + {col["offset"]}' if col.get('offset') else '')
+            elif 'field' in col:
+                base = self.cj._base(raw)
+                field = next((d for s in self.cat.get('structs') or [] if s.get('name') == base
+                              for d in s.get('fields') or [] if d.get('name') == col['field']), None)
+                if field is None:
+                    return None, why
+                ctype, value = field.get('canonical') or field['cType'], f'{array}[i].{col["field"]}'
+        image = self.m.image.get(sql)
+        if image and not c_spelling(ctype).endswith('*'):
+            lay = self.m.layout(self.cj._base(ctype))
+            if lay is None or image.get('sizeBytes', lay[0]) != lay[0]:
+                return None, why
+            return nes[0], f'rows.value(MeosRuntime::bytes(&{value}, {lay[0]}));'
+        if restored:
+            time, at = self.t.fn(restored['time']), self.t.fn(restored['at'])
+            got = self.answer(sql, at)
+            if got is None:
+                return None, why
+            body = '\n'.join([f'    auto* time = {time["name"]}(part);', f'    {RELEASE}(part);',
+                              f'    auto* r = {at["name"]}(@RAW@, time);', f'    {RELEASE}(time);', *got[0]])
+            return nes[0], f'rows.value([&](auto* part) -> int8_t* {{\n{body}\n}}({value}));'
+        got = self.answer(sql, {'name': f['name'], 'params': [], 'returnType': {'canonical': ctype}},
+                          'rowsLength' if one else None)
+        if got is None:
+            return None, why
+        body = '\n'.join(got[0])
+        if nes[1] == 'VARSIZED':
+            held = '[&]' if 'rowsLength' in body else '[]'
+            return nes[0], f'rows.value({held}(auto r) -> int8_t* {{\n{body}\n}}({value}));'
+        slot = NES_SLOT[nes[1]]
+        return nes[0], (f'{{ int8_t slot[sizeof({slot})]{{}}; rows.number<{slot}>([](auto r, int8_t* out) -> int8_t* '
+                        f'{{\n{body}\n}}({value}, slot), slot); }}')
+
+    def rows_outs(self, outs, length):
+        """The declarations of the variables the out-parameters of a function answering rows take, `length` the
+        number of the rows, and their addresses"""
+        held = [(c_spelling(p['canonical'])[:-1], 'rowsLength' if p['name'] == length else f'{p["name"]}Column',
+                 '0' if p['name'] == length else 'nullptr') for p in outs]
+        return [f'    {ctype} {v} = {zero};' for ctype, v, zero in held], [f'&{v}' for _, v, _ in held]
+
+    def rows_answer(self, f, columns, outs, length, one=False, restore=None):
+        """The type of the rows of the columns `columns` a function answers, the statements answering them from the
+        array `first` f answers and the arrays its out-parameters take, and the data types of the columns, or the
+        reason they cannot be read, as JMEOS's #_setret_overload builds its eval; of `one` row, as its #_row_overload
+        does, and with the column `from` of a composition's `restore` restored, as its #_composition_setret does"""
+        raw = f['returnType']['canonical']
+        sources = {'return': (raw, 'first')} if raw.rstrip().endswith('*') else {}
+        for p in outs:
+            if p['name'] != length:
+                sources[p['name']] = (p['canonical'].rstrip()[:-1].rstrip(), f'{p["name"]}Column')
+        read = [self.column(f, c, sources, one, restore if restore and c.get('restored') else None) for c in columns]
+        missing = next((why for nes, why in read if nes is None), None)
+        if missing:
+            return None, missing
+        if set(sources) - {'return'} - {c['from'] for c in columns}:
+            return None, 'out parameters'
+        # the type of the rows is named by the data types of its columns: FLOAT64_TSTZSPANSET_ROWS
+        typed = '_'.join(nes for nes, _ in read) + '_ROWS'
+        body = [f'    if ({"!first" if f["returnType"]["canonical"] == "bool" else "first == nullptr"})\n' + no_value(ABSENT)]
+        writes = [write for _, write in read]
+        body += (['    MeosRuntime::Rows rows{1};', *writes] if one else
+                 ['    MeosRuntime::Rows rows{rowsLength};', '    for (int i = 0; i < rowsLength; ++i)\n    {', *writes, '    }'])
+        # the one row holds the value of an out-parameter itself, which its column frees
+        whole = {c['from'] for c in columns if one and 'element' not in c}
+        body += [f'    {RELEASE}({array});' for src, (ctype, array) in sources.items()
+                 if src not in whole and not ctype.lstrip().startswith('const ')]
+        return typed, body + ['    return rows.answer();'], tuple(nes for nes, _ in read)
+
     def null_guard(self, f, rc):
         """The test answering no value where MEOS has no answer for a result `r` carried by value: the comparison
         and evaluated value the catalog states in shape.noAnswerTest, as MobilityDuck's no_answer_test reads it (a
@@ -1200,7 +1315,20 @@ class FunctionLayer:
             outs = []
         # the array true for each NULL element of an array answer (the signature's arrayShape), which the answer reads
         nulls = (sig.get('arrayShape') or {}).get('nulls') if returned else None
-        if [p for p in outs if c_spelling(p['canonical']) != 'size_t*' and p['name'] not in (returned, nulls)]:
+        # the rows of a set-returning signature, whose number is its one int out-parameter, or the length of the input
+        # array it reads a row of each element of
+        rows = None
+        one = bool(sig.get('columns')) and not sig.get('retSet')
+        if sig.get('retSet') or one:
+            number = [p['name'] for p in outs if c_spelling(p['canonical']) == 'int*']
+            if len(number) > 1 or outs != f['params'][len(f['params']) - len(outs):]:
+                return 'out parameters'
+            rows = self.rows_answer(f, sig.get('columns') or [{'from': 'return', 'type': ret}], outs,
+                                    number[0] if number else None, one)
+            if rows[0] is None:
+                return rows[1]
+            rows = (number[0] if number else None, *rows)
+        elif [p for p in outs if c_spelling(p['canonical']) != 'size_t*' and p['name'] not in (returned, nulls)]:
             return 'out parameters'
         # the length of an input array (shape.inputArrays) is read off the array, as #_inputs reads it
         # but the WKB a reader takes, which SqlModel.visible folds with its length into one value (#_byte_arrays)
@@ -1236,7 +1364,7 @@ class FunctionLayer:
                 return 'array arguments'
             counts[lf['name']] = a['param']
         types = [self.nes_type(a) for a in args]
-        rtype = self.nes_type(ret) if ret else None
+        rtype = (rows[1], 'VARSIZED') if rows else self.nes_type(ret) if ret else None
         if None in types or rtype is None:
             missing = next(t for t, n in zip(list(args) + [ret], types + [rtype]) if n is None)
             return f'type {missing}'
@@ -1257,7 +1385,7 @@ class FunctionLayer:
         for variant in self.cj._default_variants(args, defaults, len(args), arity, self.m):
             left = len(variant) if variant else 0
             why = self.emit(f, idx, name, args, types, rtype, ret, vis, outs, bound, walk, variant or [], left,
-                            arrays, counts, value_out, arity is not None, sig.get('arrayShape')) or why
+                            arrays, counts, value_out, arity is not None, sig.get('arrayShape'), rows) or why
         return why
 
     def null_default_calls(self, f, idx, name, args, ret, bound, sig, defaults):
@@ -1271,13 +1399,14 @@ class FunctionLayer:
             yield dargs[:arity], self.signature(f, idx, name, dargs, ret, dbound, dsig, ddef, arity)
 
     def emit(self, f, idx, name, args, types, rtype, ret, vis, outs, bound, walk, variant, left, arrays, counts,
-             value_out=None, shorter=False, laid=None):
+             value_out=None, shorter=False, laid=None, rows=None):
         """The overload and kernel of the call of signature `idx` of f leaving its last `left` arguments to
         the defaults `variant`, as JMEOS's #_sql_overloads emits one eval per call; or the reason it is
         left out. The answer of a bool+result function is the value written to its out parameter
         `value_out`, answered as a result of the type it points to, or no value where the call answers
         false, as JMEOS's #_ret reads it. An array answer whose layout the wrapper gives beyond the C array
-        (`laid`, the signature's arrayShape) is answered by #grid_answer"""
+        (`laid`, the signature's arrayShape) is answered by #grid_answer, and the rows of a set-returning signature
+        by #rows_answer (`rows`: their number's out-parameter, their type, the statements and the types of their columns)"""
         stated = len(args) - left
         nes_args = tuple(t for t, _ in types[:stated])
         if any(o[0] == nes_args for o in self.overloads.get(name, [])):
@@ -1313,7 +1442,11 @@ class FunctionLayer:
                 call[i] = f'v{passed[counts[p["name"]]]}.count()'
         nulls = (laid or {}).get('nulls')
         lengths = 0
-        for p in outs:
+        if rows:
+            declared, passed = self.rows_outs(outs, rows[0])
+            pre += declared
+            call += passed
+        for p in () if rows else outs:
             ctype = c_spelling(p['canonical'])[:-1]
             if p['name'] == nulls:
                 pre.append(f'    {ctype} nulls = nullptr;')
@@ -1335,7 +1468,12 @@ class FunctionLayer:
         if value_out:
             canonical = value_out['canonical'].rstrip()
             pointed = dict(f, returnType=dict(f['returnType'], canonical=canonical[:-1].rstrip()))
-        got = (self.grid_answer(ret, f, laid, length, dict(zip((p['name'] for p in vis), call))) if laid
+        if rows and rows[0] is None:
+            if length is None or not length.endswith('.count()'):
+                return 'rows of no stated number'
+            pre.append(f'    const int rowsLength = static_cast<int>({length});')
+        got = (rows[2], 'MeosRuntime::none()') if rows else \
+            (self.grid_answer(ret, f, laid, length, dict(zip((p['name'] for p in vis), call))) if laid
                else self.answer(ret, pointed or f, length))
         if got is None:
             return f'result {ret} as {c_spelling(f["returnType"]["canonical"])}'
@@ -1344,7 +1482,7 @@ class FunctionLayer:
         key = f'Meos_{f["name"]}_{idx}' + (f'_{stated}' if left or shorter else '')
         params = ', '.join(f'int8_t* a{k}' for k in range(stated))
         body = [f'int8_t* {key}({params + ", " if params else ""}int8_t* out)', '{', '    MeosRuntime::initialized();']
-        if 'MeosRuntime::number<' not in ''.join(answer) + none:
+        if rows or 'MeosRuntime::number<' not in ''.join(answer) + none:
             body.append('    static_cast<void>(out);')
         body += [line.replace('@NONE@', none) for line in pre]
         body.append('    meos_errno_reset();')
@@ -1354,13 +1492,15 @@ class FunctionLayer:
             body.append(f'    MeosRuntime::raised("{f["name"]}");')
             body += ['    if (!found)\n' + no_value(ABSENT), '    auto r = value;']
         else:
-            body.append(f'    auto r = {f["name"]}({", ".join(c for c in call if c is not None)});')
+            body.append(f'    auto {"first" if rows else "r"} = {f["name"]}({", ".join(c for c in call if c is not None)});')
             body += post
             body.append(f'    MeosRuntime::raised("{f["name"]}");')
         body += answer
         body.append('}')
         # a raster of no pixel has no array of them
-        none_answered = self.answers_none(f, value_out) or bool(laid)
+        none_answered = self.answers_none(f, value_out) or bool(laid) or bool(rows)
+        if rows:
+            self.rows[rows[1]] = rows[3]
         self.kernels.append((key, '\n'.join(body), [pt for _, pt in types[:stated]], rtype[1], none_answered))
         self.overloads.setdefault(name, []).append((nes_args, rtype[0], key, none_answered))
         return None
@@ -1370,12 +1510,13 @@ class FunctionLayer:
         codegen_jvm._composition_overload builds its eval: each argument operand read for the first function
         it reaches and passed through the MEOS functions of its `casts` in order, a `value` operand passed
         as the literal it binds, the function `call` called on them and its answer read as a signature's
-        answer; a composition without `call` answers the last cast of its one operand. A composition
-        answering rows, or restoring its answer to the type of an argument, is left out, its reason
-        counted; or the reason the composition is left out"""
-        if comp.get('retSet') or comp['ret'].endswith('[]'):
-            return 'composition answering rows'
-        if comp.get('restore'):
+        answer; a composition without `call` answers the last cast of its one operand, and one
+        answering rows reads them by the columns of the signature of `call` answering them. A composition
+        restoring an answer of no rows to the type of an argument is left out, its reason counted; or the
+        reason the composition is left out"""
+        if any('each' in o for o in comp['operands']):
+            return 'composition over each element of an array'
+        if comp.get('restore') and not comp.get('retSet'):
             return 'composition restoring its answer'
         operands = comp['operands']
         if 'call' not in comp:
@@ -1390,8 +1531,23 @@ class FunctionLayer:
         if f is None or f.get('api') == 'internal':
             return f'composition calling {comp["call"]}'
         args, name = comp['args'], comp['sqlName']
+        vis, outs = self.m.visible(f)
+        length = (((f.get('shape') or {}).get('arrayReturn') or {}).get('lengthFrom') or {}).get('name')
+        rows = None
+        if comp.get('retSet'):
+            restore = comp.get('restore') or {}
+            want = [restore['from'] if c['name'] == restore.get('column') else c['name'] for c in comp['columns']]
+            read = next((s['columns'] for s in f.get('sqlSignatures') or ()
+                         if s.get('retSet') and [c['name'] for c in s.get('columns') or ()] == want), None)
+            if read is None or length not in [p['name'] for p in outs]:
+                return 'composition of other columns'
+            rows = self.rows_answer(f, [dict(c, type=d['type'], restored=d['name'] == restore.get('column'))
+                                        for c, d in zip(read, comp['columns'])], outs, length, restore=restore)
+            if rows[0] is None:
+                return rows[1]
+            rows = (length, *rows)
         types = [self.nes_type(a) for a in args]
-        rtype = self.nes_type(comp['ret'])
+        rtype = (rows[1], 'VARSIZED') if rows else self.nes_type(comp['ret'])
         if None in types or rtype is None:
             missing = next(t for t, x in zip(list(args) + [comp['ret']], types + [rtype]) if x is None)
             return f'type {missing}'
@@ -1399,8 +1555,7 @@ class FunctionLayer:
             return 'arity'
         if name.upper() in self.taken:
             return f'name {name} is a NebulaStream function'
-        vis, outs = self.m.visible(f)
-        if [p for p in outs if c_spelling(p['canonical']) != 'size_t*']:
+        if not rows and [p for p in outs if c_spelling(p['canonical']) != 'size_t*' and p['name'] != length]:
             return 'out parameters'
         if (f.get('shape') or {}).get('inputArrays'):
             return 'array arguments'
@@ -1409,18 +1564,19 @@ class FunctionLayer:
         for variant in self.cj._default_variants(args, comp.get('argDefaults') or [], len(args), m=self.m):
             left = len(variant) if variant else 0
             why = self.emit_composition(n, comp, f, name, args, types, rtype, vis, outs, by_param,
-                                        variant or [], left) or why
+                                        variant or [], left, rows) or why
         return why
 
-    def emit_composition(self, n, comp, f, name, args, types, rtype, vis, outs, by_param, variant, left):
+    def emit_composition(self, n, comp, f, name, args, types, rtype, vis, outs, by_param, variant, left, rows=None):
         """The overload and kernel of the call of composition n leaving its last `left` arguments to the
-        defaults `variant`; or the reason it is left out. The answer of each cast is freed after the call,
-        and before any later step answers no value."""
+        defaults `variant`, answering rows by `rows`, as #emit does; or the reason it is left out. The answer of
+        each cast is freed after the call, and before any later step answers no value."""
         stated = len(args) - left
         nes_args = tuple(t for t, _ in types[:stated])
         if any(o[0] == nes_args for o in self.overloads.get(name, [])):
             return 'same argument types as an earlier signature'
         pre, post, call, casted = [], [], [], []
+        raw = {}                     # the argument of each position, as the first function it reaches takes it
         for p in vis:
             o = by_param.get(p['name'])
             e = None
@@ -1435,6 +1591,7 @@ class FunctionLayer:
                 start = len(pre)
                 e = (self.argument(k, args[k], q, pre, post) if k < stated
                      else self.default_argument(k, args[k], q, variant[k - stated], pre, post))
+                raw[k] = e
                 for j, c in enumerate(chain if e is not None else ()):
                     self.t.fn(c['name'])
                     t = f'c{k}_{j}'
@@ -1452,10 +1609,16 @@ class FunctionLayer:
             if e is None:
                 return f'composition operand {p["name"]}'
             call.append(e)
-        for j, p in enumerate(outs):
+        if rows:
+            declared, passed = self.rows_outs(outs, rows[0])
+            pre += declared
+            call += passed
+        for j, p in enumerate(() if rows else outs):
             pre.append(f'    {c_spelling(p["canonical"])[:-1]} length{j} = 0;')
             call.append(f'&length{j}')
-        got = self.answer(comp['ret'], f, 'length0' if outs else None)
+        got = self.answer(comp['ret'], f, 'length0' if outs else None) if not rows else \
+            ([line.replace('@RAW@', raw.get((comp.get('restore') or {}).get('of')) or '') for line in rows[2]],
+             'MeosRuntime::none()')
         if got is None:
             return f'result {comp["ret"]} as {c_spelling(f["returnType"]["canonical"])}'
         answer, none = got
@@ -1463,16 +1626,18 @@ class FunctionLayer:
         key = f'Meos_composition{n}' + (f'_{stated}' if left else '')
         params = ', '.join(f'int8_t* a{k}' for k in range(stated))
         body = [f'int8_t* {key}({params + ", " if params else ""}int8_t* out)', '{', '    MeosRuntime::initialized();']
-        if 'MeosRuntime::number<' not in ''.join(answer) + none:
+        if rows or 'MeosRuntime::number<' not in ''.join(answer) + none:
             body.append('    static_cast<void>(out);')
         body += [line.replace('@NONE@', none) for line in pre]
         body.append('    meos_errno_reset();')
-        body.append(f'    auto r = {f["name"]}({", ".join(call)});')
+        body.append(f'    auto {"first" if rows else "r"} = {f["name"]}({", ".join(call)});')
         body += post
         body.append(f'    MeosRuntime::raised("{f["name"]}");')
         body += answer
         body.append('}')
-        none_answered = self.answers_none(f, None)
+        none_answered = self.answers_none(f, None) or bool(rows)
+        if rows:
+            self.rows[rows[1]] = rows[3]
         self.kernels.append((key, '\n'.join(body), [pt for _, pt in types[:stated]], rtype[1], none_answered))
         self.overloads.setdefault(name, []).append((nes_args, rtype[0], key, none_answered))
         return None
@@ -1984,7 +2149,9 @@ def run(args):
     src = (LICENSE + PREAMBLE + '\n'.join(bodies) + '\n'
            + '\n'.join(layer.array_source(sql) for sql in sorted(functions.arrays)) + '\n'
            + '\n'.join(scalar_arrays) + '\n'
-           + '\n'.join(layer.table(sqls + ['bytea'], sorted(functions.arrays) + sorted(functions.scalar_arrays))) + '\n')
+           + '\n'.join(layer.rows_source(name, columns) for name, columns in sorted(functions.rows.items())) + '\n'
+           + '\n'.join(layer.table(sqls + ['bytea'], sorted(functions.arrays) + sorted(functions.scalar_arrays),
+                                   sorted(functions.rows))) + '\n')
     out = Path(args.output_root) / 'nes-plugins' / 'MEOS' / 'DataTypes'
     out.mkdir(parents=True, exist_ok=True)
     write_if_changed(out / 'MeosDataTypes.cpp', src)

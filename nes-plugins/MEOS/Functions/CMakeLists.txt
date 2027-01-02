@@ -60,4 +60,6 @@ target_sources(nes-meos-physical PRIVATE
         MeosKernels40.cpp
         MeosKernels41.cpp
         MeosKernels42.cpp
+        MeosKernels43.cpp
+        MeosKernels44.cpp
 )

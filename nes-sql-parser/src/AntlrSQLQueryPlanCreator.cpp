@@ -556,7 +556,7 @@ void AntlrSQLQueryPlanCreator::exitWhereClause(AntlrSQLParser::WhereClauseContex
 }
 
 /// The array of CROSS JOIN UNNEST is an expression over the fields of the relation before, read as a WHERE clause reads
-/// its predicate; its alias u(x) names the field of the elements
+/// its predicate; its alias u(x) names the field of the elements, or u(x, y) those of their columns
 void AntlrSQLQueryPlanCreator::enterUnnestRelation(AntlrSQLParser::UnnestRelationContext* context)
 {
     if (helpers.top().unnest.has_value() or helpers.top().inlineTable.has_value())
@@ -576,11 +576,16 @@ void AntlrSQLQueryPlanCreator::exitUnnestRelation(AntlrSQLParser::UnnestRelation
     {
         throw InvalidQuerySyntax("UNNEST takes one array, but got {} at {}", helpers.top().functionBuilder.size(), context->getText());
     }
+    std::vector<Identifier> fields;
+    for (auto* column : context->columns)
+    {
+        fields.push_back(bindIdentifier(column));
+    }
     helpers.top().unnest.emplace(
         AntlrSQLHelper::Unnest{
             .array = helpers.top().functionBuilder.back(),
             .alias = bindIdentifier(context->alias),
-            .element = bindIdentifier(context->element)});
+            .fields = std::move(fields)});
     helpers.top().functionBuilder.clear();
     AntlrSQLBaseListener::exitUnnestRelation(context);
 }
@@ -918,8 +923,8 @@ void AntlrSQLQueryPlanCreator::exitPrimaryQuery(AntlrSQLParser::PrimaryQueryCont
 
     if (helpers.top().unnest.has_value())
     {
-        auto [array, alias, element] = std::move(*helpers.top().unnest);
-        queryPlan = LogicalPlanBuilder::addUnnest(std::move(array), std::move(alias), std::move(element), queryPlan);
+        auto [array, alias, fields] = std::move(*helpers.top().unnest);
+        queryPlan = LogicalPlanBuilder::addUnnest(std::move(array), std::move(alias), std::move(fields), queryPlan);
     }
     if (helpers.top().inlineTable.has_value())
     {

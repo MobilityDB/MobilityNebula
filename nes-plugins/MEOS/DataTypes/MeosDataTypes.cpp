@@ -3886,6 +3886,935 @@ std::vector<std::byte> TimestamptzArrayFromText(std::string_view text)
 
 constexpr ExtensionType TimestamptzArrayType{.name = "TIMESTAMPTZ_ARRAY", .fromText = TimestamptzArrayFromText};
 
+/* BOOLEAN_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> BooleanTstzspansetRowsColumns{"BOOLEAN", "TSTZSPANSET"};
+
+std::string BooleanTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type BOOLEAN_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType BooleanTstzspansetRowsType{.name = "BOOLEAN_TSTZSPANSET_ROWS", .columns = BooleanTstzspansetRowsColumns};
+
+/* CBUFFER_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> CbufferRowsColumns{"CBUFFER"};
+
+std::string CbufferRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type CBUFFER_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType CbufferRowsType{.name = "CBUFFER_ROWS", .columns = CbufferRowsColumns};
+
+/* CBUFFER_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> CbufferTstzspansetRowsColumns{"CBUFFER", "TSTZSPANSET"};
+
+std::string CbufferTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type CBUFFER_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType CbufferTstzspansetRowsType{.name = "CBUFFER_TSTZSPANSET_ROWS", .columns = CbufferTstzspansetRowsColumns};
+
+/* DATE_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> DateRowsColumns{"DATE"};
+
+std::string DateRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type DATE_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType DateRowsType{.name = "DATE_ROWS", .columns = DateRowsColumns};
+
+/* FLOAT64_FLOAT64_FLOAT64_FLOAT64_ROWS: rows of 4 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 4> Float64Float64Float64Float64RowsColumns{"FLOAT64", "FLOAT64", "FLOAT64", "FLOAT64"};
+
+std::string Float64Float64Float64Float64RowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type FLOAT64_FLOAT64_FLOAT64_FLOAT64_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Float64Float64Float64Float64RowsType{
+    .name = "FLOAT64_FLOAT64_FLOAT64_FLOAT64_ROWS", .columns = Float64Float64Float64Float64RowsColumns};
+
+/* FLOAT64_FLOAT64_FLOAT64_ROWS: rows of 3 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 3> Float64Float64Float64RowsColumns{"FLOAT64", "FLOAT64", "FLOAT64"};
+
+std::string Float64Float64Float64RowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type FLOAT64_FLOAT64_FLOAT64_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Float64Float64Float64RowsType{.name = "FLOAT64_FLOAT64_FLOAT64_ROWS", .columns = Float64Float64Float64RowsColumns};
+
+/* FLOAT64_FLOAT64_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Float64Float64RowsColumns{"FLOAT64", "FLOAT64"};
+
+std::string Float64Float64RowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type FLOAT64_FLOAT64_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Float64Float64RowsType{.name = "FLOAT64_FLOAT64_ROWS", .columns = Float64Float64RowsColumns};
+
+/* FLOAT64_INT32_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Float64Int32RowsColumns{"FLOAT64", "INT32"};
+
+std::string Float64Int32RowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type FLOAT64_INT32_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Float64Int32RowsType{.name = "FLOAT64_INT32_ROWS", .columns = Float64Int32RowsColumns};
+
+/* FLOAT64_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> Float64RowsColumns{"FLOAT64"};
+
+std::string Float64RowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type FLOAT64_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Float64RowsType{.name = "FLOAT64_ROWS", .columns = Float64RowsColumns};
+
+/* FLOAT64_TFLOAT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Float64TfloatRowsColumns{"FLOAT64", "TFLOAT"};
+
+std::string Float64TfloatRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type FLOAT64_TFLOAT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Float64TfloatRowsType{.name = "FLOAT64_TFLOAT_ROWS", .columns = Float64TfloatRowsColumns};
+
+/* FLOAT64_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Float64TstzspansetRowsColumns{"FLOAT64", "TSTZSPANSET"};
+
+std::string Float64TstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type FLOAT64_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Float64TstzspansetRowsType{.name = "FLOAT64_TSTZSPANSET_ROWS", .columns = Float64TstzspansetRowsColumns};
+
+/* FLOAT64_UINT64_TFLOAT_ROWS: rows of 3 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 3> Float64Uint64TfloatRowsColumns{"FLOAT64", "UINT64", "TFLOAT"};
+
+std::string Float64Uint64TfloatRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type FLOAT64_UINT64_TFLOAT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Float64Uint64TfloatRowsType{.name = "FLOAT64_UINT64_TFLOAT_ROWS", .columns = Float64Uint64TfloatRowsColumns};
+
+/* GEOGRAPHY_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> GeographyRowsColumns{"GEOGRAPHY"};
+
+std::string GeographyRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOGRAPHY_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeographyRowsType{.name = "GEOGRAPHY_ROWS", .columns = GeographyRowsColumns};
+
+/* GEOGRAPHY_TGEOGPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> GeographyTgeogpointRowsColumns{"GEOGRAPHY", "TGEOGPOINT"};
+
+std::string GeographyTgeogpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOGRAPHY_TGEOGPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeographyTgeogpointRowsType{.name = "GEOGRAPHY_TGEOGPOINT_ROWS", .columns = GeographyTgeogpointRowsColumns};
+
+/* GEOGRAPHY_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> GeographyTstzspansetRowsColumns{"GEOGRAPHY", "TSTZSPANSET"};
+
+std::string GeographyTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOGRAPHY_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeographyTstzspansetRowsType{.name = "GEOGRAPHY_TSTZSPANSET_ROWS", .columns = GeographyTstzspansetRowsColumns};
+
+/* GEOGRAPHY_UINT64_TGEOGPOINT_ROWS: rows of 3 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 3> GeographyUint64TgeogpointRowsColumns{"GEOGRAPHY", "UINT64", "TGEOGPOINT"};
+
+std::string GeographyUint64TgeogpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOGRAPHY_UINT64_TGEOGPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeographyUint64TgeogpointRowsType{
+    .name = "GEOGRAPHY_UINT64_TGEOGPOINT_ROWS", .columns = GeographyUint64TgeogpointRowsColumns};
+
+/* GEOMETRY_BIGINT_ARRAY_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> GeometryBigintArrayRowsColumns{"GEOMETRY", "BIGINT_ARRAY"};
+
+std::string GeometryBigintArrayRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_BIGINT_ARRAY_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryBigintArrayRowsType{.name = "GEOMETRY_BIGINT_ARRAY_ROWS", .columns = GeometryBigintArrayRowsColumns};
+
+/* GEOMETRY_FLOAT64_INT32_INT32_ROWS: rows of 4 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 4> GeometryFloat64Int32Int32RowsColumns{"GEOMETRY", "FLOAT64", "INT32", "INT32"};
+
+std::string GeometryFloat64Int32Int32RowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_FLOAT64_INT32_INT32_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryFloat64Int32Int32RowsType{
+    .name = "GEOMETRY_FLOAT64_INT32_INT32_ROWS", .columns = GeometryFloat64Int32Int32RowsColumns};
+
+/* GEOMETRY_FLOAT64_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> GeometryFloat64RowsColumns{"GEOMETRY", "FLOAT64"};
+
+std::string GeometryFloat64RowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_FLOAT64_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryFloat64RowsType{.name = "GEOMETRY_FLOAT64_ROWS", .columns = GeometryFloat64RowsColumns};
+
+/* GEOMETRY_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> GeometryRowsColumns{"GEOMETRY"};
+
+std::string GeometryRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryRowsType{.name = "GEOMETRY_ROWS", .columns = GeometryRowsColumns};
+
+/* GEOMETRY_TGEOMETRY_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> GeometryTgeometryRowsColumns{"GEOMETRY", "TGEOMETRY"};
+
+std::string GeometryTgeometryRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_TGEOMETRY_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryTgeometryRowsType{.name = "GEOMETRY_TGEOMETRY_ROWS", .columns = GeometryTgeometryRowsColumns};
+
+/* GEOMETRY_TGEOMPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> GeometryTgeompointRowsColumns{"GEOMETRY", "TGEOMPOINT"};
+
+std::string GeometryTgeompointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_TGEOMPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryTgeompointRowsType{.name = "GEOMETRY_TGEOMPOINT_ROWS", .columns = GeometryTgeompointRowsColumns};
+
+/* GEOMETRY_TPCPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> GeometryTpcpointRowsColumns{"GEOMETRY", "TPCPOINT"};
+
+std::string GeometryTpcpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_TPCPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryTpcpointRowsType{.name = "GEOMETRY_TPCPOINT_ROWS", .columns = GeometryTpcpointRowsColumns};
+
+/* GEOMETRY_TPOSE_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> GeometryTposeRowsColumns{"GEOMETRY", "TPOSE"};
+
+std::string GeometryTposeRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_TPOSE_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryTposeRowsType{.name = "GEOMETRY_TPOSE_ROWS", .columns = GeometryTposeRowsColumns};
+
+/* GEOMETRY_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> GeometryTstzspansetRowsColumns{"GEOMETRY", "TSTZSPANSET"};
+
+std::string GeometryTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryTstzspansetRowsType{.name = "GEOMETRY_TSTZSPANSET_ROWS", .columns = GeometryTstzspansetRowsColumns};
+
+/* GEOMETRY_UINT64_TGEOMETRY_ROWS: rows of 3 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 3> GeometryUint64TgeometryRowsColumns{"GEOMETRY", "UINT64", "TGEOMETRY"};
+
+std::string GeometryUint64TgeometryRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_UINT64_TGEOMETRY_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryUint64TgeometryRowsType{
+    .name = "GEOMETRY_UINT64_TGEOMETRY_ROWS", .columns = GeometryUint64TgeometryRowsColumns};
+
+/* GEOMETRY_UINT64_TGEOMPOINT_ROWS: rows of 3 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 3> GeometryUint64TgeompointRowsColumns{"GEOMETRY", "UINT64", "TGEOMPOINT"};
+
+std::string GeometryUint64TgeompointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_UINT64_TGEOMPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryUint64TgeompointRowsType{
+    .name = "GEOMETRY_UINT64_TGEOMPOINT_ROWS", .columns = GeometryUint64TgeompointRowsColumns};
+
+/* GEOMETRY_UINT64_TPCPOINT_ROWS: rows of 3 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 3> GeometryUint64TpcpointRowsColumns{"GEOMETRY", "UINT64", "TPCPOINT"};
+
+std::string GeometryUint64TpcpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_UINT64_TPCPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryUint64TpcpointRowsType{
+    .name = "GEOMETRY_UINT64_TPCPOINT_ROWS", .columns = GeometryUint64TpcpointRowsColumns};
+
+/* GEOMETRY_UINT64_TPOSE_ROWS: rows of 3 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 3> GeometryUint64TposeRowsColumns{"GEOMETRY", "UINT64", "TPOSE"};
+
+std::string GeometryUint64TposeRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type GEOMETRY_UINT64_TPOSE_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType GeometryUint64TposeRowsType{.name = "GEOMETRY_UINT64_TPOSE_ROWS", .columns = GeometryUint64TposeRowsColumns};
+
+/* H3INDEX_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> H3indexRowsColumns{"H3INDEX"};
+
+std::string H3indexRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type H3INDEX_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType H3indexRowsType{.name = "H3INDEX_ROWS", .columns = H3indexRowsColumns};
+
+/* H3INDEX_TGEOGPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> H3indexTgeogpointRowsColumns{"H3INDEX", "TGEOGPOINT"};
+
+std::string H3indexTgeogpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type H3INDEX_TGEOGPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType H3indexTgeogpointRowsType{.name = "H3INDEX_TGEOGPOINT_ROWS", .columns = H3indexTgeogpointRowsColumns};
+
+/* H3INDEX_TGEOMPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> H3indexTgeompointRowsColumns{"H3INDEX", "TGEOMPOINT"};
+
+std::string H3indexTgeompointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type H3INDEX_TGEOMPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType H3indexTgeompointRowsType{.name = "H3INDEX_TGEOMPOINT_ROWS", .columns = H3indexTgeompointRowsColumns};
+
+/* H3INDEX_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> H3indexTstzspansetRowsColumns{"H3INDEX", "TSTZSPANSET"};
+
+std::string H3indexTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type H3INDEX_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType H3indexTstzspansetRowsType{.name = "H3INDEX_TSTZSPANSET_ROWS", .columns = H3indexTstzspansetRowsColumns};
+
+/* INT32_INT32_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Int32Int32RowsColumns{"INT32", "INT32"};
+
+std::string Int32Int32RowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT32_INT32_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int32Int32RowsType{.name = "INT32_INT32_ROWS", .columns = Int32Int32RowsColumns};
+
+/* INT32_INT32_TSTZSPANSET_ROWS: rows of 3 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 3> Int32Int32TstzspansetRowsColumns{"INT32", "INT32", "TSTZSPANSET"};
+
+std::string Int32Int32TstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT32_INT32_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int32Int32TstzspansetRowsType{.name = "INT32_INT32_TSTZSPANSET_ROWS", .columns = Int32Int32TstzspansetRowsColumns};
+
+/* INT32_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> Int32RowsColumns{"INT32"};
+
+std::string Int32RowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT32_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int32RowsType{.name = "INT32_ROWS", .columns = Int32RowsColumns};
+
+/* INT32_STBOX_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Int32StboxRowsColumns{"INT32", "STBOX"};
+
+std::string Int32StboxRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT32_STBOX_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int32StboxRowsType{.name = "INT32_STBOX_ROWS", .columns = Int32StboxRowsColumns};
+
+/* INT32_TBOX_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Int32TboxRowsColumns{"INT32", "TBOX"};
+
+std::string Int32TboxRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT32_TBOX_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int32TboxRowsType{.name = "INT32_TBOX_ROWS", .columns = Int32TboxRowsColumns};
+
+/* INT32_TINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Int32TintRowsColumns{"INT32", "TINT"};
+
+std::string Int32TintRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT32_TINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int32TintRowsType{.name = "INT32_TINT_ROWS", .columns = Int32TintRowsColumns};
+
+/* INT32_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Int32TstzspansetRowsColumns{"INT32", "TSTZSPANSET"};
+
+std::string Int32TstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT32_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int32TstzspansetRowsType{.name = "INT32_TSTZSPANSET_ROWS", .columns = Int32TstzspansetRowsColumns};
+
+/* INT32_UINT64_TINT_ROWS: rows of 3 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 3> Int32Uint64TintRowsColumns{"INT32", "UINT64", "TINT"};
+
+std::string Int32Uint64TintRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT32_UINT64_TINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int32Uint64TintRowsType{.name = "INT32_UINT64_TINT_ROWS", .columns = Int32Uint64TintRowsColumns};
+
+/* INT32_VARSIZED_VARSIZED_VARSIZED_INT32_BOOLEAN_VARSIZED_ROWS: rows of 7 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 7> Int32VarsizedVarsizedVarsizedInt32BooleanVarsizedRowsColumns{
+    "INT32", "VARSIZED", "VARSIZED", "VARSIZED", "INT32", "BOOLEAN", "VARSIZED"};
+
+std::string Int32VarsizedVarsizedVarsizedInt32BooleanVarsizedRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT32_VARSIZED_VARSIZED_VARSIZED_INT32_BOOLEAN_VARSIZED_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int32VarsizedVarsizedVarsizedInt32BooleanVarsizedRowsType{
+    .name = "INT32_VARSIZED_VARSIZED_VARSIZED_INT32_BOOLEAN_VARSIZED_ROWS",
+    .columns = Int32VarsizedVarsizedVarsizedInt32BooleanVarsizedRowsColumns};
+
+/* INT64_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> Int64RowsColumns{"INT64"};
+
+std::string Int64RowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT64_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int64RowsType{.name = "INT64_ROWS", .columns = Int64RowsColumns};
+
+/* INT64_TBIGINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Int64TbigintRowsColumns{"INT64", "TBIGINT"};
+
+std::string Int64TbigintRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT64_TBIGINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int64TbigintRowsType{.name = "INT64_TBIGINT_ROWS", .columns = Int64TbigintRowsColumns};
+
+/* INT64_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Int64TstzspansetRowsColumns{"INT64", "TSTZSPANSET"};
+
+std::string Int64TstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT64_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int64TstzspansetRowsType{.name = "INT64_TSTZSPANSET_ROWS", .columns = Int64TstzspansetRowsColumns};
+
+/* INT64_UINT64_TBIGINT_ROWS: rows of 3 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 3> Int64Uint64TbigintRowsColumns{"INT64", "UINT64", "TBIGINT"};
+
+std::string Int64Uint64TbigintRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type INT64_UINT64_TBIGINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Int64Uint64TbigintRowsType{.name = "INT64_UINT64_TBIGINT_ROWS", .columns = Int64Uint64TbigintRowsColumns};
+
+/* JSONB_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> JsonbRowsColumns{"JSONB"};
+
+std::string JsonbRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type JSONB_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType JsonbRowsType{.name = "JSONB_ROWS", .columns = JsonbRowsColumns};
+
+/* JSONB_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> JsonbTstzspansetRowsColumns{"JSONB", "TSTZSPANSET"};
+
+std::string JsonbTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type JSONB_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType JsonbTstzspansetRowsType{.name = "JSONB_TSTZSPANSET_ROWS", .columns = JsonbTstzspansetRowsColumns};
+
+/* NPOINT_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> NpointRowsColumns{"NPOINT"};
+
+std::string NpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type NPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType NpointRowsType{.name = "NPOINT_ROWS", .columns = NpointRowsColumns};
+
+/* NPOINT_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> NpointTstzspansetRowsColumns{"NPOINT", "TSTZSPANSET"};
+
+std::string NpointTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type NPOINT_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType NpointTstzspansetRowsType{.name = "NPOINT_TSTZSPANSET_ROWS", .columns = NpointTstzspansetRowsColumns};
+
+/* PCPATCH_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> PcpatchRowsColumns{"PCPATCH"};
+
+std::string PcpatchRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type PCPATCH_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType PcpatchRowsType{.name = "PCPATCH_ROWS", .columns = PcpatchRowsColumns};
+
+/* PCPATCH_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> PcpatchTstzspansetRowsColumns{"PCPATCH", "TSTZSPANSET"};
+
+std::string PcpatchTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type PCPATCH_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType PcpatchTstzspansetRowsType{.name = "PCPATCH_TSTZSPANSET_ROWS", .columns = PcpatchTstzspansetRowsColumns};
+
+/* PCPOINT_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> PcpointRowsColumns{"PCPOINT"};
+
+std::string PcpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type PCPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType PcpointRowsType{.name = "PCPOINT_ROWS", .columns = PcpointRowsColumns};
+
+/* PCPOINT_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> PcpointTstzspansetRowsColumns{"PCPOINT", "TSTZSPANSET"};
+
+std::string PcpointTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type PCPOINT_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType PcpointTstzspansetRowsType{.name = "PCPOINT_TSTZSPANSET_ROWS", .columns = PcpointTstzspansetRowsColumns};
+
+/* POSECHAIN_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> PosechainRowsColumns{"POSECHAIN"};
+
+std::string PosechainRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type POSECHAIN_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType PosechainRowsType{.name = "POSECHAIN_ROWS", .columns = PosechainRowsColumns};
+
+/* POSECHAIN_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> PosechainTstzspansetRowsColumns{"POSECHAIN", "TSTZSPANSET"};
+
+std::string PosechainTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type POSECHAIN_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType PosechainTstzspansetRowsType{.name = "POSECHAIN_TSTZSPANSET_ROWS", .columns = PosechainTstzspansetRowsColumns};
+
+/* POSE_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> PoseRowsColumns{"POSE"};
+
+std::string PoseRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type POSE_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType PoseRowsType{.name = "POSE_ROWS", .columns = PoseRowsColumns};
+
+/* POSE_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> PoseTstzspansetRowsColumns{"POSE", "TSTZSPANSET"};
+
+std::string PoseTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type POSE_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType PoseTstzspansetRowsType{.name = "POSE_TSTZSPANSET_ROWS", .columns = PoseTstzspansetRowsColumns};
+
+/* QUADBIN_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> QuadbinRowsColumns{"QUADBIN"};
+
+std::string QuadbinRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type QUADBIN_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType QuadbinRowsType{.name = "QUADBIN_ROWS", .columns = QuadbinRowsColumns};
+
+/* QUADBIN_TGEOGPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> QuadbinTgeogpointRowsColumns{"QUADBIN", "TGEOGPOINT"};
+
+std::string QuadbinTgeogpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type QUADBIN_TGEOGPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType QuadbinTgeogpointRowsType{.name = "QUADBIN_TGEOGPOINT_ROWS", .columns = QuadbinTgeogpointRowsColumns};
+
+/* QUADBIN_TGEOMPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> QuadbinTgeompointRowsColumns{"QUADBIN", "TGEOMPOINT"};
+
+std::string QuadbinTgeompointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type QUADBIN_TGEOMPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType QuadbinTgeompointRowsType{.name = "QUADBIN_TGEOMPOINT_ROWS", .columns = QuadbinTgeompointRowsColumns};
+
+/* QUADBIN_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> QuadbinTstzspansetRowsColumns{"QUADBIN", "TSTZSPANSET"};
+
+std::string QuadbinTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type QUADBIN_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType QuadbinTstzspansetRowsType{.name = "QUADBIN_TSTZSPANSET_ROWS", .columns = QuadbinTstzspansetRowsColumns};
+
+/* S2CELL_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> S2cellRowsColumns{"S2CELL"};
+
+std::string S2cellRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type S2CELL_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType S2cellRowsType{.name = "S2CELL_ROWS", .columns = S2cellRowsColumns};
+
+/* S2CELL_TGEOGPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> S2cellTgeogpointRowsColumns{"S2CELL", "TGEOGPOINT"};
+
+std::string S2cellTgeogpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type S2CELL_TGEOGPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType S2cellTgeogpointRowsType{.name = "S2CELL_TGEOGPOINT_ROWS", .columns = S2cellTgeogpointRowsColumns};
+
+/* S2CELL_TGEOMPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> S2cellTgeompointRowsColumns{"S2CELL", "TGEOMPOINT"};
+
+std::string S2cellTgeompointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type S2CELL_TGEOMPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType S2cellTgeompointRowsType{.name = "S2CELL_TGEOMPOINT_ROWS", .columns = S2cellTgeompointRowsColumns};
+
+/* S2CELL_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> S2cellTstzspansetRowsColumns{"S2CELL", "TSTZSPANSET"};
+
+std::string S2cellTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type S2CELL_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType S2cellTstzspansetRowsType{.name = "S2CELL_TSTZSPANSET_ROWS", .columns = S2cellTstzspansetRowsColumns};
+
+/* UINT64_PCPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64PcpointRowsColumns{"UINT64", "PCPOINT"};
+
+std::string Uint64PcpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_PCPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64PcpointRowsType{.name = "UINT64_PCPOINT_ROWS", .columns = Uint64PcpointRowsColumns};
+
+/* UINT64_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> Uint64RowsColumns{"UINT64"};
+
+std::string Uint64RowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64RowsType{.name = "UINT64_ROWS", .columns = Uint64RowsColumns};
+
+/* UINT64_TBIGINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TbigintRowsColumns{"UINT64", "TBIGINT"};
+
+std::string Uint64TbigintRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TBIGINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TbigintRowsType{.name = "UINT64_TBIGINT_ROWS", .columns = Uint64TbigintRowsColumns};
+
+/* UINT64_TBOOL_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TboolRowsColumns{"UINT64", "TBOOL"};
+
+std::string Uint64TboolRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TBOOL_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TboolRowsType{.name = "UINT64_TBOOL_ROWS", .columns = Uint64TboolRowsColumns};
+
+/* UINT64_TCBUFFER_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TcbufferRowsColumns{"UINT64", "TCBUFFER"};
+
+std::string Uint64TcbufferRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TCBUFFER_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TcbufferRowsType{.name = "UINT64_TCBUFFER_ROWS", .columns = Uint64TcbufferRowsColumns};
+
+/* UINT64_TFLOAT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TfloatRowsColumns{"UINT64", "TFLOAT"};
+
+std::string Uint64TfloatRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TFLOAT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TfloatRowsType{.name = "UINT64_TFLOAT_ROWS", .columns = Uint64TfloatRowsColumns};
+
+/* UINT64_TGEOGPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TgeogpointRowsColumns{"UINT64", "TGEOGPOINT"};
+
+std::string Uint64TgeogpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TGEOGPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TgeogpointRowsType{.name = "UINT64_TGEOGPOINT_ROWS", .columns = Uint64TgeogpointRowsColumns};
+
+/* UINT64_TGEOGRAPHY_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TgeographyRowsColumns{"UINT64", "TGEOGRAPHY"};
+
+std::string Uint64TgeographyRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TGEOGRAPHY_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TgeographyRowsType{.name = "UINT64_TGEOGRAPHY_ROWS", .columns = Uint64TgeographyRowsColumns};
+
+/* UINT64_TGEOMETRY_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TgeometryRowsColumns{"UINT64", "TGEOMETRY"};
+
+std::string Uint64TgeometryRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TGEOMETRY_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TgeometryRowsType{.name = "UINT64_TGEOMETRY_ROWS", .columns = Uint64TgeometryRowsColumns};
+
+/* UINT64_TGEOMPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TgeompointRowsColumns{"UINT64", "TGEOMPOINT"};
+
+std::string Uint64TgeompointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TGEOMPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TgeompointRowsType{.name = "UINT64_TGEOMPOINT_ROWS", .columns = Uint64TgeompointRowsColumns};
+
+/* UINT64_TH3INDEX_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64Th3indexRowsColumns{"UINT64", "TH3INDEX"};
+
+std::string Uint64Th3indexRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TH3INDEX_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64Th3indexRowsType{.name = "UINT64_TH3INDEX_ROWS", .columns = Uint64Th3indexRowsColumns};
+
+/* UINT64_TINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TintRowsColumns{"UINT64", "TINT"};
+
+std::string Uint64TintRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TintRowsType{.name = "UINT64_TINT_ROWS", .columns = Uint64TintRowsColumns};
+
+/* UINT64_TJSONB_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TjsonbRowsColumns{"UINT64", "TJSONB"};
+
+std::string Uint64TjsonbRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TJSONB_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TjsonbRowsType{.name = "UINT64_TJSONB_ROWS", .columns = Uint64TjsonbRowsColumns};
+
+/* UINT64_TNPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TnpointRowsColumns{"UINT64", "TNPOINT"};
+
+std::string Uint64TnpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TNPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TnpointRowsType{.name = "UINT64_TNPOINT_ROWS", .columns = Uint64TnpointRowsColumns};
+
+/* UINT64_TPCPATCH_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TpcpatchRowsColumns{"UINT64", "TPCPATCH"};
+
+std::string Uint64TpcpatchRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TPCPATCH_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TpcpatchRowsType{.name = "UINT64_TPCPATCH_ROWS", .columns = Uint64TpcpatchRowsColumns};
+
+/* UINT64_TPCPOINT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TpcpointRowsColumns{"UINT64", "TPCPOINT"};
+
+std::string Uint64TpcpointRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TPCPOINT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TpcpointRowsType{.name = "UINT64_TPCPOINT_ROWS", .columns = Uint64TpcpointRowsColumns};
+
+/* UINT64_TPOSECHAIN_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TposechainRowsColumns{"UINT64", "TPOSECHAIN"};
+
+std::string Uint64TposechainRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TPOSECHAIN_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TposechainRowsType{.name = "UINT64_TPOSECHAIN_ROWS", .columns = Uint64TposechainRowsColumns};
+
+/* UINT64_TPOSE_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TposeRowsColumns{"UINT64", "TPOSE"};
+
+std::string Uint64TposeRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TPOSE_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TposeRowsType{.name = "UINT64_TPOSE_ROWS", .columns = Uint64TposeRowsColumns};
+
+/* UINT64_TQUADBIN_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TquadbinRowsColumns{"UINT64", "TQUADBIN"};
+
+std::string Uint64TquadbinRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TQUADBIN_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TquadbinRowsType{.name = "UINT64_TQUADBIN_ROWS", .columns = Uint64TquadbinRowsColumns};
+
+/* UINT64_TRGEOMETRY_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TrgeometryRowsColumns{"UINT64", "TRGEOMETRY"};
+
+std::string Uint64TrgeometryRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TRGEOMETRY_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TrgeometryRowsType{.name = "UINT64_TRGEOMETRY_ROWS", .columns = Uint64TrgeometryRowsColumns};
+
+/* UINT64_TS2CELL_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64Ts2cellRowsColumns{"UINT64", "TS2CELL"};
+
+std::string Uint64Ts2cellRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TS2CELL_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64Ts2cellRowsType{.name = "UINT64_TS2CELL_ROWS", .columns = Uint64Ts2cellRowsColumns};
+
+/* UINT64_TTEXT_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> Uint64TtextRowsColumns{"UINT64", "TTEXT"};
+
+std::string Uint64TtextRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type UINT64_TTEXT_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType Uint64TtextRowsType{.name = "UINT64_TTEXT_ROWS", .columns = Uint64TtextRowsColumns};
+
+/* VARSIZED_JSONB_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> VarsizedJsonbRowsColumns{"VARSIZED", "JSONB"};
+
+std::string VarsizedJsonbRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type VARSIZED_JSONB_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType VarsizedJsonbRowsType{.name = "VARSIZED_JSONB_ROWS", .columns = VarsizedJsonbRowsColumns};
+
+/* VARSIZED_ROWS: rows of 1 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 1> VarsizedRowsColumns{"VARSIZED"};
+
+std::string VarsizedRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type VARSIZED_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType VarsizedRowsType{.name = "VARSIZED_ROWS", .columns = VarsizedRowsColumns};
+
+/* VARSIZED_TSTZSPANSET_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> VarsizedTstzspansetRowsColumns{"VARSIZED", "TSTZSPANSET"};
+
+std::string VarsizedTstzspansetRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type VARSIZED_TSTZSPANSET_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType VarsizedTstzspansetRowsType{.name = "VARSIZED_TSTZSPANSET_ROWS", .columns = VarsizedTstzspansetRowsColumns};
+
+/* VARSIZED_VARSIZED_ROWS: rows of 2 columns, which CROSS JOIN UNNEST gives in a field each */
+constexpr std::array<std::string_view, 2> VarsizedVarsizedRowsColumns{"VARSIZED", "VARSIZED"};
+
+std::string VarsizedVarsizedRowsToText(std::span<const std::byte>)
+{
+    throw NES::NotImplemented("a value of type VARSIZED_VARSIZED_ROWS is read by CROSS JOIN UNNEST");
+}
+
+constexpr ExtensionType VarsizedVarsizedRowsType{.name = "VARSIZED_VARSIZED_ROWS", .columns = VarsizedVarsizedRowsColumns};
+
 }
 
 namespace NES
@@ -3893,7 +4822,7 @@ namespace NES
 
 std::span<const MeosType> meosTypes()
 {
-    static constexpr std::array<MeosType, 124> types{
+    static constexpr std::array<MeosType, 216> types{
         {MeosType{&BigintsetType, BigintsetToText},
          MeosType{&BigintspanType, BigintspanToText},
          MeosType{&BigintspansetType, BigintspansetToText},
@@ -4017,7 +4946,99 @@ std::span<const MeosType> meosTypes()
          MeosType{&FloatArrayType, FloatArrayToText},
          MeosType{&IntegerArrayType, IntegerArrayToText},
          MeosType{&TextArrayType, TextArrayToText},
-         MeosType{&TimestamptzArrayType, TimestamptzArrayToText}}};
+         MeosType{&TimestamptzArrayType, TimestamptzArrayToText},
+         MeosType{&BooleanTstzspansetRowsType, BooleanTstzspansetRowsToText},
+         MeosType{&CbufferRowsType, CbufferRowsToText},
+         MeosType{&CbufferTstzspansetRowsType, CbufferTstzspansetRowsToText},
+         MeosType{&DateRowsType, DateRowsToText},
+         MeosType{&Float64Float64Float64Float64RowsType, Float64Float64Float64Float64RowsToText},
+         MeosType{&Float64Float64Float64RowsType, Float64Float64Float64RowsToText},
+         MeosType{&Float64Float64RowsType, Float64Float64RowsToText},
+         MeosType{&Float64Int32RowsType, Float64Int32RowsToText},
+         MeosType{&Float64RowsType, Float64RowsToText},
+         MeosType{&Float64TfloatRowsType, Float64TfloatRowsToText},
+         MeosType{&Float64TstzspansetRowsType, Float64TstzspansetRowsToText},
+         MeosType{&Float64Uint64TfloatRowsType, Float64Uint64TfloatRowsToText},
+         MeosType{&GeographyRowsType, GeographyRowsToText},
+         MeosType{&GeographyTgeogpointRowsType, GeographyTgeogpointRowsToText},
+         MeosType{&GeographyTstzspansetRowsType, GeographyTstzspansetRowsToText},
+         MeosType{&GeographyUint64TgeogpointRowsType, GeographyUint64TgeogpointRowsToText},
+         MeosType{&GeometryBigintArrayRowsType, GeometryBigintArrayRowsToText},
+         MeosType{&GeometryFloat64Int32Int32RowsType, GeometryFloat64Int32Int32RowsToText},
+         MeosType{&GeometryFloat64RowsType, GeometryFloat64RowsToText},
+         MeosType{&GeometryRowsType, GeometryRowsToText},
+         MeosType{&GeometryTgeometryRowsType, GeometryTgeometryRowsToText},
+         MeosType{&GeometryTgeompointRowsType, GeometryTgeompointRowsToText},
+         MeosType{&GeometryTpcpointRowsType, GeometryTpcpointRowsToText},
+         MeosType{&GeometryTposeRowsType, GeometryTposeRowsToText},
+         MeosType{&GeometryTstzspansetRowsType, GeometryTstzspansetRowsToText},
+         MeosType{&GeometryUint64TgeometryRowsType, GeometryUint64TgeometryRowsToText},
+         MeosType{&GeometryUint64TgeompointRowsType, GeometryUint64TgeompointRowsToText},
+         MeosType{&GeometryUint64TpcpointRowsType, GeometryUint64TpcpointRowsToText},
+         MeosType{&GeometryUint64TposeRowsType, GeometryUint64TposeRowsToText},
+         MeosType{&H3indexRowsType, H3indexRowsToText},
+         MeosType{&H3indexTgeogpointRowsType, H3indexTgeogpointRowsToText},
+         MeosType{&H3indexTgeompointRowsType, H3indexTgeompointRowsToText},
+         MeosType{&H3indexTstzspansetRowsType, H3indexTstzspansetRowsToText},
+         MeosType{&Int32Int32RowsType, Int32Int32RowsToText},
+         MeosType{&Int32Int32TstzspansetRowsType, Int32Int32TstzspansetRowsToText},
+         MeosType{&Int32RowsType, Int32RowsToText},
+         MeosType{&Int32StboxRowsType, Int32StboxRowsToText},
+         MeosType{&Int32TboxRowsType, Int32TboxRowsToText},
+         MeosType{&Int32TintRowsType, Int32TintRowsToText},
+         MeosType{&Int32TstzspansetRowsType, Int32TstzspansetRowsToText},
+         MeosType{&Int32Uint64TintRowsType, Int32Uint64TintRowsToText},
+         MeosType{&Int32VarsizedVarsizedVarsizedInt32BooleanVarsizedRowsType, Int32VarsizedVarsizedVarsizedInt32BooleanVarsizedRowsToText},
+         MeosType{&Int64RowsType, Int64RowsToText},
+         MeosType{&Int64TbigintRowsType, Int64TbigintRowsToText},
+         MeosType{&Int64TstzspansetRowsType, Int64TstzspansetRowsToText},
+         MeosType{&Int64Uint64TbigintRowsType, Int64Uint64TbigintRowsToText},
+         MeosType{&JsonbRowsType, JsonbRowsToText},
+         MeosType{&JsonbTstzspansetRowsType, JsonbTstzspansetRowsToText},
+         MeosType{&NpointRowsType, NpointRowsToText},
+         MeosType{&NpointTstzspansetRowsType, NpointTstzspansetRowsToText},
+         MeosType{&PcpatchRowsType, PcpatchRowsToText},
+         MeosType{&PcpatchTstzspansetRowsType, PcpatchTstzspansetRowsToText},
+         MeosType{&PcpointRowsType, PcpointRowsToText},
+         MeosType{&PcpointTstzspansetRowsType, PcpointTstzspansetRowsToText},
+         MeosType{&PosechainRowsType, PosechainRowsToText},
+         MeosType{&PosechainTstzspansetRowsType, PosechainTstzspansetRowsToText},
+         MeosType{&PoseRowsType, PoseRowsToText},
+         MeosType{&PoseTstzspansetRowsType, PoseTstzspansetRowsToText},
+         MeosType{&QuadbinRowsType, QuadbinRowsToText},
+         MeosType{&QuadbinTgeogpointRowsType, QuadbinTgeogpointRowsToText},
+         MeosType{&QuadbinTgeompointRowsType, QuadbinTgeompointRowsToText},
+         MeosType{&QuadbinTstzspansetRowsType, QuadbinTstzspansetRowsToText},
+         MeosType{&S2cellRowsType, S2cellRowsToText},
+         MeosType{&S2cellTgeogpointRowsType, S2cellTgeogpointRowsToText},
+         MeosType{&S2cellTgeompointRowsType, S2cellTgeompointRowsToText},
+         MeosType{&S2cellTstzspansetRowsType, S2cellTstzspansetRowsToText},
+         MeosType{&Uint64PcpointRowsType, Uint64PcpointRowsToText},
+         MeosType{&Uint64RowsType, Uint64RowsToText},
+         MeosType{&Uint64TbigintRowsType, Uint64TbigintRowsToText},
+         MeosType{&Uint64TboolRowsType, Uint64TboolRowsToText},
+         MeosType{&Uint64TcbufferRowsType, Uint64TcbufferRowsToText},
+         MeosType{&Uint64TfloatRowsType, Uint64TfloatRowsToText},
+         MeosType{&Uint64TgeogpointRowsType, Uint64TgeogpointRowsToText},
+         MeosType{&Uint64TgeographyRowsType, Uint64TgeographyRowsToText},
+         MeosType{&Uint64TgeometryRowsType, Uint64TgeometryRowsToText},
+         MeosType{&Uint64TgeompointRowsType, Uint64TgeompointRowsToText},
+         MeosType{&Uint64Th3indexRowsType, Uint64Th3indexRowsToText},
+         MeosType{&Uint64TintRowsType, Uint64TintRowsToText},
+         MeosType{&Uint64TjsonbRowsType, Uint64TjsonbRowsToText},
+         MeosType{&Uint64TnpointRowsType, Uint64TnpointRowsToText},
+         MeosType{&Uint64TpcpatchRowsType, Uint64TpcpatchRowsToText},
+         MeosType{&Uint64TpcpointRowsType, Uint64TpcpointRowsToText},
+         MeosType{&Uint64TposechainRowsType, Uint64TposechainRowsToText},
+         MeosType{&Uint64TposeRowsType, Uint64TposeRowsToText},
+         MeosType{&Uint64TquadbinRowsType, Uint64TquadbinRowsToText},
+         MeosType{&Uint64TrgeometryRowsType, Uint64TrgeometryRowsToText},
+         MeosType{&Uint64Ts2cellRowsType, Uint64Ts2cellRowsToText},
+         MeosType{&Uint64TtextRowsType, Uint64TtextRowsToText},
+         MeosType{&VarsizedJsonbRowsType, VarsizedJsonbRowsToText},
+         MeosType{&VarsizedRowsType, VarsizedRowsToText},
+         MeosType{&VarsizedTstzspansetRowsType, VarsizedTstzspansetRowsToText},
+         MeosType{&VarsizedVarsizedRowsType, VarsizedVarsizedRowsToText}}};
     return types;
 }
 

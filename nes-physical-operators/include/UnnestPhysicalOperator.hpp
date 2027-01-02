@@ -16,6 +16,8 @@
 
 #include <optional>
 #include <utility>
+#include <vector>
+#include <DataTypes/DataType.hpp>
 #include <Functions/PhysicalFunction.hpp>
 #include <Interface/Record.hpp>
 #include <PhysicalOperator.hpp>
@@ -24,13 +26,20 @@ namespace NES
 {
 
 /// Passes each record on once per element of the array its function answers, the element in the element field. An array
-/// is variable-sized: the number of its elements, then each element after its length, so the element field refers to the
-/// element where the array holds it. A null array, or one of no element, passes no record on.
+/// is variable-sized: the number of its elements, then the fields of each element one after the other, each after its
+/// length (ExtensionType::columns), one field where the element is a value, so a variable-sized field refers to its bytes
+/// where the array holds them. A null array, or one of no element, passes no record on.
 class UnnestPhysicalOperator final : public PhysicalOperatorConcept
 {
 public:
-    UnnestPhysicalOperator(PhysicalFunction array, Record::RecordFieldIdentifier elementField)
-        : array(std::move(array)), elementField(std::move(elementField)) { };
+    /// A field of the output and its data type
+    struct Field
+    {
+        Record::RecordFieldIdentifier name;
+        DataType type;
+    };
+
+    UnnestPhysicalOperator(PhysicalFunction array, std::vector<Field> fields) : array(std::move(array)), fields(std::move(fields)) { };
     void execute(ExecutionContext& ctx, Record& record) const override;
 
     [[nodiscard]] std::optional<PhysicalOperator> getChild() const override;
@@ -38,7 +47,7 @@ public:
 
 private:
     const PhysicalFunction array;
-    const Record::RecordFieldIdentifier elementField;
+    const std::vector<Field> fields;
     std::optional<PhysicalOperator> child;
 };
 }

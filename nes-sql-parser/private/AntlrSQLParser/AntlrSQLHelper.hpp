@@ -120,12 +120,12 @@ public:
     /// Flag set while parsing CROSS JOIN UNNEST(array) AS u(x), whose identifiers name no source
     bool isUnnest = false;
 
-    /// The array of CROSS JOIN UNNEST, the alias u and the field x of its elements
+    /// The array of CROSS JOIN UNNEST, the alias u and the field x of its elements, or the fields of their columns
     struct Unnest
     {
         LogicalFunction array;
         Identifier alias;
-        Identifier element;
+        std::vector<Identifier> fields;
     };
 
     std::optional<Unnest> unnest;

@@ -23,10 +23,10 @@ function per SQL name with its overloads (`Functions/MeosLogicalFunctions.cpp`),
    the SQL surface: a function enters it when the catalog gives it an SQL name (`sqlfn`) and does not
    flag it `sqlfnBackingOnly`, `internal` (`api`) or `vendored`. It leaves out every internal function,
    the `meos_internal` group among them.
-3. **A function is declared from its catalog signature.** MobilityNebula departs from this part. Each
-   SQL overload and kernel is written from the catalog signature, but a kernel calls MEOS through the
-   prototype of the header it includes, by the catalog's `file`; the catalog's `include` field, the
-   header's path under the install directory, is not read.
+3. **A function is declared from its catalog signature.** The generator writes
+   `nes-plugins/MEOS/include/MeosDeclarations.hpp`, which every unit calling MEOS includes: each header
+   the catalog states, by its `include` path under the install directory, for the types it defines, then
+   every non-vendored function declared from its catalog signature. No other unit names a header of MEOS.
 4. **A binding generates from the catalog of the MEOS it builds against.** `MEOS_COMMIT` names one
    MobilityDB commit. CI's Generators job derives the catalog at that commit through MEOS-API's
    `provision-meos` action with `build-libmeos: "true"`, regenerates the plugin and fails when it
@@ -42,8 +42,3 @@ the logical and physical MEOS functions and aggregations they instantiate, and `
 MobilityNebula's own version functions, which the catalog does not state, are generated from the
 binding's name: `codegen_nebula_sql.py` writes `Functions/MobilityNebulaFunctions.cpp` and
 `Functions/MobilityNebulaKernels.cpp` from the templates of `tools/codegen/templates`.
-
-## What is open
-
-- Rule 3: a kernel includes a header, by its `include` path, only for the types it defines, and
-  declares the prototype it calls from the catalog signature.

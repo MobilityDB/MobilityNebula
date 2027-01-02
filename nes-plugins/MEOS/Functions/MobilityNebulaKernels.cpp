@@ -25,9 +25,7 @@
 #include <string>
 #include <utility>
 
-extern "C" {
-#include <meos.h>
-}
+#include <MeosDeclarations.hpp>
 
 #include <any>
 #include <DataTypes/DataType.hpp>

@@ -14,9 +14,7 @@
 
 #pragma once
 
-extern "C" {
-#include <meos.h>
-}
+#include <MeosDeclarations.hpp>
 
 namespace MEOS
 {

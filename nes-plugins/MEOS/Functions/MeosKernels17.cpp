@@ -21,22 +21,7 @@
 #include <string>
 #include <utility>
 
-extern "C" {
-#include <meos.h>
-#include <meos_cbuffer.h>
-#include <meos_cellindex.h>
-#include <meos_geo.h>
-#include <meos_json.h>
-#include <meos_npoint.h>
-#include <meos_pointcloud.h>
-#include <meos_pose.h>
-#include <meos_quadbin.h>
-#include <meos_raster.h>
-#include <meos_rgeo.h>
-#include <pg_timestamp.h>
-#include <meos_h3.h>
-#include <meos_s2cell.h>
-}
+#include <MeosDeclarations.hpp>
 
 #include <any>
 #include <DataTypes/DataType.hpp>

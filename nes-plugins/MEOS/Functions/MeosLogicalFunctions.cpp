@@ -4273,52 +4273,52 @@ constexpr std::array<std::string_view, 3> arguments150_2{"GEOGRAPHY", "TGEOGRAPH
 constexpr std::array<std::string_view, 3> arguments150_3{"GEOMETRY", "TGEOMPOINT", "FLOAT64"};
 constexpr std::array<std::string_view, 4> arguments150_4{"GEOGRAPHY", "TGEOGPOINT", "FLOAT64", "BOOLEAN"};
 constexpr std::array<std::string_view, 3> arguments150_5{"GEOGRAPHY", "TGEOGPOINT", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_6{"GEOMETRY", "TPOSECHAIN", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_7{"GEOGRAPHY", "TPOSECHAIN", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_8{"TGEOMETRY", "GEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 4> arguments150_9{"TGEOGRAPHY", "GEOGRAPHY", "FLOAT64", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments150_10{"TGEOGRAPHY", "GEOGRAPHY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_11{"TGEOMPOINT", "GEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 4> arguments150_12{"TGEOGPOINT", "GEOGRAPHY", "FLOAT64", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments150_13{"TGEOGPOINT", "GEOGRAPHY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_14{"TPOSECHAIN", "GEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_15{"TPOSECHAIN", "GEOGRAPHY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_16{"TGEOMETRY", "TGEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 4> arguments150_17{"TGEOGRAPHY", "TGEOGRAPHY", "FLOAT64", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments150_18{"TGEOGRAPHY", "TGEOGRAPHY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_19{"TGEOMPOINT", "TGEOMPOINT", "FLOAT64"};
-constexpr std::array<std::string_view, 4> arguments150_20{"TGEOGPOINT", "TGEOGPOINT", "FLOAT64", "BOOLEAN"};
-constexpr std::array<std::string_view, 3> arguments150_21{"TGEOGPOINT", "TGEOGPOINT", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_22{"TPOSECHAIN", "TPOSECHAIN", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_23{"CBUFFER", "TCBUFFER", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_24{"GEOMETRY", "TCBUFFER", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_25{"TCBUFFER", "GEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_26{"TCBUFFER", "CBUFFER", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_27{"TCBUFFER", "TCBUFFER", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_28{"TRGEOMETRY", "GEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_29{"GEOMETRY", "TRGEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_30{"TRGEOMETRY", "TRGEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_31{"GEOMETRY", "TPCPOINT", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_32{"TPCPOINT", "GEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_33{"TPCPOINT", "TPCPOINT", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_34{"GEOMETRY", "TPCPATCH", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_35{"TPCPATCH", "GEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_36{"TPCPATCH", "TPCPATCH", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_37{"GEOMETRY", "TPOSE", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_38{"GEOGRAPHY", "TPOSE", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_39{"GEOMETRY", "TQUADBIN", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_40{"GEOMETRY", "TNPOINT", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_41{"GEOGRAPHY", "TH3INDEX", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_42{"GEOGRAPHY", "TS2CELL", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_43{"TPOSE", "GEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_44{"TPOSE", "GEOGRAPHY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_45{"TQUADBIN", "GEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_46{"TNPOINT", "GEOMETRY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_47{"TH3INDEX", "GEOGRAPHY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_48{"TS2CELL", "GEOGRAPHY", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_49{"TPOSE", "TPOSE", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_50{"TQUADBIN", "TQUADBIN", "FLOAT64"};
-constexpr std::array<std::string_view, 3> arguments150_51{"TNPOINT", "TNPOINT", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_6{"TGEOMETRY", "GEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 4> arguments150_7{"TGEOGRAPHY", "GEOGRAPHY", "FLOAT64", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments150_8{"TGEOGRAPHY", "GEOGRAPHY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_9{"TGEOMPOINT", "GEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 4> arguments150_10{"TGEOGPOINT", "GEOGRAPHY", "FLOAT64", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments150_11{"TGEOGPOINT", "GEOGRAPHY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_12{"TGEOMETRY", "TGEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 4> arguments150_13{"TGEOGRAPHY", "TGEOGRAPHY", "FLOAT64", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments150_14{"TGEOGRAPHY", "TGEOGRAPHY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_15{"TGEOMPOINT", "TGEOMPOINT", "FLOAT64"};
+constexpr std::array<std::string_view, 4> arguments150_16{"TGEOGPOINT", "TGEOGPOINT", "FLOAT64", "BOOLEAN"};
+constexpr std::array<std::string_view, 3> arguments150_17{"TGEOGPOINT", "TGEOGPOINT", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_18{"CBUFFER", "TCBUFFER", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_19{"GEOMETRY", "TCBUFFER", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_20{"TCBUFFER", "GEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_21{"TCBUFFER", "CBUFFER", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_22{"TCBUFFER", "TCBUFFER", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_23{"TRGEOMETRY", "GEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_24{"GEOMETRY", "TRGEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_25{"TRGEOMETRY", "TRGEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_26{"GEOMETRY", "TPCPOINT", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_27{"TPCPOINT", "GEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_28{"TPCPOINT", "TPCPOINT", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_29{"GEOMETRY", "TPCPATCH", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_30{"TPCPATCH", "GEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_31{"TPCPATCH", "TPCPATCH", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_32{"GEOMETRY", "TPOSE", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_33{"GEOGRAPHY", "TPOSE", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_34{"GEOMETRY", "TQUADBIN", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_35{"GEOMETRY", "TNPOINT", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_36{"GEOMETRY", "TPOSECHAIN", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_37{"GEOGRAPHY", "TPOSECHAIN", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_38{"GEOGRAPHY", "TH3INDEX", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_39{"GEOGRAPHY", "TS2CELL", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_40{"TPOSE", "GEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_41{"TPOSE", "GEOGRAPHY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_42{"TQUADBIN", "GEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_43{"TNPOINT", "GEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_44{"TPOSECHAIN", "GEOMETRY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_45{"TPOSECHAIN", "GEOGRAPHY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_46{"TH3INDEX", "GEOGRAPHY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_47{"TS2CELL", "GEOGRAPHY", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_48{"TPOSE", "TPOSE", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_49{"TQUADBIN", "TQUADBIN", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_50{"TNPOINT", "TNPOINT", "FLOAT64"};
+constexpr std::array<std::string_view, 3> arguments150_51{"TPOSECHAIN", "TPOSECHAIN", "FLOAT64"};
 constexpr std::array<std::string_view, 3> arguments150_52{"TH3INDEX", "TH3INDEX", "FLOAT64"};
 constexpr std::array<std::string_view, 3> arguments150_53{"TS2CELL", "TS2CELL", "FLOAT64"};
 constexpr std::array<MeosOverload, 54> overloads150{
@@ -4328,54 +4328,54 @@ constexpr std::array<MeosOverload, 54> overloads150{
     MeosOverload{arguments150_3, "BOOLEAN", "Meos_edwithin_geo_tgeo_2", true},
     MeosOverload{arguments150_4, "BOOLEAN", "Meos_edwithin_geo_tgeo_3", true},
     MeosOverload{arguments150_5, "BOOLEAN", "Meos_edwithin_geo_tgeo_3_3", true},
-    MeosOverload{arguments150_6, "BOOLEAN", "Meos_edwithin_geo_tgeo_4", true},
-    MeosOverload{arguments150_7, "BOOLEAN", "Meos_edwithin_geo_tgeo_5", true},
-    MeosOverload{arguments150_8, "BOOLEAN", "Meos_edwithin_tgeo_geo_0", true},
-    MeosOverload{arguments150_9, "BOOLEAN", "Meos_edwithin_tgeo_geo_1", true},
-    MeosOverload{arguments150_10, "BOOLEAN", "Meos_edwithin_tgeo_geo_1_3", true},
-    MeosOverload{arguments150_11, "BOOLEAN", "Meos_edwithin_tgeo_geo_2", true},
-    MeosOverload{arguments150_12, "BOOLEAN", "Meos_edwithin_tgeo_geo_3", true},
-    MeosOverload{arguments150_13, "BOOLEAN", "Meos_edwithin_tgeo_geo_3_3", true},
-    MeosOverload{arguments150_14, "BOOLEAN", "Meos_edwithin_tgeo_geo_4", true},
-    MeosOverload{arguments150_15, "BOOLEAN", "Meos_edwithin_tgeo_geo_5", true},
-    MeosOverload{arguments150_16, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_0", true},
-    MeosOverload{arguments150_17, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_1", true},
-    MeosOverload{arguments150_18, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_1_3", true},
-    MeosOverload{arguments150_19, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_2", true},
-    MeosOverload{arguments150_20, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_3", true},
-    MeosOverload{arguments150_21, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_3_3", true},
-    MeosOverload{arguments150_22, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_4", true},
-    MeosOverload{arguments150_23, "BOOLEAN", "Meos_edwithin_cbuffer_tcbuffer_0", true},
-    MeosOverload{arguments150_24, "BOOLEAN", "Meos_edwithin_geo_tcbuffer_0", true},
-    MeosOverload{arguments150_25, "BOOLEAN", "Meos_edwithin_tcbuffer_geo_0", true},
-    MeosOverload{arguments150_26, "BOOLEAN", "Meos_edwithin_tcbuffer_cbuffer_0", true},
-    MeosOverload{arguments150_27, "BOOLEAN", "Meos_edwithin_tcbuffer_tcbuffer_0", true},
-    MeosOverload{arguments150_28, "BOOLEAN", "Meos_edwithin_trgeometry_geo_0", true},
-    MeosOverload{arguments150_29, "BOOLEAN", "Meos_edwithin_trgeometry_geo_1", true},
-    MeosOverload{arguments150_30, "BOOLEAN", "Meos_edwithin_trgeometry_trgeometry_0", true},
-    MeosOverload{arguments150_31, "BOOLEAN", "Meos_composition152", true},
-    MeosOverload{arguments150_32, "BOOLEAN", "Meos_composition153", true},
-    MeosOverload{arguments150_33, "BOOLEAN", "Meos_composition154", true},
-    MeosOverload{arguments150_34, "BOOLEAN", "Meos_composition155", true},
-    MeosOverload{arguments150_35, "BOOLEAN", "Meos_composition156", true},
-    MeosOverload{arguments150_36, "BOOLEAN", "Meos_composition157", true},
-    MeosOverload{arguments150_37, "BOOLEAN", "Meos_composition325", true},
-    MeosOverload{arguments150_38, "BOOLEAN", "Meos_composition326", true},
-    MeosOverload{arguments150_39, "BOOLEAN", "Meos_composition327", true},
-    MeosOverload{arguments150_40, "BOOLEAN", "Meos_composition328", true},
-    MeosOverload{arguments150_41, "BOOLEAN", "Meos_composition329", true},
-    MeosOverload{arguments150_42, "BOOLEAN", "Meos_composition330", true},
-    MeosOverload{arguments150_43, "BOOLEAN", "Meos_composition331", true},
-    MeosOverload{arguments150_44, "BOOLEAN", "Meos_composition332", true},
-    MeosOverload{arguments150_45, "BOOLEAN", "Meos_composition333", true},
-    MeosOverload{arguments150_46, "BOOLEAN", "Meos_composition334", true},
-    MeosOverload{arguments150_47, "BOOLEAN", "Meos_composition335", true},
-    MeosOverload{arguments150_48, "BOOLEAN", "Meos_composition336", true},
-    MeosOverload{arguments150_49, "BOOLEAN", "Meos_composition337", true},
-    MeosOverload{arguments150_50, "BOOLEAN", "Meos_composition338", true},
-    MeosOverload{arguments150_51, "BOOLEAN", "Meos_composition339", true},
-    MeosOverload{arguments150_52, "BOOLEAN", "Meos_composition340", true},
-    MeosOverload{arguments150_53, "BOOLEAN", "Meos_composition341", true}};
+    MeosOverload{arguments150_6, "BOOLEAN", "Meos_edwithin_tgeo_geo_0", true},
+    MeosOverload{arguments150_7, "BOOLEAN", "Meos_edwithin_tgeo_geo_1", true},
+    MeosOverload{arguments150_8, "BOOLEAN", "Meos_edwithin_tgeo_geo_1_3", true},
+    MeosOverload{arguments150_9, "BOOLEAN", "Meos_edwithin_tgeo_geo_2", true},
+    MeosOverload{arguments150_10, "BOOLEAN", "Meos_edwithin_tgeo_geo_3", true},
+    MeosOverload{arguments150_11, "BOOLEAN", "Meos_edwithin_tgeo_geo_3_3", true},
+    MeosOverload{arguments150_12, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_0", true},
+    MeosOverload{arguments150_13, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_1", true},
+    MeosOverload{arguments150_14, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_1_3", true},
+    MeosOverload{arguments150_15, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_2", true},
+    MeosOverload{arguments150_16, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_3", true},
+    MeosOverload{arguments150_17, "BOOLEAN", "Meos_edwithin_tgeo_tgeo_3_3", true},
+    MeosOverload{arguments150_18, "BOOLEAN", "Meos_edwithin_cbuffer_tcbuffer_0", true},
+    MeosOverload{arguments150_19, "BOOLEAN", "Meos_edwithin_geo_tcbuffer_0", true},
+    MeosOverload{arguments150_20, "BOOLEAN", "Meos_edwithin_tcbuffer_geo_0", true},
+    MeosOverload{arguments150_21, "BOOLEAN", "Meos_edwithin_tcbuffer_cbuffer_0", true},
+    MeosOverload{arguments150_22, "BOOLEAN", "Meos_edwithin_tcbuffer_tcbuffer_0", true},
+    MeosOverload{arguments150_23, "BOOLEAN", "Meos_edwithin_trgeometry_geo_0", true},
+    MeosOverload{arguments150_24, "BOOLEAN", "Meos_edwithin_trgeometry_geo_1", true},
+    MeosOverload{arguments150_25, "BOOLEAN", "Meos_edwithin_trgeometry_trgeometry_0", true},
+    MeosOverload{arguments150_26, "BOOLEAN", "Meos_composition152", true},
+    MeosOverload{arguments150_27, "BOOLEAN", "Meos_composition153", true},
+    MeosOverload{arguments150_28, "BOOLEAN", "Meos_composition154", true},
+    MeosOverload{arguments150_29, "BOOLEAN", "Meos_composition155", true},
+    MeosOverload{arguments150_30, "BOOLEAN", "Meos_composition156", true},
+    MeosOverload{arguments150_31, "BOOLEAN", "Meos_composition157", true},
+    MeosOverload{arguments150_32, "BOOLEAN", "Meos_composition325", true},
+    MeosOverload{arguments150_33, "BOOLEAN", "Meos_composition326", true},
+    MeosOverload{arguments150_34, "BOOLEAN", "Meos_composition327", true},
+    MeosOverload{arguments150_35, "BOOLEAN", "Meos_composition328", true},
+    MeosOverload{arguments150_36, "BOOLEAN", "Meos_composition329", true},
+    MeosOverload{arguments150_37, "BOOLEAN", "Meos_composition330", true},
+    MeosOverload{arguments150_38, "BOOLEAN", "Meos_composition331", true},
+    MeosOverload{arguments150_39, "BOOLEAN", "Meos_composition332", true},
+    MeosOverload{arguments150_40, "BOOLEAN", "Meos_composition333", true},
+    MeosOverload{arguments150_41, "BOOLEAN", "Meos_composition334", true},
+    MeosOverload{arguments150_42, "BOOLEAN", "Meos_composition335", true},
+    MeosOverload{arguments150_43, "BOOLEAN", "Meos_composition336", true},
+    MeosOverload{arguments150_44, "BOOLEAN", "Meos_composition337", true},
+    MeosOverload{arguments150_45, "BOOLEAN", "Meos_composition338", true},
+    MeosOverload{arguments150_46, "BOOLEAN", "Meos_composition339", true},
+    MeosOverload{arguments150_47, "BOOLEAN", "Meos_composition340", true},
+    MeosOverload{arguments150_48, "BOOLEAN", "Meos_composition341", true},
+    MeosOverload{arguments150_49, "BOOLEAN", "Meos_composition342", true},
+    MeosOverload{arguments150_50, "BOOLEAN", "Meos_composition343", true},
+    MeosOverload{arguments150_51, "BOOLEAN", "Meos_composition344", true},
+    MeosOverload{arguments150_52, "BOOLEAN", "Meos_composition345", true},
+    MeosOverload{arguments150_53, "BOOLEAN", "Meos_composition346", true}};
 constexpr std::array<std::string_view, 2> arguments151_0{"BOOLEAN", "TBOOL"};
 constexpr std::array<std::string_view, 2> arguments151_1{"FLOAT64", "TFLOAT"};
 constexpr std::array<std::string_view, 2> arguments151_2{"INT32", "TINT"};
@@ -4563,48 +4563,48 @@ constexpr std::array<std::string_view, 2> arguments154_0{"GEOMETRY", "TGEOMETRY"
 constexpr std::array<std::string_view, 2> arguments154_1{"GEOGRAPHY", "TGEOGRAPHY"};
 constexpr std::array<std::string_view, 2> arguments154_2{"GEOMETRY", "TGEOMPOINT"};
 constexpr std::array<std::string_view, 2> arguments154_3{"GEOGRAPHY", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments154_4{"GEOMETRY", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments154_5{"GEOGRAPHY", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments154_6{"TGEOMETRY", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_7{"TGEOGRAPHY", "GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments154_8{"TGEOMPOINT", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_9{"TGEOGPOINT", "GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments154_10{"TPOSECHAIN", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_11{"TPOSECHAIN", "GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments154_12{"TGEOMETRY", "TGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_13{"TGEOGRAPHY", "TGEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments154_14{"TGEOMPOINT", "TGEOMPOINT"};
-constexpr std::array<std::string_view, 2> arguments154_15{"TGEOGPOINT", "TGEOGPOINT"};
-constexpr std::array<std::string_view, 2> arguments154_16{"TPOSECHAIN", "TPOSECHAIN"};
-constexpr std::array<std::string_view, 2> arguments154_17{"CBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments154_18{"GEOMETRY", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments154_19{"TCBUFFER", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_20{"TCBUFFER", "CBUFFER"};
-constexpr std::array<std::string_view, 2> arguments154_21{"TCBUFFER", "TCBUFFER"};
-constexpr std::array<std::string_view, 2> arguments154_22{"TPCPOINT", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_23{"TPCPATCH", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_24{"TRGEOMETRY", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_25{"GEOMETRY", "TRGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_26{"TRGEOMETRY", "TRGEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_27{"GEOMETRY", "TPCPOINT"};
-constexpr std::array<std::string_view, 2> arguments154_28{"TPCPOINT", "TPCPOINT"};
-constexpr std::array<std::string_view, 2> arguments154_29{"GEOMETRY", "TPCPATCH"};
-constexpr std::array<std::string_view, 2> arguments154_30{"TPCPATCH", "TPCPATCH"};
-constexpr std::array<std::string_view, 2> arguments154_31{"GEOMETRY", "TPOSE"};
-constexpr std::array<std::string_view, 2> arguments154_32{"GEOGRAPHY", "TPOSE"};
-constexpr std::array<std::string_view, 2> arguments154_33{"GEOMETRY", "TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments154_34{"GEOMETRY", "TNPOINT"};
-constexpr std::array<std::string_view, 2> arguments154_35{"GEOGRAPHY", "TH3INDEX"};
-constexpr std::array<std::string_view, 2> arguments154_36{"GEOGRAPHY", "TS2CELL"};
-constexpr std::array<std::string_view, 2> arguments154_37{"TPOSE", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_38{"TPOSE", "GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments154_39{"TQUADBIN", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_40{"TNPOINT", "GEOMETRY"};
-constexpr std::array<std::string_view, 2> arguments154_41{"TH3INDEX", "GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments154_42{"TS2CELL", "GEOGRAPHY"};
-constexpr std::array<std::string_view, 2> arguments154_43{"TPOSE", "TPOSE"};
-constexpr std::array<std::string_view, 2> arguments154_44{"TQUADBIN", "TQUADBIN"};
-constexpr std::array<std::string_view, 2> arguments154_45{"TNPOINT", "TNPOINT"};
+constexpr std::array<std::string_view, 2> arguments154_4{"TGEOMETRY", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_5{"TGEOGRAPHY", "GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments154_6{"TGEOMPOINT", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_7{"TGEOGPOINT", "GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments154_8{"TGEOMETRY", "TGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_9{"TGEOGRAPHY", "TGEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments154_10{"TGEOMPOINT", "TGEOMPOINT"};
+constexpr std::array<std::string_view, 2> arguments154_11{"TGEOGPOINT", "TGEOGPOINT"};
+constexpr std::array<std::string_view, 2> arguments154_12{"CBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments154_13{"GEOMETRY", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments154_14{"TCBUFFER", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_15{"TCBUFFER", "CBUFFER"};
+constexpr std::array<std::string_view, 2> arguments154_16{"TCBUFFER", "TCBUFFER"};
+constexpr std::array<std::string_view, 2> arguments154_17{"TPCPOINT", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_18{"TPCPATCH", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_19{"TRGEOMETRY", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_20{"GEOMETRY", "TRGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_21{"TRGEOMETRY", "TRGEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_22{"GEOMETRY", "TPCPOINT"};
+constexpr std::array<std::string_view, 2> arguments154_23{"TPCPOINT", "TPCPOINT"};
+constexpr std::array<std::string_view, 2> arguments154_24{"GEOMETRY", "TPCPATCH"};
+constexpr std::array<std::string_view, 2> arguments154_25{"TPCPATCH", "TPCPATCH"};
+constexpr std::array<std::string_view, 2> arguments154_26{"GEOMETRY", "TPOSE"};
+constexpr std::array<std::string_view, 2> arguments154_27{"GEOGRAPHY", "TPOSE"};
+constexpr std::array<std::string_view, 2> arguments154_28{"GEOMETRY", "TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments154_29{"GEOMETRY", "TNPOINT"};
+constexpr std::array<std::string_view, 2> arguments154_30{"GEOMETRY", "TPOSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments154_31{"GEOGRAPHY", "TPOSECHAIN"};
+constexpr std::array<std::string_view, 2> arguments154_32{"GEOGRAPHY", "TH3INDEX"};
+constexpr std::array<std::string_view, 2> arguments154_33{"GEOGRAPHY", "TS2CELL"};
+constexpr std::array<std::string_view, 2> arguments154_34{"TPOSE", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_35{"TPOSE", "GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments154_36{"TQUADBIN", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_37{"TNPOINT", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_38{"TPOSECHAIN", "GEOMETRY"};
+constexpr std::array<std::string_view, 2> arguments154_39{"TPOSECHAIN", "GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments154_40{"TH3INDEX", "GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments154_41{"TS2CELL", "GEOGRAPHY"};
+constexpr std::array<std::string_view, 2> arguments154_42{"TPOSE", "TPOSE"};
+constexpr std::array<std::string_view, 2> arguments154_43{"TQUADBIN", "TQUADBIN"};
+constexpr std::array<std::string_view, 2> arguments154_44{"TNPOINT", "TNPOINT"};
+constexpr std::array<std::string_view, 2> arguments154_45{"TPOSECHAIN", "TPOSECHAIN"};
 constexpr std::array<std::string_view, 2> arguments154_46{"TH3INDEX", "TH3INDEX"};
 constexpr std::array<std::string_view, 2> arguments154_47{"TS2CELL", "TS2CELL"};
 constexpr std::array<MeosOverload, 48> overloads154{
@@ -4612,50 +4612,50 @@ constexpr std::array<MeosOverload, 48> overloads154{
     MeosOverload{arguments154_1, "BOOLEAN", "Meos_eintersects_geo_tgeo_1", true},
     MeosOverload{arguments154_2, "BOOLEAN", "Meos_eintersects_geo_tgeo_2", true},
     MeosOverload{arguments154_3, "BOOLEAN", "Meos_eintersects_geo_tgeo_3", true},
-    MeosOverload{arguments154_4, "BOOLEAN", "Meos_eintersects_geo_tgeo_4", true},
-    MeosOverload{arguments154_5, "BOOLEAN", "Meos_eintersects_geo_tgeo_5", true},
-    MeosOverload{arguments154_6, "BOOLEAN", "Meos_eintersects_tgeo_geo_0", true},
-    MeosOverload{arguments154_7, "BOOLEAN", "Meos_eintersects_tgeo_geo_1", true},
-    MeosOverload{arguments154_8, "BOOLEAN", "Meos_eintersects_tgeo_geo_2", true},
-    MeosOverload{arguments154_9, "BOOLEAN", "Meos_eintersects_tgeo_geo_3", true},
-    MeosOverload{arguments154_10, "BOOLEAN", "Meos_eintersects_tgeo_geo_4", true},
-    MeosOverload{arguments154_11, "BOOLEAN", "Meos_eintersects_tgeo_geo_5", true},
-    MeosOverload{arguments154_12, "BOOLEAN", "Meos_eintersects_tgeo_tgeo_0", true},
-    MeosOverload{arguments154_13, "BOOLEAN", "Meos_eintersects_tgeo_tgeo_1", true},
-    MeosOverload{arguments154_14, "BOOLEAN", "Meos_eintersects_tgeo_tgeo_2", true},
-    MeosOverload{arguments154_15, "BOOLEAN", "Meos_eintersects_tgeo_tgeo_3", true},
-    MeosOverload{arguments154_16, "BOOLEAN", "Meos_eintersects_tgeo_tgeo_4", true},
-    MeosOverload{arguments154_17, "BOOLEAN", "Meos_eintersects_cbuffer_tcbuffer_0", true},
-    MeosOverload{arguments154_18, "BOOLEAN", "Meos_eintersects_geo_tcbuffer_0", true},
-    MeosOverload{arguments154_19, "BOOLEAN", "Meos_eintersects_tcbuffer_geo_0", true},
-    MeosOverload{arguments154_20, "BOOLEAN", "Meos_eintersects_tcbuffer_cbuffer_0", true},
-    MeosOverload{arguments154_21, "BOOLEAN", "Meos_eintersects_tcbuffer_tcbuffer_0", true},
-    MeosOverload{arguments154_22, "BOOLEAN", "Meos_eintersects_tpcpoint_geo_0", false},
-    MeosOverload{arguments154_23, "BOOLEAN", "Meos_eintersects_tpcpatch_geo_0", false},
-    MeosOverload{arguments154_24, "BOOLEAN", "Meos_eintersects_trgeometry_geo_0", true},
-    MeosOverload{arguments154_25, "BOOLEAN", "Meos_eintersects_trgeometry_geo_1", true},
-    MeosOverload{arguments154_26, "BOOLEAN", "Meos_eintersects_trgeometry_trgeometry_0", true},
-    MeosOverload{arguments154_27, "BOOLEAN", "Meos_composition158", true},
-    MeosOverload{arguments154_28, "BOOLEAN", "Meos_composition159", true},
-    MeosOverload{arguments154_29, "BOOLEAN", "Meos_composition160", true},
-    MeosOverload{arguments154_30, "BOOLEAN", "Meos_composition161", true},
-    MeosOverload{arguments154_31, "BOOLEAN", "Meos_composition342", true},
-    MeosOverload{arguments154_32, "BOOLEAN", "Meos_composition343", true},
-    MeosOverload{arguments154_33, "BOOLEAN", "Meos_composition344", true},
-    MeosOverload{arguments154_34, "BOOLEAN", "Meos_composition345", true},
-    MeosOverload{arguments154_35, "BOOLEAN", "Meos_composition346", true},
-    MeosOverload{arguments154_36, "BOOLEAN", "Meos_composition347", true},
-    MeosOverload{arguments154_37, "BOOLEAN", "Meos_composition348", true},
-    MeosOverload{arguments154_38, "BOOLEAN", "Meos_composition349", true},
-    MeosOverload{arguments154_39, "BOOLEAN", "Meos_composition350", true},
-    MeosOverload{arguments154_40, "BOOLEAN", "Meos_composition351", true},
-    MeosOverload{arguments154_41, "BOOLEAN", "Meos_composition352", true},
-    MeosOverload{arguments154_42, "BOOLEAN", "Meos_composition353", true},
-    MeosOverload{arguments154_43, "BOOLEAN", "Meos_composition354", true},
-    MeosOverload{arguments154_44, "BOOLEAN", "Meos_composition355", true},
-    MeosOverload{arguments154_45, "BOOLEAN", "Meos_composition356", true},
-    MeosOverload{arguments154_46, "BOOLEAN", "Meos_composition357", true},
-    MeosOverload{arguments154_47, "BOOLEAN", "Meos_composition358", true}};
+    MeosOverload{arguments154_4, "BOOLEAN", "Meos_eintersects_tgeo_geo_0", true},
+    MeosOverload{arguments154_5, "BOOLEAN", "Meos_eintersects_tgeo_geo_1", true},
+    MeosOverload{arguments154_6, "BOOLEAN", "Meos_eintersects_tgeo_geo_2", true},
+    MeosOverload{arguments154_7, "BOOLEAN", "Meos_eintersects_tgeo_geo_3", true},
+    MeosOverload{arguments154_8, "BOOLEAN", "Meos_eintersects_tgeo_tgeo_0", true},
+    MeosOverload{arguments154_9, "BOOLEAN", "Meos_eintersects_tgeo_tgeo_1", true},
+    MeosOverload{arguments154_10, "BOOLEAN", "Meos_eintersects_tgeo_tgeo_2", true},
+    MeosOverload{arguments154_11, "BOOLEAN", "Meos_eintersects_tgeo_tgeo_3", true},
+    MeosOverload{arguments154_12, "BOOLEAN", "Meos_eintersects_cbuffer_tcbuffer_0", true},
+    MeosOverload{arguments154_13, "BOOLEAN", "Meos_eintersects_geo_tcbuffer_0", true},
+    MeosOverload{arguments154_14, "BOOLEAN", "Meos_eintersects_tcbuffer_geo_0", true},
+    MeosOverload{arguments154_15, "BOOLEAN", "Meos_eintersects_tcbuffer_cbuffer_0", true},
+    MeosOverload{arguments154_16, "BOOLEAN", "Meos_eintersects_tcbuffer_tcbuffer_0", true},
+    MeosOverload{arguments154_17, "BOOLEAN", "Meos_eintersects_tpcpoint_geo_0", false},
+    MeosOverload{arguments154_18, "BOOLEAN", "Meos_eintersects_tpcpatch_geo_0", false},
+    MeosOverload{arguments154_19, "BOOLEAN", "Meos_eintersects_trgeometry_geo_0", true},
+    MeosOverload{arguments154_20, "BOOLEAN", "Meos_eintersects_trgeometry_geo_1", true},
+    MeosOverload{arguments154_21, "BOOLEAN", "Meos_eintersects_trgeometry_trgeometry_0", true},
+    MeosOverload{arguments154_22, "BOOLEAN", "Meos_composition158", true},
+    MeosOverload{arguments154_23, "BOOLEAN", "Meos_composition159", true},
+    MeosOverload{arguments154_24, "BOOLEAN", "Meos_composition160", true},
+    MeosOverload{arguments154_25, "BOOLEAN", "Meos_composition161", true},
+    MeosOverload{arguments154_26, "BOOLEAN", "Meos_composition347", true},
+    MeosOverload{arguments154_27, "BOOLEAN", "Meos_composition348", true},
+    MeosOverload{arguments154_28, "BOOLEAN", "Meos_composition349", true},
+    MeosOverload{arguments154_29, "BOOLEAN", "Meos_composition350", true},
+    MeosOverload{arguments154_30, "BOOLEAN", "Meos_composition351", true},
+    MeosOverload{arguments154_31, "BOOLEAN", "Meos_composition352", true},
+    MeosOverload{arguments154_32, "BOOLEAN", "Meos_composition353", true},
+    MeosOverload{arguments154_33, "BOOLEAN", "Meos_composition354", true},
+    MeosOverload{arguments154_34, "BOOLEAN", "Meos_composition355", true},
+    MeosOverload{arguments154_35, "BOOLEAN", "Meos_composition356", true},
+    MeosOverload{arguments154_36, "BOOLEAN", "Meos_composition357", true},
+    MeosOverload{arguments154_37, "BOOLEAN", "Meos_composition358", true},
+    MeosOverload{arguments154_38, "BOOLEAN", "Meos_composition359", true},
+    MeosOverload{arguments154_39, "BOOLEAN", "Meos_composition360", true},
+    MeosOverload{arguments154_40, "BOOLEAN", "Meos_composition361", true},
+    MeosOverload{arguments154_41, "BOOLEAN", "Meos_composition362", true},
+    MeosOverload{arguments154_42, "BOOLEAN", "Meos_composition363", true},
+    MeosOverload{arguments154_43, "BOOLEAN", "Meos_composition364", true},
+    MeosOverload{arguments154_44, "BOOLEAN", "Meos_composition365", true},
+    MeosOverload{arguments154_45, "BOOLEAN", "Meos_composition366", true},
+    MeosOverload{arguments154_46, "BOOLEAN", "Meos_composition367", true},
+    MeosOverload{arguments154_47, "BOOLEAN", "Meos_composition368", true}};
 constexpr std::array<std::string_view, 2> arguments155_0{"FLOAT64", "TFLOAT"};
 constexpr std::array<std::string_view, 2> arguments155_1{"INT32", "TINT"};
 constexpr std::array<std::string_view, 2> arguments155_2{"TINT", "TINT"};

@@ -15,6 +15,7 @@
 #include <LoweringRules/LowerToPhysical/LowerToPhysicalUnnest.hpp>
 
 #include <memory>
+#include <utility>
 #include <vector>
 
 #include <Functions/FunctionProvider.hpp>
@@ -40,17 +41,22 @@ LoweringRuleResultSubgraph LowerToPhysicalUnnest::apply(LogicalOperator logicalO
         unnest->getArray(), *unnest->getChild()->getTraitSet().get<FieldMappingTrait>());
     const auto traitSet = logicalOperator.getTraitSet();
 
-    /// The element field is the one field of the output its child does not have, named as the field mapping names it
-    const auto elementField = unnest->getOutputSchema().getFieldByName(unnest->getElement());
-    PRECONDITION(elementField.has_value(), "The output of UNNEST holds its element field");
-    const auto elementName = traitSet.get<FieldMappingTrait>()->getMapping(unbind(elementField.value()));
-    PRECONDITION(elementName.has_value(), "The element field of UNNEST was not in the field mapping");
+    /// The fields of the output its child does not have, each named as the field mapping names it
+    std::vector<UnnestPhysicalOperator::Field> fields;
+    for (const auto& name : unnest->getFields())
+    {
+        const auto field = unnest->getOutputSchema().getFieldByName(name);
+        PRECONDITION(field.has_value(), "The output of UNNEST holds its field {}", name);
+        const auto mapped = traitSet.get<FieldMappingTrait>()->getMapping(unbind(field.value()));
+        PRECONDITION(mapped.has_value(), "The field {} of UNNEST was not in the field mapping", name);
+        fields.emplace_back(mapped.value(), field->getDataType());
+    }
 
     const auto memoryLayoutType = traitSet.get<MemoryLayoutTypeTrait>()->memoryLayout;
     const auto outputSchema = createPhysicalOutputSchema(traitSet);
     const auto inputSchema = createPhysicalOutputSchema(unnest->getChild()->getTraitSet());
 
-    auto physicalOperator = UnnestPhysicalOperator(array, elementName.value());
+    auto physicalOperator = UnnestPhysicalOperator(array, std::move(fields));
     const auto wrapper = std::make_shared<PhysicalOperatorWrapper>(
         physicalOperator,
         inputSchema,

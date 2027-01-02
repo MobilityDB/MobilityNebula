@@ -153,9 +153,10 @@ inlineTableRelation
     ;
 
 /// Each row of the relation before, once per element of the array the expression answers for it, as
-/// SQL:2003 writes it and PostgreSQL, DuckDB and Flink read it: FROM t CROSS JOIN UNNEST(t.a) AS u(x)
+/// SQL:2003 writes it and PostgreSQL, DuckDB and Flink read it: FROM t CROSS JOIN UNNEST(t.a) AS u(x), or AS u(x, y)
+/// where the array holds rows of two columns
 unnestRelation
-    : CROSS JOIN UNNEST '(' expression ')' AS? alias=identifier '(' element=identifier ')'
+    : CROSS JOIN UNNEST '(' expression ')' AS? alias=identifier '(' columns+=identifier (',' columns+=identifier)* ')'
     ;
 
 joinRelation

@@ -38,23 +38,26 @@
 namespace NES
 {
 
-/// CROSS JOIN UNNEST(array) AS alias(element): each record of the child, once per element of the array the function answers
-/// for it, the element in the field `element`, as SQL:2003 writes it and PostgreSQL, DuckDB and Flink read it. The array is
-/// a value of an array type a plugin adds over VARSIZED, whose ExtensionType::element is the type of its elements; an array
-/// of no element gives no record. The output holds the child's fields and the element's.
+/// CROSS JOIN UNNEST(array) AS alias(fields): each record of the child, once per element of the array the function answers
+/// for it, as SQL:2003 writes it and PostgreSQL, DuckDB and Flink read it. The array is a value of an array type a plugin
+/// adds over VARSIZED: one whose ExtensionType::element is the type of its elements gives the element in the one field
+/// named, one whose ExtensionType::columns are the types of the columns of its rows gives each column in its field. An
+/// array of no element gives no record. The output holds the child's fields and those named, as the output of
+/// InlineTableJoinLogicalOperator holds the fields of its table.
 class UnnestLogicalOperator : public ManagedByOperator
 {
 public:
-    UnnestLogicalOperator(WeakLogicalOperator self, LogicalFunction array, Identifier alias, Identifier element);
-    UnnestLogicalOperator(WeakLogicalOperator self, LogicalOperator child, LogicalFunction array, Identifier alias, Identifier element);
+    UnnestLogicalOperator(WeakLogicalOperator self, LogicalFunction array, Identifier alias, std::vector<Identifier> fields);
+    UnnestLogicalOperator(
+        WeakLogicalOperator self, LogicalOperator child, LogicalFunction array, Identifier alias, std::vector<Identifier> fields);
 
-    static TypedLogicalOperator<UnnestLogicalOperator> create(LogicalFunction array, Identifier alias, Identifier element);
+    static TypedLogicalOperator<UnnestLogicalOperator> create(LogicalFunction array, Identifier alias, std::vector<Identifier> fields);
     static TypedLogicalOperator<UnnestLogicalOperator>
-    create(LogicalOperator child, LogicalFunction array, Identifier alias, Identifier element);
+    create(LogicalOperator child, LogicalFunction array, Identifier alias, std::vector<Identifier> fields);
 
     [[nodiscard]] LogicalFunction getArray() const;
     [[nodiscard]] Identifier getAlias() const;
-    [[nodiscard]] Identifier getElement() const;
+    [[nodiscard]] std::vector<Identifier> getFields() const;
 
     [[nodiscard]] bool operator==(const UnnestLogicalOperator& rhs) const;
 
@@ -77,7 +80,7 @@ private:
     std::optional<LogicalOperator> child;
     LogicalFunction array;
     Identifier alias;
-    Identifier element;
+    std::vector<Identifier> fields;
 
     void inferLocalSchema();
     /// Set during schema inference
@@ -94,7 +97,7 @@ struct ReflectedUnnestLogicalOperator
     OperatorId operatorId{OperatorId::INVALID};
     LogicalFunction array;
     Identifier alias;
-    Identifier element;
+    std::vector<Identifier> fields;
 };
 }
 

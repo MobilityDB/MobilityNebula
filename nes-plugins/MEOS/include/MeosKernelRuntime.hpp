@@ -23,6 +23,7 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <DataTypes/ExtensionType.hpp>
 #include <ErrorHandling.hpp>
 #include <MEOSWrapper.hpp>
 
@@ -559,6 +560,60 @@ int8_t* texts(void** values, const int count, Writer write)
     meos_free(values);
     return bytes(carried.data(), carried.size());
 }
+
+/// The answer of a function answering rows of several columns, in the form ExtensionType::columns states: the number of
+/// the rows, then the columns of each, each after its length, as #array carries the elements of an array after theirs
+class Rows
+{
+public:
+    explicit Rows(const int count) : carried(sizeof(uint32_t))
+    {
+        const auto n = static_cast<uint32_t>(count);
+        std::memcpy(carried.data(), &n, sizeof(n));
+    }
+
+    /// The next column, of a variable-sized type, from the answer of a kernel over its value, which is freed
+    void value(int8_t* answer)
+    {
+        if (answer == absent())
+        {
+            append(ExtensionType::nullLength, nullptr, 0);
+            return;
+        }
+        if (answer == nullptr)
+        {
+            append(0, nullptr, 0);
+            return;
+        }
+        uint32_t length = 0;
+        std::memcpy(&length, answer, sizeof(length));
+        append(length, answer + sizeof(length), length);
+        std::free(answer);
+    }
+
+    /// The next column, of a fixed size, written in the slot by a kernel over its value
+    template <typename T>
+    void number(const int8_t* answer, const int8_t* slot)
+    {
+        append(answer == absent() ? ExtensionType::nullLength : static_cast<uint32_t>(sizeof(T)), slot, sizeof(T));
+    }
+
+    [[nodiscard]] int8_t* answer() const { return bytes(carried.data(), carried.size()); }
+
+private:
+    void append(const uint32_t length, const int8_t* data, const size_t size)
+    {
+        const auto at = carried.size();
+        carried.resize(at + sizeof(length) + size);
+        std::memcpy(carried.data() + at, &length, sizeof(length));
+        if (size > 0)
+        {
+            std::memcpy(carried.data() + at + sizeof(length), data, size);
+        }
+    }
+
+    std::vector<std::byte> carried;
+};
 
 /// The answer of the contiguous C array of count values MEOS allocated and passes by value (h3indexset_values
 /// answers uint64_t *), each carried as the bytes the encoder writes of it, as a value of its type is carried and
